@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Anish Goel designs and builds portfolio sites one person at a time, starting from the work they make. A real client, and four openings he could build." />
+<meta property="og:title" content="Portfolios, built by Anish Goel" />
+<meta property="og:description" content="One person at a time, starting from the work they make." />
+<meta property="og:image" content="images/clients/ishan-hero.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<title>Portfolios, built by Anish Goel</title>
+<link rel="icon" href="favicon-ag.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Silkscreen:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Dela+Gothic+One&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@400..900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #071014; --ink: #ece4d0; --soft: #8f9c98; --line: rgba(236, 228, 208, .14); --acc: #e9b44c; --paper: #071014;
+    --font: "Archivo", "Helvetica Neue", Arial, sans-serif; --gut: 32px;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+  body { font: 400 17px/1.55 var(--font); color: var(--ink); background: transparent; overflow-x: hidden; }
+  /* the same board as the home page: a dark wall with a faint pixel grid, lit by the cursor */
+  #abyss { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #071014;
+    background-image: radial-gradient(rgba(236, 228, 208, .07) 1px, transparent 1.4px); background-size: 14px 14px; background-position: 7px 7px; }
+  #board { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  ::selection { background: var(--acc); color: #071014; }
+  a { color: inherit; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { background: none; border: 0; cursor: pointer; padding: 0; }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
+  .wrap { max-width: 1480px; margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut); }
+  .skip { position: absolute; left: -999px; z-index: 300; }
+  .skip:focus { left: 12px; top: 12px; background: var(--ink); color: var(--bg); padding: 8px 12px; }
+  .u { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: background-size .35s var(--ease); }
+  .u:hover { background-size: 0 1px; background-position: 100% 100%; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px var(--ink); transition: transform .35s var(--ease), background .3s var(--ease), color .3s var(--ease); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.solid { background: var(--ink); color: var(--paper); }
+  .btn.solid:hover { background: var(--acc); box-shadow: inset 0 0 0 1.5px var(--acc); color: #071014; }
+
+  /* ── nav ── */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; transition: background .4s var(--ease), box-shadow .4s var(--ease); }
+  .nav { color: var(--nink, var(--ink)); transition: background .4s var(--ease), box-shadow .4s var(--ease), color .4s var(--ease); }
+  html.scrolled .nav { background: color-mix(in srgb, var(--nbg, #071014) 84%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 color-mix(in srgb, var(--nink, #ece4d0) 14%, transparent); }
+  .nav .btn { color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+  .nav .bar { display: flex; align-items: center; gap: 28px; max-width: 1480px; height: 66px; margin: 0 auto; padding: 0 var(--gut); }
+  .nav .me-link { margin-right: auto; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.01em; text-decoration: none; }
+
+  /* on a narrow phone the surname drops so the links still fit */
+  .nav .me-link { gap: 0; }
+  @media (max-width: 430px) { .nav .me-link .sn { display: none; } }
+  .nav a.l { position: relative; font-size: 15px; text-decoration: none; opacity: .62; padding: 8px 0; transition: opacity .3s var(--ease); }
+  .nav a.l:hover, .nav a.l[aria-current="page"] { opacity: 1; }
+  .nav a.l::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: var(--acc); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s var(--ease); }
+  .nav a.l:hover::after, .nav a.l[aria-current="page"]::after { transform: scaleX(1); }
+  .nav .btn { height: 38px; padding: 0 16px; font-size: 15px; border-radius: 10px; }
+
+  /* ── opening: every letter is a different hand ── */
+  .top { padding-top: 132px; padding-bottom: 72px; }
+  h1.alike { font-size: clamp(64px, 15.5vw, 270px); line-height: .86; letter-spacing: -.02em; font-weight: 400; margin-left: -.04em; white-space: nowrap; user-select: none; }
+  h1.alike .w { display: inline-block; white-space: nowrap; }
+  h1.alike .c { display: inline-block; transition: color .4s var(--ease); will-change: transform; }
+  .top .row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px 56px; margin-top: 34px; align-items: start; }
+  .lede { font-size: clamp(20px, 1.8vw, 27px); line-height: 1.3; letter-spacing: -.01em; max-width: 30ch; }
+  .top .row p.soft { color: var(--soft); max-width: 40ch; padding-top: 6px; }
+  .top .row .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+  /* ── rooms: one made-up person each ── */
+  .room { position: relative; color: var(--rink); background: var(--rbg); overflow: hidden; }
+  .room .wrap { display: grid; gap: 32px 56px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+  /* Ishan: his own colours, a cream sky, a navy ink and an orange sun; the site sits in a window you can drive */
+  #ishan { --rbg: #ece4cf; --rink: #1b2047; }
+  #ishan::before { content: ""; position: absolute; right: -6vw; top: -10vw; width: 34vw; aspect-ratio: 1; border-radius: 50%; background: #e8571b radial-gradient(#1b2047 1.2px, transparent 1.6px) 0 0 / 9px 9px; border: 2px solid #1b2047; opacity: .9; }
+  #ishan .wrap { position: relative; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); padding-top: 88px; padding-bottom: 88px; }
+  #ishan h2 { font-weight: 900; font-stretch: 90%; letter-spacing: -.04em; }
+  #ishan .tag { opacity: .8; font-weight: 600; }
+  #ishan .ext { font-weight: 700; color: #1b2047; text-decoration: none; border-bottom: 2px solid #e8571b; padding-bottom: 2px; }
+  #ishan .ext:hover { color: #e8571b; }
+  #ishan .win { position: relative; border: 2px solid #1b2047; border-radius: 16px; overflow: hidden; background: #2e49a3; box-shadow: 12px 12px 0 #1b2047; }
+  #ishan .bar { display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; background: #1b2047; color: #ece4cf; font-size: 13px; }
+  #ishan .bar i { width: 10px; height: 10px; border-radius: 50%; background: #ece4cf; opacity: .35; }
+  #ishan .bar span { margin: 0 auto; opacity: .8; }
+  #ishan .bar .close { color: #ece4cf; font-weight: 700; font-size: 13px; margin-left: -60px; }
+  #ishan .view { position: relative; aspect-ratio: 16 / 10; }
+  #ishan .pv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .7s var(--ease); }
+  /* before you touch it, the window shows his opening; hover and you've dived to the island */
+  #ishan .pv.map { opacity: 0; }
+  #ishan .win:hover .pv.map, #ishan .win:focus-within .pv.map { opacity: 1; }
+  #ishan .view.island { aspect-ratio: 1090 / 720; background: #2d47a3; outline: none; cursor: pointer; touch-action: manipulation; }
+  #ishan .view.island:focus-visible { box-shadow: inset 0 0 0 3px #e8571b; }
+  #ishan .island canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #ishan .island .hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px; background: #1b2047; color: #ece4cf; font-weight: 700; font-size: 14px; white-space: nowrap; pointer-events: none; transition: opacity .5s; }
+  #ishan .island.moved .hint { opacity: 0; }
+  #ishan .island .stop { position: absolute; left: 16px; top: 16px; width: min(270px, 70%); padding: 16px; border-radius: 14px; background: #1b2047; color: #ece4cf; border: 2px solid #ece4cf; box-shadow: 5px 5px 0 rgba(27, 32, 71, .5); display: grid; gap: 4px; animation: pop .35s var(--ease); }
+  #ishan .island .stop[hidden] { display: none; }
+  #ishan .island .stop b { font-size: 20px; font-weight: 900; letter-spacing: -.01em; }
+  #ishan .island .stop span { font-size: 14px; opacity: .8; }
+  #ishan .island .stop .go { margin-top: 8px; justify-self: start; padding: 8px 14px; border-radius: 999px; background: #e8571b; color: #fff; font-weight: 800; font-size: 14px; text-decoration: none; }
+  @keyframes pop { from { transform: translateY(8px) scale(.96); opacity: 0; } }
+  #ishan .tour figure { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .8s var(--ease); }
+  #ishan .tour figure.on { opacity: 1; }
+  #ishan .tour img { width: 100%; height: 100%; object-fit: contain; background: #2e49a3; }
+  #ishan .tour figcaption { position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px; background: #1b2047; color: #ece4cf; font-weight: 700; font-size: 15px; transform: translateY(8px); opacity: 0; transition: .5s var(--ease) .25s; }
+  #ishan .tour figure.on figcaption { transform: none; opacity: 1; }
+  #ishan .dots { position: absolute; right: 16px; bottom: 22px; display: flex; gap: 6px; z-index: 2; }
+  #ishan .dots button { width: 10px; height: 10px; border-radius: 50%; background: rgba(236, 228, 207, .5); transition: width .3s var(--ease), background .3s; }
+  #ishan .dots button[aria-pressed="true"] { width: 28px; border-radius: 99px; background: #ece4cf; }
+  #ishan .keys .visit { background: #e8571b; color: #fff; border: 2px solid #1b2047; box-shadow: 4px 4px 0 #1b2047; }
+  #ishan .keys .visit:hover { background: #1b2047; }
+  #ishan .view iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #2e49a3; }
+  #ishan .drive { position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); height: 52px; padding: 0 24px; border-radius: 999px; background: #e8571b; color: #fff; font-weight: 800; font-size: 17px; border: 2px solid #1b2047; box-shadow: 4px 4px 0 #1b2047; transition: transform .2s var(--ease), box-shadow .2s; white-space: nowrap; }
+  #ishan .drive:hover { transform: translate(calc(-50% - 2px), -2px); box-shadow: 6px 6px 0 #1b2047; }
+  #ishan .keys { grid-column: 2; margin-top: -4px; }
+  #ishan .view.live .pv, #ishan .view.live .drive { display: none; }
+
+  /* Mira: the wheel fills the room, and her name sits on it like a maker's mark */
+  #clay .wrap { display: block; position: relative; max-width: none; padding: 0; }
+  #clay .stage { height: min(94svh, 880px); border-radius: 0; }
+  #clay .who { position: absolute; z-index: 3; left: max(var(--gut), calc((100% - 1480px) / 2 + var(--gut))); top: clamp(56px, 9vh, 96px); max-width: 30ch; pointer-events: none; }
+  #clay .who button { pointer-events: auto; }
+  /* Theo: a header across the top, then the wire runs the full width */
+  #sound .wrap { grid-template-columns: 1fr; }
+  #sound .who { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-areas: "tag ." "name why"; gap: 0 56px; align-items: end; }
+  #sound .who .tag { grid-area: tag; } #sound .who h2 { grid-area: name; margin-bottom: 0; } #sound .who .why { grid-area: why; max-width: 40ch; }
+  #sound .stage { height: clamp(320px, 52vh, 560px); border-radius: 6px; }
+  /* Priya: a plate on the left, its label pinned beside it */
+  #plant .wrap { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+  #plant .who { order: 2; padding-left: 28px; border-left: 1px solid rgba(31, 58, 38, .25); }
+  #plant .stage { border-radius: 4px; }
+  /* Jonas: centred, like a model on a plinth, and the block gets the whole floor */
+  #block .wrap { grid-template-columns: 1fr; padding-bottom: 0; }
+  #block .who { text-align: center; max-width: 46ch; margin: 0 auto; }
+  #block .who .why { margin: 0 auto; }
+  #block .stage { height: clamp(420px, 70vh, 760px); border-radius: 0; margin: 0 calc(var(--gut) * -1); }
+  .who .tag { font-size: 15px; opacity: .7; }
+  .who h2 { font-size: clamp(44px, 5.4vw, 92px); line-height: .92; margin: 10px 0 22px; letter-spacing: -.02em; }
+  .who .why { font-size: clamp(18px, 1.4vw, 21px); line-height: 1.45; max-width: 32ch; }
+  .who .how { margin-top: 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 15px; }
+  .who .how button { height: 38px; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px currentColor; font-size: 14px; font-weight: 600; transition: background .3s, color .3s; }
+  .who .how button:hover { background: var(--rink); color: var(--rbg); }
+  .stage { position: relative; height: clamp(380px, 64vh, 660px); border-radius: 26px; overflow: hidden; background: var(--sbg, transparent); touch-action: pan-y; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .tip { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--rink); color: var(--rbg); opacity: 0; transform: translate(14px, 14px) scale(.8); transition: opacity .25s, transform .25s var(--ease); white-space: nowrap; }
+  .stage.hot .tip { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1); transition: opacity .25s, transform 0s; }
+  @media (hover: none) { .tip { display: none; } }
+
+  /* Mira: the wheel */
+  #clay { --rbg: #1d2b27; --rink: #d6e6da; --sbg: radial-gradient(80% 60% at 50% 100%, #2c4039, #1d2b27 70%); }
+  #clay h2 { font-family: "Fraunces", serif; font-weight: 400; font-variation-settings: "SOFT" 100, "WONK" 1; font-style: italic; }
+  #clay .stage { touch-action: pan-y; cursor: ew-resize; }
+  #clay .glaze { position: absolute; right: 6%; bottom: 7%; z-index: 2; font-family: "Fraunces", serif; font-variation-settings: "SOFT" 100; font-weight: 300; font-size: clamp(26px, 3vw, 48px); letter-spacing: -.01em; pointer-events: none; color: #d6e6da; }
+  /* Theo: the string */
+  #sound { --rbg: #eeff4f; --rink: #111; }
+  #sound h2 { font-family: "Unbounded", sans-serif; font-weight: 800; letter-spacing: -.04em; font-size: clamp(38px, 4.6vw, 78px); }
+  #sound .stage { background: #111; cursor: pointer; touch-action: manipulation; }
+  #sound .nm { position: absolute; left: 0; right: 0; top: 0; bottom: 0; width: max-content; margin: auto; z-index: 2; display: flex; align-items: center; justify-content: center; pointer-events: none; font-family: "Unbounded", sans-serif; font-weight: 900; font-size: 100px; letter-spacing: -.05em; color: #eeff4f; white-space: nowrap; }
+  #sound .nm span { display: inline-block; will-change: transform; }
+  /* Priya: the sheet */
+  #plant { --rbg: #e6ecdd; --rink: #1f3a26; --sbg: #f6f8f1; }
+  #plant h2 { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: clamp(52px, 6.2vw, 108px); letter-spacing: -.01em; }
+  #plant .stage { cursor: crosshair; box-shadow: inset 0 0 0 1px rgba(31, 58, 38, .16); }
+  #plant .sheet { position: absolute; left: 7%; top: 8%; z-index: 2; pointer-events: none; font-family: "Instrument Serif", serif; color: #1f3a26; }
+  #plant .sheet b { display: block; font-weight: 400; font-size: clamp(36px, 4.4vw, 76px); line-height: .95; }
+  #plant .sheet i { font-size: clamp(15px, 1.2vw, 19px); opacity: .75; }
+  /* Jonas: the block */
+  #block { --rbg: #2d4bff; --rink: #fff; --sbg: radial-gradient(70% 45% at 50% 100%, #2038d6, #2d4bff 70%); }
+  #block h2 { font-family: "Dela Gothic One", sans-serif; font-weight: 400; letter-spacing: -.01em; }
+  #block .stage { perspective: 1100px; cursor: grab; touch-action: pan-y; display: grid; place-items: center; }
+  #block .stage:active { cursor: grabbing; }
+  #block .rig { position: relative; transform-style: preserve-3d; will-change: transform; }
+  #block .rig span { display: block; font-family: "Dela Gothic One", sans-serif; font-size: clamp(56px, 10vw, 168px); line-height: .9; white-space: nowrap; letter-spacing: -.01em; user-select: none; }
+  #block .rig span + span { position: absolute; left: 0; top: 0; }
+  #block .floor { position: absolute; left: 50%; top: 62%; width: 70%; height: 30%; transform: translateX(-50%); background: radial-gradient(50% 50% at 50% 30%, rgba(0, 0, 40, .35), transparent 70%); pointer-events: none; }
+
+  /* ── the plain part ── */
+  .after { padding-top: 96px; }
+  .divider { padding-top: 104px; padding-bottom: 80px; }
+  .divider .say { max-width: 24ch; }
+  .names { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 30px; }
+  .names a { display: inline-flex; align-items: center; height: clamp(54px, 5vw, 74px); padding: 0 .6em; border-radius: 14px; text-decoration: none; font-size: clamp(28px, 3.2vw, 46px); line-height: 1; transition: transform .35s var(--ease); }
+  .names a:hover, .names a:focus-visible { transform: translateY(-4px) rotate(-3deg); }
+  .names .n-clay { background: #1d2b27; color: #d6e6da; font-family: "Fraunces", serif; font-style: italic; font-weight: 400; font-variation-settings: "SOFT" 100, "WONK" 1; }
+  .names .n-sound { background: #eeff4f; color: #111; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(22px, 2.5vw, 36px); letter-spacing: -.04em; }
+  .names .n-plant { background: #e6ecdd; color: #1f3a26; font-family: "Instrument Serif", serif; font-style: italic; font-size: clamp(34px, 3.9vw, 56px); }
+  .names .n-block { background: #2d4bff; color: #fff; font-family: "Dela Gothic One", sans-serif; font-size: clamp(24px, 2.7vw, 40px); }
+  .divider .say, .after > .say { font-size: clamp(36px, 5vw, 80px); line-height: .98; letter-spacing: -.03em; font-weight: 700; font-stretch: 85%; }
+  .after > .say { max-width: 18ch; }
+  .divider .say { max-width: 24ch; }
+  .sec { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 20px 48px; padding: 44px 0 0; margin-top: 84px; border-top: 1px solid var(--line); }
+  .sec > h2 { font-size: clamp(26px, 2.4vw, 36px); font-weight: 700; font-stretch: 85%; line-height: 1.05; letter-spacing: -.02em; }
+  .terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+  .terms div { padding: 20px 0 22px; border-top: 1px solid var(--line); }
+  .terms dt { font-weight: 700; font-stretch: 88%; font-size: clamp(21px, 1.8vw, 26px); letter-spacing: -.012em; margin-bottom: 6px; }
+  .terms dd { color: var(--soft); max-width: 42ch; }
+  .steps { list-style: none; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 64px minmax(0, 4fr) minmax(0, 6fr); gap: 0 28px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line); }
+  .steps li::before { content: counter(s); font-weight: 800; font-stretch: 78%; font-size: 34px; line-height: 1; color: var(--acc); }
+  .steps b { font-weight: 700; font-stretch: 88%; font-size: clamp(21px, 1.8vw, 26px); letter-spacing: -.012em; }
+  .steps p { color: var(--soft); max-width: 48ch; }
+
+  /* ── write to me ── */
+  .ask { margin-top: 110px; margin-bottom: 96px; padding: clamp(28px, 4vw, 56px); border-radius: 30px; background: rgba(12, 26, 31, .88); box-shadow: inset 0 0 0 1px var(--line), 0 40px 90px -40px rgba(0, 0, 0, .8); color: var(--ink); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; }
+  .ask h2 { font-size: clamp(44px, 6.4vw, 108px); line-height: .9; letter-spacing: -.035em; font-weight: 800; font-stretch: 80%; }
+  .ask .note { margin-top: 18px; color: rgba(244, 245, 247, .66); max-width: 34ch; }
+  .ask .note a { color: var(--ink); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; align-content: start; }
+  .f { display: flex; flex-direction: column; gap: 6px; }
+  .f.full { grid-column: 1 / -1; }
+  .f label { font-size: 14px; color: rgba(244, 245, 247, .66); display: flex; justify-content: space-between; }
+  .f input, .f textarea { width: 100%; background: rgba(255, 255, 255, .06); border: 0; border-radius: 14px; padding: 14px 16px; font-size: 18px; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); transition: box-shadow .3s var(--ease), background .3s; }
+  .f textarea { min-height: 150px; resize: vertical; line-height: 1.45; }
+  .f input:focus, .f textarea:focus { outline: none; background: rgba(255, 255, 255, .09); box-shadow: inset 0 0 0 2px var(--acc); }
+  .f input::placeholder, .f textarea::placeholder { color: rgba(244, 245, 247, .32); }
+  .f input:user-invalid { box-shadow: inset 0 0 0 2px #ff7a6b; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .send { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .send .btn { background: var(--ink); color: #071014; box-shadow: none; height: 54px; padding: 0 28px; font-size: 17px; }
+  .send .btn:hover { background: var(--acc); color: #071014; }
+  .send .btn[disabled] { opacity: .55; pointer-events: none; }
+  .status { font-size: 15px; color: rgba(244, 245, 247, .75); max-width: 44ch; }
+  .status.ok { color: #9dffcb; }
+  .status.bad { color: #ffb3a8; }
+  .status a { color: inherit; }
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 28px; font-size: 14px; color: var(--soft); }
+
+  @media (max-width: 860px) {
+    :root { --gut: 16px; }
+    .nav .bar { height: 56px; gap: 16px; }
+    .nav .btn { display: none; }
+    .nav a.l { font-size: 14px; }
+    .top { padding-top: 96px; padding-bottom: 48px; }
+    .top .row { grid-template-columns: 1fr; }
+    .room .wrap, #plant .wrap { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 48px; }
+    #clay .wrap { padding: 0; }
+    #ishan .wrap { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 64px; }
+    #ishan::before { width: 38vw; top: -14vw; right: -14vw; }
+    #ishan .keys { grid-column: auto; }
+    #ishan .island .stop { left: 8px; top: 8px; width: auto; max-width: 62%; padding: 10px 12px; gap: 2px; border-width: 1.5px; }
+    #ishan .island .stop b { font-size: 15px; } #ishan .island .stop span { font-size: 12px; }
+    #ishan .island .stop .go { margin-top: 4px; padding: 6px 10px; font-size: 12px; }
+    #ishan .island .hint { font-size: 12px; bottom: 8px; }
+    #ishan .tour figcaption { font-size: 13px; left: 10px; bottom: 10px; }
+    #ishan .dots { bottom: 46px; right: 12px; }
+    #ishan .win { box-shadow: 7px 7px 0 #1b2047; }
+    #clay .who { position: static; padding: 48px var(--gut) 0; max-width: none; }
+    #clay .stage { height: 64svh; }
+    #sound .who { grid-template-columns: 1fr; grid-template-areas: "tag" "name" "why"; }
+    #sound .who h2 { margin-bottom: 18px; }
+    #plant .who { order: 0; padding-left: 0; border-left: 0; }
+    #block .wrap { padding-bottom: 0; }
+    #block .stage { height: 56svh; }
+    /* the headline stacks a word to a line, so it can stay big */
+    h1.alike { white-space: normal; font-size: clamp(64px, 26vw, 170px); line-height: .9; }
+    h1.alike .w { display: block; }
+    .stage { height: 62svh; min-height: 360px; border-radius: 20px; }
+    .sec { grid-template-columns: 1fr; gap: 16px; padding-top: 32px; margin-top: 56px; }
+    .terms { grid-template-columns: 1fr; }
+    .steps li { grid-template-columns: 44px minmax(0, 1fr); }
+    .steps p { grid-column: 2; margin-top: 4px; }
+    .divider { padding-top: 72px; padding-bottom: 56px; }
+    .names { display: grid; grid-template-columns: 1fr 1fr; }
+    .names a { justify-content: center; }
+    .ask { grid-template-columns: 1fr; margin-top: 72px; margin-bottom: 56px; border-radius: 22px; }
+    form { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  }
+</style>
+<script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
+<style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #241a6e; }</style>
+</head>
+<body>
+<div id="abyss" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="nav">
+  <div class="bar">
+    <a class="me-link" href="index.html">Anish<span class="sn">&nbsp;Goel</span></a>
+    <a class="l" href="index.html#work">Work</a>
+    <a class="l" href="index.html#about">About</a>
+    <a class="l" href="contact.html">Contact</a>
+    <a class="l" href="portfolios.html" aria-current="page">Portfolios</a>
+    <a class="btn" href="#write">Start yours</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap top">
+    <h1 class="alike" id="alike" aria-label="No two alike.">No two alike.</h1>
+    <div class="row">
+      <p class="lede">I design and build portfolio sites one person at a time, starting from the work they make.</p>
+      <div>
+        <p class="soft">First, a real one: the site I designed and built for Ishan Iyer, where you drive a car around his world. Then four made-up people, a sample of the openings I can build. There are many more where those came from.</p>
+        <div class="cta"><a class="btn solid" href="#write">Tell me what you make</a><a class="btn" href="#ishan">See Ishan's site</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- a real client: Ishan's world, with a car you can drive around it -->
+  <section class="room" id="ishan" aria-labelledby="ishan-h">
+    <div class="wrap">
+      <div class="who">
+        <p class="tag">A real client. Animator and concept designer, Mumbai and SCAD.</p>
+        <h2 id="ishan-h">Ishan Iyer</h2>
+        <p class="why">Ishan draws characters, creatures and the worlds they live in, so his portfolio is one of those worlds. You scroll to dive under the sea and surface on Mossreach, an island he could have drawn. Then you drive a little car to each of nine places: the Atelier for characters, Wildwood for creatures, the Drive-in for animation, Lighthouse Point to say hello.</p>
+      </div>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>ishan-iyer.vercel.app</span></div>
+        <div class="view island" id="drive" tabindex="0" aria-label="A small version of Mossreach, Ishan's island. Drive the car with the arrow keys or W A S D, or click where you want to go.">
+          <canvas id="driveCv"></canvas>
+          <p class="hint" id="driveHint">Click or tap the island to drive. Arrow keys work too.</p>
+          <div class="stop" id="driveStop" hidden><b id="stopName"></b><span id="stopWhat"></span><a class="go" href="https://ishan-iyer.vercel.app/" target="_blank" rel="noopener">See it on Ishan's site</a></div>
+        </div>
+      </div>
+      <p class="keys"><a class="btn solid visit" href="https://ishan-iyer.vercel.app/" target="_blank" rel="noopener">Explore the full island at ishan-iyer.vercel.app</a></p>
+    </div>
+  </section>
+
+  <!-- the turn from the real one to the made-up four -->
+  <div class="wrap divider" id="four">
+    <p class="say">And four made-up people, each with an opening that could only be theirs.</p>
+    <p class="names"><a class="n-clay" href="#clay">Mira</a><a class="n-sound" href="#sound">Theo</a><a class="n-plant" href="#plant">Priya</a><a class="n-block" href="#block">Jonas</a></p>
+  </div>
+
+  <!-- 1. a ceramicist: her site is a wheel -->
+  <section class="room" id="clay" aria-labelledby="clay-h">
+    <div class="wrap">
+      <div class="who">
+        <p class="tag">Ceramicist, Lagos</p>
+        <h2 id="clay-h">Mira Okafor</h2>
+        <p class="why">She throws pots, so her site opens on the wheel. Drag across the clay to pull it into a shape. Every visitor leaves with a different pot.</p>
+        <div class="how"><button type="button" id="clayReset">Start with fresh clay</button></div>
+      </div>
+      <div class="stage" data-tip="Drag sideways to shape">
+        <canvas id="clayCv" aria-label="A spinning pot you can shape by dragging"></canvas>
+        <p class="glaze" aria-hidden="true">Mira Okafor, stoneware</p>
+        <span class="tip"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. a sound designer: his name is a string -->
+  <section class="room" id="sound" aria-labelledby="sound-h">
+    <div class="wrap">
+      <div class="who">
+        <p class="tag">Sound designer, Berlin</p>
+        <h2 id="sound-h">Theo Marsh</h2>
+        <p class="why">He makes things you hear, so his name is strung on a wire. Click anywhere on it to pluck it. Where you pluck sets the note. Turn your sound on.</p>
+      </div>
+      <div class="stage" data-tip="Click to pluck">
+        <canvas id="soundCv" aria-label="A string with a name on it that rings when clicked"></canvas>
+        <p class="nm" id="soundNm" aria-hidden="true"></p>
+        <span class="tip"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. a botanical illustrator: her page grows -->
+  <section class="room" id="plant" aria-labelledby="plant-h">
+    <div class="wrap">
+      <div class="who">
+        <p class="tag">Botanical illustrator, Kochi</p>
+        <h2 id="plant-h">Priya Raman</h2>
+        <p class="why">She draws plants, so her page is a drawing that keeps going. Move across the sheet and vines follow you, leafing and flowering as they go.</p>
+        <div class="how"><button type="button" id="plantReset">Clear the sheet</button></div>
+      </div>
+      <div class="stage" data-tip="Move to grow">
+        <canvas id="plantCv" aria-label="A sheet of paper where vines grow along your cursor"></canvas>
+        <p class="sheet" aria-hidden="true"><b>Priya Raman</b><i>Plate I. Drawn from life.</i></p>
+        <span class="tip"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. an architect: his name is a building -->
+  <section class="room" id="block" aria-labelledby="block-h">
+    <div class="wrap">
+      <div class="who">
+        <p class="tag">Architect, Malmö</p>
+        <h2 id="block-h">Jonas Ek</h2>
+        <p class="why">He thinks in volumes, so his name is built, not printed. Fling it to walk around it. When it stops spinning it turns back to face you.</p>
+      </div>
+      <div class="stage" data-tip="Drag to turn">
+        <div class="floor" aria-hidden="true"></div>
+        <div class="rig" id="rig" aria-label="Jonas Ek, as solid 3D letters"></div>
+        <span class="tip"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap after" id="yours">
+    <p class="say">Yours won't look like any of these. It starts from your work.</p>
+    <p class="lede" style="margin-top:22px;max-width:40ch;color:var(--soft)">Mira, Theo, Priya and Jonas aren't real clients. The wheel, the string, the vines and the block are effects I can build, and they're four out of many.</p>
+
+    <section class="sec">
+      <h2>What you get</h2>
+      <dl class="terms">
+        <div><dt>A site built around your work</dt><dd>I start from what you make and who needs to see it. The layout follows the work. There is no template underneath.</dd></div>
+        <div><dt>One thing people remember</dt><dd>An opening that does something only you would do. Light enough to load fast, good enough that someone shows a friend.</dd></div>
+        <div><dt>A page for every project</dt><dd>Each project gets room to explain itself: the problem, what you did, the pictures, and who you made it with.</dd></div>
+        <div><dt>Files that are yours</dt><dd>Plain HTML, CSS and JavaScript. No site builder and no subscription. When it's done, you have everything.</dd></div>
+      </dl>
+    </section>
+
+    <section class="sec">
+      <h2>How it goes</h2>
+      <ol class="steps">
+        <li><b>You tell me what you make</b><p>The projects, a few lines on each, and who you want to hire you.</p></li>
+        <li><b>I send back a direction</b><p>One page: the idea for your opening, the type and the colors. We change it until it's right.</p></li>
+        <li><b>I build it</b><p>You get a link and watch it come together, on your phone as well as your laptop.</p></li>
+        <li><b>It goes live</b><p>On your own address, with all the files handed over.</p></li>
+      </ol>
+    </section>
+
+    <section class="sec">
+      <h2>The proof</h2>
+      <div>
+        <p class="lede" style="max-width:34ch">My own site opens on a night sea where the stars form my name. I designed and built it the same way.</p>
+        <div class="cta" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn solid" href="index.html">See my home page</a><a class="btn" href="project.html?p=hooker">See a project page</a></div>
+      </div>
+    </section>
+
+    <section class="ask" id="write" aria-labelledby="write-h">
+      <div>
+        <h2 id="write-h">Tell me what you make.</h2>
+        <p class="note">A few lines is enough. It comes straight to my inbox and I usually reply within a day. You can also write to <a class="u" href="mailto:anishgoel.design@gmail.com">anishgoel.design@gmail.com</a>.</p>
+      </div>
+      <form id="form" novalidate>
+        <div class="f"><label for="fName">Your name</label><input id="fName" name="name" type="text" required maxlength="80" autocomplete="name" placeholder="Mira Okafor" /></div>
+        <div class="f"><label for="fEmail">Your email</label><input id="fEmail" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com" /></div>
+        <div class="f full"><label for="fMsg"><span>What you make, and what you want the site to do</span><span id="count">0 / 600</span></label><textarea id="fMsg" name="message" required maxlength="600" placeholder="I'm an illustrator. I need a site that gets me picture-book work."></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="fHp">Leave this empty</label><input id="fHp" name="_honey" type="text" tabindex="-1" autocomplete="off" /></div>
+        <div class="send"><button class="btn" type="submit" id="sendBtn">Send to Anish</button><p class="status" id="status" role="status" aria-live="polite"></p></div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Anish Goel. Mira, Theo, Priya and Jonas are made up. Their openings are real.</span>
+    <a class="u" href="index.html">Back to the home page</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const root = document.documentElement;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* nav darkens once you scroll */
+const rooms = [...document.querySelectorAll('.room')];
+const onScroll = () => {
+  root.classList.toggle('scrolled', scrollY > 40);
+  const r = rooms.find(el => { const b = el.getBoundingClientRect(); return b.top <= 33 && b.bottom >= 33; });
+  if (r !== onScroll.r) {
+    onScroll.r = r;
+    if (r) { const cs = getComputedStyle(r); root.style.setProperty('--nbg', cs.getPropertyValue('--rbg').trim()); root.style.setProperty('--nink', cs.getPropertyValue('--rink').trim()); }
+    else { root.style.removeProperty('--nbg'); root.style.removeProperty('--nink'); }
+  }
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* run a room's loop only while it's on screen */
+function whenVisible(el, start, stop) {
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()), { rootMargin: '80px' }).observe(el);
+}
+function loop(fn) {
+  let id = 0, on = false;
+  const tick = t => { fn(t); if (on) id = requestAnimationFrame(tick); };
+  return { start() { if (!on) { on = true; id = requestAnimationFrame(tick); } }, stop() { on = false; cancelAnimationFrame(id); } };
+}
+function fitCanvas(cv) {
+  const d = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect();
+  cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+  const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
+  return { c, w: r.width, h: r.height };
+}
+/* the little tool label that follows the pointer in each stage */
+document.querySelectorAll('.stage').forEach(st => {
+  const tip = st.querySelector('.tip'); tip.textContent = st.dataset.tip;
+  st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); st.style.setProperty('--tx', (e.clientX - r.left + 16) + 'px'); st.style.setProperty('--ty', (e.clientY - r.top + 16) + 'px'); st.classList.add('hot'); });
+  st.addEventListener('pointerleave', () => st.classList.remove('hot'));
+});
+
+/* ── opening: each letter in a different hand, and touching one changes it ── */
+{
+  const HANDS = [
+    { f: '"Fraunces", serif', s: 'italic', w: 400, v: '"SOFT" 100, "WONK" 1' },
+    { f: '"Unbounded", sans-serif', w: 900, ls: '-.06em' },
+    { f: '"Instrument Serif", serif', s: 'italic', w: 400 },
+    { f: '"Dela Gothic One", sans-serif', w: 400 },
+    { f: '"Bricolage Grotesque", sans-serif', w: 800, v: '"wdth" 75' },
+    { f: '"Fraunces", serif', w: 900, v: '"SOFT" 0, "WONK" 0' },
+    { f: '"Bricolage Grotesque", sans-serif', w: 300, v: '"wdth" 100' },
+    { f: '"Unbounded", sans-serif', w: 300 },
+  ];
+  const INKS = ['#ece4d0', '#ece4d0', '#ece4d0', '#e9b44c', '#a8ecd9', '#ff7eb6', '#8fa2ff'];
+  const h = $('#alike'), text = h.textContent;
+  h.textContent = '';
+  const cs = [];
+  text.split(' ').forEach((word, wi, arr) => {
+    const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+    [...word].forEach(ch => { const c = document.createElement('span'); c.className = 'c'; c.textContent = ch; w.appendChild(c); cs.push(c); });
+    h.appendChild(w); if (wi < arr.length - 1) h.appendChild(document.createTextNode(' '));
+  });
+  const used = [];
+  const dress = (c, i) => {
+    let k; do { k = Math.floor(Math.random() * HANDS.length); } while (k === used[i] || k === used[i - 1]);
+    used[i] = k; const H = HANDS[k];
+    c.style.fontFamily = H.f; c.style.fontStyle = H.s || 'normal'; c.style.fontWeight = H.w; c.style.fontVariationSettings = H.v || 'normal'; c.style.letterSpacing = H.ls || '0';
+    c.style.color = INKS[Math.floor(Math.random() * INKS.length)];
+  };
+  cs.forEach(dress);
+  // keep the line inside the page whatever fonts land
+  const fit = () => { h.style.fontSize = ''; const over = h.scrollWidth / h.clientWidth; if (over > .84) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * .84 / over) + 'px'; };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => fit()); addEventListener('resize', () => fit());
+  const swap = (c, i) => {
+    dress(c, i);
+    if (!still) c.animate([{ transform: 'translateY(-.12em) rotate(-6deg) scale(1.08)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.3,1.6,.5,1)' });
+  };
+  cs.forEach((c, i) => {
+    if (fine) c.addEventListener('pointerenter', () => swap(c, i));
+    else c.addEventListener('pointerdown', () => swap(c, i));
+  });
+  // one shuffle as the page arrives, so you see what it does before you touch it
+  if (!still) cs.forEach((c, i) => setTimeout(() => swap(c, i), 500 + i * 70));
+}
+
+/* ── Ishan: a small Mossreach you can drive around. Each place sends you to his real site. ── */
+{
+  const box = document.getElementById('drive'), cv = document.getElementById('driveCv'), ctx = cv.getContext('2d');
+  const stop = document.getElementById('driveStop'), sName = document.getElementById('stopName'), sWhat = document.getElementById('stopWhat');
+  const MW = 1090, MH = 720;   // the map's own size; everything below is in map pixels
+  const PLACES = [
+    ['Character Design', 'The Atelier. 23 pieces.', 310, 360], ['Game Design', 'The Inferno. 3 regions.', 488, 262],
+    ['Animation', 'The Drive-in. 6 pieces.', 633, 297], ['Creature Design', 'Wildwood. 14 pieces.', 710, 400],
+    ['Sketchbook', 'Draft Hills. 16 pieces.', 419, 490], ['Environment Design', 'The Vale. 8 pieces.', 615, 514],
+    ['Class Work', 'Academy Isle. 7 projects.', 965, 227], ['About Me', 'Hometown. His bio and skills.', 85, 277], ['Contact', 'Lighthouse Point. Say hello.', 920, 580],
+  ];
+  const map = new Image(); map.src = 'images/clients/ishan-island.png';
+  const probe = document.createElement('canvas'); probe.width = MW; probe.height = MH; const pc = probe.getContext('2d', { willReadFrequently: true });
+  let land = null;
+  map.onload = () => { pc.drawImage(map, 0, 0); land = pc.getImageData(0, 0, MW, MH).data; draw(); };
+  const onLand = (x, y) => { if (!land) return true; const i = (Math.round(y) * MW + Math.round(x)) * 4; return land[i] > 150; };   // the island is cream; the sea is blue
+  const car = { x: 540, y: 400, a: -.4, v: 0 }, keys = {}, wake = [];
+  let target = null, raf = 0, near = -1, last = 0, k = 1;
+  function size() { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); k = cv.width / MW; draw(); }
+  new ResizeObserver(size).observe(cv);
+  function drawCar() {
+    ctx.save(); ctx.translate(car.x, car.y); ctx.rotate(car.a);
+    ctx.fillStyle = 'rgba(27,32,71,.25)'; ctx.beginPath(); ctx.ellipse(2, 4, 21, 13, 0, 0, 6.283); ctx.fill();
+    ctx.fillStyle = '#1b2047'; [[-11, -12], [7, -12], [-11, 9], [7, 9]].forEach(([x, y]) => ctx.fillRect(x, y, 8, 4));
+    ctx.fillStyle = '#e8571b'; ctx.strokeStyle = '#1b2047'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(-17, -10, 34, 20, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1b2047'; ctx.beginPath(); ctx.roundRect(-4, -7, 11, 14, 3); ctx.fill();
+    ctx.fillStyle = '#ffe9b0'; ctx.fillRect(14, -8, 3, 4); ctx.fillRect(14, 4, 3, 4);
+    ctx.restore();
+  }
+  function draw() {
+    if (!cv.width) return;
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    if (map.complete && map.naturalWidth) ctx.drawImage(map, 0, 0, MW, MH); else { ctx.fillStyle = '#2d47a3'; ctx.fillRect(0, 0, MW, MH); }
+    wake.forEach(w => { ctx.strokeStyle = `rgba(236,228,207,${w.l * .6})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(w.x, w.y, w.r, w.r * .55, 0, 0, 6.283); ctx.stroke(); });
+    if (target) { ctx.strokeStyle = '#e8571b'; ctx.lineWidth = 3; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.arc(target.x, target.y, 14, 0, 6.283); ctx.stroke(); ctx.setLineDash([]); }
+    if (near >= 0) { const [, , x, y] = PLACES[near]; ctx.strokeStyle = '#e8571b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 30 + Math.sin(performance.now() / 200) * 3, 0, 6.283); ctx.stroke(); }
+    drawCar();
+  }
+  function frame(now) {
+    raf = 0; const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
+    let thr = (keys.ArrowUp || keys.w ? 1 : 0) - (keys.ArrowDown || keys.s ? .6 : 0), str = (keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0);
+    if (target) {
+      const dx = target.x - car.x, dy = target.y - car.y, dist = Math.hypot(dx, dy);
+      if (dist < 12) { target = null; car.v *= .2; }
+      else { let da = Math.atan2(dy, dx) - car.a; da = Math.atan2(Math.sin(da), Math.cos(da)); str = Math.max(-1, Math.min(1, da * 2.5)); thr = dist < 60 ? .5 : 1; }
+    }
+    const water = !onLand(car.x, car.y), top = water ? 110 : 230;
+    car.v += (thr * top - car.v) * Math.min(1, dt * (thr ? 2.4 : 3.5));
+    car.a += str * dt * 3 * Math.min(1, Math.abs(car.v) / 60) * Math.sign(car.v || 1);
+    car.x = Math.max(18, Math.min(MW - 18, car.x + Math.cos(car.a) * car.v * dt));
+    car.y = Math.max(18, Math.min(MH - 18, car.y + Math.sin(car.a) * car.v * dt));
+    if (water && Math.abs(car.v) > 30 && Math.random() < .5) wake.push({ x: car.x - Math.cos(car.a) * 16, y: car.y - Math.sin(car.a) * 16, r: 4, l: 1 });
+    for (let i = wake.length - 1; i >= 0; i--) { const w = wake[i]; w.r += dt * 26; w.l -= dt * 1.4; if (w.l <= 0) wake.splice(i, 1); }
+    // pulling up at a place shows what's there
+    let n = -1; PLACES.forEach(([, , x, y], i) => { if (Math.hypot(car.x - x, car.y - y) < 34) n = i; });
+    if (n !== near) { near = n; if (n >= 0) { sName.textContent = PLACES[n][0]; sWhat.textContent = PLACES[n][1]; stop.hidden = false; } else stop.hidden = true; }
+    draw();
+    if (Math.abs(car.v) > 2 || thr || target || wake.length || near >= 0) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  const go = () => { box.classList.add('moved'); if (!raf) raf = requestAnimationFrame(frame); };
+  const DRIVE = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd'];
+  box.addEventListener('keydown', e => {
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (DRIVE.includes(key)) { keys[key] = true; target = null; e.preventDefault(); go(); }
+    if (key === 'Enter' && near >= 0) window.open('https://ishan-iyer.vercel.app/', '_blank', 'noopener');
+  });
+  box.addEventListener('keyup', e => { const key = e.key.length === 1 ? e.key.toLowerCase() : e.key; keys[key] = false; });
+  box.addEventListener('blur', () => DRIVE.forEach(d => { keys[d] = false; }));
+  cv.addEventListener('pointerdown', e => {
+    const r = cv.getBoundingClientRect(); target = { x: (e.clientX - r.left) / r.width * MW, y: (e.clientY - r.top) / r.height * MH };
+    box.focus({ preventScroll: true }); go();
+  });
+}
+
+/* ── Mira: a pot on a wheel you shape by dragging ── */
+{
+  const cv = $('#clayCv'), stage = cv.parentElement;
+  const N = 64; let r = [], tgt = [], g, spin = 0, drag = null;
+  const shape = () => { for (let i = 0; i < N; i++) { const t = i / (N - 1); const v = .34 + .12 * Math.sin(t * Math.PI * 1.1) - .05 * t; r[i] = tgt[i] = v; } };
+  shape();
+  const size = () => { g = fitCanvas(cv); };
+  new ResizeObserver(size).observe(cv); size();
+  const geo = () => { const H = Math.min(g.h * .66, g.w * .9), base = g.h * .84; return { cx: g.w * (g.w > 900 ? .6 : .5), base, top: base - H, H, R: Math.min(g.w * .3, H * .62) }; };
+  const pull = e => {
+    const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, G = geo();
+    const row = (G.base - y) / G.H * (N - 1);
+    const want = clamp(Math.abs(x - G.cx) / G.R, .07, .98);
+    for (let i = 0; i < N; i++) { const k = Math.exp(-((i - row) ** 2) / 26); tgt[i] = tgt[i] + (want - tgt[i]) * k * .5; }
+    for (let i = 1; i < N - 1; i++) tgt[i] = tgt[i] * .8 + (tgt[i - 1] + tgt[i + 1]) * .1;   // clay stays smooth
+  };
+  stage.addEventListener('pointerdown', e => { drag = e.pointerId; stage.setPointerCapture(e.pointerId); pull(e); });
+  stage.addEventListener('pointermove', e => { if (drag === e.pointerId) pull(e); });
+  const end = () => { drag = null; };
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  $('#clayReset').addEventListener('click', () => { const keep = r.slice(); shape(); r = keep; });
+  const draw = () => {
+    const { c, w, h } = g, G = geo(); c.clearRect(0, 0, w, h);
+    for (let i = 0; i < N; i++) r[i] += (tgt[i] - r[i]) * .18;
+    spin += still ? 0 : .05;
+    // wheel head
+    c.fillStyle = '#121c19'; c.beginPath(); c.ellipse(G.cx, G.base + 6, G.R * 1.15, G.R * .2, 0, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = 'rgba(214,230,218,.12)'; c.lineWidth = 1;
+    for (let k = 0; k < 3; k++) { c.beginPath(); c.ellipse(G.cx, G.base + 6, G.R * (.5 + k * .3), G.R * (.09 + k * .055), 0, 0, Math.PI * 2); c.stroke(); }
+    const rowH = G.H / (N - 1);
+    // the pot's outline as one smooth curve; everything on the body is clipped to it, so its edge never steps
+    const r0 = r[0] * G.R;
+    c.save(); c.beginPath(); c.moveTo(G.cx - r0, G.base);
+    for (let i = 1; i < N; i++) { const a = r[i - 1] * G.R, b = r[i] * G.R; c.quadraticCurveTo(G.cx - a, G.base - (i - 1) * rowH, G.cx - (a + b) / 2, G.base - (i - .5) * rowH); }
+    c.lineTo(G.cx - r[N - 1] * G.R, G.top); c.lineTo(G.cx + r[N - 1] * G.R, G.top);
+    for (let i = N - 1; i > 0; i--) { const a = r[i] * G.R, b = r[i - 1] * G.R; c.quadraticCurveTo(G.cx + a, G.base - i * rowH, G.cx + (a + b) / 2, G.base - (i - .5) * rowH); }
+    c.lineTo(G.cx + r0, G.base); c.quadraticCurveTo(G.cx, G.base + r0 * .34, G.cx - r0, G.base); c.closePath(); c.clip();
+    // body, bottom to top, each band shaded like a lit cylinder
+    for (let i = 0; i < N; i++) {
+      const y = G.base - i * rowH, rad = r[i] * G.R;
+      const gr = c.createLinearGradient(G.cx - rad, 0, G.cx + rad, 0);
+      gr.addColorStop(0, '#3a2a20'); gr.addColorStop(.28, '#b88b68'); gr.addColorStop(.42, '#d9b291'); gr.addColorStop(.7, '#8a5e43'); gr.addColorStop(1, '#2a1c15');
+      c.fillStyle = gr;
+      c.fillRect(G.cx - rad - 6, y - rowH - .8, rad * 2 + 12, rowH + (i === 0 ? rad * .3 : 1.6));
+    }
+    // throwing lines going round: what makes it read as spinning
+    for (let k = 0; k < 14; k++) {
+      const th = spin + k * Math.PI * 2 / 14, s = Math.sin(th), f = Math.cos(th); if (f < .05) continue;
+      c.strokeStyle = `rgba(40,24,16,${.22 * f})`; c.lineWidth = 1.2; c.beginPath();
+      for (let i = 2; i < N - 1; i++) { const rad = r[i] * G.R, y = G.base - i * rowH + rad * .16 * f; i === 2 ? c.moveTo(G.cx + rad * s, y) : c.lineTo(G.cx + rad * s, y); }
+      c.stroke();
+    }
+    // rings left by fingers
+    c.strokeStyle = 'rgba(255,230,205,.14)';
+    for (let i = 4; i < N - 2; i += 5) { const rad = r[i] * G.R, y = G.base - i * rowH; c.beginPath(); c.ellipse(G.cx, y, rad, rad * .16, 0, 0, Math.PI); c.stroke(); }
+    c.restore();
+    // the opening at the rim
+    const rt = r[N - 1] * G.R, yt = G.top;
+    c.fillStyle = '#c99d7a'; c.beginPath(); c.ellipse(G.cx, yt, rt, rt * .2, 0, 0, Math.PI * 2); c.fill();
+    const ig = c.createRadialGradient(G.cx, yt + rt * .06, 0, G.cx, yt, rt * .92);
+    ig.addColorStop(0, '#120b07'); ig.addColorStop(1, '#5a3b29');
+    c.fillStyle = ig; c.beginPath(); c.ellipse(G.cx, yt + 1, rt * .88, rt * .16, 0, 0, Math.PI * 2); c.fill();
+  };
+  const L = loop(draw); whenVisible(stage, L.start, L.stop);
+}
+
+/* ── Theo: a string that rings when you pluck it ── */
+{
+  const cv = $('#soundCv'), stage = cv.parentElement, nm = $('#soundNm');
+  'THEO MARSH'.split('').forEach(ch => { const s = document.createElement('span'); s.textContent = ch === ' ' ? ' ' : ch; nm.appendChild(s); });
+  const ls = [...nm.children];
+  const fitName = () => { nm.style.fontSize = '100px'; const k = stage.clientWidth * .86 / nm.scrollWidth; nm.style.fontSize = (100 * Math.min(k, 1.6)).toFixed(1) + 'px'; };
+  new ResizeObserver(fitName).observe(stage); (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitName);
+  let g, plucks = [], px = -1, py = 0, actx = null, hover = 0;
+  const size = () => { g = fitCanvas(cv); };
+  new ResizeObserver(size).observe(cv); size();
+  const NOTES = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24];   // minor pentatonic, low to high
+  const ring = x => {
+    if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } }
+    if (actx.state === 'suspended') actx.resume();
+    const n = NOTES[clamp(Math.floor(x * NOTES.length), 0, NOTES.length - 1)], f = 110 * 2 ** (n / 12), t = actx.currentTime;
+    const o = actx.createOscillator(), o2 = actx.createOscillator(), gn = actx.createGain(), lp = actx.createBiquadFilter();
+    o.type = 'sawtooth'; o2.type = 'triangle'; o.frequency.value = f; o2.frequency.value = f * 2.003;
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(4200, t); lp.frequency.exponentialRampToValueAtTime(380, t + 1.4);
+    gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(.22, t + .006); gn.gain.exponentialRampToValueAtTime(.0001, t + 2.2);
+    o.connect(lp); o2.connect(lp); lp.connect(gn); gn.connect(actx.destination);
+    o.start(t); o2.start(t); o.stop(t + 2.3); o2.stop(t + 2.3);
+  };
+  const pluck = e => {
+    const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / b.width;
+    plucks.push({ x, a: clamp(Math.abs(e.clientY - b.top - b.height / 2) + 40, 40, b.height * .3) * (e.clientY - b.top < b.height / 2 ? -1 : 1), t: performance.now(), k: 3 + x * 9 });
+    if (plucks.length > 6) plucks.shift();
+    ring(x);
+  };
+  stage.addEventListener('pointerdown', pluck);
+  stage.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); px = (e.clientX - b.left) / b.width; py = e.clientY - b.top - b.height / 2; });
+  stage.addEventListener('pointerleave', () => { px = -1; });
+  const disp = (x, now) => {
+    let y = 0;
+    for (const p of plucks) {
+      const age = (now - p.t) / 1000, env = Math.exp(-age * 1.6);
+      const shape = Math.sin(Math.PI * x) * (1 - Math.abs(x - p.x) * .6);
+      y += p.a * env * shape * Math.cos(age * p.k * 6 + x * p.k * 2.2) * (age < .04 ? age / .04 : 1);
+    }
+    if (px >= 0 && fine) y += py * .35 * hover * Math.exp(-((x - px) ** 2) / .01);   // the pointer leans on the wire
+    return y;
+  };
+  const draw = now => {
+    const { c, w, h } = g; c.clearRect(0, 0, w, h);
+    plucks = plucks.filter(p => now - p.t < 4000);
+    hover += ((px >= 0 ? 1 : 0) - hover) * .1;
+    const mid = h / 2;
+    // ghost trails, then the wire itself
+    for (let pass = 3; pass >= 0; pass--) {
+      c.beginPath();
+      for (let i = 0; i <= 200; i++) { const x = i / 200, y = mid + disp(x, now - pass * 16); i ? c.lineTo(x * w, y) : c.moveTo(0, y); }
+      c.strokeStyle = pass ? `rgba(238,255,79,${.12 / pass})` : '#eeff4f'; c.lineWidth = pass ? 6 : 2.4; c.stroke();
+    }
+    // the letters ride the wire
+    const b = cv.getBoundingClientRect();
+    ls.forEach(s => {
+      const r = s.getBoundingClientRect(), x = (r.left + r.width / 2 - b.left) / b.width, d = disp(clamp(x, 0, 1), now);
+      s.style.transform = `translateY(${d.toFixed(1)}px) scaleY(${(1 + Math.abs(d) / h * .9).toFixed(3)}) rotate(${(d * .08).toFixed(2)}deg)`;
+    });
+    // pegs at each end
+    c.fillStyle = '#eeff4f'; c.beginPath(); c.arc(14, mid, 5, 0, Math.PI * 2); c.arc(w - 14, mid, 5, 0, Math.PI * 2); c.fill();
+  };
+  const L = loop(draw); whenVisible(stage, L.start, L.stop);
+}
+
+/* ── Priya: vines follow you across the sheet ── */
+{
+  const cv = $('#plantCv'), stage = cv.parentElement;
+  let g, tips = [], last = null, seeded = false;
+  const INK = ['#1f3a26', '#2f5a36', '#3f6e3c'], BLOOM = ['#e0567a', '#f08a4b', '#f2c14e', '#b06ab3', '#ffffff'];
+  const size = () => { const old = g && g.c.getImageData ? null : null; g = fitCanvas(cv); if (!seeded) { seeded = true; seed(); } };
+  const sprout = (x, y, a, life, w) => { if (tips.length < 260) tips.push({ x, y, a, life, w, curl: (Math.random() - .5) * .08, age: 0 }); };
+  function seed() { for (let k = 0; k < 4; k++) sprout(g.w * (.1 + k * .27), g.h, -Math.PI / 2 + (Math.random() - .5) * .6, 140 + Math.random() * 80, 2.6); }
+  new ResizeObserver(() => { const keep = tips; size(); tips = keep; if (tips.length < 4) seed(); }).observe(cv); size();
+  $('#plantReset').addEventListener('click', () => { g.c.clearRect(0, 0, g.w, g.h); tips = []; seed(); });
+  const leaf = (c, x, y, a, s) => {
+    c.save(); c.translate(x, y); c.rotate(a);
+    c.fillStyle = INK[Math.floor(Math.random() * 3)]; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(s * .5, -s * .45, s, 0); c.quadraticCurveTo(s * .5, s * .45, 0, 0); c.fill();
+    c.strokeStyle = 'rgba(246,248,241,.5)'; c.lineWidth = .6; c.beginPath(); c.moveTo(0, 0); c.lineTo(s * .85, 0); c.stroke(); c.restore();
+  };
+  const bloom = (c, x, y, s) => {
+    const col = BLOOM[Math.floor(Math.random() * BLOOM.length)], n = 5 + Math.floor(Math.random() * 3), rot = Math.random() * 6;
+    c.save(); c.translate(x, y);
+    for (let i = 0; i < n; i++) { c.rotate(Math.PI * 2 / n); c.fillStyle = col; c.beginPath(); c.ellipse(s * .55, 0, s * .55, s * .28, rot * 0, 0, Math.PI * 2); c.fill(); c.strokeStyle = 'rgba(31,58,38,.35)'; c.lineWidth = .6; c.stroke(); }
+    c.fillStyle = '#1f3a26'; c.beginPath(); c.arc(0, 0, s * .18, 0, Math.PI * 2); c.fill(); c.restore();
+  };
+  stage.addEventListener('pointermove', e => {
+    const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+    if (last) {
+      const dx = x - last.x, dy = y - last.y, d = Math.hypot(dx, dy);
+      if (d > 16) { sprout(x, y, Math.atan2(dy, dx) + (Math.random() - .5) * 1.4, 50 + Math.random() * 70, 1.4 + Math.random() * 1.2); last = { x, y }; }
+    } else last = { x, y };
+  });
+  stage.addEventListener('pointerleave', () => { last = null; });
+  stage.addEventListener('pointerdown', e => { const b = cv.getBoundingClientRect(); for (let k = 0; k < 5; k++) sprout(e.clientX - b.left, e.clientY - b.top, Math.random() * Math.PI * 2, 60 + Math.random() * 60, 2); });
+  const draw = () => {
+    const c = g.c; c.lineCap = 'round';
+    const next = [];
+    for (const t of tips) {
+      const step = still ? 6 : 1.6;
+      t.curl += (Math.random() - .5) * .03; t.a += t.curl;
+      const nx = t.x + Math.cos(t.a) * step, ny = t.y + Math.sin(t.a) * step;
+      c.strokeStyle = '#1f3a26'; c.lineWidth = Math.max(.5, t.w * (1 - t.age / t.life * .7));
+      c.beginPath(); c.moveTo(t.x, t.y); c.lineTo(nx, ny); c.stroke();
+      t.x = nx; t.y = ny; t.age++;
+      if (t.age % 13 === 0) leaf(c, t.x, t.y, t.a + (t.age % 26 ? 1 : -1) * (.7 + Math.random() * .5), 8 + t.w * 4);
+      if (t.age % 9 === 0 && Math.random() < .5) { // tendril
+        c.strokeStyle = 'rgba(31,58,38,.6)'; c.lineWidth = .7; c.beginPath(); const s = t.age % 18 ? 1 : -1;
+        c.arc(t.x + Math.cos(t.a + s * 1.5) * 5, t.y + Math.sin(t.a + s * 1.5) * 5, 4, 0, Math.PI * 1.5); c.stroke();
+      }
+      if (t.age % 37 === 0 && t.w > 1.4) sprout(t.x, t.y, t.a + (Math.random() < .5 ? -.9 : .9), t.life * .5, t.w * .6);
+      if (t.age >= t.life || t.x < -40 || t.y < -40 || t.x > g.w + 40 || t.y > g.h + 40) { if (t.age >= t.life) bloom(c, t.x, t.y, 6 + t.w * 4); }
+      else next.push(t);
+    }
+    tips = next;
+  };
+  const L = loop(draw); whenVisible(stage, L.start, L.stop);
+}
+
+/* ── Jonas: his name as a solid you can walk around ── */
+{
+  const rig = $('#rig'), stage = rig.parentElement, D = 40;
+  for (let i = 0; i < D; i++) {
+    const s = document.createElement('span'); s.textContent = 'Jonas Ek'; s.setAttribute('aria-hidden', 'true');
+    const k = i / (D - 1);
+    s.style.transform = `translateZ(${(-i * 1.5).toFixed(1)}px)`;
+    s.style.color = i === 0 ? '#ffffff' : `hsl(228 ${60 - k * 20}% ${78 - k * 46}%)`;
+    rig.appendChild(s);
+  }
+  let rx = -12, ry = -24, vx = 0, vy = 0, drag = null, lx = 0, ly = 0, t0 = 0;
+  stage.addEventListener('pointerdown', e => { drag = e.pointerId; stage.setPointerCapture(e.pointerId); lx = e.clientX; ly = e.clientY; vx = vy = 0; });
+  stage.addEventListener('pointermove', e => {
+    if (drag !== e.pointerId) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+    vy = dx * .35; vx = -dy * .25; ry += vy; rx = clamp(rx + vx, -70, 70);
+  });
+  const end = () => { drag = null; };
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  const draw = t => {
+    if (drag === null) {
+      ry += vy; rx = clamp(rx + vx, -70, 70);
+      vy *= .96; vx *= .94;
+      // once the spin dies down it drifts back to a slow sway, front on
+      const home = still ? -24 : Math.sin(t / 2200) * 32, near = Math.round((ry - home) / 360) * 360 + home;
+      if (Math.abs(vy) < .6) ry += (near - ry) * .02;
+      rx += (-12 + (still ? 0 : Math.sin(t / 3100) * 6) - rx) * .02;
+    }
+    rig.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+  };
+  const L = loop(draw); whenVisible(stage, L.start, L.stop);
+}
+
+
+/* ── the board behind the page, the same one as on the home page ── */
+(() => {
+  if (still) return;
+  const cv = document.createElement('canvas'); cv.id = 'board'; cv.setAttribute('aria-hidden', 'true');
+  document.getElementById('abyss').after(cv);
+  const ctx = cv.getContext('2d'); if (!ctx) return;
+  const C = 14;
+  let W = 0, H = 0, cols = 0, rows = 0, lit, show, tgt, dl, word = '', t0 = 0, px = -1e4, py = -1e4, rings = [], raf = 0, lastY = scrollY, buzz = 0;
+  const off = document.createElement('canvas'), oc = off.getContext('2d', { willReadFrequently: true });
+  function size() { W = innerWidth; H = innerHeight; cv.width = W; cv.height = H; cols = Math.ceil(W / C); rows = Math.ceil(H / C); const n = cols * rows; lit = new Float32Array(n); show = new Float32Array(n); tgt = new Uint8Array(n); dl = new Float32Array(n); const w = word; word = null; spell(w); }
+  function spell(w) {
+    if (w === word) return; word = w; t0 = performance.now();
+    off.width = cols; off.height = rows; oc.clearRect(0, 0, cols, rows);
+    if (w) { let fs = rows * .62; oc.font = `700 ${fs}px Silkscreen, monospace`; const mw = oc.measureText(w).width; if (mw > cols * .92) { fs *= cols * .92 / mw; oc.font = `700 ${fs}px Silkscreen, monospace`; } oc.fillStyle = '#fff'; oc.textAlign = 'center'; oc.textBaseline = 'middle'; oc.fillText(w, cols / 2, rows * .52); }
+    const d = oc.getImageData(0, 0, cols, rows).data;
+    for (let i = 0; i < cols * rows; i++) { tgt[i] = d[i * 4 + 3] > 110 ? 1 : 0; dl[i] = Math.random(); }
+    go();
+  }
+  const go = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); };
+  size(); addEventListener('resize', size);
+  (document.fonts ? document.fonts.load('700 20px Silkscreen') : Promise.resolve()).then(() => { const w = word; word = null; spell(w); });
+  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; go(); }, { passive: true });
+  const lift = e => { if (e.pointerType !== 'mouse') px = py = -1e4; };
+  addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
+  addEventListener('pointerdown', e => { if (!e.target.closest('.room, input, textarea, button, a')) { rings.push({ x: e.clientX, y: e.clientY, r: 0 }); go(); } });
+  const WORDS = [['four', 'meet 4'], ['yours', 'yours?'], ['write', 'say hi']];
+  const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) spell((WORDS.find(w => w[0] === e.target.id) || [, ''])[1]); }), { rootMargin: '-40% 0px -55% 0px' });
+  WORDS.forEach(([id]) => spy.observe(document.getElementById(id)));
+  document.querySelectorAll('.room, .top').forEach(el => spy.observe(el));
+  addEventListener('scroll', () => { const dy = scrollY - lastY; lastY = scrollY; buzz = Math.min(1, buzz + Math.abs(dy) * .0015); go(); }, { passive: true });
+  function frame(now) {
+    raf = 0; ctx.clearRect(0, 0, W, H);
+    const tt = (now - t0) / 750;
+    if (px > -1e3) {
+      const R = 120, c0 = Math.max(0, Math.floor((px - R) / C)), c1 = Math.min(cols - 1, Math.ceil((px + R) / C)), r0 = Math.max(0, Math.floor((py - R) / C)), r1 = Math.min(rows - 1, Math.ceil((py + R) / C));
+      for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) { const d = Math.hypot(c * C + C / 2 - px, r * C + C / 2 - py); if (d < R) { const i = r * cols + c; lit[i] = Math.max(lit[i], (1 - d / R) ** 1.6); } }
+    }
+    for (let k = rings.length - 1; k >= 0; k--) {
+      const g = rings[k]; g.r += 14; if (g.r > Math.hypot(W, H)) { rings.splice(k, 1); continue; }
+      const step = Math.max(.5, C / g.r);
+      for (let a = 0; a < 6.283; a += step * .9) { const c = Math.floor((g.x + Math.cos(a) * g.r) / C), r = Math.floor((g.y + Math.sin(a) * g.r) / C); if (c >= 0 && r >= 0 && c < cols && r < rows) lit[r * cols + c] = Math.max(lit[r * cols + c], .8 * (1 - g.r / 900)); }
+    }
+    buzz *= .9;
+    let busy = rings.length > 0 || buzz > .02 || tt < 1.4;
+    for (let i = 0, n = cols * rows; i < n; i++) {
+      const want = tt > dl[i] ? tgt[i] : show[i] > .5 ? 1 : 0;
+      if (show[i] !== want) { show[i] += (want - show[i]) * .2; if (Math.abs(want - show[i]) < .01) show[i] = want; busy = true; }
+      if (lit[i] > .005) { lit[i] *= .93; busy = true; } else lit[i] = 0;
+      const s = show[i], l = lit[i], f = buzz > .02 && s > .5 ? buzz * Math.random() * .2 : 0;
+      if (s < .01 && l < .01) continue;
+      const x = (i % cols) * C + 2, y = Math.floor(i / cols) * C + 2;
+      if (s > .01) { ctx.fillStyle = `rgba(233,180,76,${(s * .085 + f + l * .4).toFixed(3)})`; ctx.fillRect(x, y, C - 3, C - 3); }
+      else { ctx.fillStyle = `rgba(168,236,217,${(l * .35).toFixed(3)})`; ctx.fillRect(x + 1, y + 1, C - 5, C - 5); }
+    }
+    if (busy) raf = requestAnimationFrame(frame);
+  }
+})();
+
+/* ── the form: it posts straight to my inbox ── */
+{
+  const form = $('#form'), btn = $('#sendBtn'), status = $('#status'), msg = $('#fMsg'), count = $('#count');
+  const TO = 'anishgoel.design@gmail.com';
+  msg.addEventListener('input', () => { count.textContent = `${msg.value.length} / 600`; });
+  const say = (text, kind, link) => {
+    status.className = 'status' + (kind ? ' ' + kind : ''); status.textContent = text;
+    if (link) { const a = document.createElement('a'); a.href = link; a.textContent = TO; status.append(' ', a, '.'); }
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('#fName').value.trim(), email = $('#fEmail').value.trim(), message = msg.value.trim();
+    if (!name) { $('#fName').focus(); return say('Add your name so I know who to write back to.', 'bad'); }
+    if (!$('#fEmail').checkValidity() || !email) { $('#fEmail').focus(); return say('That email doesn\'t look complete. Check it and send again.', 'bad'); }
+    if (message.length < 10) { msg.focus(); return say('Tell me a little more about what you make, even one sentence.', 'bad'); }
+    if ($('#fHp').value) return say('Sent. I\'ll write back within a day.', 'ok');
+    btn.disabled = true; btn.textContent = 'Sending…'; say('');
+    const mailto = `mailto:${TO}?subject=${encodeURIComponent('Portfolio build for ' + name)}&body=${encodeURIComponent(message + '\n\n' + name + '\n' + email)}`;
+    try {
+      const r = await fetch(`https://formsubmit.co/ajax/${TO}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, email, message, _subject: `Portfolio build for ${name}`, _template: 'table', _captcha: 'false' })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && String(d.success) === 'true') { form.reset(); count.textContent = '0 / 600'; btn.textContent = 'Sent'; say(`Sent. I'll write back to ${email} within a day.`, 'ok'); return; }
+      throw new Error(d.message || 'not sent');
+    } catch (err) {
+      btn.disabled = false; btn.textContent = 'Send to Anish';
+      say('That didn\'t go through. Your message is still here. Try again, or email me at', 'bad', mailto);
+    }
+  });
+}
+})();
+</script>
+<script src="cut.js"></script>
+</body>
+</html>
