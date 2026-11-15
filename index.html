@@ -445,7 +445,6 @@
   /* on a phone the intro is one screen that plays itself */
   section.zoom.reel { height: 100svh; }
   section.zoom.reel .stage { position: relative; }
-  section.zoom.reel .skip-intro { top: auto; bottom: 64px; right: 50%; transform: translateX(50%); font-size: 14px; opacity: .85; }
   @media (max-width: 860px) { #board { display: none; } }
   /* inside the zoom the nav floats over every scene, inverting so it reads on yellow as well as on indigo */
   html.inzoom .nav { background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; mix-blend-mode: difference; }
@@ -479,8 +478,6 @@
   .s-code .portal { animation: beckon 2.4s ease-in-out infinite; }
   @keyframes beckon { 50% { outline-offset: 14px; outline-color: rgba(255, 212, 71, .45); } }
   .scene[inert] { pointer-events: none; }
-  .skip-intro { position: absolute; z-index: 21; right: 32px; bottom: 3svh; font-size: 13px; color: #fff; text-decoration: none; mix-blend-mode: difference; opacity: .6; transition: opacity .3s; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
-  .skip-intro:hover { opacity: 1; }
 
   /* 1. cameras: a viewfinder, with him in the frame */
   .s-cam { background: #1c0505; color: #f3e9e2; }
@@ -577,7 +574,6 @@
     .rail button span { display: none; }
     .s-post .credit { display: none; }
     .s-code .cli { right: 5cqw; bottom: 13cqh; }
-    .skip-intro { right: 16px; bottom: auto; top: 64px; }
     .s-code .who { white-space: normal; font-size: 15cqw; }
     .s-cam .shot { left: 0; width: 100%; height: 46%; min-height: 0; object-position: 45% 20%; }
     .s-cam::after { background: linear-gradient(rgba(28, 5, 5, 0) 30%, rgba(28, 5, 5, .9) 52%); }
@@ -694,7 +690,6 @@
         <p class="press">Use the arrow keys and Enter, or just click</p>
       </div>
 
-      <a class="skip-intro" href="#work">Skip to the work</a>
       <ol class="rail" id="rail" aria-label="Chapters">
         <li><button type="button" data-go="0" aria-label="Code"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4l5 4-5 4v-2.4L4.2 8 2 6.4zM8 11h6v2H8z"/></svg><span>Code</span></button></li>
         <li><button type="button" data-go="1" aria-label="Cameras"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M1 5h3.5l1.2-2h4.6l1.2 2H15v8H1zm7 1.6a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2z"/></svg><span>Cameras</span></button></li>
@@ -1042,7 +1037,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
   const id = a.getAttribute('href').slice(1); if (!id || !document.getElementById(id)) return;
   e.preventDefault();
-  if (a.matches('.skip, .skip-intro')) { scrollTo({ top: document.getElementById(id).getBoundingClientRect().top + scrollY, behavior: 'instant' }); return; }
+  if (a.matches('.skip')) { scrollTo({ top: document.getElementById(id).getBoundingClientRect().top + scrollY, behavior: 'instant' }); return; }
   jump(id);
 });
 
