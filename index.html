@@ -724,6 +724,48 @@
     .scene { position: relative; height: 100svh; transform: none !important; visibility: visible !important; }
     .scene .portal, .rail { display: none; }
   }
+
+  /* the command palette landing */
+  /* a command palette: search the work, arrow to pick, Enter to open */
+  .v-cmdk .term { top: max(80px, 10cqh); z-index: 1; }
+  .v-cmdk .who { font-size: min(13cqw, 17cqh); color: transparent; -webkit-text-stroke: 2px #ddd7ff; letter-spacing: -.05em; }
+  .v-cmdk .who .caret { -webkit-text-stroke: 0; }
+  .v-cmdk::before, .v-cmdk::after { display: none; }
+  .v-cmdk .pal { position: absolute; z-index: 3; left: 4cqw; bottom: 5cqh; width: min(35cqw, 540px); border-radius: 16px; background: rgba(20, 13, 66, .94); box-shadow: inset 0 0 0 1px rgba(221, 215, 255, .2), 0 0 0 6px rgba(255, 212, 71, .08), 0 40px 80px -24px rgba(5, 2, 30, .9); overflow: hidden; }
+  .v-cmdk .bar { display: flex; align-items: center; gap: 12px; padding: 0 16px; height: 58px; box-shadow: inset 0 -1px 0 rgba(221, 215, 255, .14); }
+  .v-cmdk .bar svg { width: 18px; height: 18px; fill: #ffd447; flex: none; }
+  .v-cmdk .q { flex: 1; margin: 0; font: 500 max(15px, 2cqmin)/1 "JetBrains Mono", monospace; color: #fff; white-space: nowrap; overflow: hidden; }
+  .v-cmdk .q .ghost { color: #6f66c4; }
+  .v-cmdk .bar kbd { font: 700 10px/1 "Silkscreen", monospace; letter-spacing: .06em; padding: 6px 8px; border-radius: 6px; background: #ffd447; color: #241a6e; animation: kb 2.4s ease-in-out infinite; }
+  @keyframes kb { 50% { box-shadow: 0 0 0 5px rgba(255, 212, 71, .2); } }
+  .v-cmdk .res { list-style: none; margin: 0; padding: 8px; max-height: min(40cqh, 330px); overflow: hidden; }
+  .v-cmdk .res li { display: flex; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 10px; color: #ddd7ff; cursor: pointer; font-size: max(13px, 1.6cqmin); }
+  .v-cmdk .res li .ico { flex: none; width: 30px; height: 30px; border-radius: 8px; overflow: hidden; background: var(--bg, #2a2070); display: grid; place-items: center; font: 700 9px/1 "Silkscreen", monospace; color: #fff; }
+  .v-cmdk .res li .ico svg { width: 100%; height: 100%; display: block; }
+  .v-cmdk .res li b { font-weight: 700; color: #fff; }
+  .v-cmdk .res li b mark { background: none; color: #ffd447; }
+  .v-cmdk .res li small { margin-left: auto; font: 700 9px/1 "Silkscreen", monospace; letter-spacing: .06em; color: #6f66c4; text-transform: uppercase; }
+  .v-cmdk .res li.on { background: rgba(255, 212, 71, .14); box-shadow: inset 2px 0 0 #ffd447; }
+  .v-cmdk .res li.on small { color: #ffd447; }
+  .v-cmdk .res li.none { color: #6f66c4; cursor: default; }
+  .v-cmdk .cli { position: static; padding: 0 18px 10px; }
+  .v-cmdk .cli #out { max-height: 2.4em; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+  .v-cmdk .cli #out .aw, .v-cmdk .cli #out .np-hint { display: none; }
+  /* preview of whatever is highlighted */
+  .v-cmdk .prev { position: absolute; z-index: 2; right: 9cqw; bottom: 8cqh; width: min(26cqw, 380px); }
+  .v-cmdk .prev .art { width: 46%; aspect-ratio: 1; border-radius: 22%; overflow: hidden; background: var(--bg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15), 0 24px 40px -14px rgba(0, 0, 0, .8); animation: pop .4s cubic-bezier(.2, 1.6, .4, 1); }
+  .v-cmdk .prev .art svg { width: 100%; height: 100%; display: block; }
+  @keyframes pop { from { transform: scale(.7) rotate(-6deg); opacity: 0; } }
+  .v-cmdk .prev h3 { margin: 1.6cqh 0 .6cqh; font: 900 max(22px, 3.4cqmin)/1 "Archivo", sans-serif; font-stretch: 80%; color: #fff; }
+  .v-cmdk .prev p { margin: 0; font-size: max(13px, 1.6cqmin); line-height: 1.45; color: #bdb5ff; }
+  .v-cmdk .prev .k { display: inline-block; margin-top: 1.2cqh; font: 700 10px/1 "Silkscreen", monospace; letter-spacing: .06em; color: #ffd447; }
+  .v-cmdk .dock { display: none; }
+  @media (max-width: 860px) {
+    .v-cmdk .prev { display: none; }
+    .v-cmdk .pal { left: 4cqw; right: 4cqw; width: auto; bottom: 11cqh; }
+    .v-cmdk .res { max-height: 15cqh; } .v-cmdk .bar kbd { display: none; } .v-cmdk .bar { height: 48px; }
+    .v-cmdk .who { font-size: 14cqw; -webkit-text-stroke-width: 1.5px; }
+  }
 </style>
 <script>
   // the one entrance: the name rises, then the rest settles in. Skipped for reduced motion.
@@ -763,17 +805,17 @@
   <section class="zoom" id="zoom" aria-label="Anish Goel, from code to games">
     <div class="stage" id="stage">
 
-      <div class="scene s-code" data-k="0">
+      <div class="scene s-code v-cmdk" data-k="0">
         <div class="term">
-          <p class="ln dim">anish@mumbai ~ % whoami</p>
           <h1 class="who" aria-label="Anish Goel"><span id="typed"></span><i class="caret" aria-hidden="true"></i></h1>
           <p class="ln">Game developer and designer, now in Savannah, GA.</p>
-          <p class="ln dim">It started with code.</p>
         </div>
-        <div class="win w-sh">
-          <header><i></i><i></i><i></i>zsh<span class="live"><b></b><span id="liveTxt">live: type anywhere</span></span></header>
-          <div class="cli"><div id="out" aria-live="polite"></div><p class="ln" aria-hidden="true"><span class="dim">~ %</span> <span id="cmd"></span><i class="caret"></i><span class="ghost" id="ghost"></span></p></div>
+        <div class="pal">
+          <div class="bar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2a5 5 0 1 1 0 10A5 5 0 0 1 7 2zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm4.3 6.9 3 3-1.4 1.4-3-3z"/></svg><p class="q" aria-hidden="true"><span id="cmd"></span><i class="caret"></i><span class="ghost" id="ghost"></span></p><kbd><span id="liveTxt">type</span></kbd></div>
+          <ul class="res" id="res" role="listbox" aria-label="Results"></ul>
+          <div class="cli"><div id="out" aria-live="polite"></div></div>
         </div>
+        <div class="prev" id="prev" aria-hidden="true"></div>
         <nav class="dock" id="icons" aria-label="Projects"></nav>
         <div class="portal"><span>./cameras</span></div>
       </div>
@@ -1653,6 +1695,52 @@ else if (show !== 'all') document.getElementById('work').scrollIntoView();
 requestAnimationFrame(() => requestAnimationFrame(() => {
   root.classList.remove('enter');
 }));
+</script>
+<script>
+// the palette: what you type filters the work; arrows pick, Enter opens
+(() => {
+  const scene = document.querySelector('.v-cmdk'); if (!scene) return;
+  const cmd = document.getElementById('cmd'), res = document.getElementById('res'), prev = document.getElementById('prev'), dock = document.getElementById('icons');
+  const cut = href => window.pixelCut(() => { try { sessionStorage.setItem('pxcut', '1'); } catch (e) {} location.href = href; }, { keep: true });
+  const icon = id => { const a = dock.querySelector(`.app[href="project.html?p=${id}"] .ic`); return a ? { bg: a.style.getPropertyValue('--bg'), svg: a.innerHTML } : null; };
+  const ITEMS = WORK.filter(w => !w.hidden).map(w => ({ name: w.name, kind: w.type === 'ux' ? 'UX case' : 'Game', line: w.line || '', year: w.year, go: () => cut('project.html?p=' + w.id), ic: icon(w.id) }))
+    .concat([
+      { name: 'All the work', kind: 'Page', line: 'Every project, filterable.', go: () => jump('work'), txt: 'W' },
+      { name: 'About me', kind: 'Page', line: 'Where I come from and what I do.', go: () => jump('about'), txt: 'A' },
+      { name: 'Contact', kind: 'Page', line: 'Write me a proper message.', go: () => cut('contact.html'), txt: '@' },
+      { name: 'Portfolios I build', kind: 'Page', line: 'Sites I make for other people.', go: () => cut('portfolios.html'), txt: 'P' },
+      { name: 'Play my playlist', kind: 'Music', line: 'What I listen to while I work, on shuffle.', go: () => spot.start(), ic: (() => { const a = dock.querySelector('.app.music .ic'); return a ? { bg: '#120b3a', svg: a.innerHTML } : null; })() },
+      { name: 'Résumé', kind: 'PDF', line: 'One page, ranked by what matters.', go: () => open('resume/Anish_Goel_Resume.pdf', '_blank', 'noopener'), txt: 'CV' },
+    ]);
+  let list = ITEMS, sel = 0;
+  const hl = (name, q) => { const i = name.toLowerCase().indexOf(q); return i < 0 || !q ? esc(name) : esc(name.slice(0, i)) + '<mark>' + esc(name.slice(i, i + q.length)) + '</mark>' + esc(name.slice(i + q.length)); };
+  function render() {
+    const q = cmd.textContent.trim().toLowerCase();
+    // fuzzy enough: every typed letter appears in order
+    const fz = (s) => { let j = 0; s = s.toLowerCase(); for (const c of q) { j = s.indexOf(c, j); if (j < 0) return false; j++; } return true; };
+    list = q ? ITEMS.filter(it => fz(it.name + ' ' + it.kind)) : ITEMS;
+    sel = Math.min(sel, Math.max(0, list.length - 1));
+    res.innerHTML = list.length ? list.slice(0, 7).map((it, i) => `<li role="option" data-i="${i}" class="${i === sel ? 'on' : ''}"><span class="ico" style="--bg:${it.ic ? it.ic.bg : '#2a2070'}">${it.ic ? it.ic.svg : it.txt}</span><b>${hl(it.name, q)}</b><small>${it.kind}</small></li>`).join('')
+      : `<li class="none">No match. Press Enter to try it as a command.</li>`;
+    preview();
+  }
+  function preview() {
+    const it = list[sel]; if (!it) { prev.innerHTML = ''; return; }
+    prev.innerHTML = `<div class="art" style="--bg:${it.ic ? it.ic.bg : '#2a2070'}">${it.ic ? it.ic.svg : ''}</div><h3>${esc(it.name)}</h3><p>${esc(it.line)}</p><span class="k">${esc(it.kind)}${it.year ? ' · ' + esc(it.year) : ''} · Enter to open</span>`;
+  }
+  new MutationObserver(() => { sel = 0; render(); }).observe(cmd, { childList: true, characterData: true, subtree: true });
+  res.addEventListener('pointermove', e => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== sel) { sel = +li.dataset.i; [...res.children].forEach((x, i) => x.classList.toggle('on', i === sel)); preview(); } });
+  res.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) list[+li.dataset.i].go(); });
+  addEventListener('keydown', e => {
+    if (zoom.k !== 0 || !zoom.pinned() || e.metaKey || e.ctrlKey || e.altKey) return;
+    const q = cmd.textContent.trim();
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && q) { sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + Math.min(7, list.length)) % Math.min(7, list.length); [...res.children].forEach((x, i) => x.classList.toggle('on', i === sel)); preview(); e.preventDefault(); e.stopImmediatePropagation(); }
+    // Enter opens the highlighted result; an exact hidden name or a command still goes to the terminal underneath
+    else if (e.key === 'Enter' && q && list[sel] && !WORK.some(w => w.hidden && (w.id === q.toLowerCase().replace(/[^a-z0-9]/g, '') || w.name.toLowerCase() === q.toLowerCase()))) { e.preventDefault(); e.stopImmediatePropagation(); const it = list[sel]; cmd.textContent = ''; it.go(); }
+  }, true);
+  render();
+})();
+
 </script>
 </body>
 </html>
