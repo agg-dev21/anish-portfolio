@@ -558,58 +558,38 @@
   }
   @media (prefers-reduced-motion: reduce) { .sp-disc { animation: none; } .sp, .sp-arm { transition: none; } }
   .s-code .cli p.aw { display: grid; gap: .15em; } .s-code .cli p.aw a { justify-self: start; }
-  /* 0. the editor: a real-looking IDE window, and every part of it works */
-  .s-code .ide { position: absolute; left: 3cqw; right: 7.5cqw; top: max(78px, 9.5cqh); bottom: 3cqh; display: grid; grid-template-columns: max(190px, 16cqw) 1fr; grid-template-rows: 36px 1fr 33cqh 26px; grid-template-areas: "top top" "tree ed" "tree term" "bar bar";
-    border-radius: 14px; background: #1d1560; box-shadow: inset 0 0 0 1px rgba(221, 215, 255, .16), 0 40px 80px -30px rgba(5, 2, 30, .8); overflow: hidden; font-size: max(12px, 1.5cqmin); }
-  .s-code .ide-top { grid-area: top; display: flex; align-items: stretch; gap: 0; background: #160f4a; box-shadow: inset 0 -1px 0 rgba(221, 215, 255, .12); }
-  .s-code .dots { display: flex; align-items: center; gap: 7px; padding: 0 16px; }
-  .s-code .dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; } .s-code .dots i:nth-child(2) { background: #febc2e; } .s-code .dots i:nth-child(3) { background: #28c840; }
-  .s-code .tab { display: flex; align-items: center; gap: .55em; padding: 0 1.2em; color: #8f86de; box-shadow: inset -1px 0 0 rgba(221, 215, 255, .1); white-space: nowrap; }
-  .s-code .tab::before { content: ""; width: .6em; height: .6em; border-radius: 2px; background: currentColor; opacity: .7; }
-  .s-code .tab.on { color: #fff; background: #1d1560; box-shadow: inset 0 2px 0 #ffd447, inset -1px 0 0 rgba(221, 215, 255, .1); }
-  .s-code .tab.on::before { background: #a8ecd9; opacity: 1; }
-  .s-code .path { margin-left: auto; display: flex; align-items: center; padding: 0 16px; color: #6f66c4; white-space: nowrap; overflow: hidden; }
-  /* the explorer: the work as files you can open */
-  .s-code .ide-tree { grid-area: tree; padding: 14px 0; background: #191255; box-shadow: inset -1px 0 0 rgba(221, 215, 255, .12); overflow: hidden; }
-  .s-code .ide-tree .lbl { padding: 0 16px 10px; font: 700 10px/1 "Silkscreen", monospace; letter-spacing: .08em; color: #8f86de; }
-  .s-code .ide-tree .dir { display: flex; align-items: center; gap: .5em; padding: .3em 16px; color: #ddd7ff; font-weight: 600; }
-  .s-code .ide-tree .dir::before { content: ""; width: 0; height: 0; border: .3em solid transparent; border-top: .38em solid #8f86de; border-bottom: 0; margin-right: .1em; }
-  .s-code .ide-tree a { position: relative; display: flex; align-items: center; gap: .6em; padding: .32em 16px .32em 2.4em; color: #bdb5ff; text-decoration: none; white-space: nowrap; }
-  .s-code .ide-tree a i { flex: none; width: .75em; height: .75em; border-radius: 2px; background: var(--c, #ffd447); }
-  .s-code .ide-tree a small { margin-left: auto; color: #6f66c4; font-size: .85em; }
-  .s-code .ide-tree a:hover, .s-code .ide-tree a:focus-visible { background: rgba(255, 212, 71, .12); color: #fff; outline: none; }
-  .s-code .ide-tree a:hover::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #ffd447; }
-  /* the editor */
-  .s-code .ide-ed { grid-area: ed; position: relative; display: grid; grid-template-columns: 3.4em 1fr; padding-top: 1.2cqh; overflow: hidden; }
-  .s-code .gut { list-style: none; margin: 0; padding: 0; text-align: right; padding-right: 1.1em; color: #4f469e; line-height: 1.9; font-size: .92em; }
-  .s-code .gut li.on { color: #ffd447; }
-  .s-code .ide .term { position: static; padding-right: 2cqw; }
-  .s-code .ide .who { font-size: min(8.6cqw, 10.5cqh); margin: .2cqh 0 1cqh -.04em; }
-  .s-code .ide .term .ln { line-height: 1.5; }
-  .s-code .ide-ed::after { content: ""; position: absolute; right: 16px; top: 16px; width: 48px; height: 60%; opacity: .3; background: repeating-linear-gradient(#8f86de 0 2px, transparent 2px 5px); -webkit-mask: linear-gradient(90deg, #000 70%, transparent), linear-gradient(#000, transparent); mask: linear-gradient(#000 20%, transparent); }
-  /* the terminal panel */
-  .s-code .ide-term { grid-area: term; display: flex; flex-direction: column; min-height: 0; background: #150e46; box-shadow: inset 0 1px 0 rgba(221, 215, 255, .14); }
-  .s-code .ide-tabs { display: flex; align-items: center; gap: 1.8em; padding: .8em 1.6em .55em; font: 700 10px/1 "Silkscreen", monospace; letter-spacing: .07em; text-transform: uppercase; color: #6f66c4; }
-  .s-code .ide-tabs b { color: #fff; font-weight: 700; padding-bottom: .5em; box-shadow: inset 0 -2px 0 #ffd447; }
-  .s-code .ide-tabs em { font-style: normal; padding: .1em .5em; border-radius: 99px; background: rgba(168, 236, 217, .16); color: #a8ecd9; }
-  .s-code .ide-tabs .live { margin-left: auto; display: flex; align-items: center; gap: .6em; color: #a8ecd9; text-transform: none; letter-spacing: .03em; font-size: 11px; }
-  .s-code .ide-tabs .live i { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61, 220, 132, .6); animation: live 1.8s ease-out infinite; }
-  @keyframes live { 70%, 100% { box-shadow: 0 0 0 7px rgba(61, 220, 132, 0); } }
-  .s-code .ide .cli { position: static; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 1.6em 1em; overflow: hidden; }
-  .s-code .ide .cli #out { overflow: hidden; }
-  .s-code .ide .cli .ln { align-self: flex-start; margin-top: .7em; }
-  /* the status bar */
-  .s-code .ide-status { grid-area: bar; display: flex; align-items: center; gap: 1.6em; padding: 0 14px; background: #ffd447; color: #241a6e; font: 700 11px/1 "JetBrains Mono", monospace; white-space: nowrap; overflow: hidden; }
-  .s-code .ide-status .r { margin-left: auto; }
-  .s-code .ide-status a { color: inherit; text-decoration: none; } .s-code .ide-status a:hover { text-decoration: underline; }
+  /* 0. a desktop: the work as app icons, two small windows, and the terminal is live */
+  .s-code .icons { position: absolute; left: 3cqw; top: max(86px, 11cqh); display: grid; grid-template-columns: repeat(2, 86px); gap: 1.6cqh 6px; }
+  .s-code .icons a { display: grid; justify-items: center; gap: 7px; padding: 6px 4px; border-radius: 10px; color: #ddd7ff; text-decoration: none; font: 600 11.5px/1.15 "Archivo", sans-serif; text-align: center; transition: background .2s; }
+  .s-code .icons a span.ic { position: relative; width: min(60px, 7.4cqh); aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--bg, #120b3a); box-shadow: 0 0 0 1.5px rgba(221, 215, 255, .2), 0 10px 20px -8px rgba(0, 0, 0, .7); transition: transform .25s cubic-bezier(.2, 1.5, .4, 1), box-shadow .25s; }
+  .s-code .icons a img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .s-code .icons a.fit img { object-fit: contain; padding: 10%; }
+  .s-code .icons a:hover span.ic, .s-code .icons a:focus-visible span.ic { transform: translateY(-4px) scale(1.08); box-shadow: 0 0 0 2px #ffd447, 0 14px 24px -8px rgba(0, 0, 0, .8); }
+  .s-code .icons a:hover, .s-code .icons a:focus-visible { background: rgba(255, 212, 71, .1); outline: none; }
+  .s-code .icons a span.vinyl { background: repeating-radial-gradient(circle, #0b0820 0 1.5px, #1d1638 1.5px 3px); }
+  .s-code .icons a span.vinyl::after { content: ""; position: absolute; inset: 36%; border-radius: 50%; background: #ff6b3d; box-shadow: 0 0 0 2px #0b0820; }
+  .s-code .icons a span.doc { display: grid; place-items: center; background: #ece4d0; color: #241a6e; font: 700 11px/1 "Silkscreen", monospace; }
+  /* the windows */
+  .s-code .win { position: absolute; border-radius: 12px; background: #1d1560; box-shadow: inset 0 0 0 1px rgba(221, 215, 255, .16), 0 30px 60px -24px rgba(5, 2, 30, .85); overflow: hidden; }
+  .s-code .win > header { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; background: #160f4a; font: 700 10px/1 "Silkscreen", monospace; letter-spacing: .06em; color: #8f86de; }
+  .s-code .win > header i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; } .s-code .win > header i:nth-child(2) { background: #febc2e; } .s-code .win > header i:nth-child(3) { background: #28c840; margin-right: 8px; }
+  .s-code .w-who { left: calc(3cqw + 196px); max-width: calc(88cqw - 196px); top: max(86px, 11cqh); }
+  .s-code .w-who .term { position: static; padding: 1.6cqh 3cqw 2.2cqh 2cqw; }
+  .s-code .w-who .who { font-size: min(8cqw, 10cqh); margin: 0 0 1.2cqh -.04em; }
+  .s-code .w-sh { left: calc(3cqw + 196px); width: min(44cqw, 620px); bottom: 5cqh; }
+  .s-code .w-sh > header .live { margin-left: auto; display: flex; align-items: center; gap: 7px; color: #a8ecd9; letter-spacing: .04em; }
+  .s-code .w-sh > header .live b { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; animation: live 1.8s ease-out infinite; }
+  @keyframes live { 0% { box-shadow: 0 0 0 0 rgba(61, 220, 132, .6); } 70%, 100% { box-shadow: 0 0 0 7px rgba(61, 220, 132, 0); } }
+  .s-code .w-sh .cli { position: static; padding: 1.4cqh 1.4em 1.6cqh; }
+  .s-code .w-sh .cli #out { max-height: 22cqh; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
   .s-code .portal span { color: #ffd447; }
   @media (max-width: 860px) {
-    .s-code .ide { left: 4cqw; right: 4cqw; top: 72px; bottom: 11cqh; grid-template-columns: 1fr; grid-template-rows: 32px 1fr 28cqh; grid-template-areas: "top" "ed" "term"; }
-    .s-code .ide-tree, .s-code .ide-status, .s-code .gut, .s-code .path, .s-code .tab:not(.on), .s-code .ide-tabs > span:not(.live), .s-code .ide-ed::after { display: none; }
-    .s-code .ide-ed { grid-template-columns: 1fr; padding: 1.2cqh 4cqw 0; }
-    .s-code .ide .who { font-size: 12cqw; white-space: nowrap; }
-    .s-code .ide .cli { right: auto; bottom: auto; padding: 0 4cqw .8em; }
-    .s-code .ide-tabs { padding: .8em 4cqw .5em; }
+    .s-code .icons { display: none; }
+    .s-code .w-who { left: 4cqw; right: 4cqw; max-width: none; top: 72px; }
+    .s-code .w-who .who { font-size: 12cqw; white-space: nowrap; }
+    .s-code .w-who .term { padding: 1.4cqh 4cqw 1.8cqh; }
+    .s-code .w-sh { left: 4cqw; right: 4cqw; width: auto; bottom: 11cqh; }
+    .s-code .w-sh .cli { right: auto; bottom: auto; padding: 1.2cqh 4cqw 1.4cqh; }
   }
 
   /* every window can be clicked, not just scrolled into */
@@ -777,23 +757,18 @@
     <div class="stage" id="stage">
 
       <div class="scene s-code" data-k="0">
-        <div class="ide">
-          <div class="ide-top" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="tab on">whoami.sh</span><span class="tab">awards.txt</span><span class="tab">on-repeat.playlist</span><span class="path">anish@mumbai: ~/portfolio</span></div>
-          <nav class="ide-tree" aria-label="Projects"><p class="lbl">Explorer</p><div id="tree"></div></nav>
-          <div class="ide-ed">
-            <ol class="gut" aria-hidden="true"><li class="on">1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li></ol>
-            <div class="term">
-              <p class="ln dim">anish@mumbai ~ % whoami</p>
-              <h1 class="who" aria-label="Anish Goel"><span id="typed"></span><i class="caret" aria-hidden="true"></i></h1>
-              <p class="ln">Game developer and designer, now in Savannah, GA.</p>
-              <p class="ln dim">It started with code.</p>
-            </div>
+        <nav class="icons" id="icons" aria-label="Projects"></nav>
+        <div class="win w-who">
+          <header aria-hidden="true"><i></i><i></i><i></i>whoami</header>
+          <div class="term">
+            <h1 class="who" aria-label="Anish Goel"><span id="typed"></span><i class="caret" aria-hidden="true"></i></h1>
+            <p class="ln">Game developer and designer, now in Savannah, GA.</p>
+            <p class="ln dim">It started with code.</p>
           </div>
-          <div class="ide-term">
-            <p class="ide-tabs" aria-hidden="true"><b>Terminal</b><span>Output</span><span>Problems <em>0</em></span><span class="live"><i></i><span id="liveTxt">live: type anywhere</span></span></p>
-            <div class="cli"><div id="out" aria-live="polite"></div><p class="ln" aria-hidden="true"><span class="dim">~ %</span> <span id="cmd"></span><i class="caret"></i><span class="ghost" id="ghost"></span></p></div>
-          </div>
-          <p class="ide-status"><span>&#x2387; main</span><span>&#x2713; 0 problems</span><span id="col">Ln 1, Col 1</span><span class="r">zsh</span><span>UTF-8</span><a href="#" data-cmd="play">&#x266a; play</a></p>
+        </div>
+        <div class="win w-sh">
+          <header><i></i><i></i><i></i>zsh<span class="live"><b></b><span id="liveTxt">live: type anywhere</span></span></header>
+          <div class="cli"><div id="out" aria-live="polite"></div><p class="ln" aria-hidden="true"><span class="dim">~ %</span> <span id="cmd"></span><i class="caret"></i><span class="ghost" id="ghost"></span></p></div>
         </div>
         <div class="portal"><span>./cameras</span></div>
       </div>
@@ -1390,27 +1365,26 @@ const music = (() => {
   const cmd = $('#cmd'), out = $('#out');
   $('.s-code').addEventListener('click', e => { const a = e.target.closest('[data-cmd]'); if (!a) return; e.preventDefault(); say('~ % ' + a.dataset.cmd); CMDS[a.dataset.cmd](); });
   {
-    const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const C = { games: '#ffd447', ux: '#a8ecd9' }, shown = WORK.filter(w => !w.hidden);
-    const dir = (k, label) => '<p class="dir">' + label + '/</p>' + shown.filter(w => w.type === k).map(w => `<a href="project.html?p=${w.id}" style="--c:${C[k]}"><i></i>${slug(w.name)}<small>${esc(w.year)}</small></a>`).join('');
-    $('#tree').innerHTML = dir('games', 'games') + dir('ux', 'ux') + '<p class="dir">music/</p><a href="#" data-cmd="play" style="--c:#ff6b3d"><i></i>on-repeat.playlist</a>'
-      + '<a href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener" style="--c:#ddd7ff;padding-left:16px"><i></i>resume.pdf</a>';
+    const shown = WORK.filter(w => !w.hidden), short = n => n.length <= 11 ? n : n.split(/\s|\(/)[0];
+    $('#icons').innerHTML = shown.map(w => `<a href="project.html?p=${w.id}"${w.contain ? ' class="fit"' : ''}><span class="ic" style="--bg:${w.bg || '#120b3a'}"><img src="${w.cover}" alt="" /></span>${esc(short(w.name))}</a>`).join('')
+      + '<a href="#" data-cmd="play"><span class="ic vinyl"></span>Music</a>'
+      + '<a href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener"><span class="ic doc">PDF</span>Résumé</a>';
   }
   if (!fine) $('#liveTxt').textContent = 'live: tap anything yellow';
-  const colEl = $('#col'), setCol = () => { colEl.textContent = 'Ln 1, Col ' + (cmd.textContent.length + 1); };
+  const setCol = () => {};
   const say = t => { const p = document.createElement('p'); p.textContent = t; out.appendChild(p); while (out.children.length > 9) out.firstChild.remove(); };
   const go = id => setTimeout(() => jump(id), 300);
   const ghost = $('#ghost');
   const lsLinks = () => { const p = document.createElement('p'); p.innerHTML = '<a href="#work">work/</a><a href="#about">about/</a><a href="contact.html">contact/</a><a href="portfolios.html">portfolios/</a><a href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">resume.pdf</a><a href="#" data-cmd="play">music/</a>'; out.appendChild(p); };
   const awards = () => { const p = document.createElement('p'); p.className = 'aw'; p.innerHTML = '<a href="project.html?p=dishcover">Won the European Product Design Awards 2026</a><a href="project.html?p=cogniva">$2,000 SCAD StartUp scholarship</a><a href="project.html?p=myon">Designed and shipped in 48 hours</a>'; out.appendChild(p); };
-  const nowPlaying = () => { const p = document.createElement('p'); p.className = 'np-hint'; p.innerHTML = '<a href="#" data-cmd="play">♪ on-repeat.playlist</a><span>what I listen to while I work. type play</span>'; out.appendChild(p); };
+  const nowPlaying = () => { const p = document.createElement('p'); p.className = 'np-hint'; p.innerHTML = '<a href="#" data-cmd="play">♪ play my playlist</a>'; out.appendChild(p); };
   // until someone types, the prompt keeps suggesting things to type
-  const cli = $('.s-code .cli'), TIPS = ['type work, then press Enter', 'type play for music', 'type about', 'type help to see everything'];
+  const cli = $('.s-code .cli'), TIPS = ['type work', 'type play', 'type about', 'type help'];
   let tipN = 0, tipT = 0, used = false;
   const tip = () => { if (used) return; ghost.textContent = TIPS[tipN++ % TIPS.length]; tipT = setTimeout(tip, 2800); };
   const firstKey = () => { if (used) return; used = true; clearTimeout(tipT); cli.classList.add('used'); };
-  setTimeout(() => { say('~ % cat awards.txt'); awards(); }, still ? 0 : 1900);
-  setTimeout(() => { say('~ % ls music/'); nowPlaying(); if (fine) tip(); else ghost.textContent = 'tap anything yellow, or scroll to go deeper'; }, still ? 0 : 2600);
+  setTimeout(() => { awards(); }, still ? 0 : 1900);
+  setTimeout(() => { nowPlaying(); if (fine) tip(); else ghost.textContent = 'tap anything yellow, or scroll to go deeper'; }, still ? 0 : 2600);
   const CMDS = {
     help: () => say('try: work, games, ux, about, contact, portfolios, resume, play, ls, clear'),
     play: () => {
