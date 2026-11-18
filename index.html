@@ -445,7 +445,6 @@
   /* on a phone the intro is one screen that plays itself */
   section.zoom.reel { height: 100svh; }
   section.zoom.reel .stage { position: relative; }
-  section.zoom.reel .skip-intro { top: auto; bottom: 64px; right: 50%; transform: translateX(50%); font-size: 14px; opacity: .85; }
   @media (max-width: 860px) { #board { display: none; } }
   /* inside the zoom the nav floats over every scene, inverting so it reads on yellow as well as on indigo */
   html.inzoom .nav { background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; mix-blend-mode: difference; }
@@ -473,14 +472,19 @@
   .s-code .ghost { color: #6f66c4; margin-left: .4em; }
   .s-code .cli a { color: #ffd447; text-decoration: none; margin-right: 1.4em; border-bottom: 1px dashed rgba(255, 212, 71, .5); }
   .s-code .cli a:hover { border-bottom-style: solid; color: #fff; }
+  .np { position: fixed; z-index: 120; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px 0 12px; border-radius: 999px; background: #241a6e; color: #ddd7ff; font: 700 12px/1 "Silkscreen", monospace; box-shadow: inset 0 0 0 1.5px #ffd447, 0 12px 30px -10px rgba(0, 0, 0, .7); opacity: 0; transform: translateY(12px); transition: opacity .35s, transform .35s var(--ease); }
+  .np.on { opacity: 1; transform: none; }
+  .np[hidden] { display: none; }
+  .np b { color: #ffd447; font-weight: 700; margin-left: 4px; }
+  .np .bars { display: flex; align-items: flex-end; gap: 2px; height: 16px; }
+  .np .bars i { width: 3px; height: 16px; background: #ffd447; transform-origin: 50% 100%; transform: scaleY(.2); }
+  .np:hover b { text-decoration: underline; }
   .s-code .cli p.aw { display: grid; gap: .15em; } .s-code .cli p.aw a { justify-self: start; }
   /* every window can be clicked, not just scrolled into */
   .scene .portal { cursor: zoom-in; }
   .s-code .portal { animation: beckon 2.4s ease-in-out infinite; }
   @keyframes beckon { 50% { outline-offset: 14px; outline-color: rgba(255, 212, 71, .45); } }
   .scene[inert] { pointer-events: none; }
-  .skip-intro { position: absolute; z-index: 21; right: 32px; bottom: 3svh; font-size: 13px; color: #fff; text-decoration: none; mix-blend-mode: difference; opacity: .6; transition: opacity .3s; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
-  .skip-intro:hover { opacity: 1; }
 
   /* 1. cameras: a viewfinder, with him in the frame */
   .s-cam { background: #1c0505; color: #f3e9e2; }
@@ -577,7 +581,6 @@
     .rail button span { display: none; }
     .s-post .credit { display: none; }
     .s-code .cli { right: 5cqw; bottom: 13cqh; }
-    .skip-intro { right: 16px; bottom: auto; top: 64px; }
     .s-code .who { white-space: normal; font-size: 15cqw; }
     .s-cam .shot { left: 0; width: 100%; height: 46%; min-height: 0; object-position: 45% 20%; }
     .s-cam::after { background: linear-gradient(rgba(28, 5, 5, 0) 30%, rgba(28, 5, 5, .9) 52%); }
@@ -694,7 +697,6 @@
         <p class="press">Use the arrow keys and Enter, or just click</p>
       </div>
 
-      <a class="skip-intro" href="#work">Skip to the work</a>
       <ol class="rail" id="rail" aria-label="Chapters">
         <li><button type="button" data-go="0" aria-label="Code"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4l5 4-5 4v-2.4L4.2 8 2 6.4zM8 11h6v2H8z"/></svg><span>Code</span></button></li>
         <li><button type="button" data-go="1" aria-label="Cameras"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M1 5h3.5l1.2-2h4.6l1.2 2H15v8H1zm7 1.6a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2z"/></svg><span>Cameras</span></button></li>
@@ -1042,9 +1044,73 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
   const id = a.getAttribute('href').slice(1); if (!id || !document.getElementById(id)) return;
   e.preventDefault();
-  if (a.matches('.skip, .skip-intro')) { scrollTo({ top: document.getElementById(id).getBoundingClientRect().top + scrollY, behavior: 'instant' }); return; }
+  if (a.matches('.skip')) { scrollTo({ top: document.getElementById(id).getBoundingClientRect().top + scrollY, behavior: 'instant' }); return; }
   jump(id);
 });
+
+/* ── music: a short chiptune loop played live with Web Audio, and a pill to stop it from anywhere on the page ── */
+const music = (() => {
+  let ac = null, master = null, an = null, timer = 0, playing = false, next = 0, step = 0, raf = 0;
+  const BPM = 112, S = 60 / BPM / 4;   // sixteenth notes
+  const N = n => 440 * 2 ** ((n - 69) / 12);
+  // A minor, four bars a chord: Am F C G; lead and bass in MIDI notes, 0 is a rest
+  const LEAD = [76,0,79,0, 81,0,79,76, 0,74,76,0, 72,0,74,0,  77,0,76,0, 74,0,72,74, 0,72,69,0, 72,0,0,0,
+                76,0,79,0, 84,0,83,81, 0,79,81,0, 79,76,74,0,  74,0,76,0, 79,0,76,74, 0,72,71,0, 69,0,0,0];
+  const ROOT = [45, 41, 48, 43];
+  const pill = document.createElement('button');
+  pill.type = 'button'; pill.className = 'np'; pill.hidden = true;
+  pill.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Title theme</span><b>Stop</b>';
+  pill.setAttribute('aria-label', 'Music is playing. Stop it.');
+  document.body.appendChild(pill);
+  const bars = [...pill.querySelectorAll('.bars i')];
+  pill.addEventListener('click', () => stop());
+  function voice(type, f, t, d, g) {
+    const o = ac.createOscillator(), v = ac.createGain();
+    o.type = type; o.frequency.value = f;
+    v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .005); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(v); v.connect(master); o.start(t); o.stop(t + d + .02);
+  }
+  function hat(t, g) {
+    const len = .04, b = ac.createBuffer(1, Math.ceil(ac.sampleRate * len), ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    const src = ac.createBufferSource(), f = ac.createBiquadFilter(), v = ac.createGain();
+    f.type = 'highpass'; f.frequency.value = 6000; v.gain.value = g;
+    src.buffer = b; src.connect(f); f.connect(v); v.connect(master); src.start(t);
+  }
+  function schedule() {
+    while (next < ac.currentTime + .15) {
+      const i = step % 64, bar = Math.floor(i / 16) % 4;
+      if (LEAD[i]) voice('square', N(LEAD[i]), next, S * 1.8, .06);
+      if (i % 4 === 0) voice('triangle', N(ROOT[bar]), next, S * 3.6, .22);
+      if (i % 4 === 2) voice('triangle', N(ROOT[bar] + 12), next, S * 1.5, .12);
+      if (i % 2 === 0) hat(next, i % 4 === 0 ? .05 : .025);
+      next += S; step++;
+    }
+  }
+  function meter() {
+    const a = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(a);
+    bars.forEach((b, k) => { const v = a[2 + k * 6] / 255; b.style.transform = `scaleY(${(.2 + v * .8).toFixed(2)})`; });
+    if (playing) raf = requestAnimationFrame(meter);
+  }
+  function start() {
+    if (playing) return;
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+    if (ac.state === 'suspended') ac.resume();
+    master = ac.createGain(); master.gain.value = .7; an = ac.createAnalyser(); an.fftSize = 64;
+    master.connect(an); an.connect(ac.destination);
+    playing = true; step = 0; next = ac.currentTime + .05;
+    timer = setInterval(schedule, 25); schedule();
+    pill.hidden = false; requestAnimationFrame(() => pill.classList.add('on')); meter();
+  }
+  function stop() {
+    if (!playing) return;
+    playing = false; clearInterval(timer); cancelAnimationFrame(raf);
+    master.gain.setTargetAtTime(0, ac.currentTime, .05);
+    pill.classList.remove('on'); setTimeout(() => { if (!playing) pill.hidden = true; }, 400);
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  return { start, stop, on: () => playing };
+})();
 
 /* 0. the name types itself, then the terminal takes your typing */
 {
@@ -1053,15 +1119,19 @@ document.addEventListener('click', e => {
   const step = () => { typed.textContent = name.slice(0, ++i); if (i < name.length) setTimeout(step, 70 + Math.random() * 90); };
   if (still) typed.textContent = name; else setTimeout(step, 450);
   const cmd = $('#cmd'), out = $('#out');
+  out.addEventListener('click', e => { const a = e.target.closest('[data-cmd]'); if (!a) return; e.preventDefault(); say('~ % ' + a.dataset.cmd); CMDS[a.dataset.cmd](); });
   const say = t => { const p = document.createElement('p'); p.textContent = t; out.appendChild(p); while (out.children.length > 9) out.firstChild.remove(); };
   const go = id => setTimeout(() => jump(id), 300);
   const ghost = $('#ghost');
-  const lsLinks = () => { const p = document.createElement('p'); p.innerHTML = '<a href="#work">work/</a><a href="#about">about/</a><a href="contact.html">contact/</a><a href="portfolios.html">portfolios/</a><a href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">resume.pdf</a>'; out.appendChild(p); };
+  const lsLinks = () => { const p = document.createElement('p'); p.innerHTML = '<a href="#work">work/</a><a href="#about">about/</a><a href="contact.html">contact/</a><a href="portfolios.html">portfolios/</a><a href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">resume.pdf</a><a href="#" data-cmd="play">music/</a>'; out.appendChild(p); };
   const awards = () => { const p = document.createElement('p'); p.className = 'aw'; p.innerHTML = '<a href="project.html?p=dishcover">Won the European Product Design Awards 2026</a><a href="project.html?p=cogniva">$2,000 SCAD StartUp scholarship</a><a href="project.html?p=myon">Designed and shipped in 48 hours</a>'; out.appendChild(p); };
   setTimeout(() => { say('~ % ls'); lsLinks(); }, still ? 0 : 1900);
   setTimeout(() => { say('~ % cat awards.txt'); awards(); ghost.textContent = fine ? 'click anything yellow, type a folder name, or scroll to go deeper' : 'tap anything yellow, or scroll to go deeper'; }, still ? 0 : 2700);
   const CMDS = {
-    help: () => say('try: work, games, ux, about, contact, portfolios, resume, ls, clear'),
+    help: () => say('try: work, games, ux, about, contact, portfolios, resume, play, ls, clear'),
+    play: () => { say(music.on() ? 'already playing. type stop to stop.' : 'now playing: title theme. type stop to stop.'); music.start(); },
+    music: () => CMDS.play(), 'music/': () => CMDS.play(), 'cd music': () => CMDS.play(),
+    stop: () => { say(music.on() ? 'stopped.' : 'nothing is playing.'); music.stop(); }, pause: () => CMDS.stop(),
     portfolios: () => { say('opening portfolios.html...'); setTimeout(() => window.pixelCut(() => { try { sessionStorage.setItem('pxcut', '1'); } catch (e) {} location.href = 'portfolios.html'; }, { keep: true }), 300); },
     'portfolios/': () => CMDS.portfolios(), 'cd portfolios': () => CMDS.portfolios(),
     work: () => { say('opening the work...'); go('work'); },
