@@ -860,6 +860,7 @@ document.querySelectorAll('.stage').forEach(st => {
   WORDS.forEach(([id]) => spy.observe(document.getElementById(id)));
   document.querySelectorAll('.room, .top').forEach(el => spy.observe(el));
   addEventListener('scroll', () => { const dy = scrollY - lastY; lastY = scrollY; buzz = Math.min(1, buzz + Math.abs(dy) * .0015); go(); }, { passive: true });
+  const GOLD = Array.from({ length: 65 }, (_, k) => `rgba(233,180,76,${(k / 64).toFixed(3)})`), TEAL = Array.from({ length: 65 }, (_, k) => `rgba(168,236,217,${(k / 64).toFixed(3)})`);
   function frame(now) {
     raf = 0; ctx.clearRect(0, 0, W, H);
     const tt = (now - t0) / 750;
@@ -881,8 +882,8 @@ document.querySelectorAll('.stage').forEach(st => {
       const s = show[i], l = lit[i], f = buzz > .02 && s > .5 ? buzz * Math.random() * .2 : 0;
       if (s < .01 && l < .01) continue;
       const x = (i % cols) * C + 2, y = Math.floor(i / cols) * C + 2;
-      if (s > .01) { ctx.fillStyle = `rgba(233,180,76,${(s * .085 + f + l * .4).toFixed(3)})`; ctx.fillRect(x, y, C - 3, C - 3); }
-      else { ctx.fillStyle = `rgba(168,236,217,${(l * .35).toFixed(3)})`; ctx.fillRect(x + 1, y + 1, C - 5, C - 5); }
+      if (s > .01) { ctx.fillStyle = GOLD[Math.min(64, (s * .085 + f + l * .4) * 64 + .5 | 0)]; ctx.fillRect(x, y, C - 3, C - 3); }
+      else { ctx.fillStyle = TEAL[Math.min(64, (l * .35) * 64 + .5 | 0)]; ctx.fillRect(x + 1, y + 1, C - 5, C - 5); }
     }
     if (busy) raf = requestAnimationFrame(frame);
   }

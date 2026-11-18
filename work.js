@@ -65,4 +65,8 @@ const WORK = [
     line:'Web and graphic designer for a studio in Savannah.',
     did:'Design and maintain the studio\'s website, and make its graphics and brand collateral for screen and print.',
     href:'https://rovstudios.com', hrefLabel:'Visit rovstudios.com' },
+  { id:'revelation', hidden:true, name:'Revelation', type:'brand', label:'Digital collage', year:'2025',
+    cover:I+'design thinking project/revelation.jpg', contain:true, bg:'#14110c',
+    line:'A collage on government oppression, made for Design Thinking at SCAD.',
+    did:'Built every layer, mask and type treatment in Photoshop, from found imagery, with no templates.' },
 ];

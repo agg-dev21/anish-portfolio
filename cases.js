@@ -174,4 +174,19 @@ const CASES = {
     outcome: 'Ongoing, at rovstudios.com.',
     more: [],
   },
+
+  revelation: {
+    kind: 'brand',
+    hook: 'Seeing through it.',
+    sub: 'A collage about government oppression, and the moment you notice what was hidden. Made for Design Thinking at SCAD.',
+    reel: { img: 'design thinking project/revelation.jpg', bg: '#14110c' },
+    part: [['Made for', 'Design Thinking, SCAD'], ['When', 'Fall 2025'], ['Medium', 'Digital collage'], ['Tools', 'Photoshop']],
+    did: ['Picked the theme and the imagery.', 'Built every layer and mask by hand.', 'Set the type to carry the idea.'],
+    beats: [
+      { tag: 'Idea', claim: 'Control hides in plain sight.', desc: 'Found imagery is stacked and torn so the system covers the picture, then a tear lets you see through it. That tear is the revelation.' },
+      { tag: 'Craft', claim: 'No templates. No presets.', desc: 'Every layer, mask, blend mode and type treatment was made from scratch in Photoshop. Each piece is there to carry meaning, not just to fill space.' },
+    ],
+    outcome: 'Revelation: becoming aware of something long hidden.',
+    more: [],
+  },
 };

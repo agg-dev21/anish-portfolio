@@ -204,4 +204,10 @@ const PAGES = {
     ],
     after: [{ h: 'Made with', tools: ['Figma', 'Web design', 'Graphic design', 'Brand collateral', 'Design strategy'] }],
   },
+
+  revelation: {
+    meta: [['Made for', 'Design Thinking, SCAD'], ['When', 'Fall 2025'], ['Medium', 'Digital collage, Photoshop']],
+    sections: [],
+    after: [{ h: 'Made with', tools: ['Photoshop', 'Collage', 'Concept development', 'Visual communication'] }],
+  },
 };

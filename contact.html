@@ -273,6 +273,7 @@ if (!still) {
   }
   (document.fonts ? document.fonts.load('700 20px Silkscreen') : Promise.resolve()).then(size); size(); addEventListener('resize', size);
   addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; go(); }, { passive: true });
+  const GOLD = Array.from({ length: 65 }, (_, k) => `rgba(233,180,76,${(k / 64).toFixed(3)})`), TEAL = Array.from({ length: 65 }, (_, k) => `rgba(168,236,217,${(k / 64).toFixed(3)})`);
   function frame(now) {
     raf = 0; ctx.clearRect(0, 0, W, H); const tt = (now - t0) / 900; let busy = tt < 1.4;
     if (px > -1e3) { const R = 120; for (let r = Math.max(0, Math.floor((py - R) / C)); r <= Math.min(rows - 1, Math.ceil((py + R) / C)); r++) for (let c = Math.max(0, Math.floor((px - R) / C)); c <= Math.min(cols - 1, Math.ceil((px + R) / C)); c++) { const d = Math.hypot(c * C + 7 - px, r * C + 7 - py); if (d < R) { const i = r * cols + c; lit[i] = Math.max(lit[i], (1 - d / R) ** 1.6); } } }
@@ -281,8 +282,8 @@ if (!still) {
       if (lit[i] > .005) { lit[i] *= .93; busy = true; } else lit[i] = 0;
       const s = show[i], l = lit[i]; if (s < .01 && l < .01) continue;
       const x = (i % cols) * C + 2, y = Math.floor(i / cols) * C + 2;
-      if (s > .01) { ctx.fillStyle = `rgba(233,180,76,${(s * .07 + l * .4).toFixed(3)})`; ctx.fillRect(x, y, C - 3, C - 3); }
-      else { ctx.fillStyle = `rgba(168,236,217,${(l * .35).toFixed(3)})`; ctx.fillRect(x + 1, y + 1, C - 5, C - 5); }
+      if (s > .01) { ctx.fillStyle = GOLD[Math.min(64, (s * .07 + l * .4) * 64 + .5 | 0)]; ctx.fillRect(x, y, C - 3, C - 3); }
+      else { ctx.fillStyle = TEAL[Math.min(64, (l * .35) * 64 + .5 | 0)]; ctx.fillRect(x + 1, y + 1, C - 5, C - 5); }
     }
     if (busy) raf = requestAnimationFrame(frame);
   }
