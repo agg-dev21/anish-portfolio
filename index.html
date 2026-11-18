@@ -566,10 +566,17 @@
   .s-code .win > header .live { margin-left: auto; display: flex; align-items: center; gap: 7px; color: #a8ecd9; letter-spacing: .04em; }
   .s-code .win > header .live b { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; animation: live 1.8s ease-out infinite; }
   @keyframes live { 0% { box-shadow: 0 0 0 0 rgba(61, 220, 132, .6); } 70%, 100% { box-shadow: 0 0 0 7px rgba(61, 220, 132, 0); } }
-  .s-code .w-main { left: 4cqw; right: 9cqw; top: max(84px, 11cqh); bottom: calc(2.5cqh + 92px); }
-  .s-code .w-main .term { position: absolute; left: 2.4cqw; right: 2.4cqw; top: calc(32px + 2.2cqh); }
-  .s-code .w-main .who { font-size: min(8cqw, 10cqh); margin: 0 0 1.2cqh -.04em; }
-  .s-code .w-main .cli { position: absolute; left: 2.4cqw; right: auto; bottom: 2.6cqh; width: min(34cqw, 520px); }
+  /* a retro sun rising behind the dock */
+  .s-code::before { content: ""; position: absolute; left: 50%; bottom: -27cqh; width: min(62cqh, 54cqw); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: linear-gradient(#ffd447 20%, #ff8a3d 55%, #e8457a 85%);
+    -webkit-mask: linear-gradient(#000 0 30%, transparent 30% 32.5%, #000 32.5% 37%, transparent 37% 40.5%, #000 40.5% 44%, transparent 44% 48.5%, #000 48.5% 51%, transparent 51% 57%, #000 57%); mask: linear-gradient(#000 0 30%, transparent 30% 32.5%, #000 32.5% 37%, transparent 37% 40.5%, #000 40.5% 44%, transparent 44% 48.5%, #000 48.5% 51%, transparent 51% 57%, #000 57%); }
+  .s-code::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30cqh; background: linear-gradient(transparent, rgba(232, 69, 122, .16)); pointer-events: none; }
+  .s-code .term { top: max(76px, 9.5cqh); z-index: 1; }
+  .s-code .who { font-size: min(12cqw, 15.5cqh); }
+  .s-code .w-sh { z-index: 2; left: 5cqw; bottom: calc(2.5cqh + 96px); width: min(31cqw, 460px); transform: rotate(-1.2deg); transition: transform .4s cubic-bezier(.2, 1.4, .4, 1); }
+  .s-code .w-sh:hover { transform: none; }
+  .s-code .w-sh .cli { position: static; padding: 1.4cqh 1.3em 1.6cqh; }
+  .s-code .w-sh .cli #out { max-height: 20cqh; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+  .s-code .dock { z-index: 2; }
   /* the dock: each project gets its own mark; names show on hover */
   .s-code .dock { position: absolute; left: 50%; bottom: 2.5cqh; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 10px; height: 76px; padding: 10px 12px; border-radius: 22px; background: rgba(18, 12, 60, .72); box-shadow: inset 0 0 0 1px rgba(221, 215, 255, .18), 0 20px 40px -16px rgba(0, 0, 0, .7); }
   .s-code .dock .sep { width: 1px; align-self: stretch; margin: 4px 4px; background: rgba(221, 215, 255, .2); }
@@ -586,10 +593,9 @@
   .s-code .portal span { color: #ffd447; }
   @media (max-width: 860px) {
     .s-code .dock { display: none; }
-    .s-code .w-main { left: 4cqw; right: 4cqw; top: 72px; bottom: 11cqh; }
-    .s-code .w-main .who { font-size: 12cqw; white-space: nowrap; }
-    .s-code .w-main .term { left: 4cqw; right: 4cqw; }
-    .s-code .w-main .cli { left: 4cqw; right: 4cqw; width: auto; bottom: 1.6cqh; }
+    .s-code .w-sh { left: 4cqw; right: 4cqw; width: auto; bottom: 11cqh; transform: none; }
+    .s-code .w-sh .cli { right: auto; bottom: auto; }
+    .s-code::before { bottom: -16cqh; width: 68cqw; opacity: .85; }
   }
   @media (prefers-reduced-motion: reduce) { .s-code .app { transition: none; } }
 
@@ -758,13 +764,14 @@
     <div class="stage" id="stage">
 
       <div class="scene s-code" data-k="0">
-        <div class="win w-main">
-          <header><i></i><i></i><i></i>anish@mumbai: ~<span class="live"><b></b><span id="liveTxt">live: type anywhere</span></span></header>
-          <div class="term">
-            <h1 class="who" aria-label="Anish Goel"><span id="typed"></span><i class="caret" aria-hidden="true"></i></h1>
-            <p class="ln">Game developer and designer, now in Savannah, GA.</p>
-            <p class="ln dim">It started with code.</p>
-          </div>
+        <div class="term">
+          <p class="ln dim">anish@mumbai ~ % whoami</p>
+          <h1 class="who" aria-label="Anish Goel"><span id="typed"></span><i class="caret" aria-hidden="true"></i></h1>
+          <p class="ln">Game developer and designer, now in Savannah, GA.</p>
+          <p class="ln dim">It started with code.</p>
+        </div>
+        <div class="win w-sh">
+          <header><i></i><i></i><i></i>zsh<span class="live"><b></b><span id="liveTxt">live: type anywhere</span></span></header>
           <div class="cli"><div id="out" aria-live="polite"></div><p class="ln" aria-hidden="true"><span class="dim">~ %</span> <span id="cmd"></span><i class="caret"></i><span class="ghost" id="ghost"></span></p></div>
         </div>
         <nav class="dock" id="icons" aria-label="Projects"></nav>
@@ -1400,7 +1407,7 @@ const music = (() => {
   const tip = () => { if (used) return; ghost.textContent = TIPS[tipN++ % TIPS.length]; tipT = setTimeout(tip, 2800); };
   const firstKey = () => { if (used) return; used = true; clearTimeout(tipT); cli.classList.add('used'); };
   setTimeout(() => { awards(); }, still ? 0 : 1900);
-  setTimeout(() => { nowPlaying(); if (fine) tip(); else ghost.textContent = 'tap anything yellow, or scroll to go deeper'; }, still ? 0 : 2600);
+  setTimeout(() => { if (fine) tip(); else ghost.textContent = 'tap anything yellow, or scroll to go deeper'; }, still ? 0 : 2600);
   const CMDS = {
     help: () => say('try: work, games, ux, about, contact, portfolios, resume, play, ls, clear'),
     play: () => {
