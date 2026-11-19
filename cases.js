@@ -49,7 +49,7 @@ const CASES = {
     kind: 'game',
     hook: 'Four kingdoms. One crown.',
     sub: 'A board game of crowns, gold and ruin for 2 to 4 players. Designed, printed and boxed by a team of four.',
-    reel: { img: 'strife/keyart.jpg', bg: '#0d0d0d' },
+    reel: { img: 'strife/box-top.jpg', bg: '#111111' },
     part: [['Role', 'Game design, rulebook, cards and box'], ['Team', '4 people'], ['Context', 'GAME 121 at SCAD'], ['Year', '2026']],
     did: ['Designed the rules with the team.', 'Wrote the 16-page rulebook.', 'Designed all 73 cards and the box.', 'Set up every print file.'],
     beats: [
@@ -63,7 +63,7 @@ const CASES = {
       { tag: 'Print', claim: 'Printed, cut and boxed.', desc: 'A 16-page illustrated rulebook, a token tray and a box with art on every side.', img: 'strife/rulebook.jpg' },
     ],
     outcome: 'A finished board game, printed and boxed for the final presentation.',
-    more: ['strife/box.jpg', 'strife/tray.jpg', 'strife/board.jpg'],
+    more: ['strife/keyart.jpg', 'strife/box.jpg', 'strife/tray.jpg', 'strife/board.jpg'],
   },
 
   myon: {

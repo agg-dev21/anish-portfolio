@@ -42,7 +42,7 @@ const PAGES = {
         'Big empires are easier to ambush, and lose one kingdom at a time.',
         'In a last stand, the lone underdog wins every tied roll.' ] },
     ],
-    gallery: ['strife/keyart.jpg', 'strife/board.jpg', 'strife/setup.jpg', 'strife/box.jpg', 'strife/tray.jpg', 'strife/card-ambush.jpg', 'strife/card-dragon.jpg', 'strife/card-caravan.jpg', 'strife/card-back.jpg', 'strife/rulebook.jpg'],
+    gallery: ['strife/box-top.jpg', 'strife/keyart.jpg', 'strife/board.jpg', 'strife/setup.jpg', 'strife/box.jpg', 'strife/tray.jpg', 'strife/card-ambush.jpg', 'strife/card-dragon.jpg', 'strife/card-caravan.jpg', 'strife/card-back.jpg', 'strife/rulebook.jpg'],
     galleryTitle: 'Board, box and cards',
     after: [
       { h: 'Who made it', people: [['Anish Goel', 'Game design, rulebook, cards and box'], ['Leila Cummins', ''], ['Nicholas Latham', ''], ['Owen Karls', '']] },
