@@ -45,6 +45,27 @@ const CASES = {
     more: ['hooker/itch-shot-3.jpg', 'hooker/itch-banner.png', 'hooker/shipyard-1.png', 'hooker/shipyard-3.png', 'hooker/ocean.png'],
   },
 
+  strife: {
+    kind: 'game',
+    hook: 'Four kingdoms. One crown.',
+    sub: 'A board game of crowns, gold and ruin for 2 to 4 players. Designed, printed and boxed by a team of four.',
+    reel: { img: 'strife/keyart.jpg', bg: '#0d0d0d' },
+    part: [['Role', 'Game design, rulebook, cards and box'], ['Team', '4 people'], ['Context', 'GAME 121 at SCAD'], ['Year', '2026']],
+    did: ['Designed the rules with the team.', 'Wrote the 16-page rulebook.', 'Designed all 73 cards and the box.', 'Set up every print file.'],
+    beats: [
+      { tag: 'The design problem', claim: 'Tense to the very end.', desc: 'Conquest games crown the leader too early. Here nobody is knocked out at once, big empires are easier to break, and the underdog wins ties.', img: 'strife/setup.jpg' },
+      { tag: 'The board', claim: 'A diamond that comes apart.', desc: 'Four kingdom boards around a crater. Conquer one and you detach it and join it to yours.', img: 'strife/board.jpg' },
+      { tag: 'Systems', claim: 'Tax or feed?', cards: [
+        ['Three tokens', 'Gold, Population and Defence. Hit zero on any and you have one turn to recover.'],
+        ['The merchant', 'He only sells to the kingdom beside him, then moves on.'],
+        ['Open trade', 'Swap anything at the table. Promises are not binding.'] ] },
+      { tag: 'Cards', claim: '73 cards. Every one a small story.', desc: 'Actions you hold, events that hit at once, and situations with two paths.', pairs: [['Action', 'strife/card-ambush.jpg'], ['Event', 'strife/card-dragon.jpg'], ['Situation', 'strife/card-caravan.jpg'], ['Back', 'strife/card-back.jpg']] },
+      { tag: 'Print', claim: 'Printed, cut and boxed.', desc: 'A 16-page illustrated rulebook, a token tray and a box with art on every side.', img: 'strife/rulebook.jpg' },
+    ],
+    outcome: 'A finished board game, printed and boxed for the final presentation.',
+    more: ['strife/box.jpg', 'strife/tray.jpg', 'strife/board.jpg'],
+  },
+
   myon: {
     kind: 'ux',
     hook: 'See which muscle is really doing the work.',

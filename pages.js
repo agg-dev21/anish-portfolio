@@ -26,6 +26,30 @@ const PAGES = {
     ],
   },
 
+  strife: {
+    meta: [['Role', 'Game design, rulebook, cards and box'], ['Context', 'GAME 121 at SCAD'], ['Team', '4 people']],
+    stats: [['4', 'kingdoms on a diamond board that comes apart'], ['73', 'action, event and situation cards'], ['20–30', 'minutes a game, for 2 to 4 players']],
+    sections: [
+      { h: 'The story', big: 'Four kingdoms share one land. Peace has never lasted here. When the strife is over, only one sovereign will still wear a crown.',
+        p: ['Humans hold the West, dwarves stoke steam and brass in the South, cyborg cities hum in the East, and elves wait behind walls of ice in the North.'] },
+      { h: 'How it plays', terms: [
+        ['Three tokens', 'Gold, Population and Defence. Run out of any one and your kingdom falls into crisis. You get one turn to recover.'],
+        ['Tax or feed', 'Raise taxes for more Gold and your people grow restless. Every turn is a ruler\'s dilemma.'],
+        ['The merchant', 'He travels the ring at the centre and only sells to the kingdom beside him, so you plan your Gold ahead.'],
+        ['Trust no one', 'Trade anything at the table. Deals are not binding.'] ] },
+      { h: 'Keeping it tense', list: [
+        'Nobody is knocked out at once: a crisis gives you a turn to recover.',
+        'Big empires are easier to ambush, and lose one kingdom at a time.',
+        'In a last stand, the lone underdog wins every tied roll.' ] },
+    ],
+    gallery: ['strife/keyart.jpg', 'strife/board.jpg', 'strife/setup.jpg', 'strife/box.jpg', 'strife/tray.jpg', 'strife/card-ambush.jpg', 'strife/card-dragon.jpg', 'strife/card-caravan.jpg', 'strife/card-back.jpg', 'strife/rulebook.jpg'],
+    galleryTitle: 'Board, box and cards',
+    after: [
+      { h: 'Who made it', people: [['Anish Goel', 'Game design, rulebook, cards and box'], ['Leila Cummins', ''], ['Nicholas Latham', ''], ['Owen Karls', '']] },
+      { h: 'Made with', tools: ['Game design', 'Playtesting', 'Figma', 'Print production', 'Rulebook writing'] },
+    ],
+  },
+
   myon: {
     award: 'Designed and shipped in 48 hours at Figbuild 2026',
     meta: [['Role', 'UI and UX, front end, visual identity'], ['Context', 'Figbuild 2026 hackathon'], ['Team', '2 people']],

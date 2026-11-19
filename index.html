@@ -996,7 +996,7 @@ const PATH = [
   { where:'SCAD, first year', t:'The thing you forgot',
     text:'Moved to Figma, got obsessed with how things looked and felt, then realized I wanted to build what I was designing. Got into UX because the user always finds the thing you forgot to think about.', ids:['dishcover','cogniva','myon','heard'] },
   { where:'SCAD, now', t:'Where it all converges',
-    text:'The summer after first year settled it. I did UX well enough to get paid for it, and that showed me what I want to do next: games.', ids:['demortuis','hooker'] },
+    text:'The summer after first year settled it. I did UX well enough to get paid for it, and that showed me what I want to do next: games.', ids:['demortuis','hooker','strife'] },
 ];
 const TYPES = [['all','All'],['games','Games'],['ux','UX'],['brand','Brand'],['film','Film and voice']].filter(([k]) => k === 'all' || WORK.some(p => p.type === k));
 
@@ -1416,6 +1416,7 @@ const music = (() => {
     const LOGO = {
       demortuis: ['linear-gradient(160deg,#4a1838,#14060f)', '<circle cx="32" cy="32" r="22" fill="none" stroke="#ff6b9a" stroke-width="3" stroke-linecap="round" stroke-dasharray="104 200" transform="rotate(-90 32 32)" opacity=".9"/><path d="M19 24a5 5 0 0 1 5-5h16a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6 5v-5h-1a5 5 0 0 1-5-5z" fill="#f6d6e4"/><circle cx="26" cy="29" r="2" fill="#4a1838"/><circle cx="32" cy="29" r="2" fill="#4a1838"/><circle cx="38" cy="29" r="2" fill="#4a1838"/>'],
       hooker: ['linear-gradient(170deg,#ff9a3d,#e8457a 55%,#5b2bd6)', '<circle cx="32" cy="44" r="13" fill="#ffd447" opacity=".35"/><path d="M32 6v6m0 4v4" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M32 22v14a9 9 0 1 1-15-6.7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M13 27l4 3.3 1.8-5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'],
+      strife: ['linear-gradient(160deg,#2a1f12,#0d0a06)', '<path d="M32 8l22 24-22 24-22-24z" fill="none" stroke="#e0a64a" stroke-width="3" stroke-linejoin="round"/><path d="M32 8v48M10 32h44" stroke="#e0a64a" stroke-width="1.5" opacity=".5"/><path d="M22 30l4 5 6-8 6 8 4-5-2 10H24z" fill="#f3d79a"/>'],
       myon: ['#0b0b0b', '<path d="M6 34h12l4-11 6 22 6-30 6 25 4-6h14" fill="none" stroke="#c6ff3d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>'],
       heard: ['linear-gradient(160deg,#16a394,#0b5d56)', '<g fill="#fff"><rect x="12" y="17" width="5" height="30" rx="2.5"/><rect x="21" y="21" width="5" height="22" rx="2.5"/><rect x="30" y="25" width="5" height="14" rx="2.5"/><rect x="39" y="28.5" width="5" height="7" rx="2.5" opacity=".8"/><rect x="48" y="30.5" width="5" height="3" rx="1.5" opacity=".6"/></g>'],
       dishcover: ['linear-gradient(160deg,#fff1d6,#ffd9a0)', '<path d="M14 18c3-2 4 1 7-1M24 15c3-2 4 1 7-1" stroke="#e4452f" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/><circle cx="32" cy="22" r="3" fill="#7a2a18"/><path d="M12 42a20 18 0 0 1 40 0z" fill="#e4452f"/><path d="M18 36a14 12 0 0 1 8-9" stroke="#ff9a7a" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="8" y="43" width="48" height="5" rx="2.5" fill="#7a2a18"/>'],
