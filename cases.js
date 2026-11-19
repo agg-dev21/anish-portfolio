@@ -4,6 +4,7 @@
    part: the facts about my part. did: what I did, in short lines.
    beats: the case, one point at a time. Each: tag (where it sits in the process), claim (short, set big), desc (a sentence or two),
      and one of img (+ phone, cap) | cards [[title, text, img?]] | pairs [[label, img]] | list [] | phones [] | nums [[number, label]].
+   widget: 'name' swaps the picture for an interactive piece (strife.js).
    outcome: the last word. more: pictures not used above. */
 const CASES = {
   demortuis: {
@@ -54,12 +55,9 @@ const CASES = {
     did: ['Designed the rules with the team.', 'Wrote the 16-page rulebook.', 'Designed all 73 cards and the box.', 'Set up every print file.'],
     beats: [
       { tag: 'The design problem', claim: 'Tense to the very end.', desc: 'Conquest games crown the leader too early. Here nobody is knocked out at once, big empires are easier to break, and the underdog wins ties.', img: 'strife/setup.jpg' },
-      { tag: 'The board', claim: 'A diamond that comes apart.', desc: 'Four kingdom boards around a crater. Conquer one and you detach it and join it to yours.', img: 'strife/board.jpg' },
-      { tag: 'Systems', claim: 'Tax or feed?', cards: [
-        ['Three tokens', 'Gold, Population and Defence. Hit zero on any and you have one turn to recover.'],
-        ['The merchant', 'He only sells to the kingdom beside him, then moves on.'],
-        ['Open trade', 'Swap anything at the table. Promises are not binding.'] ] },
-      { tag: 'Cards', claim: '73 cards. Every one a small story.', desc: 'Actions you hold, events that hit at once, and situations with two paths.', pairs: [['Action', 'strife/card-ambush.jpg'], ['Event', 'strife/card-dragon.jpg'], ['Situation', 'strife/card-caravan.jpg'], ['Back', 'strife/card-back.jpg']] },
+      { tag: 'The board', claim: 'A diamond that comes apart.', desc: 'Four kingdom boards lock together around a crater. When you conquer a kingdom, you take its board.', widget: 'strife-board' },
+      { tag: 'Play it', claim: 'Can you survive eight turns?', desc: 'One kingdom, the real cards and the real numbers from the rulebook. Hit zero on any token and you have one turn to recover. Two crises at once and you fall.', widget: 'strife-reign' },
+      { tag: 'Cards', claim: '73 cards. Every one a small story.', desc: 'Actions you hold, events that hit at once, and situations with two paths. Each type has its own back, so you know what you are drawing.', widget: 'strife-hand' },
       { tag: 'Print', claim: 'Printed, cut and boxed.', desc: 'A 16-page illustrated rulebook, a token tray and a box with art on every side.', img: 'strife/rulebook.jpg' },
     ],
     outcome: 'A finished board game, printed and boxed for the final presentation.',

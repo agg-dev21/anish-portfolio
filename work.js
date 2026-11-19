@@ -42,7 +42,7 @@ const WORK = [
     problem:'Keep a conquest game tense to the end, so nobody is knocked out early and the leader is never safe.',
     did:'Designed the rules with a team of four, then wrote the 16-page rulebook, designed all 73 cards and the box, and set up every print file. Pitched it in the final presentation.',
     result:'A finished, printed game: a diamond board of four detachable kingdoms, 144 tokens, a travelling merchant, 73 cards and a boxed rulebook.',
-    shots:['strife/keyart.jpg','strife/setup.jpg','strife/board.jpg','strife/box.jpg','strife/card-ambush.jpg','strife/card-dragon.jpg','strife/card-caravan.jpg','strife/rulebook.jpg','strife/tray.jpg'] },
+    shots:['strife/keyart.jpg','strife/setup.jpg','strife/board.jpg','strife/box.jpg','strife/card-ambush.png','strife/card-dragon.png','strife/card-caravan.png','strife/rulebook.jpg','strife/tray.jpg'] },
   { id:'dishcover', name:'DishCover', type:'ux', label:'UX research and UI', year:'2025', award:'EPDA 2026 winner',
     cover:I+'dishcover/redesign/cover-wide.jpg', pos:'22% 50%',
     line:'A recipe and community app that gets students from dorm to dish.',

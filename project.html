@@ -365,6 +365,7 @@
 <script src="work.js"></script>
 <script src="pages.js"></script>
 <script src="cases.js"></script>
+<script src="strife.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -412,6 +413,7 @@ if (!p) {
 
   // the case, one beat at a time; on a UX case the tags read as the steps of the process
   const beat = (b, k) => {
+    if (b.widget) return `<section class="cs-beat wide cs-widget"><div class="t"><p class="cs-tag">${esc(b.tag)}</p><h2>${esc(b.claim)}</h2>${b.desc ? `<p class="cs-desc">${esc(b.desc)}</p>` : ''}</div><div data-widget="${b.widget}"></div></section>`;
     let fig = '', extra = '';
     if (b.img) fig = `<figure class="cs-fig${b.phone ? ' phone' : ''}" data-zoom="${src(b.img)}">${img(b.img, b.cap || '')}</figure>`;
     if (b.list) extra += `<ul class="cs-list">${b.list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
@@ -470,6 +472,9 @@ if (!p) {
     ${g.after ? `<div class="cs-end">${g.after.filter(sec => sec.people || sec.tools).map(sec => `<section><h2>${esc(sec.h)}</h2>${sec.people ? people(sec.people) : ''}${sec.tools ? `<ul class="cs-tools">${sec.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>` : ''}
     <a class="cs-next" href="project.html?p=${next.id}"><div><span>Next project</span><b>${esc(next.name)}</b></div>${nextImg ? `<div class="pv" style="--rb:${nr.bg || next.bg || '#0c1a1f'}"><img src="${nextImg}" alt="" loading="lazy" /></div>` : ''}</a>
   </div></div>`;
+
+  // interactive pieces (strife.js and friends)
+  main.querySelectorAll('[data-widget]').forEach(w => { const f = window.WIDGETS && WIDGETS[w.dataset.widget]; if (f) f(w); });
 
   // the reel plays where it sits
   const pb = main.querySelector('.playb');
