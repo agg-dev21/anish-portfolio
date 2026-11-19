@@ -1,0 +1,97 @@
+/* The phone version. Not the desktop squeezed down: a thumb bar at the bottom, swipeable rows
+   where desktop has wide grids, lists that open on a tap, and nothing that needs a mouse.
+   Loaded by every page; everything here only applies at phone width. */
+
+.mtab { display: none; }
+
+@media (max-width: 760px) {
+  html { -webkit-text-size-adjust: 100%; }
+  a, button, summary, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  input, select, textarea { font-size: 16px !important; } /* stops iOS zooming into fields */
+  .btn:active, .sx-btn:active { transform: scale(.96); transition-duration: .08s; }
+
+  /* ── the top: just the name. The links move to the thumb bar ── */
+  .nav .bar > a.l, .nav .bar > .btn { display: none !important; }
+  .nav .me-link .sn { display: inline !important; }
+
+  /* ── the thumb bar ── */
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .mtab { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; z-index: 300; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
+    height: 62px; padding: 0 4px; border-radius: 22px; background: rgba(8, 14, 18, .82); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: inset 0 0 0 1px rgba(236, 228, 208, .12), 0 18px 40px -12px rgba(0, 0, 0, .8); transition: transform .45s cubic-bezier(.2, .9, .25, 1), opacity .3s; }
+  .mtab.hide { transform: translateY(calc(100% + 30px)); }
+  .mtab a { position: relative; display: grid; justify-items: center; align-content: center; gap: 4px; text-decoration: none; color: rgba(236, 228, 208, .55); font: 600 10.5px/1 "Inter", system-ui, sans-serif; letter-spacing: .01em; transition: color .25s; }
+  .mtab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s cubic-bezier(.2, 1.6, .4, 1); }
+  .mtab a[aria-current] { color: #f2ead8; }
+  .mtab a[aria-current] svg { stroke: var(--lamp, #e9b44c); transform: translateY(-1px) scale(1.08); }
+  .mtab a[aria-current]::before { content: ""; position: absolute; top: 5px; width: 4px; height: 4px; border-radius: 50%; background: var(--lamp, #e9b44c); box-shadow: 0 0 8px var(--lamp, #e9b44c); }
+  .mtab a:active svg { transform: scale(.85); }
+  .toast { bottom: calc(92px + env(safe-area-inset-bottom)) !important; }
+  .ach { bottom: calc(86px + env(safe-area-inset-bottom)) !important; }
+  footer { padding-bottom: 8px; }
+
+  /* ── home: awards become a row you swipe ── */
+  .prizes { display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 40px calc(var(--gut) * -1) 0 !important; padding: 2px var(--gut) 8px !important; border-top: 0 !important; scroll-padding: 0 var(--gut); }
+  .prizes::-webkit-scrollbar { display: none; }
+  .prizes li, .prizes li + li { flex: 0 0 84%; scroll-snap-align: start; padding: 20px 20px 18px !important; border: 0 !important; border-radius: 20px; background: rgba(255, 255, 255, .035); box-shadow: inset 0 0 0 1px var(--line); }
+  .prizes b { font-size: 21px !important; }
+
+  /* ── home: work. The filters stick under the name while you scroll the feed ── */
+  #work .head { display: contents; }
+  #work .wrap { display: flex; flex-direction: column; }
+  #work h2#workTitle { order: 0; }
+  #work .track { order: 1; position: sticky; top: 64px; z-index: 8; margin: 14px 0 20px; background: rgba(8, 14, 18, .88) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  #work .grid { order: 2; gap: 36px !important; }
+  #work .none { order: 3; }
+  .item .pic { border-radius: 20px !important; aspect-ratio: 4 / 3 !important; }
+  .item .row1 { display: grid !important; grid-template-columns: 1fr; gap: 4px; margin-top: 14px !important; }
+  .item h3 { font-size: 26px !important; }
+  .item .meta { order: -1; text-align: left !important; font: 700 10.5px/1 "Silkscreen", monospace !important; letter-spacing: .05em; color: var(--lamp) !important; text-transform: uppercase; }
+  .item p { font-size: 15.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* ── home: about. The ID card lies flat, the work history opens on a tap ── */
+  .idcard { max-width: none !important; display: grid !important; grid-template-columns: 40% minmax(0, 1fr); align-items: end; gap: 0; padding: 10px !important; }
+  .idcard .frame { aspect-ratio: 3 / 4 !important; border-radius: 16px !important; }
+  .idcard .id { padding: 4px 4px 2px 14px !important; }
+  .idcard .id b { font-size: 21px !important; }
+  .idcard .id > span { font-size: 14px; margin-bottom: 8px !important; }
+  .idcard .id p { font-size: 13.5px !important; padding: 9px 0 !important; }
+  .ledger li { cursor: pointer; padding: 16px 0 !important; gap: 2px !important; }
+  .ledger li > div { position: relative; padding-right: 34px; }
+  .ledger li > div::after { content: ""; position: absolute; right: 2px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line);
+    background: linear-gradient(var(--lamp), var(--lamp)) center / 9px 1.5px no-repeat, linear-gradient(var(--lamp), var(--lamp)) center / 1.5px 9px no-repeat; transition: transform .35s cubic-bezier(.2, 1.4, .4, 1); }
+  .ledger li.open > div::after { transform: rotate(135deg); }
+  .ledger li p { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .45s ease, opacity .3s, margin .3s; }
+  .ledger li.open p { max-height: 240px; opacity: 1; margin-top: 8px; }
+  .ledger b { font-size: 20px !important; }
+
+  /* ── home: contact. The address fits on one line; buttons are big enough for a thumb ── */
+  .contact .mail { font-size: min(6.1vw, 30px) !important; white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+  .contact .links { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px !important; }
+  .contact .links .btn { width: 100%; justify-content: center; height: 50px; padding: 0 10px; white-space: nowrap; font-size: 15px; }
+  .contact .links .btn.solid { grid-column: 1 / -1; }
+  .side .cta { display: grid !important; gap: 10px; }
+  .side .cta .btn { justify-content: center; }
+
+  /* ── project pages ── */
+  .cs-stats { display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 56px calc(var(--gut) * -1) 0 !important; padding: 2px var(--gut) 8px; scroll-padding: 0 var(--gut); }
+  .cs-stats::-webkit-scrollbar { display: none; }
+  .cs-stats li { flex: 0 0 76%; scroll-snap-align: start; padding: 22px 20px; border-radius: 20px; background: rgba(255, 255, 255, .035); box-shadow: inset 0 0 0 1px var(--line); }
+  .cs-stats b { font-size: 58px !important; }
+  .cs-beat { margin-top: 72px !important; }
+  .cs-beat h2 { font-size: clamp(34px, 10vw, 46px) !important; }
+  .cs-phones { margin-left: calc(var(--gut) * -1); margin-right: calc(var(--gut) * -1); padding-left: var(--gut) !important; padding-right: var(--gut) !important; scroll-snap-type: x mandatory !important; scrollbar-width: none !important; }
+  .cs-phones img { height: 56svh !important; }
+  .cs-pairs { display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(var(--gut) * -1); padding: 0 var(--gut) 6px; }
+  .cs-pairs > figure { flex: 0 0 78%; scroll-snap-align: start; }
+  .cs-top .cta, .cs-out .cta { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cs-top .cta .btn, .cs-out .cta .btn { justify-content: center; padding: 0 12px; }
+  .cs-top .cta .btn:only-child, .cs-out .cta .btn:only-child { grid-column: 1 / -1; }
+  .cs-next { margin-bottom: 10px; }
+
+  /* ── contact page: labels stay on one line, the value gives way ── */
+  .direct, .direct .btn { min-width: 0; max-width: 100%; }
+  .direct .btn { gap: 12px; }
+  .direct .btn .lbl { flex: none; white-space: nowrap; }
+  .direct .btn span:not(.lbl) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

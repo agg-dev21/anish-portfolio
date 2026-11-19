@@ -100,7 +100,8 @@ const css = `
 @media (max-width: 860px) {
   .sx-board, .sx-table { grid-template-columns: 1fr; }
   .sx-info { min-height: 0; }
-  .sx-tokens { gap: 8px; } .sx-tok { padding: 12px 10px; } .sx-tok .n { font-size: 30px; } .sx-tok .row { grid-template-columns: repeat(6, 1fr); }
+  .sx-tokens { gap: 8px; } .sx-tok { padding: 12px 10px; } .sx-tok .hd { flex-direction: column-reverse; align-items: flex-start; gap: 4px; } .sx-tok .nm { font-size: 12px; } .sx-tok .n { font-size: 30px; } .sx-tok .row { grid-template-columns: repeat(6, 1fr); }
+  .sx-table .sx-pc { max-width: 210px; } .sx-hud { margin-bottom: 14px; } .sx-opts .sx-btn { flex: 1 1 auto; }
   .sx-pc { max-width: 260px; justify-self: center; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .sx * { animation: none !important; transition-duration: .01s !important; } }
@@ -227,7 +228,7 @@ const RIVALS = [
   ['Thief', 'A cutpurse slips into your treasury.', '🪙', { g: -2 }],
 ];
 const NAMES = { g: 'Gold', p: 'Population', d: 'Defence' };
-const fx = e => Object.entries(e).map(([k, v]) => `${v > 0 ? 'Gain' : 'Lose'} ${Math.abs(v)} ${NAMES[k]}`).join(', ') + '.';
+const fx = e => Object.entries(e).map(([k, v], i) => `${v > 0 ? (i ? 'gain' : 'Gain') : (i ? 'lose' : 'Lose')} ${Math.abs(v)} ${NAMES[k]}`).join(', ') + '.';
 function reign(el) {
   el.innerHTML = `<div class="sx sx-reign sx-root"></div>`;
   const root = el.querySelector('.sx-root'), TURNS = 8;
