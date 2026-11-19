@@ -1,6 +1,6 @@
 /* Each project page, in the order a hiring manager reads one.
    hook: the one line. sub: a sentence or two under it.
-   reel: what fills the first screen (video, youtube or an image); nothing is ever cropped.
+   reel: what fills the first screen (video, youtube or an image); nothing is ever cropped. full: true makes an image fill the whole window.
    part: the facts about my part. did: what I did, in short lines.
    beats: the case, one point at a time. Each: tag (where it sits in the process), claim (short, set big), desc (a sentence or two),
      and one of img (+ phone, cap) | cards [[title, text, img?]] | pairs [[label, img]] | list [] | phones [] | nums [[number, label]].
@@ -49,7 +49,7 @@ const CASES = {
     kind: 'game',
     hook: 'Four kingdoms. One crown.',
     sub: 'A board game of crowns, gold and ruin for 2 to 4 players. Designed, printed and boxed by a team of four.',
-    reel: { img: 'strife/box-top.jpg', bg: '#111111' },
+    reel: { img: 'strife/box-top.jpg', bg: '#111111', full: true },
     part: [['Role', 'Game design, rulebook, cards and box'], ['Team', '4 people'], ['Context', 'GAME 121 at SCAD'], ['Year', '2026']],
     did: ['Designed the rules with the team.', 'Wrote the 16-page rulebook.', 'Designed all 73 cards and the box.', 'Set up every print file.'],
     beats: [
