@@ -613,6 +613,8 @@ document.querySelectorAll('.stage').forEach(st => {
   });
 }
 
+window.PX = window.PX || {};   /* hooks the phone version (portfolios-phone.js) uses; desktop never calls them */
+
 /* ── Mira: a pot on a wheel you shape by dragging ── */
 {
   const cv = $('#clayCv'), stage = cv.parentElement;
@@ -630,7 +632,7 @@ document.querySelectorAll('.stage').forEach(st => {
     for (let i = 1; i < N - 1; i++) tgt[i] = tgt[i] * .8 + (tgt[i - 1] + tgt[i + 1]) * .1;   // clay stays smooth
   };
   stage.addEventListener('pointerdown', e => { drag = e.pointerId; stage.setPointerCapture(e.pointerId); pull(e); });
-  stage.addEventListener('pointermove', e => { if (drag === e.pointerId) pull(e); });
+  stage.addEventListener('pointermove', e => { if (drag === e.pointerId) { pull(e); PX.onClay && PX.onClay(); } });
   const end = () => { drag = null; };
   stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
   $('#clayReset').addEventListener('click', () => { const keep = r.slice(); shape(); r = keep; });
@@ -708,6 +710,7 @@ document.querySelectorAll('.stage').forEach(st => {
     ring(x);
   };
   stage.addEventListener('pointerdown', pluck);
+  PX.theo = { stage, pluckAt: (x, a) => { plucks.push({ x, a, t: performance.now(), k: 3 + x * 9 }); if (plucks.length > 6) plucks.shift(); ring(x); } };
   stage.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); px = (e.clientX - b.left) / b.width; py = e.clientY - b.top - b.height / 2; });
   stage.addEventListener('pointerleave', () => { px = -1; });
   const disp = (x, now) => {
@@ -772,6 +775,7 @@ document.querySelectorAll('.stage').forEach(st => {
     } else last = { x, y };
   });
   stage.addEventListener('pointerleave', () => { last = null; });
+  PX.plant = { stage, at: (x, y, start) => { if (start || !last) { last = { x, y }; for (let k = 0; k < 4; k++) sprout(x, y, Math.random() * Math.PI * 2, 60 + Math.random() * 60, 2); return; } const dx = x - last.x, dy = y - last.y; if (Math.hypot(dx, dy) > 14) { sprout(x, y, Math.atan2(dy, dx) + (Math.random() - .5) * 1.4, 50 + Math.random() * 70, 1.4 + Math.random() * 1.2); last = { x, y }; } }, lift: () => { last = null; } };
   stage.addEventListener('pointerdown', e => { const b = cv.getBoundingClientRect(); for (let k = 0; k < 5; k++) sprout(e.clientX - b.left, e.clientY - b.top, Math.random() * Math.PI * 2, 60 + Math.random() * 60, 2); });
   const draw = () => {
     const c = g.c; c.lineCap = 'round';
@@ -807,7 +811,8 @@ document.querySelectorAll('.stage').forEach(st => {
     s.style.color = i === 0 ? '#ffffff' : `hsl(228 ${60 - k * 20}% ${78 - k * 46}%)`;
     rig.appendChild(s);
   }
-  let rx = -12, ry = -24, vx = 0, vy = 0, drag = null, lx = 0, ly = 0, t0 = 0;
+  let rx = -12, ry = -24, vx = 0, vy = 0, drag = null, lx = 0, ly = 0, t0 = 0, tilt = null;
+  PX.jonas = { stage, tilt: (y, x) => { tilt = { y, x }; } };
   stage.addEventListener('pointerdown', e => { drag = e.pointerId; stage.setPointerCapture(e.pointerId); lx = e.clientX; ly = e.clientY; vx = vy = 0; });
   stage.addEventListener('pointermove', e => {
     if (drag !== e.pointerId) return;
@@ -822,8 +827,11 @@ document.querySelectorAll('.stage').forEach(st => {
       vy *= .96; vx *= .94;
       // once the spin dies down it drifts back to a slow sway, front on
       const home = still ? -24 : Math.sin(t / 2200) * 32, near = Math.round((ry - home) / 360) * 360 + home;
+      if (tilt && Math.abs(vy) < .6) { ry += (Math.round((ry - tilt.y) / 360) * 360 + tilt.y - ry) * .12; rx += (tilt.x - rx) * .12; }
+      else {
       if (Math.abs(vy) < .6) ry += (near - ry) * .02;
       rx += (-12 + (still ? 0 : Math.sin(t / 3100) * 6) - rx) * .02;
+      }
     }
     rig.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
   };
@@ -926,5 +934,6 @@ document.querySelectorAll('.stage').forEach(st => {
 </script>
 <script src="cut.js"></script>
 <script src="mobile.js"></script>
+<script src="portfolios-phone.js"></script>
 </body>
 </html>
