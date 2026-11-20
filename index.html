@@ -1134,6 +1134,8 @@ split($('#mail'), false);
 let seenMem = false;
 const seen = () => { if (seenMem) return true; try { return seenMem = sessionStorage.getItem('seenIntro') === '1'; } catch (e) { return false; } };
 const zoom = (() => {
+  // the zoom follows the visitor's own scrolling, so it runs for everyone, reduce-motion included
+  const still = false;
   const sec = $('#zoom'), scenes = [...document.querySelectorAll('.scene')], N = scenes.length, F = 6;
   const rail = [...document.querySelectorAll('#rail button')];
   let p = 0, want = 0, raf = 0, active = -1, moving = false, settle = 0;
