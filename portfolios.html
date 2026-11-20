@@ -266,10 +266,7 @@
     .ask { grid-template-columns: 1fr; margin-top: 72px; margin-bottom: 56px; border-radius: 22px; }
     form { grid-template-columns: 1fr; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
-  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 <script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
 <style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #241a6e; }</style>

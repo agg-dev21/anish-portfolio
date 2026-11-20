@@ -409,10 +409,7 @@
     .path .where { margin-bottom: 4px; }
     .dv { padding: 22px 18px 26px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   /* ── the top of every page: no bar, just the name and the links on the water; it darkens once you scroll ── */
   .nav { top: 0; pointer-events: auto; transition: background .5s var(--ease), box-shadow .5s var(--ease); background: linear-gradient(rgba(4, 9, 12, .6), rgba(4, 9, 12, 0)); }
   html.scrolled .nav { background: rgba(4, 9, 12, .78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
@@ -717,11 +714,10 @@
     .s-post .b2 { top: 50cqh; height: 4cqh; }
     .s-post .pst { padding: 1.4cqw 1.4cqw 2cqw; box-shadow: 0 0 0 2px #000, 1.6cqw 1.6cqw 0 #000; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .zoom { height: auto; } .stage { position: relative; height: auto; overflow: visible; }
-    .scene { position: relative; height: 100svh; transform: none !important; visibility: visible !important; }
-    .scene .portal, .rail { display: none; }
-  }
+  /* reduce motion: the same chapters, scroll still moves through them, but each one fades in instead of zooming */
+  .zoom.fade .scene { transform: none !important; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+  .zoom.fade .scene.on { opacity: 1; visibility: visible; transition: opacity .45s ease, visibility 0s; }
+  .zoom.fade .scene .portal { opacity: 0; pointer-events: none; }
 
   /* the command palette landing */
   /* a command palette: search the work, arrow to pick, Enter to open */
@@ -1145,9 +1141,11 @@ const zoom = (() => {
   const reel = matchMedia('(max-width: 860px)').matches && !still;
   const target = () => { const r = sec.getBoundingClientRect(), run = sec.offsetHeight - innerHeight; return Math.max(0, Math.min(N - 1, -r.top / run * (N - 1) * 1.08)); };
   const railEl = document.getElementById('rail');
+  if (still) sec.classList.add('fade');
   function render() {
     railEl.style.setProperty('--prog', (p / (N - 1)).toFixed(3));
-    scenes.forEach((el, k) => {
+    if (still) scenes.forEach((el, k) => { el.classList.toggle('on', k === Math.min(N - 1, Math.floor(p + .5))); el.style.zIndex = k + 1; });
+    else scenes.forEach((el, k) => {
       const sc = Math.pow(F, p - k);
       const show = sc <= F * 1.001 && sc >= 1 / (F * F);
       el.style.visibility = show ? 'visible' : 'hidden';
@@ -1184,8 +1182,7 @@ const zoom = (() => {
     if (seen()) { k = STOPS.length - 1; p = want = STOPS[k]; render(); }
     else { render(); setTimeout(step, 2300); }   // the name types first
     rail.forEach(b => b.addEventListener('click', () => { k = STOPS.length - 1; p = want = +b.dataset.go; render(); }));
-  } else if (!still) { addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll(); }
-  else scenes.forEach(el => el.removeAttribute('aria-hidden'));
+  } else { addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll(); }
   if (!reel) rail.forEach(b => b.addEventListener('click', () => {
     const k = +b.dataset.go, run = sec.offsetHeight - innerHeight;
     scrollTo({ top: sec.offsetTop + run * (k / ((N - 1) * 1.08)), behavior: still ? 'auto' : 'smooth' });
