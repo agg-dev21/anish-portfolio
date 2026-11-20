@@ -15,18 +15,25 @@
   // the motion switch: iPhones ask once, Android just works
   let motionOn = false;
   const listeners = [];
-  const startMotion = async () => {
-    try {
-      for (const E of [window.DeviceOrientationEvent, window.DeviceMotionEvent]) if (E && typeof E.requestPermission === 'function') { if (await E.requestPermission() !== 'granted') return false; }
-    } catch (e) { return false; }
-    motionOn = true; listeners.forEach(f => f()); return true;
+  // listen from the start: on phones that need no permission the tilt just works.
+  // Where a permission exists (iPhones, and newer Chrome on Android) it is asked straight from a tap, both at once.
+  const asks = () => [window.DeviceOrientationEvent, window.DeviceMotionEvent].filter(E => E && typeof E.requestPermission === 'function');
+  const ui = [];
+  let got = false;
+  const startMotion = () => {
+    const a = asks();
+    const done = ok => { if (ok) { motionOn = true; ui.forEach(f => f()); } return ok; };
+    if (!a.length) return Promise.resolve(done(true));
+    return Promise.all(a.map(E => { try { return E.requestPermission().catch(() => 'denied'); } catch (e) { return 'denied'; } })).then(r => done(r.some(x => x === 'granted') || got));
   };
+  const seen = () => { if (!got) { got = true; motionOn = true; ui.forEach(f => f()); } };
+  setTimeout(() => { listeners.forEach(f => f()); addEventListener('deviceorientation', e => { if (e.gamma != null) seen(); }, { once: false }); }, 0);
   const motionButton = (room, label) => {
     const how = document.querySelector(`#${room} .who`); if (!how) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'pp-motion'; b.innerHTML = `<i aria-hidden="true"></i>${label}`;
-    b.addEventListener('click', async () => { if (motionOn) return; b.classList.add('wait'); const ok = await startMotion(); b.classList.remove('wait'); b.classList.toggle('on', ok); if (!ok) b.lastChild.textContent = ' Motion isn\'t available here'; });
+    b.addEventListener('click', () => { if (motionOn) return; b.classList.add('wait'); startMotion().then(ok => { b.classList.remove('wait'); b.classList.toggle('on', ok); if (!ok) b.lastChild.textContent = ' Allow motion in your browser settings'; }); });
     how.appendChild(b);
-    listeners.push(() => { b.classList.add('on'); b.lastChild.textContent = ' Motion is on'; });
+    ui.push(() => { b.classList.add('on'); b.lastChild.textContent = ' Motion is on'; });
   };
 
   // Mira: a little grain under your finger while you pull the clay
@@ -100,6 +107,9 @@
     const hide = () => h.classList.add('gone');
     st.addEventListener('pointerdown', hide, { once: true }); st.addEventListener('touchstart', hide, { once: true, passive: true });
   });
+
+  // the first touch on Jonas or Theo asks too, so nobody has to find the button
+  ['block', 'sound'].forEach(id => { const st = document.querySelector(`#${id} .stage`); if (st) st.addEventListener('touchend', () => { if (!motionOn) startMotion(); }, { once: true }); });
 
   const css = document.createElement('style');
   css.textContent = `

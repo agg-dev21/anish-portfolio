@@ -1,6 +1,7 @@
 /* The phone version's behaviour: the thumb bar, and the work history that opens on a tap. */
 (() => {
   const phone = matchMedia('(max-width: 760px)');
+  const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
   const page = (location.pathname.split('/').pop() || 'index.html').replace(/\?.*/, '');
   const home = page === '' || page === 'index.html';
   const I = {
@@ -21,87 +22,77 @@
   bar.className = 'mtab'; bar.setAttribute('aria-label', 'Main');
   bar.innerHTML = tabs.map(([k, l, h]) => `<a href="${h}" data-k="${k}"${k === 'resume' ? ' target="_blank" rel="noopener"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>${l}</a>`).join('');
   document.body.appendChild(bar);
-  // ── the phone landing: a home screen ──
-  if (home) {
+  // ── the phone landing: the name, big, and the work as a deck of cards you swipe through ──
+  if (home && typeof WORK !== 'undefined') {
     const zoom = document.getElementById('zoom');
     const ph = document.createElement('section'); ph.id = 'phome'; ph.setAttribute('aria-label', 'Anish Goel');
-    const short = { 'Strife of the Sovereigns': 'Strife', 'Range of View Studios': 'ROV', 'Extra Credit Ghost Club': 'ECGC' };
-    const glyph = (bg, body) => `<span class="ic" style="--bg:${bg}">${body}</span>`;
-    const sv = b => `<svg viewBox="0 0 64 64" aria-hidden="true">${b}</svg>`;
-    const apps = [...document.querySelectorAll('#icons .app')];
-    const projects = apps.filter(a => a.href.includes('project.html'));
-    const music = apps.find(a => a.classList.contains('music'));
-    const cell = (href, name, ic, i, extra = '', badge = '') => `<a class="ph-app" href="${href}" style="--i:${i}" aria-label="${name}"${extra}><span class="icw">${ic}${badge ? `<span class="bd" aria-hidden="true">${badge}</span>` : ''}</span><span class="nm">${name}</span></a>`;
-    const grid = projects.map((a, i) => { const n = a.getAttribute('aria-label'); return cell(a.getAttribute('href'), short[n] || n, a.querySelector('.ic').outerHTML, i); }).join('')
-      + cell('#about', 'About me', glyph('linear-gradient(160deg,#fbf6ea,#e4dac2)', sv('<circle cx="32" cy="24" r="9" fill="#241a6e"/><path d="M15 50c2-9 9-14 17-14s15 5 17 14" fill="#241a6e"/>')), projects.length);
-    const dock = [
-      cell('contact.html', 'Contact', glyph('linear-gradient(160deg,#5ef08e,#18a84a)', sv('<rect x="13" y="19" width="38" height="27" rx="4" fill="#fff"/><path d="M15 22l17 13 17-13" fill="none" stroke="#18a84a" stroke-width="3" stroke-linejoin="round"/>')), 0, '', '1'),
-      cell('resume/Anish_Goel_Resume.pdf', 'Résumé', glyph('linear-gradient(160deg,#fbf6ea,#e4dac2)', sv('<path d="M20 12h17l8 8v32H20z" fill="#fff" stroke="#241a6e" stroke-width="2.5" stroke-linejoin="round"/><path d="M25 30h14M25 37h14M25 44h9" stroke="#241a6e" stroke-width="2.5" stroke-linecap="round"/>')), 1, ' target="_blank" rel="noopener"'),
-      music ? cell('#', 'Playlist', music.querySelector('.ic').outerHTML, 2, ' data-music') : '',
-      cell('portfolios.html', 'Portfolios', glyph('linear-gradient(160deg,#ff9a3d,#e8457a)', sv('<rect x="14" y="14" width="16" height="16" rx="4" fill="#fff"/><rect x="34" y="14" width="16" height="16" rx="4" fill="#fff" opacity=".7"/><rect x="14" y="34" width="16" height="16" rx="4" fill="#fff" opacity=".7"/><rect x="34" y="34" width="16" height="16" rx="4" fill="#fff"/>')), 3),
-    ].join('');
-    const TW = { dishcover: ['#ffd9a0', '🏆', 'EPDA 2026'], cogniva: ['#8fb6ff', '$', 'SCAD StartUp'], myon: ['#c6ff3d', '48h', 'Figbuild 2026'] };
-    const today = [...document.querySelectorAll('.prizes li')].map((li, i) => { const id = li.querySelector('[data-open]')?.dataset.open || ''; const w = TW[id] || ['#ffd447', '★', ''];
-      return `<a class="ph-tw" href="project.html?p=${id}" style="--a:${w[0]};--i:${i}"><span class="k">${w[1]}</span><span class="t"><small>${w[2]}</small><b>${li.querySelector('b').textContent}</b><span>${li.querySelector('p').textContent}</span></span></a>`; }).join('')
-      + `<a class="ph-tw" href="#work" style="--a:#ff6b9a;--i:3"><span class="k">${projects.length}</span><span class="t"><small>ON THIS PHONE</small><b>${projects.length} projects, games first.</b><span>Swipe up to see all of them, or tap an app.</span></span></a>`;
-    ph.innerHTML = `<div class="ph-status"><b class="ph-time"></b><span class="isl" aria-hidden="true"><i></i>LIVE</span><span class="sig" aria-hidden="true"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#f3efff" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="1.6"/><rect x="23.5" y="4" width="2" height="4" rx="1" opacity=".5"/></svg></span></div>
-      <div class="ph-pages">
-        <div class="ph-page">
-          <a class="ph-widget" href="#about"><img src="images/me/anish-fountain.jpg" alt="" /><span class="in"><small>SAVANNAH, GA · <span class="ph-clock"></span></small><b>Anish<br>Goel</b><span>Game developer and designer</span><em>Available for work</em></span></a>
-          <nav class="ph-grid" aria-label="Projects">${grid}</nav>
-          <button type="button" class="ph-next">Awards this way <span aria-hidden="true">→</span></button>
-        </div>
-        <div class="ph-page ph-today" aria-label="Awards">
-          <p class="ph-day"><span class="ph-date"></span><b>Today</b></p>
-          ${today}
-        </div>
+    const list = WORK.filter(w => !w.hidden);
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    ph.innerHTML = `
+      <div class="pl-top"><span class="pl-mono">AG</span><span class="pl-live"><i></i>Available for work</span></div>
+      <h1 class="pl-name"><span>Anish</span><span>Goel</span></h1>
+      <p class="pl-sub">Game developer and designer. Code, then cameras, then design, then UX. <b>Now games.</b></p>
+      <div class="pl-deck" aria-roledescription="carousel" aria-label="Projects">
+        ${list.map((w, i) => `<a class="pl-card" href="project.html?p=${w.id}" data-i="${i}" style="--bg:${w.bg || '#0c1a1f'}" aria-label="${esc(w.name)}, ${esc(w.label)}">
+          <span class="pl-pic${w.contain ? ' contain' : ''}"><img src="${w.cover}" alt="" draggable="false" ${i > 2 ? 'loading="lazy"' : ''} /></span>
+          <span class="meta"><small>${esc(w.label)} · ${esc(w.year)}</small><b>${esc(w.name)}</b>${w.award ? `<em>${esc(w.award)}</em>` : ''}</span></a>`).join('')}
       </div>
-      <a class="ph-up" href="#work">SWIPE UP FOR EVERYTHING</a>
-      <div class="ph-dots" aria-hidden="true"><i class="on"></i><i></i></div>
-      <nav class="ph-dock" aria-label="Quick links">${dock}</nav>`;
+      <div class="pl-ctl"><button type="button" class="pl-prev" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="pl-count"><b>01</b> / ${String(list.length).padStart(2, '0')}</span><button type="button" class="pl-nextb" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <p class="pl-hint">Swipe the cards. Tap one to open it.</p>
+      <a class="pl-down" href="#work">Everything else <span aria-hidden="true">↓</span></a>`;
     zoom.parentNode.insertBefore(ph, zoom);
 
-    const tick = () => { const t = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }); ph.querySelector('.ph-time').textContent = t.replace(/\s?[AP]M/, ''); ph.querySelector('.ph-clock').textContent = t.toLowerCase(); };
-    tick(); setInterval(tick, 20000);
+    const deck = ph.querySelector('.pl-deck'), cards = [...deck.children], count = ph.querySelector('.pl-count b');
+    let order = cards.map((_, i) => i);
+    const lay = () => {
+      order.forEach((ci, k) => {
+        const c = cards[ci]; c.style.zIndex = 100 - k;
+        c.style.setProperty('--k', Math.min(k, 3));
+        c.classList.toggle('top', k === 0); c.setAttribute('aria-hidden', k ? 'true' : 'false'); c.tabIndex = k ? -1 : 0;
+        if (!c.classList.contains('drag')) c.style.transform = '';
+      });
+      count.textContent = String(order[0] + 1).padStart(2, '0');
+    };
+    lay();
+    const fly = dir => {
+      const c = cards[order[0]];
+      c.classList.add('out'); c.style.transform = `translate(${dir * 130}%, -6%) rotate(${dir * 22}deg)`;
+      buzz(8);
+      setTimeout(() => { c.classList.remove('out'); c.style.transition = 'none'; order.push(order.shift()); lay(); requestAnimationFrame(() => { c.style.transition = ''; }); }, 320);
+    };
+    const back = () => { order.unshift(order.pop()); const c = cards[order[0]]; c.style.transition = 'none'; c.style.transform = 'translate(-130%, -6%) rotate(-22deg)'; lay(); c.style.transform = 'translate(-130%, -6%) rotate(-22deg)'; requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transition = ''; c.style.transform = ''; })); buzz(8); };
+    ph.querySelector('.pl-nextb').addEventListener('click', () => fly(1));
+    ph.querySelector('.pl-prev').addEventListener('click', back);
 
-
-    const pages = ph.querySelector('.ph-pages'), dots = [...ph.querySelectorAll('.ph-dots i')];
-    pages.addEventListener('scroll', () => { const k = Math.round(pages.scrollLeft / pages.clientWidth); dots.forEach((d, i) => d.classList.toggle('on', i === k)); }, { passive: true });
-    ph.querySelector('.ph-next').addEventListener('click', () => pages.scrollTo({ left: pages.clientWidth, behavior: 'smooth' }));
-    ph.querySelector('.ph-date').textContent = new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric' }).toUpperCase();
-    // a message drops in, the way a text would
-    const note = document.createElement('a'); note.className = 'ph-note'; note.href = 'contact.html';
-    note.innerHTML = `<span class="av">AG</span><span class="tx"><b>Anish <small>now</small></b><span>Hey, thanks for stopping by 👋 Tap any app to open the project. Hold one and see what happens.</span></span>`;
-    ph.appendChild(note);
-    let gone = false;
-    const drop = () => { if (!gone && scrollY < 40) note.classList.add('on'); };
-    const lift = () => { gone = true; note.classList.remove('on'); };
-    setTimeout(drop, 1900); setTimeout(lift, 9500);
-    let sy = 0;
-    note.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, { passive: true });
-    note.addEventListener('touchmove', e => { if (e.touches[0].clientY - sy < -12) lift(); }, { passive: true });
-    addEventListener('scroll', () => { if (scrollY > 60) lift(); }, { passive: true });
-
-    // opening an app grows its icon to fill the screen, then the page follows
-    ph.addEventListener('click', e => {
-      const a = e.target.closest('.ph-app'); if (!a) return;
-      if (ph.classList.contains('jiggle')) { e.preventDefault(); ph.classList.remove('jiggle'); return; }
-      if (a.hasAttribute('data-music')) { e.preventDefault(); music.click(); return; }
-      const href = a.getAttribute('href');
-      if (href.startsWith('#') || a.target === '_blank' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      e.preventDefault();
-      const ic = a.querySelector('.ic'), r = ic.getBoundingClientRect(), o = document.createElement('div');
-      o.className = 'ph-open'; o.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:16px;--bg:${getComputedStyle(ic).getPropertyValue('--bg') || '#241a6e'}`;
-      o.innerHTML = ic.innerHTML; document.body.appendChild(o);
-      requestAnimationFrame(() => requestAnimationFrame(() => { o.classList.add('go'); o.style.cssText += ';left:0;top:0;width:100vw;height:100lvh;border-radius:0'; }));
-      setTimeout(() => { location.href = href; }, 380);
+    // drag the top card; let go past the edge and it flies off to the back of the deck
+    let sx = 0, sy = 0, dx = 0, t0 = 0, active = null, moved = false;
+    deck.addEventListener('pointerdown', e => { const c = e.target.closest('.pl-card.top'); if (!c) return; active = c; sx = e.clientX; sy = e.clientY; dx = 0; t0 = performance.now(); moved = false; c.classList.add('drag'); c.setPointerCapture(e.pointerId); });
+    deck.addEventListener('pointermove', e => {
+      if (!active) return; dx = e.clientX - sx; const dy = e.clientY - sy;
+      if (Math.abs(dx) > 6) moved = true;
+      active.style.transform = `translate(${dx}px, ${dy * .25}px) rotate(${dx * .06}deg)`;
+      const next = cards[order[1]]; if (next) next.style.setProperty('--lift', Math.min(1, Math.abs(dx) / 140));
+    });
+    const release = () => {
+      if (!active) return; const c = active; active = null; c.classList.remove('drag');
+      const v = dx / Math.max(1, performance.now() - t0);
+      cards.forEach(x => x.style.removeProperty('--lift'));
+      if (Math.abs(dx) > 90 || Math.abs(v) > .6) fly(dx > 0 ? 1 : -1); else c.style.transform = '';
+    };
+    deck.addEventListener('pointerup', release); deck.addEventListener('pointercancel', release);
+    // a tap opens it: the card grows to fill the screen, then the project page follows
+    deck.addEventListener('click', e => {
+      const c = e.target.closest('.pl-card'); if (!c) return;
+      e.preventDefault(); if (moved || !c.classList.contains('top')) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { location.href = c.href; return; }
+      const r = c.getBoundingClientRect(), o = document.createElement('div');
+      o.className = 'pl-open'; o.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background:${c.style.getPropertyValue('--bg')}`;
+      o.innerHTML = c.querySelector('.pl-pic').outerHTML; document.body.appendChild(o);
+      requestAnimationFrame(() => requestAnimationFrame(() => { o.style.cssText += ';left:0;top:0;width:100vw;height:100lvh;border-radius:0'; }));
+      setTimeout(() => { location.href = c.href; }, 400);
       addEventListener('pageshow', () => o.remove(), { once: true });
     });
-    // hold an icon and they wiggle, the way they do when you rearrange a phone
-    let hold;
-    ph.addEventListener('touchstart', e => { if (e.target.closest('.ph-app')) hold = setTimeout(() => { ph.classList.add('jiggle'); if (navigator.vibrate) navigator.vibrate(12); }, 550); }, { passive: true });
-    ['touchend', 'touchmove', 'touchcancel'].forEach(t => ph.addEventListener(t, () => clearTimeout(hold), { passive: true }));
-    ph.addEventListener('contextmenu', e => { if (e.target.closest('.ph-app')) e.preventDefault(); });
+    deck.addEventListener('keydown', e => { if (e.key === 'ArrowRight') fly(1); if (e.key === 'ArrowLeft') back(); });
   }
 
   const mark = k => bar.querySelectorAll('a').forEach(a => a.dataset.k === k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
