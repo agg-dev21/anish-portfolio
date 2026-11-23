@@ -18,6 +18,8 @@
 <link rel="canonical" href="https://anishg-portfolio.vercel.app/work-strife.html" />
 <link rel="icon" href="favicon-ag.svg" type="image/svg+xml" />
 <link href="fonts/project.css" rel="stylesheet" />
+<link href="fonts/strife.css" rel="stylesheet" />
+<link href="strife-theme.css" rel="stylesheet" />
 <style>
   :root {
     --bg: #04090c; --ink: #ece4d0; --soft: #8f9c98; --line: rgba(236, 228, 208, .15); --raise: #0c171b; --lamp: #e9b44c; --tide: #a8ecd9;
@@ -384,6 +386,7 @@ const src = s => I + (s.includes('%') ? s : encodeURI(s));
 const TYPE = { games: 'Games', ux: 'UX', brand: 'Brand', film: 'Film and voice' };
 const id = window.PROJECT_ID || new URLSearchParams(location.search).get('p');
 const i = WORK.findIndex(p => p.id === id), p = WORK[i], main = $('#main');
+if (p) document.documentElement.dataset.p = p.id;
 
 if (!p) {
   main.innerHTML = `<div class="wrap missing"><h1>Not here</h1><p class="pitch">That project doesn't exist. All of the work is on the home page.</p><div class="cta"><a class="btn solid" href="index.html#work">See all work</a></div></div>`;

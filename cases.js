@@ -74,10 +74,12 @@ const CASES = {
       { tag: 'The board', claim: 'A diamond that comes apart.', desc: 'Four kingdom boards lock together around a crater. When you conquer a kingdom, you take its board.', widget: 'strife-board' },
       { tag: 'Play it', claim: 'Can you survive eight turns?', desc: 'One kingdom, the real cards and the real numbers from the rulebook. Hit zero on any token and you have one turn to recover. Two crises at once and you fall.', widget: 'strife-reign' },
       { tag: 'Cards', claim: '73 cards. Every one a small story.', desc: 'Actions you hold, events that hit at once, and situations with two paths. Each type has its own back, so you know what you are drawing.', widget: 'strife-hand' },
+      { tag: 'Process', claim: 'Sketched, playtested, rewritten.', desc: 'The sovereigns started in my sketchbook, the card frames were drawn before a single rule was final, and every playtest sent us back to the numbers.',
+        pairs: [['The four sovereigns, first sketches', 'strife/sketch-sovereigns.jpg'], ['Coloured in', 'strife/sketch-colour.jpg'], ['Card frames', 'strife/card-frames.jpg'], ['Planning the board', 'strife/sketch-board.jpg'], ['Playtesting with the team', 'strife/playtest.jpg'], ['Every token, counted out', 'strife/tokens.jpg']] },
       { tag: 'Print', claim: 'Printed, cut and boxed.', desc: 'A 16-page illustrated rulebook, a token tray and a box with art on every side.', img: 'strife/rulebook.jpg' },
     ],
     outcome: 'A finished board game, printed and boxed for the final presentation.',
-    more: ['strife/keyart.jpg', 'strife/box.jpg', 'strife/tray.jpg', 'strife/board.jpg'],
+    more: ['strife/keyart.jpg', 'strife/emblem.jpg', 'strife/box.jpg', 'strife/tray.jpg', 'strife/board.jpg'],
   },
 
   myon: {

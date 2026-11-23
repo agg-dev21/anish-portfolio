@@ -1,0 +1,27 @@
+/* Strife of the Sovereigns: the page wears the game's own box.
+   Smoke-black ground, gold serif titles, gold double rules, and the band of the four
+   kingdoms' emblems (shield, hex, sun, star) between the parts of the story. */
+html[data-p="strife"] { --lamp: #d6a44a; --tide: #6fd3ef; --ink: #efe6d2; --soft: #a59c8a; --line: rgba(214, 164, 74, .22); }
+html[data-p="strife"] body { background: #0d0c0b url('images/strife/smoke.jpg') center top / 100% auto repeat-y; }
+html[data-p="strife"] #abyss { background: radial-gradient(120% 60% at 50% 0%, rgba(214, 164, 74, .08), transparent 60%), rgba(9, 8, 7, .55); background-image: none; }
+html[data-p="strife"] .cs-top h1,
+html[data-p="strife"] .cs-beat h2,
+html[data-p="strife"] .cs-more h2, html[data-p="strife"] .cs-end h2 {
+  font-family: "Fraunces", Georgia, serif; font-weight: 700; font-stretch: normal; font-variation-settings: "SOFT" 0, "WONK" 0, "opsz" 144;
+  letter-spacing: .01em; text-transform: uppercase; color: #e2b357;
+  background: linear-gradient(180deg, #f3d48a, #c8913a 70%, #9c6a24); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+html[data-p="strife"] .cs-top h1 { font-size: clamp(44px, 5.6vw, 96px); line-height: .95; }
+html[data-p="strife"] .cs-beat h2 { font-size: clamp(30px, 3vw, 48px); line-height: 1.02; }
+html[data-p="strife"] .cs-hook { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; color: #efe6d2; }
+html[data-p="strife"] .cs-tag { color: #d6a44a; display: inline-flex; align-items: center; gap: 10px; }
+html[data-p="strife"] .cs-tag::before { content: ""; width: 10px; height: 10px; transform: rotate(45deg); border: 1.5px solid #d6a44a; }
+/* every part of the story is set off by the band of emblems, like the sides of the box */
+html[data-p="strife"] .cs-beat { position: relative; padding-top: 74px; }
+html[data-p="strife"] .cs-beat::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 46px; background: url('images/strife/band.jpg') center / auto 100% repeat-x; opacity: .9;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+html[data-p="strife"] .cs-fig, html[data-p="strife"] .cs-pairs figure, html[data-p="strife"] .cs-wall img { box-shadow: 0 0 0 1px rgba(214, 164, 74, .35), 0 0 0 6px #0d0c0b, 0 0 0 7px rgba(214, 164, 74, .35), 0 30px 60px -30px #000; border-radius: 4px; }
+html[data-p="strife"] .cs-nums div { background: rgba(214, 164, 74, .06); box-shadow: inset 0 0 0 1px rgba(214, 164, 74, .3); border-radius: 4px; }
+html[data-p="strife"] .cs-nums b { font-family: "Fraunces", Georgia, serif; color: #e2b357; font-weight: 700; }
+html[data-p="strife"] .btn.solid { background: #d6a44a; color: #0d0c0b; }
+html[data-p="strife"] .cs-pairs figcaption { font-family: "Fraunces", Georgia, serif; font-style: italic; }
