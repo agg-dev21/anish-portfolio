@@ -16,7 +16,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 for (const p of WORK) {
   const title = `${p.name}, by Anish Goel`;
   const desc = p.line || 'A project by Anish Goel, game developer and designer.';
-  const img = SITE + encodeURI((p.cover || 'images/me/anish-steps.jpg').replace(/.webp$/, '-share.jpg'));
+  const img = SITE + 'images/share/' + p.id + '.jpg';
   const url = `${SITE}work-${p.id}.html`;
   const head = [
     `<title>${esc(title)}</title>`,
@@ -25,6 +25,9 @@ for (const p of WORK) {
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(desc)}" />`,
     `<meta property="og:image" content="${esc(img)}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:site_name" content="Anish Goel" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<link rel="canonical" href="${url}" />`,
