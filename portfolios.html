@@ -904,16 +904,18 @@ window.PX = window.PX || {};   /* hooks the phone version (portfolios-phone.js) 
   /* a finger on the cloth holds the cloth, not the page; anywhere else still scrolls */
   stage.addEventListener('touchstart', e => { const b = cv.getBoundingClientRect(), t = e.touches[0]; if (onCloth(t.clientX - b.left, t.clientY - b.top)) e.preventDefault(); }, { passive: false });
   stage.addEventListener('touchend', askTilt, { passive: true });
+  // a poke: the cloth near your finger jumps away from it and the ripple runs outward
+  const poke = (x, y, f) => { for (const p of P) { if (p.pin) continue; const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1, k = Math.max(0, 1 - d / (rest * 9)); p.px -= dx / d * k * rest * f; p.py -= dy / d * k * rest * f * .6 + k * rest * f * .5; } };
   stage.addEventListener('pointerdown', e => {
     const [x, y] = pos(e), [best, bd] = nearest(x, y);
+    if (onCloth(x, y)) poke(x, y, e.pointerType === 'touch' ? 1.4 : .8);
     if (best >= 0 && bd < (rest * (coarse ? 5 : 3)) ** 2) { grab = { k: best, x, y, sx: x, sy: y, t: performance.now(), id: e.pointerId }; try { stage.setPointerCapture(e.pointerId); } catch (_) {} stage.classList.add('held'); }
   });
   stage.addEventListener('pointermove', e => { if (grab && grab.id === e.pointerId) [grab.x, grab.y] = pos(e); });
-  const drop = () => {
+  let grab0 = { x: 0, y: 0 };
+  const drop = () => { if (grab) grab0 = { x: grab.sx, y: grab.sy };
     /* a quick tap flicks the cloth: a ripple runs out from where you touched it */
-    if (grab && performance.now() - grab.t < 220 && Math.hypot(grab.x - grab.sx, grab.y - grab.sy) < 12) {
-      for (const p of P) { if (p.pin) continue; const d = Math.hypot(p.x - grab.sx, p.y - grab.sy), k = Math.max(0, 1 - d / (rest * 8)); p.px -= (p.x - grab.sx) / (d || 1) * k * 14; p.py -= (k * 10); }
-    }
+    if (grab && performance.now() - grab.t < 350 && Math.hypot(grab.x - grab.sx, grab.y - grab.sy) < 20) { grab = null; poke(grab0.x, grab0.y, 1.2); }
     grab = null; stage.classList.remove('held');
   };
   stage.addEventListener('pointerup', drop); stage.addEventListener('pointercancel', drop);

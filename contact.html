@@ -84,6 +84,7 @@
   .f textarea { min-height: 180px; resize: vertical; line-height: 1.45; }
   .f input:focus, .f textarea:focus, .f select:focus { outline: none; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 2px var(--lamp); }
   .f input::placeholder, .f textarea::placeholder { color: rgba(236, 228, 208, .32); }
+  .note { margin: 8px 2px 0; font-size: 14px; line-height: 1.5; color: var(--soft); max-width: 62ch; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .send { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
   .send .btn { height: 58px; padding: 0 34px; font-size: 18px; }
@@ -224,6 +225,8 @@
             <div class="f"><label for="fEmail">Your email</label><input id="fEmail" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@studio.com" /></div>
           </div>
         </div>
+        <div class="f"><label for="fFile">A file to share <i>optional</i></label><input id="fFile" type="url" maxlength="400" placeholder="https://drive.google.com/…" aria-describedby="fileNote" />
+          <p class="note" id="fileNote">A brief, a deck, a PDF: share it as a Google Drive, Dropbox, OneDrive, Box, Figma, Behance or GitHub link. I don't take uploads, so everything opens in a viewer first. Anything else you'd like to share, we can go over it on a call.</p></div>
         <div class="f"><label for="fMsg"><span id="msgLab">Your message</span><span id="count">0 / 1500</span></label><textarea id="fMsg" name="message" required maxlength="1500" placeholder="What you have in mind, in your own words."></textarea></div>
         <div class="hp" aria-hidden="true"><label for="fHp">Leave this empty</label><input id="fHp" name="_honey" tabindex="-1" autocomplete="off" /></div>
         <div class="send"><button class="btn solid" type="submit" id="sendBtn">Send to Anish</button><p class="status" id="status" role="status" aria-live="polite"></p></div>
@@ -308,6 +311,12 @@ form.addEventListener('submit', async e => {
   if (!name) { $('#fName').focus(); return say('Add your name so I know who to write back to.', true); }
   if (!email || !$('#fEmail').checkValidity()) { $('#fEmail').focus(); return say('That email doesn\'t look complete. Check it and send again.', true); }
   for (const id of ['#fJob', '#fSite']) if (!$(id).disabled && v(id) && !$(id).checkValidity()) { $(id).focus(); return say('Links should start with https://', true); }
+  // shared files come as links to places that preview them safely, never as uploads
+  const FILE_HOSTS = ['drive.google.com', 'docs.google.com', 'dropbox.com', 'onedrive.live.com', '1drv.ms', 'sharepoint.com', 'box.com', 'figma.com', 'behance.net', 'github.com'];
+  if (v('#fFile')) {
+    let ok = false; try { const u = new URL(v('#fFile')); ok = u.protocol === 'https:' && FILE_HOSTS.some(h => u.hostname === h || u.hostname.endsWith('.' + h)); } catch (_) {}
+    if (!ok) { $('#fFile').focus(); return say('For files, use a Google Drive, Dropbox, OneDrive, Box, Figma, Behance or GitHub link.', true); }
+  }
   if (message.length < 10) { msg.focus(); return say('Tell me a little more, even one sentence.', true); }
   if ($('#fHp').value) return;
   const role = picked('role'), org = v('#fOrg'), kinds = picked('kind'), budget = picked('budget');
@@ -325,7 +334,7 @@ form.addEventListener('submit', async e => {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(Object.fromEntries(Object.entries({
         access_key: FORM_KEY, from_name: 'Anish Goel portfolio', replyto: email, subject,
-        ...fields, Message: message, Name: name, Email: email, botcheck: '',
+        ...fields, 'Shared file': v('#fFile'), Message: message, Name: name, Email: email, botcheck: '',
       }).filter(([k, val]) => val || k === 'botcheck')))
     });
     const d = await r.json().catch(() => ({}));
