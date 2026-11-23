@@ -10,6 +10,7 @@
   say('#clay .why', 'She throws pots, so her site opens on the wheel. Drag your finger sideways across the clay to pull it into a shape. Every visitor leaves with a different pot.');
   say('#sound .why', 'He makes things you hear, so his name is strung on a wire. Tap it to pluck it, slide your thumb along it to strum, or shake your phone. Turn your sound on.');
   say('#plant .why', 'She draws plants, so her page is a drawing that keeps going. Press and hold the sheet, then draw. Vines follow your finger, leafing and flowering as they go.');
+  say('#cloth .why', 'She weaves, so her name hangs on a length of her own cloth. Grab it with your finger and pull sideways. It stretches, folds and swings back like fabric.');
   say('#block .why', 'He thinks in volumes, so his name is built, not printed. Fling it with a finger, or tilt your phone to walk around it.');
 
   // the motion switch: iPhones ask once, Android just works
@@ -95,13 +96,13 @@
 
 
   // each made-up client becomes a full screen: their own phone site, with its address up top and a hint for the thumb
-  const SITES = { clay: ['miraokafor.studio', 'Drag sideways to shape'], sound: ['theomarsh.fm', 'Tap, or slide to strum'], plant: ['priyaraman.art', 'Hold, then draw'], block: ['jonasek.se', 'Fling it, or tilt your phone'] };
-  Object.entries(SITES).forEach(([id, [url, hint]], i) => {
-    const room = document.getElementById(id); if (!room) return;
+  const SITES = { clay: ['miraokafor.studio', 'Drag sideways to shape'], sound: ['theomarsh.fm', 'Tap, or slide to strum'], plant: ['priyaraman.art', 'Hold, then draw'], block: ['jonasek.se', 'Fling it, or tilt your phone'], cloth: ['noorhaddad.studio', 'Grab and pull'] };
+  Object.entries(SITES).filter(([id]) => document.getElementById(id)).forEach(([id, [url, hint]], i, all) => {
+    const room = document.getElementById(id);
     room.classList.add('pp-site');
     const who = room.querySelector('.who'), st = room.querySelector('.stage');
     const bar = document.createElement('p'); bar.className = 'pp-url';
-    bar.innerHTML = `<span><svg viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1.6"/><path d="M3.4 6V4.3a2.6 2.6 0 0 1 5.2 0V6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>${url}</span><b>${i + 1} / 4</b>`;
+    bar.innerHTML = `<span><svg viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1.6"/><path d="M3.4 6V4.3a2.6 2.6 0 0 1 5.2 0V6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>${url}</span><b>${i + 1} / ${all.length}</b>`;
     who.insertBefore(bar, who.firstChild);
     const h = document.createElement('span'); h.className = 'pp-hint'; h.innerHTML = `<i aria-hidden="true"></i>${hint}`; st.appendChild(h);
     const hide = () => h.classList.add('gone');
