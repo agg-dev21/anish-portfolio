@@ -2,7 +2,7 @@
 #inventory { padding-top: 120px; }
 .inv-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 16px 56px; align-items: end; margin-bottom: 30px; }
 .inv-head .quest { display: inline-flex; align-items: center; gap: 10px; font: 700 13px/1 "Silkscreen", monospace; color: #9dff7a; margin-bottom: 14px; }
-.inv-head .quest::before { content: "!"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: #9dff7a; color: #0b0820; font-size: 15px; }
+.inv-head .quest::before { content: "3D"; display: grid; place-items: center; min-width: 26px; height: 22px; padding: 0 4px; border-radius: 4px; background: #9dff7a; color: #0b0820; font-size: 11px; }
 .inv-head h3 { font-size: clamp(40px, 5.4vw, 84px); font-weight: 800; font-stretch: 78%; line-height: .88; letter-spacing: -.035em; }
 .inv-head p { color: var(--soft, #8f9c98); max-width: 44ch; font-size: 17px; }
 
@@ -92,7 +92,7 @@
   box-shadow: inset 0 0 0 2px #1f2933, 0 30px 60px -40px #000; transition: box-shadow .3s, transform .3s cubic-bezier(.22, 1, .36, 1); }
 .sidequest a:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 2px #9dff7a, 0 30px 60px -30px rgba(157, 255, 122, .35); }
 .sidequest .quest { display: inline-flex; align-items: center; gap: 10px; font: 700 12px/1 "Silkscreen", monospace; color: #9dff7a; }
-.sidequest .quest::before { content: "!"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: #9dff7a; color: #0b0820; font-size: 15px; }
+.sidequest .quest::before { content: "3D"; display: grid; place-items: center; min-width: 26px; height: 22px; padding: 0 4px; border-radius: 4px; background: #9dff7a; color: #0b0820; font-size: 11px; }
 .sidequest h3 { margin: 8px 0 4px; font-size: clamp(24px, 2.6vw, 36px); font-weight: 800; font-stretch: 80%; letter-spacing: -.03em; line-height: 1; }
 .sidequest p { margin: 0; color: var(--soft, #8f9c98); font-size: 15px; }
 .sidequest .loot3 { display: flex; } .sidequest .loot3 img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; margin-left: -14px; box-shadow: 0 0 0 3px #0b0f14; }

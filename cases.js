@@ -172,6 +172,24 @@ const CASES = {
     more: ['cogniva/1.jpg', 'cogniva/2.jpg', 'cogniva/11.jpg'],
   },
 
+  forsyth: {
+    kind: 'design',
+    hook: 'One park, ten sketches, one pattern.',
+    sub: 'A pattern system grown from the plants of Forsyth Park in Savannah, then tested in four colour harmonies on light and dark grounds.',
+    reel: { img: 'forsyth/triadic.jpg', bg: '#fdf6ec' },
+    part: [['Role', 'Research, drawing, pattern and colour'], ['Course', 'FOUN 112, colour theory at SCAD'], ['Tools', 'Affinity Designer and Photoshop'], ['Year', '2026']],
+    did: ['Sketched ten plant studies in Forsyth Park.', 'Turned them into five motifs and chose one.', 'Built the repeat on a double grid.', 'Coloured it in four harmonies, on light and dark.'],
+    beats: [
+      { tag: 'Research', claim: 'Ten sketches from one park.', desc: 'I walked Forsyth Park and drew what grows there: hydrangea clusters, bark rings, Spanish moss, magnolia veins, agapanthus pods. Each one reduced to simple geometry.', img: 'forsyth/sketches.jpg' },
+      { tag: 'Motifs', claim: 'Five motifs. One made it.', desc: 'The studies became five candidate motifs. The final one brings the hydrangea, magnolia and agapanthus together into a single balanced mark.', img: 'forsyth/mocks.jpg' },
+      { tag: 'Colour', claim: 'The same repeat, a different mood.', desc: 'The motif sits on a double grid so it repeats without seams. Then the colour does the work: warm and festive on cream, sharp and electric on black.', pairs: [['Triadic, on light and dark', 'forsyth/grid-light.jpg'], ['The final, on black and on orange', 'forsyth/final-grid.jpg']] },
+      { tag: 'Final', claim: 'Triadic, in full.', desc: 'Red, green and gold from the triadic scheme, at full size. The scale changes how the motif reads: up close it is a flower, from across the room it is a rhythm.', img: 'forsyth/triadic.jpg' },
+      { tag: 'Where it started', claim: 'Colour carries meaning.', desc: 'The course opened with a moodboard on colour in context: how a few colours make a brand, a feeling or a warning.', img: 'forsyth/moodboard.jpg' },
+    ],
+    outcome: 'One motif that holds up in four harmonies, on light and on dark.',
+    more: ['forsyth/unit-light.jpg', 'forsyth/unit-dark.jpg'],
+  },
+
   ecgc: {
     kind: 'film',
     hook: 'I voice the lead.',
