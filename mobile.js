@@ -33,7 +33,7 @@
       <h1 class="pl-name"><span>Anish</span><span>Goel</span></h1>
       <p class="pl-sub">Game developer and designer. Code, then cameras, then design, then UX. <b>Now games.</b></p>
       <div class="pl-deck" aria-roledescription="carousel" aria-label="Projects">
-        ${list.map((w, i) => `<a class="pl-card" href="project.html?p=${w.id}" data-i="${i}" style="--bg:${w.bg || '#0c1a1f'}" aria-label="${esc(w.name)}, ${esc(w.label)}">
+        ${list.map((w, i) => `<a class="pl-card" href="work-${w.id}.html" data-i="${i}" style="--bg:${w.bg || '#0c1a1f'}" aria-label="${esc(w.name)}, ${esc(w.label)}">
           <span class="pl-pic${w.contain ? ' contain' : ''}"><img src="${w.cover}" alt="" draggable="false" ${i > 2 ? 'loading="lazy"' : ''} /></span>
           <span class="meta"><small>${esc(w.label)} · ${esc(w.year)}</small><b>${esc(w.name)}</b>${w.award ? `<em>${esc(w.award)}</em>` : ''}</span></a>`).join('')}
       </div>
@@ -98,7 +98,7 @@
   const mark = k => bar.querySelectorAll('a').forEach(a => a.dataset.k === k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 
   // which tab is lit
-  if (page === 'project.html') mark('work');
+  if (page === 'project.html' || /^work-/.test(page)) mark('work');
   else if (page === 'portfolios.html') mark('portfolios');
   else if (page === 'contact.html') mark('contact');
   else if (home) {
