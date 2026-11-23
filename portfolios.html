@@ -129,6 +129,29 @@
   #plant .wrap { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
   #plant .who { order: 2; padding-left: 28px; border-left: 1px solid rgba(31, 58, 38, .25); }
   #plant .stage { border-radius: 4px; }
+  /* Mudit: his own near-black, his ink and his orange signal; his products sit in a window you can turn */
+  #mudit { --rbg: #0e0e0f; --rink: #ecebe6; background: #0e0e0f; color: #ecebe6; }
+  #mudit .wrap { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); padding-top: 88px; padding-bottom: 88px; }
+  #mudit h2 { font-weight: 900; font-stretch: 85%; letter-spacing: -.04em; }
+  #mudit .tag { color: #ff5a1f; font-weight: 600; }
+  #mudit .why { color: rgba(236, 235, 230, .72); }
+  #mudit .win { position: relative; border-radius: 16px; overflow: hidden; background: #18181a; box-shadow: 0 0 0 1px rgba(236, 235, 230, .12), 0 40px 80px -30px #000; }
+  #mudit .bar { display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; background: #161618; color: #ecebe6; font-size: 13px; border-bottom: 1px solid rgba(236, 235, 230, .08); }
+  #mudit .bar i { width: 10px; height: 10px; border-radius: 50%; background: #ecebe6; opacity: .25; }
+  #mudit .bar span { margin: 0 auto; opacity: .7; }
+  #mudit .view { position: relative; aspect-ratio: 16 / 10; background: radial-gradient(70% 70% at 50% 45%, #232326, #0e0e0f); cursor: grab; touch-action: pan-y; }
+  #mudit .view:active { cursor: grabbing; }
+  #mudit canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #mudit .tabs { position: absolute; left: 14px; top: 14px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 2; }
+  #mudit .tabs button { padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #ecebe6; background: rgba(14, 14, 15, .7); box-shadow: inset 0 0 0 1px rgba(236, 235, 230, .18); }
+  #mudit .tabs button[aria-pressed="true"] { background: #ecebe6; color: #0e0e0f; }
+  #mudit .apart { position: absolute; right: 14px; bottom: 14px; z-index: 2; padding: 10px 16px; border-radius: 999px; font-weight: 800; font-size: 14px; color: #0e0e0f; background: #ff5a1f; }
+  #mudit .apart[aria-pressed="true"] { background: #ecebe6; }
+  #mudit .load { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; font-size: 14px; color: rgba(236, 235, 230, .6); }
+  #mudit .keys { grid-column: 2; margin-top: -4px; }
+  #mudit .keys .visit { background: #ff5a1f; color: #0e0e0f; box-shadow: none; }
+  #mudit .keys .visit:hover { background: #ecebe6; }
+  @media (max-width: 860px) { #mudit .wrap { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 64px; } #mudit .keys { grid-column: auto; } #mudit .view { aspect-ratio: 4 / 4.2; } #mudit .tabs button { font-size: 12px; padding: 6px 10px; } }
   /* Jonas: centred, like a model on a plinth, and the block gets the whole floor */
   #block .wrap { grid-template-columns: 1fr; padding-bottom: 0; }
   #block .who { text-align: center; max-width: 46ch; margin: 0 auto; }
@@ -293,7 +316,7 @@
     <div class="row">
       <p class="lede">I design and build portfolio sites one person at a time, starting from the work they make.</p>
       <div>
-        <p class="soft">First, a real one: the site I designed and built for Ishan Iyer, where you drive a car around his world. Then four made-up people, a sample of the openings I can build. There are many more where those came from.</p>
+        <p class="soft">First, two real ones: Ishan Iyer's site, where you drive a car around his world, and Mudit Manocha's, where you take his products apart. Then three made-up people, a sample of the openings I can build. There are many more where those came from.</p>
         <div class="cta"><a class="btn solid" href="#write">Tell me what you make</a><a class="btn" href="#ishan">See Ishan's site</a></div>
       </div>
     </div>
@@ -319,10 +342,36 @@
     </div>
   </section>
 
-  <!-- the turn from the real one to the made-up four -->
+  <!-- a second real client: Mudit's objects, in a viewer you can turn and take apart -->
+  <section class="room" id="mudit" aria-labelledby="mudit-h">
+    <div class="wrap">
+      <div class="who">
+        <p class="tag">A real client. Industrial design student, SCAD.</p>
+        <h2 id="mudit-h">Mudit Manocha</h2>
+        <p class="why">Mudit designs objects, so his portfolio lets you pick them up. Every product opens in a 3D viewer beside its renders: turn it over, then take it apart to see how it goes together.</p>
+      </div>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>mudit-manocha.vercel.app</span></div>
+        <div class="view" id="mvView" aria-label="One of Mudit's products as a 3D model. Drag to turn it.">
+          <canvas id="mvCv"></canvas>
+          <div class="tabs" role="group" aria-label="Pick a product">
+            <button type="button" data-m="aerion-one" aria-pressed="true">Aerion One</button>
+            <button type="button" data-m="watch-table" aria-pressed="false">Watch table</button>
+            <button type="button" data-m="stove-concept-2" aria-pressed="false">Electric stove</button>
+            <button type="button" data-m="cochlear" aria-pressed="false">Cochlear fit</button>
+          </div>
+          <button type="button" class="apart" id="mvApart" aria-pressed="false">Take it apart</button>
+          <p class="load" id="mvLoad">Loading the model…</p>
+        </div>
+      </div>
+      <p class="keys"><a class="btn solid visit" href="https://mudit-manocha.vercel.app/" target="_blank" rel="noopener">Open every product at mudit-manocha.vercel.app</a></p>
+    </div>
+  </section>
+
+  <!-- the turn from the real ones to the made-up three -->
   <div class="wrap divider" id="four">
-    <p class="say">And four made-up people, each with an opening that could only be theirs.</p>
-    <p class="names"><a class="n-clay" href="#clay">Mira</a><a class="n-sound" href="#sound">Theo</a><a class="n-plant" href="#plant">Priya</a><a class="n-block" href="#block">Jonas</a></p>
+    <p class="say">And three made-up people, each with an opening that could only be theirs.</p>
+    <p class="names"><a class="n-clay" href="#clay">Mira</a><a class="n-sound" href="#sound">Theo</a><a class="n-plant" href="#plant">Priya</a></p>
   </div>
 
   <!-- 1. a ceramicist: her site is a wheel -->
@@ -375,25 +424,10 @@
     </div>
   </section>
 
-  <!-- 4. an architect: his name is a building -->
-  <section class="room" id="block" aria-labelledby="block-h">
-    <div class="wrap">
-      <div class="who">
-        <p class="tag">Architect, Malmö</p>
-        <h2 id="block-h">Jonas Ek</h2>
-        <p class="why">He thinks in volumes, so his name is built, not printed. Fling it to walk around it. When it stops spinning it turns back to face you.</p>
-      </div>
-      <div class="stage" data-tip="Drag to turn">
-        <div class="floor" aria-hidden="true"></div>
-        <div class="rig" id="rig" aria-label="Jonas Ek, as solid 3D letters"></div>
-        <span class="tip"></span>
-      </div>
-    </div>
-  </section>
 
   <div class="wrap after" id="yours">
     <p class="say">Yours won't look like any of these. It starts from your work.</p>
-    <p class="lede" style="margin-top:22px;max-width:40ch;color:var(--soft)">Mira, Theo, Priya and Jonas aren't real clients. The wheel, the string, the vines and the block are effects I can build, and they're four out of many.</p>
+    <p class="lede" style="margin-top:22px;max-width:40ch;color:var(--soft)">Mira, Theo and Priya aren't real clients. The wheel, the string and the vines are effects I can build, and they're three out of many.</p>
 
     <section class="sec">
       <h2>What you get</h2>
@@ -441,7 +475,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Anish Goel. Mira, Theo, Priya and Jonas are made up. Their openings are real.</span>
+    <span>© 2026 Anish Goel. Mira, Theo and Priya are made up. Their openings are real.</span>
     <a class="u" href="index.html">Back to the home page</a>
   </div>
 </footer>
@@ -796,8 +830,8 @@ window.PX = window.PX || {};   /* hooks the phone version (portfolios-phone.js) 
   const L = loop(draw); whenVisible(stage, L.start, L.stop);
 }
 
-/* ── Jonas: his name as a solid you can walk around ── */
-{
+/* ── Jonas: his name as a solid you can walk around (section removed; kept for reuse) ── */
+if ($('#rig')) {
   const rig = $('#rig'), stage = rig.parentElement, D = 40;
   for (let i = 0; i < D; i++) {
     const s = document.createElement('span'); s.textContent = 'Jonas Ek'; s.setAttribute('aria-hidden', 'true');
@@ -930,5 +964,53 @@ window.PX = window.PX || {};   /* hooks the phone version (portfolios-phone.js) 
 <script src="cut.js"></script>
 <script src="mobile.js"></script>
 <script src="portfolios-phone.js"></script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js","three/addons/":"https://unpkg.com/three@0.164.1/examples/jsm/"}}</script>
+<script type="module">
+// Mudit's products: turn them, then take them apart, the way his own site does
+const view = document.getElementById('mvView'); if (view) {
+  let started = false;
+  const go = async () => {
+    if (started) return; started = true;
+    const THREE = await import('three');
+    const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+    const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+    const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+    const cv = document.getElementById('mvCv'), load = document.getElementById('mvLoad'), apartBtn = document.getElementById('mvApart');
+    const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+    r.setPixelRatio(Math.min(2, devicePixelRatio)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+    const scene = new THREE.Scene(); scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
+    const cam = new THREE.PerspectiveCamera(32, 1, .01, 1000);
+    const ctl = new OrbitControls(cam, cv); ctl.enableDamping = true; ctl.enablePan = false; ctl.enableZoom = false; ctl.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches; ctl.autoRotateSpeed = 1.4;
+    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 5, 4); scene.add(key);
+    const size = () => { const w = view.clientWidth, h = view.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    new ResizeObserver(size).observe(view); size();
+    const cache = {}; let model = null, parts = [], apart = 0, want = 0;
+    async function show(name) {
+      load.hidden = false; load.textContent = 'Loading the model…';
+      const g = cache[name] || (cache[name] = await new GLTFLoader().loadAsync('images/clients/mudit/' + name + '.glb'));
+      if (model) scene.remove(model);
+      model = g.scene; scene.add(model); model.position.set(0, 0, 0); model.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(model), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3()).length();
+      model.position.sub(c); model.updateMatrixWorld(true);
+      // each part remembers where it sits and which way it moves when the product comes apart
+      parts = []; model.traverse(o => { if (!o.isMesh) return; const pc = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); const dir = pc.lengthSq() > 1e-8 ? pc.clone().normalize() : new THREE.Vector3(0, 1, 0); parts.push({ o, home: o.position.clone(), dir: o.parent.worldToLocal(pc.clone().add(dir)).sub(o.parent.worldToLocal(pc.clone())).normalize(), d: sz * .32 }); });
+      const fitD = sz / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))) * 1.05; cam.position.set(.55, .32, .77).normalize().multiplyScalar(fitD); cam.near = sz / 100; cam.far = sz * 20; cam.updateProjectionMatrix(); ctl.target.set(0, 0, 0); ctl.update();
+      apart = 0; want = 0; apartBtn.setAttribute('aria-pressed', 'false'); apartBtn.textContent = 'Take it apart'; apartBtn.hidden = parts.length < 2;
+      load.hidden = true;
+    }
+    view.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { view.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); show(b.dataset.m); }));
+    apartBtn.addEventListener('click', () => { want = want ? 0 : 1; apartBtn.setAttribute('aria-pressed', !!want); apartBtn.textContent = want ? 'Put it back together' : 'Take it apart'; });
+    let on = true; new IntersectionObserver(e => { on = e[0].isIntersecting; }).observe(view);
+    r.setAnimationLoop(() => {
+      if (!on) return;
+      apart += (want - apart) * .08;
+      parts.forEach(p => p.o.position.copy(p.home).addScaledVector(p.dir, p.d * apart));
+      ctl.update(); r.render(scene, cam);
+    });
+    show('aerion-one').catch(() => { load.textContent = 'The model could not load. Open his site to see it.'; });
+  };
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); go(); } }, { rootMargin: '300px' }).observe(view);
+}
+</script>
 </body>
 </html>
