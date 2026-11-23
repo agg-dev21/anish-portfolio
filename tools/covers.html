@@ -18,16 +18,14 @@
   .tall.heard h1 { font-size: 300px; }
   .tall.heard svg { width: 1000px; margin-top: 70px; }
 
-  /* Strife: the box's title beside the four sovereigns, from the full-size art */
-  .strife { background: radial-gradient(70% 70% at 30% 50%, #201e1f, #161415); }
-  .strife .in { position: absolute; inset: 0; display: block; }
-  .strife .art { position: absolute; right: 0; bottom: 0; height: 94%; aspect-ratio: 1547 / 1450; background: url(../images/strife/rulers-hd.jpg) 0 100% / cover no-repeat;
-    -webkit-mask: linear-gradient(90deg, transparent, #000 14%); }
-  .strife .title { position: absolute; left: 4%; top: 50%; transform: translateY(-50%); width: 37%; aspect-ratio: 1120 / 290; background: url(../images/strife/box-top-hd.jpg) 50% 1% / 104% auto no-repeat;
-    -webkit-mask: radial-gradient(closest-side, #000 72%, transparent); mix-blend-mode: lighten; }
-  .tall.strife .art { right: auto; left: 50%; transform: translateX(-50%); height: 78%; }
-  .tall.strife .art { -webkit-mask: linear-gradient(transparent, #000 12%); }
-  .tall.strife .title { left: 50%; top: 5%; transform: translateX(-50%); width: 86%; }
+  /* Strife: the four sovereigns' diamond over the box's own title, so the name reads */
+  .strife { background: #121212; }
+  .strife .in { display: grid; justify-items: center; }
+  .strife .dia { width: 360px; height: 360px; background: url(../images/strife/emblem.jpg) 50% 49% / 196% auto no-repeat; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .strife .ring { padding: 8px; background: #d6a44a; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .strife .title { width: 1120px; height: 230px; margin-top: 50px; background: url(../images/strife/box-top.jpg) 50% 3.5% / 104% auto no-repeat; -webkit-mask: linear-gradient(#000 80%, transparent); }
+  .tall.strife .dia { width: 470px; height: 470px; }
+  .tall.strife .title { width: 1060px; height: 218px; margin-top: 80px; }
   /* Forsyth: the triadic repeat itself, with the title on a cream plate */
   .forsyth { background: #fdf6ec url(../images/forsyth/triadic.jpg) center / 1500px auto repeat; }
   .forsyth .plate { padding: 46px 70px 40px; background: #fdf6ec; color: #1b4332; text-align: center; border-radius: 6px; box-shadow: 0 0 0 10px #fdf6ec, 0 0 0 13px #2d6a4f, 0 30px 60px rgba(0, 0, 0, .25); }
@@ -56,7 +54,7 @@ const wave = (w, h) => { let d = ''; for (let x = 0; x <= w; x += 6) { const t =
 const HTML = {
   heard: `<div class="in"><div class="bars">${[40, 80, 120, 70, 100, 50].map(h => `<i style="height:${h}px"></i>`).join('')}</div><h1>Heard</h1>
     <svg viewBox="0 0 1100 160"><defs><linearGradient id="g"><stop offset="0" stop-color="#e2867a"/><stop offset=".5" stop-color="#f0c27e"/><stop offset="1" stop-color="#a6c98f"/></linearGradient></defs><path d="${wave(1100, 160)}" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`,
-  strife: `<div class="in"><div class="art"></div><div class="title"></div></div>`,
+  strife: `<div class="in"><div class="ring"><div class="dia"></div></div><div class="title"></div></div>`,
   forsyth: `<div class="plate"><h1>Forsyth</h1><p>patterns from the park</p></div>`,
   buko: `<div class="in"><img class="lab" src="../images/buko/label-final.jpg" alt=""><img class="tube" src="../images/buko/render.jpg" alt=""></div>`,
   cogniva: `<div class="in"><img src="../images/covers/cogniva-robot.png" alt=""><h1>Cogniva</h1></div>`,
