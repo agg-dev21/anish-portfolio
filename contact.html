@@ -208,6 +208,7 @@ const $ = s => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 const TO = 'anishgoel.design@gmail.com';
+const FORM_KEY = 'bd7b5b49-a58f-429c-8d06-c9ccaa8e6367';
 addEventListener('scroll', () => root.classList.toggle('scrolled', scrollY > 40), { passive: true });
 
 // the time where he is
@@ -242,9 +243,10 @@ form.addEventListener('submit', async e => {
   const who = form.who.value || 'Not said', about = form.about.value || 'Not said';
   btn.disabled = true; btn.textContent = 'Sending…'; say('');
   try {
-    const r = await fetch('https://formsubmit.co/ajax/' + TO, {
+    // Web3Forms delivers to anishgoel.design@gmail.com; the access key is public by design
+    const r = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ name, email, 'I am a': who, 'It is about': about, 'Company or school': v('#fOrg') || '-', When: v('#fWhen') || '-', Link: v('#fLink') || '-', message, _subject: `${name}: ${about.toLowerCase()}`, _template: 'table', _captcha: 'false' })
+      body: JSON.stringify({ access_key: FORM_KEY, subject: `Portfolio: ${name}, ${about.toLowerCase()}`, from_name: 'Anish Goel portfolio', replyto: email, name, email, 'I am a': who, 'It is about': about, 'Company or school': v('#fOrg') || '-', When: v('#fWhen') || '-', Link: v('#fLink') || '-', message })
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'not sent');
