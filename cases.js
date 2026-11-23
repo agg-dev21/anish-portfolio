@@ -46,6 +46,22 @@ const CASES = {
     more: ['hooker/itch-shot-3.jpg', 'hooker/itch-banner.png', 'hooker/shipyard-1.png', 'hooker/shipyard-3.png', 'hooker/ocean.png'],
   },
 
+  marlowe: {
+    kind: 'game',
+    hook: 'Lord Marlowe has been poisoned. Then the lights go out.',
+    sub: 'A point-and-click horror mystery I designed and programmed in Processing. Everything you see is drawn with code. Play it right here.',
+    reel: { game: 'play/marlowe/index.html', poster: 'marlowe/art-cover.jpg', label: 'Play it here' },
+    part: [['Role', 'Designer and programmer'], ['Built in', 'Processing (Java)'], ['Course', 'GAME 220, SCAD'], ['Year', '2026']],
+    did: ['Wrote the mystery and its four endings.', 'Programmed every screen and system.', 'Drew all six rooms and four suspects in code, no image files.', 'Built a lantern that lights the dark rooms from the mouse.'],
+    beats: [
+      { tag: 'The case', claim: 'Six rooms. Four suspects. Fourteen clues.', desc: 'You play Inspector Vale in 1926. Search the rooms, question everyone, confront them with evidence and accuse the killer.', img: 'marlowe/art-suspects.jpg' },
+      { tag: 'The turn', claim: 'Halfway through, it becomes a horror game.', desc: 'After five clues the lights die. Your lantern follows the mouse, two new rooms open, and someone starts moving through the dark.', img: 'marlowe/art-dark.jpg' },
+      { tag: 'Confronting', claim: 'Evidence wears them down.', desc: 'Put clues in front of a suspect. Strong evidence breaks their composure until they confess.', img: 'marlowe/confront.jpg' },
+      { tag: 'Code', claim: 'No images. No sound files.', nums: [['14', 'clues, each a class that unlocks new dialogue'], ['4', 'endings, from case closed to lost your nerve'], ['0', 'image or sound files: every room is drawn with shapes']] },
+    ],
+    outcome: 'Finished: two acts, four endings, and it runs in the browser.',
+    more: ['marlowe/study.jpg', 'marlowe/study-inspect.jpg', 'marlowe/cellar.jpg', 'marlowe/cellar-dark.jpg'],
+  },
   strife: {
     kind: 'game',
     hook: 'Four kingdoms. One crown.',
@@ -55,13 +71,17 @@ const CASES = {
     did: ['Designed the rules with the team.', 'Wrote the 16-page rulebook.', 'Designed all 73 cards and the box.', 'Set up every print file.'],
     beats: [
       { tag: 'The design problem', claim: 'Tense to the very end.', desc: 'Conquest games crown the leader too early. Here nobody is knocked out at once, big empires are easier to break, and the underdog wins ties.', img: 'strife/setup.jpg' },
+      { tag: 'The world', claim: 'Who wears the crown?', desc: 'Four kingdoms, four sovereigns, one throne. The diamond on the box is also the map. Drag the crown onto a sovereign to meet their kingdom.', widget: 'strife-crown' },
       { tag: 'The board', claim: 'A diamond that comes apart.', desc: 'Four kingdom boards lock together around a crater. When you conquer a kingdom, you take its board.', widget: 'strife-board' },
       { tag: 'Play it', claim: 'Can you survive eight turns?', desc: 'One kingdom, the real cards and the real numbers from the rulebook. Hit zero on any token and you have one turn to recover. Two crises at once and you fall.', widget: 'strife-reign' },
       { tag: 'Cards', claim: '73 cards. Every one a small story.', desc: 'Actions you hold, events that hit at once, and situations with two paths. Each type has its own back, so you know what you are drawing.', widget: 'strife-hand' },
+      { tag: 'Process', claim: 'Sketched, playtested, rewritten.', desc: 'The sovereigns started in my sketchbook, the card frames were drawn before a single rule was final, and every playtest sent us back to the numbers.',
+        pairs: [['The four sovereigns, first sketches', 'strife/sketch-sovereigns.jpg'], ['Coloured in', 'strife/sketch-colour.jpg'], ['Card frames', 'strife/card-frames.jpg'], ['Planning the board', 'strife/sketch-board.jpg'], ['Playtesting with the team', 'strife/playtest.jpg'], ['Every token, counted out', 'strife/tokens.jpg']] },
       { tag: 'Print', claim: 'Printed, cut and boxed.', desc: 'A 16-page illustrated rulebook, a token tray and a box with art on every side.', img: 'strife/rulebook.jpg' },
+      { tag: 'The team', claim: 'The court that built it.', desc: 'Four designers, one per kingdom, with the finished game on the table: the box, the rulebook, the board and the token tray.', widget: 'strife-court' },
     ],
     outcome: 'A finished board game, printed and boxed for the final presentation.',
-    more: ['strife/keyart.jpg', 'strife/box.jpg', 'strife/tray.jpg', 'strife/board.jpg'],
+    more: ['strife/keyart.jpg', 'strife/emblem.jpg', 'strife/box.jpg', 'strife/tray.jpg', 'strife/board.jpg'],
   },
 
   myon: {
@@ -143,17 +163,13 @@ const CASES = {
     part: [['Role', 'UI design, identity, prototype, pitch'], ['Team', '4 people'], ['Context', 'SCAD StartUp competition'], ['Tools', 'Figma, Canva']],
     did: ['Designed the product UI in Figma.', 'Named it and built its identity.', 'Built a cardboard prototype for the judges.', 'Pitched it.'],
     beats: [
-      { tag: 'Problem', claim: 'Staff don\'t have time for company.', desc: 'One in three seniors feel chronically lonely, and isolation harms mental and physical health.', img: 'cogniva/5.jpg',
+      { tag: 'Problem', claim: 'Staff don\'t have time for company.', desc: 'One in three seniors feel chronically lonely, and isolation harms mental and physical health. Care staff are stretched too thin to sit and talk.',
         nums: [['1 in 4', 'seniors feel isolated in nursing homes'], ['3 in 4', 'homes report critical staff shortages']] },
-      { tag: 'Solution', claim: 'Three ways to connect.', cards: [
-        ['Life Link', 'Personal engagement from the resident\'s interests and memories.', 'cogniva/7.jpg'],
-        ['Bridge Mode', 'Connects residents who share interests.', 'cogniva/8.jpg'],
-        ['Circle Connection', 'Group sessions, led by the robot.', 'cogniva/9.jpg'] ] },
-      { tag: 'UI', claim: 'The screens on its chest.', desc: 'The daily screen, Bridge Mode pairing and the Circle Connection flows.', img: 'cogniva/2.jpg' },
-      { tag: 'Identity', claim: 'Warm, but clinical enough.', desc: 'The name, the palette and the type, for healthcare.', img: 'cogniva/10.jpg' },
+      { tag: 'Solution', claim: 'Three ways to connect.', desc: 'Cogniva learns what each resident loves, then uses it three ways. Pick a mode and answer it the way a resident would.', widget: 'cogniva-modes' },
+      { tag: 'Identity', claim: 'Warm, but clinical enough.', desc: 'The name, the palette and the type, for healthcare. Friendly enough for residents, calm enough for a care home.', img: 'cogniva/10.jpg' },
     ],
     outcome: 'An honorary $2,000 scholarship from the SCAD StartUp judges.',
-    more: ['cogniva/1.jpg', 'cogniva/11.jpg', 'cogniva/6.jpg'],
+    more: ['cogniva/1.jpg', 'cogniva/2.jpg', 'cogniva/11.jpg'],
   },
 
   ecgc: {

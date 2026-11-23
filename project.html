@@ -248,6 +248,10 @@
   .cs-reel .playb span::before { content: ""; width: 0; height: 0; border-left: 15px solid #071014; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
   .cs-reel .playb:hover span { transform: scale(1.06); }
   .cs-reel.poster img { filter: brightness(.7); }
+  .cs-reel.game { display: block; }
+  .cs-reel iframe.gamef { width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: 78svh; }
+  .cs-reel:fullscreen iframe.gamef { width: 100vw; height: 100vh; aspect-ratio: auto; }
+  .cs-reel .fsb { position: absolute; right: 12px; bottom: 12px; padding: 8px 14px; border-radius: 999px; background: rgba(7, 16, 20, .8); color: var(--ink); font-size: 14px; box-shadow: inset 0 0 0 1px var(--line); }
 
   .cs-part { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 56px; padding: 44px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .cs-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; align-content: start; }
@@ -367,7 +371,8 @@
 <script src="work.js"></script>
 <script src="pages.js"></script>
 <script src="cases.js"></script>
-<script src="strife.js"></script>
+<script src="strife.js?v=14"></script>
+<script src="cogniva.js?v=2"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -409,6 +414,7 @@ if (!p) {
   const r = c.reel || (p.cover ? { img: null, bg: p.bg } : null);
   let reel = '';
   if (r && r.video) reel = `<div class="cs-reel poster" id="reel"><img src="${src(r.poster)}" alt="" /><button type="button" class="playb" data-video="${src(r.video)}"><span>${esc(r.label || 'Play')}</span></button></div>`;
+  else if (r && r.game) reel = `<div class="cs-reel poster game" id="reel"><img src="${src(r.poster)}" alt="" /><button type="button" class="playb" data-game="${r.game}"><span>${esc(r.label || 'Play it here')}</span></button></div>`;
   else if (r && r.youtube) reel = `<div class="cs-reel poster" id="reel"><img src="${src(r.poster)}" alt="" /><button type="button" class="playb" data-yt="${r.youtube}"><span>${esc(r.label || 'Watch')}</span></button></div>`;
   else if (r && r.full) reel = '';
   else if (r) reel = `<div class="cs-reel" style="--rb:${r.bg || p.bg || '#0c1a1f'}"><img src="${r.img ? src(r.img) : p.cover}" alt="" /></div>`;
@@ -482,6 +488,7 @@ if (!p) {
   const pb = main.querySelector('.playb');
   if (pb) pb.addEventListener('click', () => {
     const box = $('#reel'); box.classList.remove('poster');
+    if (pb.dataset.game) { box.innerHTML = `<iframe class="gamef" src="${pb.dataset.game}" title="Play ${esc(p.name)}" allow="fullscreen; autoplay" allowfullscreen></iframe><button type="button" class="fsb">Full screen</button>`; const f = box.querySelector('iframe'); f.focus(); box.querySelector('.fsb').addEventListener('click', () => (box.requestFullscreen ? box.requestFullscreen() : f.requestFullscreen()).then(() => f.focus())); return; }
     if (pb.dataset.video) box.innerHTML = `<video src="${pb.dataset.video}" controls autoplay playsinline aria-label="Play session of ${esc(p.name)}"></video>`;
     else box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${pb.dataset.yt}?autoplay=1" title="${esc(p.name)} trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   });

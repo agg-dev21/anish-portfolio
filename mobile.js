@@ -111,7 +111,7 @@
     addEventListener('scroll', lit, { passive: true }); lit();
   }
 
-  // out of the way while you read down, back the moment you scroll up; hidden during the home intro, which has its own controls
+  // the tab bar is always there on a phone
   let last = scrollY, hidden = false;
   const set = h => { if (h !== hidden) { hidden = h; bar.classList.toggle('hide', h); } };
   const onScroll = () => {
@@ -119,7 +119,7 @@
     const top = home && phone.matches && document.getElementById('phome');
     const onHome = !!top && top.getBoundingClientRect().bottom > 140;
     document.documentElement.classList.toggle('inphome', onHome);
-    if (onHome) return set(true);
+    return set(false);   // the tab bar stays put on phones, always within reach
     const nearEnd = innerHeight + y > document.documentElement.scrollHeight - 120;
     if (nearEnd || (!home && y < 80)) return set(false);
     if (d > 6) set(true); else if (d < -6) set(false);

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Play Midnight at Marlowe Manor</title>
+<meta name="robots" content="noindex" />
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  /* the game is drawn at 900 x 600 and scaled to fit whatever frame it sits in */
+  #wrap { position: absolute; inset: 0; display: grid; place-items: center; }
+  #game { width: 900px; height: 600px; transform-origin: 50% 50%; outline: none; display: block; }
+  #load { position: absolute; inset: 0; display: grid; place-items: center; color: #d8cfb8; font: 16px Georgia, serif; letter-spacing: .02em; pointer-events: none; }
+</style>
+<script src="processing.min.js"></script>
+</head>
+<body>
+<div id="wrap"><canvas id="game" tabindex="0" width="900" height="600"></canvas></div>
+<div id="load">Lighting the lamps…</div>
+<script>
+(() => {
+  const cv = document.getElementById('game');
+  let k = 1;
+  const fit = () => { k = Math.min(innerWidth / 900, innerHeight / 600); cv.style.transform = `scale(${k})`; };
+  addEventListener('resize', fit); fit();
+
+  // Processing.js reads mouse positions as if the canvas were not scaled, so every pointer event
+  // is passed on again with its position mapped back onto the 900 x 600 game.
+  const types = ['mousemove', 'mousedown', 'mouseup', 'click', 'dblclick'];
+  types.forEach(t => cv.addEventListener(t, e => {
+    if (e._mapped) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    const r = cv.getBoundingClientRect();
+    const x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+    const off = cv.getBoundingClientRect();
+    // the canvas' unscaled top-left in page space, which is what Processing.js measures from
+    const ox = off.left + (off.width - 900) / 2 + scrollX, oy = off.top + (off.height - 600) / 2 + scrollY;
+    const ev = new MouseEvent(t, { bubbles: true, cancelable: true, button: e.button, buttons: e.buttons, clientX: ox - scrollX + x, clientY: oy - scrollY + y, screenX: e.screenX, screenY: e.screenY });
+    ev._mapped = true; cv.dispatchEvent(ev);
+  }, true));
+
+  // keys go to the game even before the canvas has been clicked
+  addEventListener('keydown', () => { if (document.activeElement !== cv) cv.focus(); });
+
+  fetch('marlowe.pde').then(r => r.text()).then(code => {
+    try { new Processing(cv, Processing.compile(code)); document.getElementById('load').remove(); cv.focus(); }
+    catch (err) { document.getElementById('load').textContent = 'The game could not start in this browser.'; console.error(err); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -901,6 +901,8 @@
     </div>
   </section>
 
+
+
   <section id="about">
     <div class="wrap">
       <div class="ab">
@@ -1008,9 +1010,9 @@ const lerp = (a, b, k) => a + (b - a) * k;
 const byId = id => WORK.find(p => p.id === id);
 let show = TYPES.some(t => t[0] === params.get('show')) ? params.get('show') : 'all';
 
-function picHTML(p, cls) {
+function picHTML(p, cls, tall) {
   if (!p.cover) return `<div class="pic type ${cls || ''}"><span>${esc(p.name)}</span></div>`;
-  return `<div class="pic ${cls || ''}${p.contain ? ' contain' : ''}${p.pad ? ' pad' : ''}${p.light ? ' light' : ''}${p.blur ? ' blur' : ''}"${p.bg ? ` style="background:${p.bg}"` : p.blur ? ` style="--bg:url('${p.cover}')"` : ''}><img src="${p.cover}" alt="" loading="lazy"${p.pos ? ` style="object-position:${p.pos}"` : ''} /></div>`;
+  return `<div class="pic ${cls || ''}${p.contain ? ' contain' : ''}${p.pad ? ' pad' : ''}${p.light ? ' light' : ''}${p.blur ? ' blur' : ''}"${p.bg ? ` style="background:${p.bg}"` : p.blur ? ` style="--bg:url('${p.cover}')"` : ''}><img src="${tall && p.cover45 ? p.cover45 : p.cover}" alt="" loading="lazy"${p.pos ? ` style="object-position:${p.pos}"` : ''} /></div>`;
 }
 
 /* images fade in once loaded; anything already loaded (or broken) shows straight away */
@@ -1032,7 +1034,7 @@ function drawWork() {
   const list = shown();
   $('#grid').innerHTML = list.map((p, i) => `
     <a class="item ${list.length > 2 ? SIZES[i % SIZES.length] : ''}" href="work-${p.id}.html" data-peek="${p.id}">
-      ${picHTML(p)}
+      ${picHTML(p, '', list.length > 2 && SIZES[i % SIZES.length] === 'narrow' && innerWidth > 860)}
       <div class="row1"><h3>${esc(p.name)}</h3><span class="meta">${esc(p.label)}, ${esc(p.year)}</span></div>
       <p>${esc(p.line)}</p>
       ${p.award ? `<span class="award">${esc(p.award)}</span>` : ''}
@@ -1705,7 +1707,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
   const cmd = document.getElementById('cmd'), res = document.getElementById('res'), prev = document.getElementById('prev'), dock = document.getElementById('icons');
   const cut = href => window.pixelCut(() => { try { sessionStorage.setItem('pxcut', '1'); } catch (e) {} location.href = href; }, { keep: true });
   const icon = id => { const a = dock.querySelector(`.app[href="work-${id}.html"] .ic`); return a ? { bg: a.style.getPropertyValue('--bg'), svg: a.innerHTML } : null; };
-  const ITEMS = WORK.filter(w => !w.hidden).map(w => ({ name: w.name, kind: w.type === 'ux' ? 'UX case' : 'Game', line: w.line || '', year: w.year, go: () => cut('work-' + w.id + '.html'), ic: icon(w.id) }))
+  const ITEMS = WORK.filter(w => !w.hidden).map(w => ({ name: w.name, kind: ({ ux: 'UX case', games: 'Game', '3d': '3D work', brand: 'Brand', film: 'Film' })[w.type] || 'Project', line: w.line || '', year: w.year, go: () => cut('work-' + w.id + '.html'), ic: icon(w.id) }))
     .concat([
       { name: 'All the work', kind: 'Page', line: 'Every project, filterable.', go: () => jump('work'), txt: 'W' },
       { name: 'About me', kind: 'Page', line: 'Where I come from and what I do.', go: () => jump('about'), txt: 'A' },
@@ -1745,5 +1747,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
 
 </script>
 <script src="mobile.js"></script>
+
+
 </body>
 </html>

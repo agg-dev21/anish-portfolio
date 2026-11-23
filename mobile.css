@@ -102,7 +102,7 @@
   #zoom { display: none !important; }
   html.inphome .nav { opacity: 0; pointer-events: none; }
   .nav { transition: opacity .35s, background .5s; }
-  #phome { position: relative; display: flex; flex-direction: column; min-height: 100svh; padding: calc(16px + env(safe-area-inset-top)) 20px 22px; overflow: hidden; isolation: isolate;
+  #phome { position: relative; display: flex; flex-direction: column; min-height: 100svh; padding: calc(16px + env(safe-area-inset-top)) 20px calc(104px + env(safe-area-inset-bottom)); overflow: hidden; isolation: isolate;
     background: radial-gradient(90% 50% at 85% 18%, rgba(233, 180, 76, .16), transparent 70%), radial-gradient(80% 50% at 0% 80%, rgba(46, 140, 150, .18), transparent 70%), var(--bg, #071014); }
   #phome::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(rgba(236, 228, 208, .07) 1px, transparent 1.4px) 0 0 / 18px 18px; -webkit-mask: linear-gradient(#000, transparent 70%); mask: linear-gradient(#000, transparent 70%); }
   .pl-top { display: flex; justify-content: space-between; align-items: center; }

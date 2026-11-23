@@ -1102,7 +1102,7 @@ if ($('#rig')) {
 </script>
 <script src="cut.js"></script>
 <script src="mobile.js"></script>
-<script src="portfolios-phone.js?v=3"></script>
+<script src="portfolios-phone.js?v=4"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js","three/addons/":"https://unpkg.com/three@0.164.1/examples/jsm/"}}</script>
 <script type="module">
 // Mudit's products: turn them, then take them apart, the way his own site does
@@ -1124,11 +1124,19 @@ const view = document.getElementById('mvView'); if (view) {
     const size = () => { const w = view.clientWidth, h = view.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
     new ResizeObserver(size).observe(view); size();
     const cache = {}; let model = null, parts = [], apart = 0, want = 0;
+    // on a phone, tilting it walks you round the product, the same as on his own site
+    const spinG = new THREE.Group(); scene.add(spinG); let tx = 0, ty = 0, rest = null, tiltAsked = false;
+    const onTilt = e => { if (e.beta == null || e.gamma == null) return; if (!rest) rest = { b: e.beta, g: e.gamma }; rest.b += (e.beta - rest.b) * .004; rest.g += (e.gamma - rest.g) * .004;
+      ty = Math.max(-.6, Math.min(.6, (e.gamma - rest.g) * Math.PI / 180 * 1.3)); tx = Math.max(-.6, Math.min(.6, (e.beta - rest.b) * Math.PI / 180 * .9)); };
+    const askTilt = () => { if (tiltAsked || !matchMedia('(hover: none) and (pointer: coarse)').matches || typeof DeviceOrientationEvent === 'undefined') return; tiltAsked = true;
+      const go = () => addEventListener('deviceorientation', onTilt);
+      if (typeof DeviceOrientationEvent.requestPermission === 'function') DeviceOrientationEvent.requestPermission().then(r => r === 'granted' && go()).catch(() => {}); else go(); };
+    view.addEventListener('touchend', askTilt, { passive: true });
     async function show(name) {
       load.hidden = false; load.textContent = 'Loading the model…';
       const g = cache[name] || (cache[name] = await new GLTFLoader().loadAsync('images/clients/mudit/' + name + '.glb'));
-      if (model) scene.remove(model);
-      model = g.scene; scene.add(model); model.position.set(0, 0, 0); model.updateMatrixWorld(true);
+      if (model) spinG.remove(model);
+      model = g.scene; spinG.add(model); model.position.set(0, 0, 0); model.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(model), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3()).length();
       model.position.sub(c); model.updateMatrixWorld(true);
       // each part remembers where it sits and which way it moves when the product comes apart
@@ -1144,6 +1152,7 @@ const view = document.getElementById('mvView'); if (view) {
       if (!on) return;
       apart += (want - apart) * .08;
       parts.forEach(p => p.o.position.copy(p.home).addScaledVector(p.dir, p.d * apart));
+      spinG.rotation.x += (tx - spinG.rotation.x) * .12; spinG.rotation.y += (ty - spinG.rotation.y) * .12;
       ctl.update(); r.render(scene, cam);
     });
     show('aerion-one').catch(() => { load.textContent = 'The model could not load. Open his site to see it.'; });

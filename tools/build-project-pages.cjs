@@ -13,7 +13,7 @@ const { WORK } = new Function(read('work.js') + '; return { WORK };')();
 const base = read('project.html');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-for (const p of WORK) {
+for (const p of WORK.filter(w => !w.custom)) {
   const title = `${p.name}, by Anish Goel`;
   const desc = p.line || 'A project by Anish Goel, game developer and designer.';
   const img = SITE + 'images/share/' + p.id + '.jpg';
