@@ -5,16 +5,16 @@
   const I = 'images/idus/', M = 'models/idus/';
   const R = { common: ['Common', '#9aa6b2'], rare: ['Rare', '#4aa3ff'], epic: ['Epic', '#b56bff'], legendary: ['Legendary', '#ffb52e'] };
   const ITEMS = [
-    { w: 1, name: 'Letterforms', r: 'common', n: 2, glb: 0, line: 'Letters drawn from lines and arcs to exact dimensions.', learned: 'Precise 2D curves' },
-    { w: 2, name: 'Pull toy', r: 'common', n: 2, line: 'A rolling toy on a string: a glossy body on four chunky wheels.', learned: 'Solids and booleans' },
-    { w: 3, name: 'Penguin', r: 'common', n: 2, line: 'A soft-bodied penguin built from smooth surfaces.', learned: 'Organic surfaces' },
-    { w: 4, name: 'Toy hammer', r: 'common', n: 3, line: 'A toy hammer with a rubber grip, rendered alone and in a scene.', learned: 'Materials and placing things in a scene' },
-    { w: 5, name: 'Tap and vanity', r: 'rare', n: 8, line: 'A curved tap on a marble vanity, with orthographic drawings.', learned: 'Orthographic drawings and stone' },
-    { w: 6, name: 'Razer trade booth', r: 'epic', n: 12, scene: 1, line: 'A glass-walled trade show booth for Razer: demo stations, chairs, headsets, all in Razer green.', learned: 'Building and lighting a whole space' },
-    { w: 7, name: 'Spork', r: 'rare', n: 2, line: 'A spork written as a Python script in Rhino, so its shape is tuned with numbers.', learned: 'Scripting geometry' },
-    { w: 8, name: 'Practicality packaging', r: 'epic', n: 10, line: 'Packaging for the spork: the lid slides open over a foam insert, under its own brand.', learned: 'Packaging and branding' },
-    { w: 9, name: 'Stepped pyramid', r: 'legendary', n: 4, line: 'A pyramid generated in Grasshopper. Change one number and every layer rebuilds.', learned: 'Parametric design' },
-    { w: 10, name: 'Executive desk', r: 'legendary', n: 5, scene: 1, line: 'The final project: a wooden desk and chair, rendered in an office and on their own.', learned: 'Everything, in one finished piece' },
+    { w: 1, name: 'Letterforms', r: 'common', n: 2, glb: 0, desc: 'The first week was about drawing exactly: every letter built from lines and arcs to set measurements, with nothing done by eye. It is the habit everything after it depends on.', line: 'Letters drawn from lines and arcs to exact dimensions.', learned: 'Precise 2D curves' },
+    { w: 2, name: 'Pull toy', r: 'common', n: 2, desc: 'A pull toy made of solid shapes joined and cut into each other. Getting the wheels, axles and body to meet cleanly taught me how Rhino thinks about solids.', line: 'A rolling toy on a string: a glossy body on four chunky wheels.', learned: 'Solids and booleans' },
+    { w: 3, name: 'Penguin', r: 'common', n: 2, desc: 'Where the toy was hard edges, the penguin is all soft surfaces. I shaped its body from curves and smoothed them into one form with no seams.', line: 'A soft-bodied penguin built from smooth surfaces.', learned: 'Organic surfaces' },
+    { w: 4, name: 'Toy hammer', r: 'common', n: 3, desc: 'A toy hammer with a rubber grip, rendered twice: alone, to show the materials, and in a scene, to show it at its real size next to other things.', line: 'A toy hammer with a rubber grip, rendered alone and in a scene.', learned: 'Materials and placing things in a scene' },
+    { w: 5, name: 'Tap and vanity', r: 'rare', n: 8, desc: 'A curved tap on a marble vanity, with the orthographic drawings a manufacturer would need. The stone and the chrome had to read as real in KeyShot.', line: 'A curved tap on a marble vanity, with orthographic drawings.', learned: 'Orthographic drawings and stone' },
+    { w: 6, name: 'Razer trade booth', r: 'epic', n: 12, scene: 1, desc: 'A complete trade show booth for Razer: glass walls, demo stations, chairs and headsets, all in Razer green. It was my first time building and lighting a whole space, not just an object.', line: 'A glass-walled trade show booth for Razer: demo stations, chairs, headsets, all in Razer green.', learned: 'Building and lighting a whole space' },
+    { w: 7, name: 'Spork', r: 'rare', n: 2, desc: 'A spork written as a Python script inside Rhino. Its length, bowl and tines are numbers in the code, so changing the design means changing a value, not redrawing.', line: 'A spork written as a Python script in Rhino, so its shape is tuned with numbers.', learned: 'Scripting geometry' },
+    { w: 8, name: 'Practicality packaging', r: 'epic', n: 10, desc: 'Packaging for the spork, under a brand I made for it. The lid slides open over a foam insert cut to hold the spork. Open it and the lid slides here too.', line: 'Packaging for the spork: the lid slides open over a foam insert, under its own brand.', learned: 'Packaging and branding' },
+    { w: 9, name: 'Stepped pyramid', r: 'legendary', n: 4, desc: 'A stepped pyramid generated in Grasshopper. Every layer is worked out from a few numbers, so changing one rebuilds the whole thing. It is where I started thinking in systems instead of shapes.', line: 'A pyramid generated in Grasshopper. Change one number and every layer rebuilds.', learned: 'Parametric design' },
+    { w: 10, name: 'Executive desk', r: 'legendary', n: 5, scene: 1, desc: 'The final project: a wooden executive desk and chair, modelled in full and rendered on their own and in an office. Everything from the ten weeks went into it.', line: 'The final project: a wooden desk and chair, rendered in an office and on their own.', learned: 'Everything, in one finished piece' },
   ];
   const KS = [5, 6, 7, 8, 9, 10];   // my own studio renders, shown after the originals
 ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}-${i + 1}.jpg`).concat(KS.includes(o.w) ? [`${I}ks-a${o.w}.jpg`] : []); o.model = o.glb === 0 ? null : `${M}a${o.w}.glb`; });
@@ -23,6 +23,10 @@ ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}
   host.innerHTML = ITEMS.map((o, i) => `<button class="slot" data-i="${i}" data-r="${o.r}" style="--rc:${R[o.r][1]}" aria-label="${esc(o.name)}, ${R[o.r][0].toLowerCase()}, week ${o.w}. Inspect it.">
     <img src="${I}icon-${o.w}.jpg" alt="" loading="lazy" /><span class="wk">W${o.w}</span><span class="gem" aria-hidden="true"></span></button>`).join('');
 
+
+  // the quest log: the whole list, written out, under the bag
+  const log = document.getElementById('questLog');
+  if (log) log.innerHTML = ITEMS.map((o, i) => `<li style="--rc:${R[o.r][1]}"><button type="button" data-i="${i}"><img src="${I}icon-${o.w}.jpg" alt="" loading="lazy" /><span class="q"><span class="rar">Week ${o.w} · ${R[o.r][0]}</span><b>${esc(o.name)}</b><span class="d">${esc(o.desc)}</span><span class="un">Unlocked: ${esc(o.learned)}</span></span></button></li>`).join('');
   // the tooltip
   const tip = document.createElement('div'); tip.className = 'loot'; tip.setAttribute('aria-hidden', 'true'); document.body.appendChild(tip);
   let hovered = -1;
@@ -53,7 +57,7 @@ ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}
     box.style.setProperty('--rc', rc);
     if (!o.model && mode === '3d') mode = 'pics';
     $('inspRar').textContent = rn.toLowerCase() + ' item'; $('inspRar2').textContent = rn + ' item';
-    $('inspName').textContent = o.name; $('inspLine').textContent = o.line; $('inspLearn').textContent = o.learned; $('inspWk').textContent = o.w;
+    $('inspName').textContent = o.name; $('inspLine').textContent = o.desc || o.line; $('inspLearn').textContent = o.learned; $('inspWk').textContent = o.w;
     $('m3d').hidden = !o.model; $('m3d').setAttribute('aria-pressed', mode === '3d'); $('mPics').setAttribute('aria-pressed', mode === 'pics');
     $('inspHint').textContent = mode === '3d' ? 'Drag to turn it' : 'Arrow keys flip through';
     $('inspThumbs').hidden = mode === '3d';
@@ -66,6 +70,7 @@ ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}
   const close = () => { box.classList.remove('on'); $('inspView').innerHTML = ''; document.documentElement.style.overflow = ''; if (opener) opener.focus(); };
   const step = d => { cur = (cur + d + ITEMS.length) % ITEMS.length; pic = 0; mode = ITEMS[cur].model && !ITEMS[cur].scene ? '3d' : 'pics'; if (mode === '3d') loadMV(); render(); };
   host.addEventListener('click', e => { const s = e.target.closest('.slot'); if (s) open(+s.dataset.i, s); });
+  if (log) log.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) open(+b.dataset.i, b); });
   $('m3d').addEventListener('click', () => { mode = '3d'; loadMV(); render(); });
   $('mPics').addEventListener('click', () => { mode = 'pics'; render(); });
   $('inspThumbs').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { pic = +b.dataset.k; render(); } });

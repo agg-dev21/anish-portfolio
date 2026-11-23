@@ -774,7 +774,7 @@
 <script>try { if (/^#(work|about|contact)$/.test(location.hash)) document.documentElement.classList.add('hashjump'); } catch (e) {}</script>
 <style>html.hashjump #zoom .stage { visibility: hidden; } html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #241a6e; }</style>
 <link rel="stylesheet" href="mobile.css" />
-<link rel="stylesheet" href="inventory.css" />
+<link rel="stylesheet" href="inventory.css?v=2" />
 </head>
 <body>
 <div id="abyss" aria-hidden="true"></div>
@@ -902,19 +902,14 @@
     </div>
   </section>
 
-  <!-- a side quest after the main work: the 3D modelling, as loot -->
-  <section id="inventory" aria-labelledby="invTitle">
-    <div class="wrap">
-      <div class="inv-head">
-        <div><span class="quest">Side quest</span><h3 id="invTitle">Oh, and I model in 3D.</h3></div>
-        <p>Not my main line of work, but a whole semester of it. Ten things I built in Rhino and rendered in KeyShot, one a week. Open any of them to turn it over.</p>
-      </div>
-      <div class="bag">
-        <div class="bag-top"><span>Inventory</span><span>Items <b id="bagCount"></b></span></div>
-        <div class="slots" id="slots"></div>
-      </div>
-    </div>
-  </section>
+  <!-- a side quest after the main work: one strip that leads to the 3D page -->
+  <div class="wrap sidequest">
+    <a href="3d.html">
+      <span class="loot3" aria-hidden="true"><img src="images/idus/icon-10.jpg" alt="" loading="lazy" /><img src="images/idus/icon-6.jpg" alt="" loading="lazy" /><img src="images/idus/icon-9.jpg" alt="" loading="lazy" /></span>
+      <span><span class="quest">Side quest</span><h3>Oh, and I model in 3D.</h3><p>Ten things I built in Rhino, one a week. Turn them over, take a look.</p></span>
+      <span class="go">Open the bag →</span>
+    </a>
+  </div>
 
   <section id="about">
     <div class="wrap">
@@ -998,7 +993,6 @@
 <div class="peek glass" id="peek" aria-hidden="true"></div>
 
 <script src="work.js"></script>
-<script src="inventory.js" defer></script>
 <script src="playlist.js"></script>
 <script src="cut.js"></script>
 <script>
