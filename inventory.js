@@ -16,7 +16,7 @@
     { w: 9, name: 'Stepped pyramid', r: 'legendary', n: 4, line: 'A pyramid generated in Grasshopper. Change one number and every layer rebuilds.', learned: 'Parametric design' },
     { w: 10, name: 'Executive desk', r: 'legendary', n: 5, scene: 1, line: 'The final project: a wooden desk and chair, rendered in an office and on their own.', learned: 'Everything, in one finished piece' },
   ];
-  const KS = [7, 8, 9];   // my own studio renders, shown after the originals
+  const KS = [5, 6, 7, 8, 9, 10];   // my own studio renders, shown after the originals
 ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}-${i + 1}.jpg`).concat(KS.includes(o.w) ? [`${I}ks-a${o.w}.jpg`] : []); o.model = o.glb === 0 ? null : `${M}a${o.w}.glb`; });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
