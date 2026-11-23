@@ -56,6 +56,20 @@
   .chips label:hover { box-shadow: inset 0 0 0 1.5px rgba(236, 228, 208, .5); transform: translateY(-1px); }
   .chips input:checked + label { background: var(--ink); color: var(--bg); box-shadow: none; }
   .chips input:focus-visible + label { outline: 2px solid var(--lamp); outline-offset: 3px; }
+  /* the first choice: three big cards that decide what the rest of the form asks */
+  .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .paths input { position: absolute; opacity: 0; pointer-events: none; }
+  .paths label { display: block; cursor: pointer; padding: 20px 20px 22px; border-radius: 18px; box-shadow: inset 0 0 0 1.5px var(--line); transition: background .3s, box-shadow .3s, transform .35s var(--ease); }
+  .paths label:hover { box-shadow: inset 0 0 0 1.5px rgba(236, 228, 208, .5); transform: translateY(-2px); }
+  .paths b { display: block; font-size: 22px; font-weight: 800; font-stretch: 85%; letter-spacing: -.015em; }
+  .paths span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--soft); }
+  .paths input:checked + label { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .paths input:checked + label span { color: rgba(7, 16, 20, .72); }
+  .paths input:focus-visible + label { outline: 2px solid var(--lamp); outline-offset: 3px; }
+  .branch { display: grid; gap: 34px; padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px var(--line); animation: open .45s var(--ease); }
+  .branch[hidden] { display: none; }
+  @keyframes open { from { opacity: 0; transform: translateY(10px); } }
+  legend i { font: 500 13px/1 var(--font); color: var(--soft); margin-left: 8px; font-style: normal; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; }
   .f { display: flex; flex-direction: column; gap: 8px; }
   .f label { font-size: 14px; color: var(--soft); display: flex; justify-content: space-between; gap: 10px; }
@@ -99,6 +113,8 @@
     .top { padding-top: 96px; grid-template-columns: 1fr; gap: 20px; }
     .grid { grid-template-columns: 1fr; margin-top: 44px; padding-bottom: 72px; }
     .row { grid-template-columns: 1fr; }
+    .paths { grid-template-columns: 1fr; }
+    .branch { padding: 20px; }
     aside { position: static; }
     .done { padding: 28px; }
   }
@@ -126,45 +142,85 @@
 <main id="main">
   <div class="wrap top">
     <h1>Let's talk.</h1>
-    <p class="lede">A few taps and a few lines, and it lands in my inbox. <b>I usually reply within a day.</b></p>
+    <p class="lede">Hiring, or have something you want made? Pick one and the form asks only what matters for it. <b>I usually reply within a day.</b></p>
   </div>
 
   <div class="wrap grid" id="box">
     <div>
-      <form id="form" novalidate>
+      <form id="form" novalidate data-path="">
         <fieldset>
-          <legend>I'm a</legend>
-          <div class="chips">
-            <input type="radio" name="who" id="w1" value="Recruiter or hiring manager" /><label for="w1">Recruiter or hiring manager</label>
-            <input type="radio" name="who" id="w2" value="Studio or team lead" /><label for="w2">Studio or team lead</label>
-            <input type="radio" name="who" id="w3" value="Founder" /><label for="w3">Founder</label>
-            <input type="radio" name="who" id="w4" value="Fellow student" /><label for="w4">Fellow student</label>
-            <input type="radio" name="who" id="w5" value="Someone who wants a portfolio" /><label for="w5">Someone who wants a portfolio</label>
-            <input type="radio" name="who" id="w6" value="Just saying hi" /><label for="w6">Just saying hi</label>
+          <legend>What brings you here?</legend>
+          <div class="paths">
+            <input type="radio" name="path" id="pHire" value="hire" /><label for="pHire"><b>I'm hiring</b><span>A full-time role, an internship or a contract at your studio or company.</span></label>
+            <input type="radio" name="path" id="pProject" value="project" /><label for="pProject"><b>I have a project</b><span>A portfolio site, a website, a game, an app or a brand.</span></label>
+            <input type="radio" name="path" id="pOther" value="other" /><label for="pOther"><b>Something else</b><span>A collaboration, a question, or just hello.</span></label>
           </div>
         </fieldset>
-        <fieldset>
-          <legend>It's about</legend>
-          <div class="chips">
-            <input type="radio" name="about" id="a1" value="A full-time role" /><label for="a1">A full-time role</label>
-            <input type="radio" name="about" id="a2" value="An internship" /><label for="a2">An internship</label>
-            <input type="radio" name="about" id="a3" value="A freelance project" /><label for="a3">A freelance project</label>
-            <input type="radio" name="about" id="a4" value="Making something together" /><label for="a4">Making something together</label>
-            <input type="radio" name="about" id="a5" value="A portfolio site" /><label for="a5">A portfolio site</label>
-            <input type="radio" name="about" id="a6" value="Something else" /><label for="a6">Something else</label>
+
+        <!-- for studios, companies and recruiters -->
+        <div class="branch" data-for="hire">
+          <fieldset>
+            <legend>The role</legend>
+            <div class="chips">
+              <input type="radio" name="role" id="r1" value="Full-time" /><label for="r1">Full-time</label>
+              <input type="radio" name="role" id="r2" value="Internship" /><label for="r2">Internship</label>
+              <input type="radio" name="role" id="r3" value="Contract or part-time" /><label for="r3">Contract or part-time</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>The work <i>pick any</i></legend>
+            <div class="chips">
+              <input type="checkbox" name="area" id="ar1" value="Game design" /><label for="ar1">Game design</label>
+              <input type="checkbox" name="area" id="ar2" value="Game development" /><label for="ar2">Game development</label>
+              <input type="checkbox" name="area" id="ar3" value="UX and UI" /><label for="ar3">UX and UI</label>
+              <input type="checkbox" name="area" id="ar4" value="Brand and visual design" /><label for="ar4">Brand and visual design</label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <div class="f"><label for="fOrg">Company or studio</label><input id="fOrg" maxlength="100" autocomplete="organization" placeholder="Where the role is" /></div>
+            <div class="f"><label for="fTitle">Your role there <i>optional</i></label><input id="fTitle" maxlength="80" autocomplete="organization-title" placeholder="Recruiter, art director, lead designer" /></div>
+            <div class="f"><label for="fLoc">Where <i>optional</i></label><select id="fLoc"><option value="">Pick one</option><option>Remote</option><option>On-site</option><option>Hybrid</option></select></div>
+            <div class="f"><label for="fStart">Starting <i>optional</i></label><select id="fStart"><option value="">Pick one</option><option>As soon as possible</option><option>Summer 2027</option><option>Within three months</option><option>Flexible</option></select></div>
           </div>
-        </fieldset>
+          <div class="f"><label for="fJob">The job post <i>optional</i></label><input id="fJob" type="url" maxlength="300" placeholder="https://" /></div>
+        </div>
+
+        <!-- for clients -->
+        <div class="branch" data-for="project">
+          <fieldset>
+            <legend>What you need <i>pick any</i></legend>
+            <div class="chips">
+              <input type="checkbox" name="kind" id="k1" value="Portfolio site" /><label for="k1">Portfolio site</label>
+              <input type="checkbox" name="kind" id="k2" value="Website" /><label for="k2">Website</label>
+              <input type="checkbox" name="kind" id="k3" value="Game or prototype" /><label for="k3">Game or prototype</label>
+              <input type="checkbox" name="kind" id="k4" value="App or UX design" /><label for="k4">App or UX design</label>
+              <input type="checkbox" name="kind" id="k5" value="Brand identity" /><label for="k5">Brand identity</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Budget</legend>
+            <div class="chips">
+              <input type="radio" name="budget" id="b1" value="Under $500" /><label for="b1">Under $500</label>
+              <input type="radio" name="budget" id="b2" value="$500 to $1,500" /><label for="b2">$500 to $1,500</label>
+              <input type="radio" name="budget" id="b3" value="$1,500 to $5,000" /><label for="b3">$1,500 to $5,000</label>
+              <input type="radio" name="budget" id="b4" value="Over $5,000" /><label for="b4">Over $5,000</label>
+              <input type="radio" name="budget" id="b5" value="Not sure yet" /><label for="b5">Not sure yet</label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <div class="f"><label for="fDue">Needed by <i>optional</i></label><select id="fDue"><option value="">Pick one</option><option>Within a month</option><option>In one to three months</option><option>Three months or more</option><option>No fixed date</option></select></div>
+            <div class="f"><label for="fSite">Your current site or work <i>optional</i></label><input id="fSite" type="url" maxlength="300" placeholder="https://" /></div>
+          </div>
+        </div>
+
         <div>
-          <span class="lab">About you</span>
+          <span class="lab">You</span>
           <div class="row">
             <div class="f"><label for="fName">Your name</label><input id="fName" name="name" required maxlength="80" autocomplete="name" placeholder="Jordan Lee" /></div>
             <div class="f"><label for="fEmail">Your email</label><input id="fEmail" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@studio.com" /></div>
-            <div class="f"><label for="fOrg">Company, studio or school <i>optional</i></label><input id="fOrg" name="org" maxlength="100" autocomplete="organization" placeholder="Where you work or study" /></div>
-            <div class="f"><label for="fWhen">When <i>optional</i></label><select id="fWhen" name="when"><option value="">Pick one</option><option>As soon as possible</option><option>Within a month</option><option>In the next few months</option><option>No rush</option></select></div>
           </div>
         </div>
-        <div class="f"><label for="fLink">A link <i>optional: the job post, your portfolio, the project</i></label><input id="fLink" name="link" type="url" maxlength="300" placeholder="https://" /></div>
-        <div class="f"><label for="fMsg"><span>The message</span><span id="count">0 / 1500</span></label><textarea id="fMsg" name="message" required maxlength="1500" placeholder="What you have in mind, in your own words."></textarea></div>
+        <div class="f"><label for="fMsg"><span id="msgLab">Your message</span><span id="count">0 / 1500</span></label><textarea id="fMsg" name="message" required maxlength="1500" placeholder="What you have in mind, in your own words."></textarea></div>
         <div class="hp" aria-hidden="true"><label for="fHp">Leave this empty</label><input id="fHp" name="_honey" tabindex="-1" autocomplete="off" /></div>
         <div class="send"><button class="btn solid" type="submit" id="sendBtn">Send to Anish</button><p class="status" id="status" role="status" aria-live="polite"></p></div>
       </form>
@@ -221,44 +277,56 @@ $('#copy').addEventListener('click', e => {
   setTimeout(() => { s.textContent = was; }, 2200);
 });
 
-// picking "a portfolio site" or "someone who wants a portfolio" fills in the other, since they go together
+// the form asks different things of someone hiring and someone with a project
 const form = $('#form'), msg = $('#fMsg');
-form.addEventListener('change', e => {
-  if (e.target.id === 'w5' && !form.about.value) $('#a5').checked = true;
-  if (e.target.id === 'w6' && !form.about.value) $('#a6').checked = true;
-});
+const COPY = {
+  hire: ['Tell me about the role', 'What the team makes, what you\'d want me to work on, and anything I should know.'],
+  project: ['Tell me about the project', 'What it is, who it\'s for, and what a great result looks like to you.'],
+  other: ['Your message', 'What you have in mind, in your own words.'],
+  '': ['Your message', 'What you have in mind, in your own words.'],
+};
+const setPath = p => {
+  form.dataset.path = p;
+  document.querySelectorAll('.branch').forEach(b => { const on = b.dataset.for === p; b.hidden = !on; b.querySelectorAll('input, select').forEach(i => { i.disabled = !on; }); });
+  $('#msgLab').textContent = COPY[p][0]; msg.placeholder = COPY[p][1];
+};
+form.addEventListener('change', e => { if (e.target.name === 'path') setPath(e.target.value); });
+setPath('');
 msg.addEventListener('input', () => { $('#count').textContent = `${msg.value.length} / 1500`; });
 
 const status = $('#status'), btn = $('#sendBtn');
 const say = (t, bad) => { status.className = 'status' + (bad ? ' bad' : ''); status.textContent = t; };
+const picked = n => [...form.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value).join(', ');
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const v = id => $(id).value.trim();
-  const name = v('#fName'), email = v('#fEmail'), message = v('#fMsg');
+  const name = v('#fName'), email = v('#fEmail'), message = v('#fMsg'), path = form.dataset.path;
   if (!name) { $('#fName').focus(); return say('Add your name so I know who to write back to.', true); }
   if (!email || !$('#fEmail').checkValidity()) { $('#fEmail').focus(); return say('That email doesn\'t look complete. Check it and send again.', true); }
-  if (v('#fLink') && !$('#fLink').checkValidity()) { $('#fLink').focus(); return say('The link should start with https://', true); }
+  for (const id of ['#fJob', '#fSite']) if (!$(id).disabled && v(id) && !$(id).checkValidity()) { $(id).focus(); return say('Links should start with https://', true); }
   if (message.length < 10) { msg.focus(); return say('Tell me a little more, even one sentence.', true); }
   if ($('#fHp').value) return;
-  const who = form.who.value || 'Not said', about = form.about.value || 'Not said';
+  const role = picked('role'), org = v('#fOrg'), kinds = picked('kind'), budget = picked('budget');
+  const subject = path === 'hire' ? `Hiring: ${role ? role.toLowerCase() + ' role' : 'a role'}${org ? ' at ' + org : ''}, from ${name}`
+    : path === 'project' ? `Project: ${kinds ? kinds.toLowerCase() : 'a new project'}${budget ? ' (' + budget + ')' : ''}, from ${name}`
+    : `Message from ${name}`;
+  // the email reads top to bottom: what kind of message, the details, what they said, who to write back to
+  const fields = path === 'hire' ? { 'Looking for': 'Someone to hire', Role: role, Work: picked('area'), Company: org, 'Their role': v('#fTitle'), Where: v('#fLoc'), Starting: v('#fStart'), 'Job post': v('#fJob') }
+    : path === 'project' ? { 'Looking for': 'A project', Needs: kinds, Budget: budget, 'Needed by': v('#fDue'), 'Current site or work': v('#fSite') }
+    : { 'Looking for': path === 'other' ? 'Something else' : 'Not said' };
   btn.disabled = true; btn.textContent = 'Sending…'; say('');
   try {
     // Web3Forms delivers to anishgoel.design@gmail.com; the access key is public by design
     const r = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      // only what they actually filled in goes into the email, in the order it's worth reading
       body: JSON.stringify(Object.fromEntries(Object.entries({
-        access_key: FORM_KEY, from_name: 'Anish Goel portfolio', replyto: email,
-        subject: `New message from ${name}${form.about.value ? ', about ' + about.toLowerCase() : ''}`,
-        Message: message, From: name, Email: email,
-        Who: form.who.value ? who : '', About: form.about.value ? about : '',
-        'Company or school': v('#fOrg'), When: v('#fWhen'), Link: v('#fLink'),
-        botcheck: '',
+        access_key: FORM_KEY, from_name: 'Anish Goel portfolio', replyto: email, subject,
+        ...fields, Message: message, Name: name, Email: email, botcheck: '',
       }).filter(([k, val]) => val || k === 'botcheck')))
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'not sent');
-    $('#doneText').textContent = `Thanks, ${name.split(/\s+/)[0]}. I'll write back to ${email} within a day.`;
+    $('#doneText').textContent = `Thanks, ${name.split(/\s+/)[0]}. I'll write back to ${email} within a day${path === 'project' ? ', with a few questions and a rough plan' : ''}.`;
     $('#box').classList.add('sent'); $('#done').focus();
   } catch (err) {
     btn.disabled = false; btn.textContent = 'Send to Anish';
