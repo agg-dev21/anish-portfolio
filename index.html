@@ -774,6 +774,7 @@
 <script>try { if (/^#(work|about|contact)$/.test(location.hash)) document.documentElement.classList.add('hashjump'); } catch (e) {}</script>
 <style>html.hashjump #zoom .stage { visibility: hidden; } html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #241a6e; }</style>
 <link rel="stylesheet" href="mobile.css" />
+<link rel="stylesheet" href="inventory.css" />
 </head>
 <body>
 <div id="abyss" aria-hidden="true"></div>
@@ -901,6 +902,20 @@
     </div>
   </section>
 
+  <!-- a side quest after the main work: the 3D modelling, as loot -->
+  <section id="inventory" aria-labelledby="invTitle">
+    <div class="wrap">
+      <div class="inv-head">
+        <div><span class="quest">Side quest</span><h3 id="invTitle">Oh, and I model in 3D.</h3></div>
+        <p>Not my main line of work, but a whole semester of it. Ten things I built in Rhino and rendered in KeyShot, one a week. Open any of them to turn it over.</p>
+      </div>
+      <div class="bag">
+        <div class="bag-top"><span>Inventory</span><span>Items <b id="bagCount"></b></span></div>
+        <div class="slots" id="slots"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="about">
     <div class="wrap">
       <div class="ab">
@@ -983,6 +998,7 @@
 <div class="peek glass" id="peek" aria-hidden="true"></div>
 
 <script src="work.js"></script>
+<script src="inventory.js" defer></script>
 <script src="playlist.js"></script>
 <script src="cut.js"></script>
 <script>
@@ -996,7 +1012,7 @@ const PATH = [
   { where:'SCAD, now', t:'Where it all converges',
     text:'The summer after first year settled it. I did UX well enough to get paid for it, and that showed me what I want to do next: games.', ids:['demortuis','hooker','strife'] },
 ];
-const TYPES = [['all','All'],['games','Games'],['ux','UX'],['3d','3D'],['brand','Brand'],['film','Film and voice']].filter(([k]) => k === 'all' || WORK.some(p => p.type === k));
+const TYPES = [['all','All'],['games','Games'],['ux','UX'],['brand','Brand'],['film','Film and voice']].filter(([k]) => k === 'all' || WORK.some(p => p.type === k));
 
 const $ = s => document.querySelector(s);
 const root = document.documentElement;
