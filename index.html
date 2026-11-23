@@ -996,7 +996,7 @@ const PATH = [
   { where:'SCAD, now', t:'Where it all converges',
     text:'The summer after first year settled it. I did UX well enough to get paid for it, and that showed me what I want to do next: games.', ids:['demortuis','hooker','strife'] },
 ];
-const TYPES = [['all','All'],['games','Games'],['ux','UX'],['brand','Brand'],['film','Film and voice']].filter(([k]) => k === 'all' || WORK.some(p => p.type === k));
+const TYPES = [['all','All'],['games','Games'],['ux','UX'],['3d','3D'],['brand','Brand'],['film','Film and voice']].filter(([k]) => k === 'all' || WORK.some(p => p.type === k));
 
 const $ = s => document.querySelector(s);
 const root = document.documentElement;
@@ -1705,7 +1705,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
   const cmd = document.getElementById('cmd'), res = document.getElementById('res'), prev = document.getElementById('prev'), dock = document.getElementById('icons');
   const cut = href => window.pixelCut(() => { try { sessionStorage.setItem('pxcut', '1'); } catch (e) {} location.href = href; }, { keep: true });
   const icon = id => { const a = dock.querySelector(`.app[href="work-${id}.html"] .ic`); return a ? { bg: a.style.getPropertyValue('--bg'), svg: a.innerHTML } : null; };
-  const ITEMS = WORK.filter(w => !w.hidden).map(w => ({ name: w.name, kind: w.type === 'ux' ? 'UX case' : 'Game', line: w.line || '', year: w.year, go: () => cut('work-' + w.id + '.html'), ic: icon(w.id) }))
+  const ITEMS = WORK.filter(w => !w.hidden).map(w => ({ name: w.name, kind: ({ ux: 'UX case', games: 'Game', '3d': '3D work', brand: 'Brand', film: 'Film' })[w.type] || 'Project', line: w.line || '', year: w.year, go: () => cut('work-' + w.id + '.html'), ic: icon(w.id) }))
     .concat([
       { name: 'All the work', kind: 'Page', line: 'Every project, filterable.', go: () => jump('work'), txt: 'W' },
       { name: 'About me', kind: 'Page', line: 'Where I come from and what I do.', go: () => jump('about'), txt: 'A' },

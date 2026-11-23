@@ -46,6 +46,22 @@ const CASES = {
     more: ['hooker/itch-shot-3.jpg', 'hooker/itch-banner.png', 'hooker/shipyard-1.png', 'hooker/shipyard-3.png', 'hooker/ocean.png'],
   },
 
+  marlowe: {
+    kind: 'game',
+    hook: 'Lord Marlowe has been poisoned. Then the lights go out.',
+    sub: 'A point-and-click horror mystery I designed and programmed in Processing. Everything you see is drawn with code. Play it right here.',
+    reel: { game: 'play/marlowe/index.html', poster: 'marlowe/study.jpg', label: 'Play it here' },
+    part: [['Role', 'Designer and programmer'], ['Built in', 'Processing (Java)'], ['Course', 'GAME 220, SCAD'], ['Year', '2026']],
+    did: ['Wrote the mystery and its four endings.', 'Programmed every screen and system.', 'Drew all six rooms and four suspects in code, no image files.', 'Built a lantern that lights the dark rooms from the mouse.'],
+    beats: [
+      { tag: 'The case', claim: 'Six rooms. Four suspects. Fourteen clues.', desc: 'You play Inspector Vale in 1926. Search the rooms, question everyone, confront them with evidence and accuse the killer.', img: 'marlowe/study.jpg' },
+      { tag: 'The turn', claim: 'Halfway through, it becomes a horror game.', desc: 'After five clues the lights die. Your lantern follows the mouse, two new rooms open, and someone starts moving through the dark.', img: 'marlowe/cellar-dark.jpg' },
+      { tag: 'Confronting', claim: 'Evidence wears them down.', desc: 'Put clues in front of a suspect. Strong evidence breaks their composure until they confess.', img: 'marlowe/confront.jpg' },
+      { tag: 'Code', claim: 'No images. No sound files.', nums: [['14', 'clues, each a class that unlocks new dialogue'], ['4', 'endings, from case closed to lost your nerve'], ['0', 'image or sound files: every room is drawn with shapes']] },
+    ],
+    outcome: 'Finished: two acts, four endings, and it runs in the browser.',
+    more: ['marlowe/study-inspect.jpg', 'marlowe/cellar.jpg'],
+  },
   strife: {
     kind: 'game',
     hook: 'Four kingdoms. One crown.',
