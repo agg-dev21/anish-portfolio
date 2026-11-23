@@ -163,17 +163,13 @@ const CASES = {
     part: [['Role', 'UI design, identity, prototype, pitch'], ['Team', '4 people'], ['Context', 'SCAD StartUp competition'], ['Tools', 'Figma, Canva']],
     did: ['Designed the product UI in Figma.', 'Named it and built its identity.', 'Built a cardboard prototype for the judges.', 'Pitched it.'],
     beats: [
-      { tag: 'Problem', claim: 'Staff don\'t have time for company.', desc: 'One in three seniors feel chronically lonely, and isolation harms mental and physical health.', img: 'cogniva/5.jpg',
+      { tag: 'Problem', claim: 'Staff don\'t have time for company.', desc: 'One in three seniors feel chronically lonely, and isolation harms mental and physical health. Care staff are stretched too thin to sit and talk.',
         nums: [['1 in 4', 'seniors feel isolated in nursing homes'], ['3 in 4', 'homes report critical staff shortages']] },
-      { tag: 'Solution', claim: 'Three ways to connect.', cards: [
-        ['Life Link', 'Personal engagement from the resident\'s interests and memories.', 'cogniva/7.jpg'],
-        ['Bridge Mode', 'Connects residents who share interests.', 'cogniva/8.jpg'],
-        ['Circle Connection', 'Group sessions, led by the robot.', 'cogniva/9.jpg'] ] },
-      { tag: 'UI', claim: 'The screens on its chest.', desc: 'The daily screen, Bridge Mode pairing and the Circle Connection flows.', img: 'cogniva/2.jpg' },
-      { tag: 'Identity', claim: 'Warm, but clinical enough.', desc: 'The name, the palette and the type, for healthcare.', img: 'cogniva/10.jpg' },
+      { tag: 'Solution', claim: 'Three ways to connect.', desc: 'Cogniva learns what each resident loves, then uses it three ways. Pick a mode and answer it the way a resident would.', widget: 'cogniva-modes' },
+      { tag: 'Identity', claim: 'Warm, but clinical enough.', desc: 'The name, the palette and the type, for healthcare. Friendly enough for residents, calm enough for a care home.', img: 'cogniva/10.jpg' },
     ],
     outcome: 'An honorary $2,000 scholarship from the SCAD StartUp judges.',
-    more: ['cogniva/1.jpg', 'cogniva/11.jpg', 'cogniva/6.jpg'],
+    more: ['cogniva/1.jpg', 'cogniva/2.jpg', 'cogniva/11.jpg'],
   },
 
   ecgc: {

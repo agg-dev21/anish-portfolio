@@ -129,6 +129,15 @@
   #plant .wrap { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
   #plant .who { order: 2; padding-left: 28px; border-left: 1px solid rgba(31, 58, 38, .25); }
   #plant .stage { border-radius: 4px; }
+  /* Noor: her name is woven into a cloth that hangs from a rod; grab it and it moves like fabric */
+  #cloth { --rbg: #f1e6d6; --rink: #3a1d16; }
+  #cloth .wrap { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+  #cloth .who { order: 2; }
+  #cloth h2 { font-family: "Fraunces", serif; font-weight: 600; font-variation-settings: "SOFT" 50, "WONK" 0; letter-spacing: -.02em; }
+  #cloth .tag { color: #b23a26; font-weight: 600; }
+  #cloth .stage { background: radial-gradient(90% 70% at 50% 20%, #fbf4ea, #eadbc6); cursor: grab; touch-action: pan-y; box-shadow: inset 0 0 0 1px rgba(58, 29, 22, .1); }
+  #cloth .stage.held { cursor: grabbing; }
+  .names .n-cloth { background: #b23a26; color: #f1e6d6; font-family: "Fraunces", serif; font-weight: 600; font-variation-settings: "SOFT" 50; }
   /* Mudit: his own near-black, his ink and his orange signal; his products sit in a window you can turn */
   #mudit { --rbg: #0e0e0f; --rink: #ecebe6; background: #0e0e0f; color: #ecebe6; }
   #mudit .wrap { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); padding-top: 88px; padding-bottom: 88px; }
@@ -316,7 +325,7 @@
     <div class="row">
       <p class="lede">I design and build portfolio sites one person at a time, starting from the work they make.</p>
       <div>
-        <p class="soft">First, two real ones: Ishan Iyer's site, where you drive a car around his world, and Mudit Manocha's, where you take his products apart. Then three made-up people, a sample of the openings I can build. There are many more where those came from.</p>
+        <p class="soft">First, two real ones: Ishan Iyer's site, where you drive a car around his world, and Mudit Manocha's, where you take his products apart. Then four made-up people, a sample of the openings I can build. There are many more where those came from.</p>
         <div class="cta"><a class="btn solid" href="#write">Tell me what you make</a><a class="btn" href="#ishan">See Ishan's site</a></div>
       </div>
     </div>
@@ -338,7 +347,7 @@
           <div class="stop" id="driveStop" hidden><b id="stopName"></b><span id="stopWhat"></span><a class="go" href="https://ishan-iyer.vercel.app/" target="_blank" rel="noopener">See it on Ishan's site</a></div>
         </div>
       </div>
-      <p class="keys"><a class="btn solid visit" href="https://ishan-iyer.vercel.app/" target="_blank" rel="noopener">Explore the full island at ishan-iyer.vercel.app</a></p>
+      <p class="keys"><a class="btn solid visit" href="https://ishan-iyer.vercel.app/" target="_blank" rel="noopener">Explore Ishan's full island</a></p>
     </div>
   </section>
 
@@ -364,14 +373,14 @@
           <p class="load" id="mvLoad">Loading the model…</p>
         </div>
       </div>
-      <p class="keys"><a class="btn solid visit" href="https://mudit-manocha.vercel.app/" target="_blank" rel="noopener">Open every product at mudit-manocha.vercel.app</a></p>
+      <p class="keys"><a class="btn solid visit" href="https://mudit-manocha.vercel.app/" target="_blank" rel="noopener">Explore all of Mudit's products</a></p>
     </div>
   </section>
 
   <!-- the turn from the real ones to the made-up three -->
   <div class="wrap divider" id="four">
-    <p class="say">And three made-up people, each with an opening that could only be theirs.</p>
-    <p class="names"><a class="n-clay" href="#clay">Mira</a><a class="n-sound" href="#sound">Theo</a><a class="n-plant" href="#plant">Priya</a></p>
+    <p class="say">And four made-up people, each with an opening that could only be theirs.</p>
+    <p class="names"><a class="n-clay" href="#clay">Mira</a><a class="n-sound" href="#sound">Theo</a><a class="n-plant" href="#plant">Priya</a><a class="n-cloth" href="#cloth">Noor</a></p>
   </div>
 
   <!-- 1. a ceramicist: her site is a wheel -->
@@ -424,10 +433,25 @@
     </div>
   </section>
 
+  <!-- 4. a textile designer: her name is woven into the cloth -->
+  <section class="room" id="cloth" aria-labelledby="cloth-h">
+    <div class="wrap">
+      <div class="who">
+        <p class="tag">Textile designer, Beirut</p>
+        <h2 id="cloth-h">Noor Haddad</h2>
+        <p class="why">She weaves, so her name hangs on a length of her own cloth. Grab it anywhere and pull. It stretches, folds and swings back like fabric, and the wind never quite lets it settle.</p>
+        <div class="how"><button type="button" id="clothGust">Open the window</button></div>
+      </div>
+      <div class="stage" data-tip="Grab and pull">
+        <canvas id="clothCv" aria-label="A woven cloth with Noor Haddad's name on it, hanging from a rod. Drag it to pull the fabric."></canvas>
+        <span class="tip"></span>
+      </div>
+    </div>
+  </section>
 
   <div class="wrap after" id="yours">
     <p class="say">Yours won't look like any of these. It starts from your work.</p>
-    <p class="lede" style="margin-top:22px;max-width:40ch;color:var(--soft)">Mira, Theo and Priya aren't real clients. The wheel, the string and the vines are effects I can build, and they're three out of many.</p>
+    <p class="lede" style="margin-top:22px;max-width:40ch;color:var(--soft)">Mira, Theo, Priya and Noor aren't real clients. The wheel, the string, the vines and the cloth are effects I can build, and they're four out of many.</p>
 
     <section class="sec">
       <h2>What you get</h2>
@@ -475,7 +499,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Anish Goel. Mira, Theo and Priya are made up. Their openings are real.</span>
+    <span>© 2026 Anish Goel. Mira, Theo, Priya and Noor are made up. Their openings are real.</span>
     <a class="u" href="index.html">Back to the home page</a>
   </div>
 </footer>
@@ -830,6 +854,104 @@ window.PX = window.PX || {};   /* hooks the phone version (portfolios-phone.js) 
   const L = loop(draw); whenVisible(stage, L.start, L.stop);
 }
 
+/* ── Noor: a woven cloth on a rod. Verlet cloth, textured triangle by triangle, shaded by its folds ── */
+{
+  const cv = $('#clothCv'), stage = cv.parentElement, COLS = 30, ROWS = 22;
+  let g, tex = document.createElement('canvas'), P = [], C = [], rest = 0, grab = null, gustT = -1e9, ox = 0, oy = 0, cw = 0, ch = 0;
+  // the cloth itself: madder red, a cream-and-indigo cross-stitch band top and bottom, her name woven through the middle
+  function weave() {
+    const W = 1200, H = Math.round(W * ch / cw); tex.width = W; tex.height = H; const c = tex.getContext('2d');
+    c.fillStyle = '#b23a26'; c.fillRect(0, 0, W, H);
+    c.globalAlpha = .08; c.fillStyle = '#000'; for (let y = 0; y < H; y += 4) c.fillRect(0, y, W, 2); for (let x = 0; x < W; x += 4) c.fillRect(x, 0, 2, H); c.globalAlpha = 1;
+    const band = (y0, s) => {
+      c.fillStyle = '#f1e6d6'; c.fillRect(0, y0, W, s * 9);
+      for (let x = 0, k = 0; x < W; x += s * 9, k++) {
+        c.fillStyle = k % 2 ? '#2b3a67' : '#b23a26';
+        for (let i = 0; i < 4; i++) { const w = (4 - i) * 2 - 1; c.fillRect(x + s * (4.5 - w / 2), y0 + s * (i + .5), s * w, s); c.fillRect(x + s * (4.5 - w / 2), y0 + s * (7.5 - i), s * w, s); }
+      }
+      c.fillStyle = '#2b3a67'; c.fillRect(0, y0 - s, W, s * .6); c.fillRect(0, y0 + s * 9 + s * .4, W, s * .6);
+    };
+    band(H * .08, 9); band(H * .8, 9);
+    c.fillStyle = '#f1e6d6'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = `600 ${Math.round(W * .15)}px "Fraunces", Georgia, serif`; c.fillText('Noor Haddad', W / 2, H * .47);
+    c.font = `600 ${Math.round(W * .026)}px "Fraunces", Georgia, serif`; c.fillText('HANDWOVEN IN BEIRUT', W / 2, H * .47 + W * .11);
+    // a fringe along the hem is drawn live, so it swings with the cloth
+  }
+  function build() {
+    g = fitCanvas(cv); const { w, h } = g;
+    cw = Math.min(w * .78, h * 1.25); ch = Math.min(h * .78, cw * .72); ox = (w - cw) / 2; oy = h * .1;
+    weave(); P = []; C = []; rest = cw / (COLS - 1);
+    const sy = ch / (ROWS - 1);
+    for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { const x = ox + i * rest, y = oy + j * sy; P.push({ x, y, px: x, py: y, pin: j === 0, u: i / (COLS - 1), v: j / (ROWS - 1) }); }
+    const at = (i, j) => j * COLS + i;
+    for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) {
+      if (i < COLS - 1) C.push([at(i, j), at(i + 1, j), rest]);
+      if (j < ROWS - 1) C.push([at(i, j), at(i, j + 1), sy]);
+    }
+  }
+  new ResizeObserver(build).observe(cv); build();
+  if (document.fonts) document.fonts.load('600 40px "Fraunces"').then(() => g && weave());
+  const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  stage.addEventListener('pointerdown', e => {
+    const [x, y] = pos(e); let best = -1, bd = 1e9;
+    P.forEach((p, k) => { if (p.pin) return; const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = k; } });
+    if (best >= 0 && bd < (rest * 3) ** 2) { grab = { k: best, x, y, id: e.pointerId }; stage.setPointerCapture(e.pointerId); stage.classList.add('held'); }
+  });
+  stage.addEventListener('pointermove', e => { if (grab && grab.id === e.pointerId) [grab.x, grab.y] = pos(e); });
+  const drop = () => { grab = null; stage.classList.remove('held'); };
+  stage.addEventListener('pointerup', drop); stage.addEventListener('pointercancel', drop);
+  $('#clothGust').addEventListener('click', () => { gustT = performance.now(); });
+  PX.cloth = { stage };
+  // an affine-textured triangle: map (u,v) on the woven texture to three points of the moving cloth
+  function tri(c, a, b, d, shade) {
+    const TW = tex.width, TH = tex.height;
+    const x0 = a.x, y0 = a.y, x1 = b.x, y1 = b.y, x2 = d.x, y2 = d.y;
+    const u0 = a.u * TW, v0 = a.v * TH, u1 = b.u * TW, v1 = b.v * TH, u2 = d.u * TW, v2 = d.v * TH;
+    const den = u0 * (v2 - v1) - u1 * v2 + u2 * v1 + (u1 - u2) * v0; if (!den) return;
+    const m11 = -(v0 * (x2 - x1) - v1 * x2 + v2 * x1 + (v1 - v2) * x0) / den, m12 = (v1 * y2 + v0 * (y1 - y2) - v2 * y1 + (v2 - v1) * y0) / den;
+    const m21 = (u0 * (x2 - x1) - u1 * x2 + u2 * x1 + (u1 - u2) * x0) / den, m22 = -(u1 * y2 + u0 * (y1 - y2) - u2 * y1 + (u2 - u1) * y0) / den;
+    const dx = (u0 * (v2 * x1 - v1 * x2) + v0 * (u1 * x2 - u2 * x1) + (u2 * v1 - u1 * v2) * x0) / den, dy = (u0 * (v2 * y1 - v1 * y2) + v0 * (u1 * y2 - u2 * y1) + (u2 * v1 - u1 * v2) * y0) / den;
+    const cx = (x0 + x1 + x2) / 3, cy = (y0 + y1 + y2) / 3, grow = p => [p[0] + Math.sign(p[0] - cx) * .7, p[1] + Math.sign(p[1] - cy) * .7];
+    c.save(); c.beginPath(); const q0 = grow([x0, y0]), q1 = grow([x1, y1]), q2 = grow([x2, y2]); c.moveTo(...q0); c.lineTo(...q1); c.lineTo(...q2); c.closePath(); c.clip();
+    c.transform(m11, m12, m21, m22, dx, dy); c.drawImage(tex, 0, 0); c.restore();
+    if (shade) { c.fillStyle = shade; c.beginPath(); c.moveTo(...q0); c.lineTo(...q1); c.lineTo(...q2); c.closePath(); c.fill(); }
+  }
+  const step = t => {
+    const { c, w, h } = g, gust = Math.max(0, 1 - (t - gustT) / 2600);
+    const wind = (still ? 0 : .06 + Math.sin(t / 1300) * .05 + Math.sin(t / 470) * .02) + gust * .9;
+    for (const p of P) {
+      if (p.pin) continue;
+      const vx = (p.x - p.px) * .985, vy = (p.y - p.py) * .985; p.px = p.x; p.py = p.y;
+      p.x += vx + wind * (.4 + p.v) * (1 + Math.sin(t / 300 + p.v * 6 + p.u * 3) * .4); p.y += vy + .35;
+    }
+    if (grab) { const p = P[grab.k]; p.x += (grab.x - p.x) * .5; p.y += (grab.y - p.y) * .5; }
+    for (let it = 0; it < 5; it++) for (const [a, b, L] of C) {
+      const A = P[a], B = P[b], dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1, f = (d - L) / d * .5;
+      if (!A.pin) { A.x += dx * f; A.y += dy * f; } if (!B.pin) { B.x -= dx * f; B.y -= dy * f; }
+      if (A.pin && !B.pin) { B.x -= dx * f; B.y -= dy * f; } if (B.pin && !A.pin) { A.x += dx * f; A.y += dy * f; }
+    }
+    c.clearRect(0, 0, w, h);
+    // its shadow on the wall, then the cloth, each cell shaded by how far it has folded away from flat
+    c.fillStyle = 'rgba(58, 29, 22, .12)'; c.beginPath();
+    for (let i = 0; i < COLS; i++) { const p = P[(ROWS - 1) * COLS + i]; i ? c.lineTo(p.x + 14, p.y + 18) : c.moveTo(p.x + 14, p.y + 18); }
+    c.lineTo(P[COLS - 1].x + 14, P[COLS - 1].y + 10); c.lineTo(P[0].x + 14, P[0].y + 10); c.closePath(); c.fill();
+    for (let j = 0; j < ROWS - 1; j++) for (let i = 0; i < COLS - 1; i++) {
+      const a = P[j * COLS + i], b = P[j * COLS + i + 1], d = P[(j + 1) * COLS + i], e = P[(j + 1) * COLS + i + 1];
+      const sl = ((b.x - a.x) - rest) / rest, lean = (b.y - a.y) / rest;
+      const k = clamp(lean * .9 - sl * 1.4, -.5, .5);
+      const shade = k > 0 ? `rgba(30,10,6,${(k * .7).toFixed(3)})` : `rgba(255,240,220,${(-k * .35).toFixed(3)})`;
+      tri(c, a, b, d, shade); tri(c, b, e, d, shade);
+    }
+    // the fringe and the rod
+    c.strokeStyle = '#f1e6d6'; c.lineWidth = 1.4; c.beginPath();
+    for (let i = 0; i < COLS; i += .5) { const i0 = Math.floor(i), p = P[(ROWS - 1) * COLS + Math.min(COLS - 1, i0)], q = P[(ROWS - 1) * COLS + Math.min(COLS - 1, i0 + 1)], f = i - i0, x = p.x + (q.x - p.x) * f, y = p.y + (q.y - p.y) * f;
+      c.moveTo(x, y); c.lineTo(x + (p.x - p.px) * 4 + wind * 8, y + 16); }
+    c.stroke();
+    c.fillStyle = '#5a3a28'; c.fillRect(ox - 26, oy - 7, cw + 52, 12); c.beginPath(); c.arc(ox - 26, oy - 1, 9, 0, 7); c.arc(ox + cw + 26, oy - 1, 9, 0, 7); c.fill();
+  };
+  const L = loop(step); whenVisible(stage, L.start, L.stop);
+}
+
 /* ── Jonas: his name as a solid you can walk around (section removed; kept for reuse) ── */
 if ($('#rig')) {
   const rig = $('#rig'), stage = rig.parentElement, D = 40;
@@ -963,7 +1085,7 @@ if ($('#rig')) {
 </script>
 <script src="cut.js"></script>
 <script src="mobile.js"></script>
-<script src="portfolios-phone.js"></script>
+<script src="portfolios-phone.js?v=2"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js","three/addons/":"https://unpkg.com/three@0.164.1/examples/jsm/"}}</script>
 <script type="module">
 // Mudit's products: turn them, then take them apart, the way his own site does

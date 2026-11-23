@@ -46,7 +46,8 @@ const css = `
 @keyframes sxFlip { 50% { transform: scaleX(0) scaleY(1.04); } }
 .sx-card:hover, .sx-card:focus-visible { --y: -34px; outline: none; }
 .sx-card.up { --y: -70px; z-index: 50; }
-.sx-card.dealt { transition-duration: .5s; }
+.sx-card.deck { transform: rotate(0deg) translateY(40%) scale(.92); transition: none; }
+.sx-card.gather { transform: rotate(0deg) translateY(0); transition: transform .4s cubic-bezier(.5, 0, .75, 0); }
 .sx-bar { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; justify-content: center; margin-top: 28px; color: var(--soft); font-size: 15px; }
 .sx-btn { font: inherit; font-weight: 700; font-size: 15px; height: 44px; padding: 0 20px; border-radius: 999px; border: 0; cursor: pointer; background: var(--gold); color: #140d03; transition: transform .25s, filter .25s; }
 .sx-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
@@ -187,7 +188,7 @@ function hand(el) {
   const lay = () => {
     const n = order.length, spread = innerWidth < 700 ? 9 : 11;
     fan.innerHTML = order.map((ci, k) => { const c = HAND[ci]; const r = (k - (n - 1) / 2) * spread;
-      return `<button type="button" class="sx-card" style="--r:${r}deg;--z:${k + 1}" aria-label="Turn over a card"><span class="in"><img class="back" src="${I}${c[1]}.png" alt="" draggable="false" /><img class="front" src="${I}${c[0]}.png" alt="${esc(c[2])}" draggable="false" /></span></button>`; }).join('');
+      return `<button type="button" class="sx-card${still ? '' : ' deck'}" style="--r:${r}deg;--z:${k + 1}" aria-label="Turn over a card"><span class="in"><img class="back" src="${I}${c[1]}.png" alt="" draggable="false" /><img class="front" src="${I}${c[0]}.png" alt="${esc(c[2])}" draggable="false" /></span></button>`; }).join('');
     [...fan.children].forEach((b, k) => b.addEventListener('click', () => {
       const c = HAND[order[k]], up = !b.classList.contains('up');
       b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip');
@@ -196,11 +197,15 @@ function hand(el) {
       const n = fan.querySelectorAll('.up').length + (up ? 1 : -1);
       say.textContent = up ? `${c[2]}: ${c[3]}` : n ? `${n} of 6 turned.` : 'Six cards, face down. Click one to turn it over.';
     }));
+    // deal: each card leaves the deck in turn and swings out to its place in the fan
+    if (!still) { void fan.offsetWidth; [...fan.children].forEach((b, k) => setTimeout(() => b.classList.remove('deck'), 120 + k * 110)); }
   };
-  lay();
+  // the first deal waits until the hand is on screen
+  let dealt = false;
+  new IntersectionObserver((es, io) => { if (es[0].isIntersecting && !dealt) { dealt = true; lay(); io.disconnect(); } }, { threshold: .35 }).observe(fan);
   el.querySelector('.sx-deal').addEventListener('click', () => {
-    [...fan.children].forEach(b => { b.classList.remove('up'); b.style.setProperty('--r', '0deg'); b.style.setProperty('--y', '0px'); });
-    setTimeout(() => { for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } lay(); say.textContent = 'Shuffled. Click one to turn it over.'; }, still ? 0 : 450);
+    [...fan.children].forEach((b, k) => { b.classList.remove('up', 'flip'); setTimeout(() => b.classList.add('gather'), (fan.children.length - 1 - k) * 50); });
+    setTimeout(() => { for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } lay(); say.textContent = 'Shuffled and dealt. Click one to turn it over.'; }, still ? 0 : 700);
   });
 }
 
@@ -314,7 +319,12 @@ const crownCss = `
 .sx-cstage { position: relative; touch-action: none; user-select: none; }
 .sx-cstage svg { width: 100%; height: auto; display: block; overflow: visible; }
 .sx-q { fill: transparent; stroke: transparent; stroke-width: 6; cursor: pointer; transition: fill .45s, stroke .3s; }
-.sx-q:hover, .sx-q.hot { stroke: rgba(224, 166, 74, .7); }
+.sx-q:hover, .sx-q.hot { stroke: #e0a64a; fill: rgba(255, 240, 200, .08); filter: drop-shadow(0 0 18px rgba(224, 166, 74, .7)); }
+.sx-cstage:has(.sx-q:hover) .sx-q:not(:hover):not(.on), .sx-cstage:has(.sx-q.hot) .sx-q:not(.hot):not(.on) { fill: rgba(8, 7, 6, .5); }
+.sx-tip { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; padding: 8px 12px; border-radius: 10px; background: rgba(6, 10, 12, .92); box-shadow: inset 0 0 0 1px var(--tc, #e0a64a); white-space: nowrap; opacity: 0; transform: translate(-50%, -130%) scale(.92); transition: opacity .2s, transform .2s; }
+.sx-tip.on { opacity: 1; transform: translate(-50%, -150%) scale(1); }
+.sx-tip b { display: block; font-size: 15px; font-weight: 800; color: var(--tc, #e0a64a); }
+.sx-tip span { font: 700 10px/1.4 "Silkscreen", monospace; color: var(--soft); letter-spacing: .05em; }
 .sx-q.dim { fill: rgba(8, 7, 6, .62); }
 .sx-q.on { stroke: #e0a64a; }
 .sx-cstage svg.sx-crownpiece { position: absolute; width: 13%; left: 0; top: 0; cursor: grab; filter: drop-shadow(0 6px 10px rgba(0,0,0,.55)); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); z-index: 2; }
@@ -336,13 +346,13 @@ const crownCss = `
 
 // the diamond's quadrants in the emblem's own pixels (1400 x 998): north, west, east, south
 const CROWN = [
-  { k: 0, n: 'The Elves', r: 'North', pts: '720,25 951,260 720,495 491,260', at: [720, 120], col: '#bfe9ff',
+  { k: 0, n: 'The Elves', r: 'North', pts: '720,25 951,260 720,495 491,260', at: [1196.6, 120], col: '#bfe9ff',
     em: '<path d="M28 4v48M7 16l42 24M7 40l42-24" stroke="#bfe9ff" stroke-width="4" stroke-linecap="round"/>' },
-  { k: 1, n: 'The Humans', r: 'West', pts: '491,260 720,495 491,730 262,495', at: [505, 345], col: '#c9333b',
+  { k: 1, n: 'The Humans', r: 'West', pts: '491,260 720,495 491,730 262,495', at: [838.6, 345], col: '#c9333b',
     em: '<path d="M28 5l19 6v15c0 13-8 21-19 26C17 47 9 39 9 26V11z" fill="none" stroke="#c9333b" stroke-width="4"/><path d="M28 16v28M19 26h18" stroke="#c9333b" stroke-width="4"/>' },
-  { k: 2, n: 'The Cyborgs', r: 'East', pts: '951,260 1182,495 951,730 720,495', at: [935, 395], col: '#5ad8f5',
+  { k: 2, n: 'The Cyborgs', r: 'East', pts: '951,260 1182,495 951,730 720,495', at: [1554.6, 395], col: '#5ad8f5',
     em: '<path d="M28 4l21 12v24L28 52 7 40V16z" fill="none" stroke="#5ad8f5" stroke-width="4"/><path d="M28 16l10 6v12l-10 6-10-6V22z" fill="none" stroke="#5ad8f5" stroke-width="3"/><circle cx="28" cy="28" r="3" fill="#5ad8f5"/>' },
-  { k: 3, n: 'The Dwarves', r: 'South', pts: '720,495 951,730 720,965 491,730', at: [720, 545], col: '#d89a45',
+  { k: 3, n: 'The Dwarves', r: 'South', pts: '720,495 951,730 720,965 491,730', at: [1196.6, 545], col: '#d89a45',
     em: '<path d="M28 4l5 7 8-3 1 8 8 2-3 8 6 6-7 5 3 8-8 1-2 8-8-3-5 7-5-7-8 3-2-8-8-1 3-8-7-5 6-6-3-8 8-2 1-8 8 3z" fill="none" stroke="#d89a45" stroke-width="3"/><circle cx="28" cy="28" r="8" fill="none" stroke="#d89a45" stroke-width="3"/>' },
 ];
 const LORE = KINGDOMS;   // name, region and line, the same as the board
@@ -361,6 +371,7 @@ function crown(el) {
         <circle cx="32" cy="6" r="4" fill="#fff3c4"/><circle cx="8" cy="12" r="3" fill="#fff3c4"/><circle cx="56" cy="12" r="3" fill="#fff3c4"/>
         <circle cx="20" cy="42" r="2.5" fill="#c9333b"/><circle cx="32" cy="42" r="2.5" fill="#5ad8f5"/><circle cx="44" cy="42" r="2.5" fill="#46b04a"/>
       </svg>
+      <div class="sx-tip" aria-hidden="true"><b></b><span></span></div>
     </div>
     <div class="sx-cinfo" id="sxInfo" aria-live="polite"></div>
   </div>`;
@@ -383,7 +394,10 @@ function crown(el) {
     info.innerHTML = `<small>THE CROWN IS UNCLAIMED</small><h3>Who wears it?</h3><p>The diamond is the map: Elves to the north, Humans in the west, Cyborgs in the east, Dwarves in the south. Drag the crown onto a sovereign, or pick one below.</p>${picks()}`;
   }
   info.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) crownIt(+b.dataset.k); });
-  qs.forEach(p => { p.addEventListener('click', () => crownIt(+p.dataset.k)); });
+  const tip = el.querySelector('.sx-tip');
+  const showTip = k => { if (k < 0) { tip.classList.remove('on'); return; } const q = CROWN[k], L = LORE.find(x => x.n === q.n); const c = q.pts.split(' ').map(s => s.split(',').map(Number)); const [x, y] = toPx([c.reduce((a, v) => a + v[0], 0) / 4, Math.min(...c.map(v => v[1])) + 40]);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.style.setProperty('--tc', q.col); tip.querySelector('b').textContent = q.n; tip.querySelector('span').textContent = (L ? L.r : q.r).toUpperCase() + (k === ruler ? ' · WEARS THE CROWN' : ''); tip.classList.add('on'); };
+  qs.forEach(p => { p.addEventListener('click', () => crownIt(+p.dataset.k)); p.addEventListener('pointerenter', () => showTip(+p.dataset.k)); p.addEventListener('pointerleave', () => showTip(-1)); });
   // dragging: the crown follows the pointer and lands on whichever sovereign it is over
   const inside = (pts, x, y) => { const v = pts.split(' ').map(s => s.split(',').map(Number)); let c = false; for (let i = 0, j = v.length - 1; i < v.length; j = i++) { const [xi, yi] = v[i], [xj, yj] = v[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
   const toSvg = e => { const b = svg.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * 1400, (e.clientY - b.top) / b.height * 998]; };
@@ -458,11 +472,89 @@ function court(el) {
 }
 window.WIDGETS = Object.assign(window.WIDGETS || {}, { 'strife-court': court });
 
+
+/* 6. the opening: the box's title on the left, the four sovereigns standing in their own light on the right.
+   Point at one and the others fall into shadow while their name and kingdom come forward */
+const HERO = [
+  { n: 'The Dwarves', r: 'Southern forges', t: 'Steam, brass and a very large hammer.', c: KC.s, box: [4.3, 42.0, 31.6, 58.0], at: [19.3, 47] },
+  { n: 'The Humans', r: 'Western crowns', t: 'The old crown, and she means to keep it.', c: KC.w, box: [36.0, 2.0, 33.3, 48.0], at: [52.6, 20] },
+  { n: 'The Elves', r: 'Frozen North', t: 'Patient as ice. Sharp as it, too.', c: KC.n, box: [37.6, 47.0, 30.0, 53.0], at: [52.6, 62] },
+  { n: 'The Cyborgs', r: 'Eastern cities', t: 'Circuits for streets, servers for towers.', c: KC.e, box: [70.9, 23.0, 26.6, 68.0], at: [85.9, 45] },
+];
+const heroCss = `
+@keyframes sxFade { from { opacity: 0; } }
+html.sx-page .cs-full.sx-hero { background: radial-gradient(70% 80% at 30% 50%, #201e1f, #121112); }
+.sx-hero .bd, .sx-hero > img { display: none; }
+.sx-hero .sx-hk { position: absolute; z-index: 1; right: max(0px, calc((100% - 1480px) / 2)); top: 64px; bottom: 0; aspect-ratio: 860 / 803; transform: translate(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -8px)); transition: transform .4s ease-out; }
+.sx-hero .sx-hk img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; display: block; filter: none; animation: sxFade 1s ease both; image-rendering: auto;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.sx-hero .sx-glow { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity .5s; background: radial-gradient(22% 40% at var(--gx, 30%) var(--gy, 50%), var(--gc, #e0a64a), transparent 70%); }
+.sx-hero .sx-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s; background: radial-gradient(20% 40% at var(--gx, 30%) var(--gy, 50%), transparent 55%, rgba(8, 7, 6, .6) 100%); }
+.sx-hero.pick .sx-glow { opacity: .35; } .sx-hero.pick .sx-shade { opacity: 1; }
+.sx-hero .sx-who { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 40%; }
+.sx-hero .sx-who:focus-visible { outline: 2px solid var(--ink); outline-offset: -10px; }
+.sx-hero .sx-name { margin-top: 22px; min-height: 78px; padding-left: 14px; border-left: 2px solid var(--gc, #e0a64a); opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s; }
+.sx-hero.pick .sx-name { opacity: 1; transform: none; }
+.sx-hero .sx-left .sx-hint { position: absolute; margin-top: 26px; }
+.sx-hero.pick .sx-hint { opacity: 0; }
+.sx-hero .sx-name b { display: block; font-size: 20px; font-weight: 900; font-stretch: 85%; letter-spacing: -.02em; color: var(--gc); }
+.sx-hero .sx-name small { font: 700 10px/1.6 "Silkscreen", monospace; letter-spacing: .06em; color: var(--soft); }
+.sx-hero .sx-name span { display: block; font-size: 14px; color: var(--ink); margin-top: 4px; }
+.sx-hero .sx-left { position: absolute; z-index: 2; left: max(var(--gut, 32px), calc((100% - 1480px) / 2 + var(--gut, 32px))); top: 50%; transform: translateY(-42%); width: min(46vw, 640px); }
+.sx-hero .sx-title { width: 100%; aspect-ratio: 1120 / 290; background: url('${I}box-top-hd.jpg') 50% 1% / 104% auto no-repeat;
+  -webkit-mask: radial-gradient(closest-side, #000 72%, transparent); mask: radial-gradient(closest-side, #000 72%, transparent); mix-blend-mode: lighten; }
+.sx-hero .sx-left p { margin: 22px 0 0; font-size: clamp(22px, 2.1vw, 32px); line-height: 1.1; font-weight: 800; font-stretch: 85%; letter-spacing: -.02em; color: var(--ink); }
+.sx-hero .sx-facts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.sx-hero .sx-facts span { padding: 7px 13px; border-radius: 999px; font-size: 14px; box-shadow: inset 0 0 0 1px rgba(224, 166, 74, .4); color: var(--ink); }
+.sx-hero .sx-facts b { color: #e0a64a; }
+.sx-hero .sx-hint { margin-top: 26px; font: 700 11px/1 "Silkscreen", monospace; letter-spacing: .06em; color: var(--soft); display: flex; gap: 10px; align-items: center; }
+.sx-hero .sx-hint svg { width: 14px; height: 14px; }
+@media (max-aspect-ratio: 1/1) {
+  html.sx-page .cs-full.sx-hero { height: auto; min-height: 0; padding-top: 84px; display: grid; }
+  .sx-hero .sx-left { position: relative; left: auto; top: auto; transform: none; width: auto; margin: 0 var(--gut, 18px); }
+  .sx-hero .sx-hk { position: relative; right: auto; top: auto; width: 100%; margin-top: 10px; transform: none; }
+  .sx-hero .sx-hk img { -webkit-mask: linear-gradient(transparent, #000 10%); mask: linear-gradient(transparent, #000 10%); }
+}
+`;
+function hero() {
+  const sec = document.querySelector('.cs-full'); if (!sec || sec.classList.contains('sx-hero')) return;
+  const st = document.createElement('style'); st.textContent = heroCss; document.head.appendChild(st);
+  sec.classList.add('sx-hero');
+  sec.insertAdjacentHTML('afterbegin', `
+    <div class="sx-left">
+      <h2 class="sx-title" role="img" aria-label="Strife of the Sovereigns"></h2>
+      <p>Four kingdoms. One crown.</p>
+      <div class="sx-facts"><span><b>2–4</b> players</span><span><b>12+</b> ages</span><span><b>4</b> kingdoms</span><span><b>73</b> cards</span></div>
+      <div class="sx-hint">${ORDER.map(mark).join('')} POINT AT A SOVEREIGN</div>
+    </div>
+    <div class="sx-hk">
+      <img src="${I}keyart-crop.jpg?v=2" alt="The four sovereigns: the Dwarf king, the Human queen, the Elf king and the Cyborg sovereign" fetchpriority="high">
+      <div class="sx-glow"></div><div class="sx-shade"></div>
+      ${HERO.map((h, i) => `<button type="button" class="sx-who" data-i="${i}" aria-label="${esc(h.n)}, ${esc(h.r)}" style="left:${h.box[0]}%;top:${h.box[1]}%;width:${h.box[2]}%;height:${h.box[3]}%"></button>`).join('')}
+    </div>`);
+  sec.querySelector('.sx-left').insertAdjacentHTML('beforeend', '<div class="sx-name" aria-live="polite"><b></b><small></small><span></span></div>');
+  const hk = sec.querySelector('.sx-hk'), nm = sec.querySelector('.sx-name');
+  const pick = i => {
+    if (i < 0) { sec.classList.remove('pick'); return; }
+    const h = HERO[i], cx = h.box[0] + h.box[2] / 2, cy = h.box[1] + h.box[3] / 2;
+    hk.style.setProperty('--gx', cx + '%'); hk.style.setProperty('--gy', cy + '%'); sec.style.setProperty('--gc', h.c);
+    nm.querySelector('b').textContent = h.n; nm.querySelector('small').textContent = h.r.toUpperCase(); nm.querySelector('span').textContent = h.t;
+    sec.classList.add('pick');
+  };
+  sec.querySelectorAll('.sx-who').forEach(b => {
+    b.addEventListener('pointerenter', () => pick(+b.dataset.i)); b.addEventListener('focus', () => pick(+b.dataset.i));
+    b.addEventListener('pointerleave', () => pick(-1)); b.addEventListener('blur', () => pick(-1));
+    b.addEventListener('click', () => pick(+b.dataset.i));
+  });
+  if (!still) sec.addEventListener('pointermove', e => { const r = sec.getBoundingClientRect(); sec.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); sec.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+}
+
 function dress() {
   if (window.PROJECT_ID !== 'strife' && new URLSearchParams(location.search).get('p') !== 'strife') return;
   document.documentElement.classList.add('sx-page');
   const st = document.createElement('style'); st.textContent = dressCss; document.head.appendChild(st);
   const go = () => {
+    hero();
     const beats = [...document.querySelectorAll('.cs-beat')];
     if (!beats.length) return false;
     beats.forEach((b, i) => {
