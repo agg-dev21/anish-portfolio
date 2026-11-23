@@ -1117,6 +1117,8 @@ const view = document.getElementById('mvView'); if (view) {
   const go = async () => {
     if (started) return; started = true;
     if (!customElements.get('model-viewer')) await import('https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js');
+    const THREE = await import('three');
+    const STYLE = { 'aerion-one': 'tower', 'watch-table': 'layers', 'stove-concept-2': 'layers', cochlear: 'layers' }; let current = 'aerion-one';
     const load = document.getElementById('mvLoad'), apartBtn = document.getElementById('mvApart');
     document.getElementById('mvCv').remove();
     const mv = document.createElement('model-viewer');
@@ -1126,33 +1128,139 @@ const view = document.getElementById('mvView'); if (view) {
     // the parts: found once the model loads, each with the way it travels when the product comes apart
     let parts = [], apart = 0, want = 0, raf = 0;
     const sceneOf = () => { const k = Object.getOwnPropertySymbols(mv).find(x => x.description === 'scene'); return k ? mv[k] : null; };
+    // his own take-apart planner, from his site's viewer: a tower stacks its modules up and slides what's inside
+    // toward you; layered products lift apart in levels. Small parts ride with the part they belong to.
+  function planExplode(meshes, box, style) {
+    const size = box.getSize(new THREE.Vector3()), C = box.getCenter(new THREE.Vector3());
+    const R = size.length() / 2, H = Math.max(size.y, 1e-6);
+    const vol = b => { const s = b.getSize(new THREE.Vector3()); return Math.max(s.x, 1e-6) * Math.max(s.y, 1e-6) * Math.max(s.z, 1e-6); };
+    const total = vol(box);
+    const info = meshes.map(m => {
+      const b = new THREE.Box3().setFromObject(m);
+      return { m, b, c: b.getCenter(new THREE.Vector3()), s: b.getSize(new THREE.Vector3()), v: vol(b), home: m.position.clone(), off: new THREE.Vector3() };
+    });
+    const flat = size.y < .35 * Math.max(size.x, size.z);
+    style = style || (flat ? 'layers' : 'tower');
+
+    /* main parts vs small ones, and which main part each small one rides with */
+    const byVol = [...info].sort((a, b) => b.v - a.v);
+    const bigCut = Math.min(total * .01, byVol[Math.min(5, byVol.length - 1)].v);
+    info.forEach(p => { p.big = p.v >= bigCut; });
+    const big = info.filter(p => p.big), small = info.filter(p => !p.big);
+    const hostOf = p => {
+      let host = null, bestV = 0;
+      big.forEach(q => {
+        const i = q.b.clone().expandByScalar(R * .01).intersect(p.b);
+        const v = i.isEmpty() ? 0 : vol(i);
+        if (v > bestV) { bestV = v; host = q; }
+      });
+      return host || big.reduce((a, q) => (q.c.distanceTo(p.c) < a.c.distanceTo(p.c) ? q : a), big[0]);
+    };
+    const ride = () => small.forEach(p => { p.host = hostOf(p); p.off.copy(p.host.off); });
+
+    /* stack groups one after another along an axis, each clear of the last, centred */
+    const stack = (groups, axis, gap) => {
+      let reach = -Infinity, sh = 0;
+      groups.forEach(g => {
+        sh = Math.max(sh, reach + gap - g.b.min[axis]);
+        g.sh = sh; reach = Math.max(reach, g.b.max[axis] + sh);
+      });
+      const mid = groups.length ? (groups[0].sh + groups[groups.length - 1].sh) / 2 : 0;
+      groups.forEach(g => { g.sh -= mid; });
+    };
+    const group = (list, axis, bin) => {
+      const m = new Map();
+      list.forEach(p => {
+        const k = Math.round(p.c[axis] / bin);
+        if (!m.has(k)) m.set(k, { k, b: new THREE.Box3(), list: [] });
+        const g = m.get(k); g.b.union(p.b); g.list.push(p);
+      });
+      return [...m.values()].sort((a, b) => a.k - b.k);
+    };
+
+    if (style === 'layers') {
+      const levels = group(info, 'y', H / 12);
+      stack(levels, 'y', Math.max(H * .7, R * .2));
+      levels.forEach(L => L.list.forEach(p => p.off.set(0, L.sh, 0)));
+      big.forEach(p => { p.guide = true; });
+    } else if (style === 'tiers') {
+      const levels = group(big, 'y', H / 8);
+      stack(levels, 'y', H * .14);
+      levels.forEach(L => L.list.forEach(p => {
+        const out = new THREE.Vector3(p.c.x - C.x, 0, p.c.z - C.z);
+        p.off.set(0, L.sh, 0).addScaledVector(out, .45);       /* rings open outward */
+      }));
+      ride();
+      levels.forEach(L => { L.list[0].guide = true; });
+    } else if (style === 'column' || style === 'slide') {
+      const axis = style === 'column' ? 'y' : (size.x >= size.z ? 'x' : 'z');
+      const order = [...big].sort((a, b) => a.b.min[axis] - b.b.min[axis] || a.c[axis] - b.c[axis]);
+      const groups = order.map(p => ({ b: p.b, list: [p] }));
+      stack(groups, axis, size[axis] * .26);
+      groups.forEach(g => { g.list[0].off[axis] = g.sh; g.list[0].guide = true; });
+      ride();
+    } else {                                                    /* tower */
+      const holds = (a, b) => a.b.clone().expandByVector(a.s.clone().multiplyScalar(.03).addScalar(1e-6)).containsBox(b.b);
+      big.forEach(p => {
+        let best = null;
+        big.forEach(q => { if (q !== p && q.v > p.v * 1.05 && holds(q, p) && (!best || q.v < best.v)) best = q; });
+        p.parent = best;
+      });
+      const top = big.filter(p => !p.parent).sort((a, b) => a.c.y - b.c.y || a.b.min.y - b.b.min.y);
+      const groups = top.map(p => ({ b: p.b, list: [p] }));
+      stack(groups, 'y', H * .1);
+      groups.forEach(g => { g.list[0].off.set(0, g.sh, 0); g.list[0].guide = true; });
+      /* what sits inside a module slides out toward the viewer, deeper parts further */
+      const depth = p => p.parent ? 1 + depth(p.parent) : 0;
+      const nested = big.filter(p => p.parent).sort((a, b) => depth(a) - depth(b) || a.c.y - b.c.y);
+      const lanes = new Map();
+      nested.forEach(p => {
+        const host = p.parent;
+        const lane = lanes.get(host) || []; lanes.set(host, lane);
+        let dz = host.b.max.z - p.b.min.z + H * .06;
+        const at = () => p.b.clone().translate(host.off.clone().add(new THREE.Vector3(0, 0, dz)));
+        for (let n = 0; n < 12 && lane.some(o => o.intersectsBox(at())); n++) dz += p.s.z + H * .04;
+        p.off.copy(host.off).add(new THREE.Vector3(0, 0, dz));
+        lane.push(at()); p.guide = true;
+      });
+      ride();
+    }
+
+    /* the travel above is in world space; a part moves in its parent's */
+    info.forEach(p => {
+      p.dir = p.off.clone(); p.dirW = p.off.clone();
+      const inv = new THREE.Matrix4().copy(p.m.parent.matrixWorld).invert();
+      p.dir.applyMatrix3(new THREE.Matrix3().setFromMatrix4(inv));
+    });
+    return info;
+  }
+    let spread = 1;
     const findParts = () => {
       parts = []; const sc = sceneOf(); if (!sc || !sc.model) return;
-      const root = sc.model, THREE = { box: null };
-      const meshes = []; root.traverse(o => { if (o.isMesh) meshes.push(o); });
+      const meshes = []; sc.model.traverse(o => { if (o.isMesh) meshes.push(o); });
       if (meshes.length < 2) return;
-      // the centre of the whole product, and of each part, in the model's own space
-      const centre = v => { const g = v.geometry; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox, c = b.min.clone().add(b.max).multiplyScalar(.5); return v.localToWorld(c); };
-      const all = meshes.map(centre), mid = all.reduce((a, c) => a.add(c), all[0].clone().multiplyScalar(0)).multiplyScalar(1 / all.length);
-      let span = 0; all.forEach(c => { span = Math.max(span, c.distanceTo(mid)); });
-      meshes.forEach((m, i) => {
-        const dir = all[i].clone().sub(mid); if (dir.lengthSq() < 1e-10) dir.set(0, 1, 0); dir.normalize();
-        const a0 = m.parent.worldToLocal(all[i].clone()), a1 = m.parent.worldToLocal(all[i].clone().add(dir));
-        parts.push({ m, home: m.position.clone(), dir: a1.sub(a0).normalize(), d: Math.max(span, .01) * .3 });
-      });
+      sc.model.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(sc.model);
+      const style = STYLE[current] || '';
+      parts = planExplode(meshes, box, style).map(p => ({ m: p.m, home: p.home, dir: p.dir, dirW: p.dirW, b: p.b }));
+      // how much bigger the product gets when it's apart, so the camera can step back by exactly that much
+      const apartBox = box.clone(); parts.forEach(p => apartBox.union(p.b.clone().translate(p.dirW)));
+      const s0 = box.getSize(new THREE.Vector3()).length(), s1 = apartBox.getSize(new THREE.Vector3()).length();
+      spread = Math.max(1, s1 / Math.max(s0, 1e-6));
     };
     const step = () => {
       apart += (want - apart) * .1;
-      parts.forEach(p => p.m.position.copy(p.home).addScaledVector(p.dir, p.d * apart));
+      const k = apart * apart * (3 - 2 * apart);
+      parts.forEach(p => p.m.position.copy(p.home).addScaledVector(p.dir, k));
       const sc = sceneOf(); if (sc && sc.queueRender) sc.queueRender();
       if (Math.abs(want - apart) > .002) raf = requestAnimationFrame(step); else raf = 0;
     };
     let baseR = 0;
-    const setApart = on => { want = on ? 1 : 0; if (baseR) { const o = mv.getCameraOrbit(); mv.cameraOrbit = `${o.theta}rad 72deg ${on ? baseR * 1.9 + 'm' : 'auto'}`; } apartBtn.setAttribute('aria-pressed', on); apartBtn.textContent = on ? 'Put it back together' : 'Take it apart'; if (!raf) raf = requestAnimationFrame(step); };
+    const setApart = on => { want = on ? 1 : 0; if (baseR) { const o = mv.getCameraOrbit(); mv.cameraOrbit = `${o.theta}rad 72deg ${on ? baseR * spread * 1.05 + 'm' : 'auto'}`; } apartBtn.setAttribute('aria-pressed', on); apartBtn.textContent = on ? 'Put it back together' : 'Take it apart'; if (!raf) raf = requestAnimationFrame(step); };
     mv.addEventListener('load', () => { load.hidden = true; apart = 0; want = 0; findParts(); apartBtn.hidden = parts.length < 2;
-      mv.cameraOrbit = '35deg 72deg auto'; mv.jumpCameraToGoal(); requestAnimationFrame(() => { baseR = mv.getCameraOrbit().radius; mv.maxCameraOrbit = `auto auto ${baseR * 2.5}m`; }); });
+      mv.cameraOrbit = '35deg 72deg auto'; mv.jumpCameraToGoal(); requestAnimationFrame(() => { baseR = mv.getCameraOrbit().radius; mv.maxCameraOrbit = `auto auto ${baseR * Math.max(2.5, spread * 1.3)}m`; }); });
     mv.addEventListener('error', () => { load.hidden = false; load.textContent = 'The model could not load. Open his site to see it.'; });
-    const show = n => { load.hidden = false; load.textContent = 'Loading the model…'; setApart(false); mv.setAttribute('src', `images/clients/mudit/${n}.glb?v=2`); };
+    const show = n => { current = n; load.hidden = false; load.textContent = 'Loading the model…'; setApart(false); mv.setAttribute('src', `images/clients/mudit/${n}.glb?v=2`); };
     view.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { view.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); show(b.dataset.m); }));
     apartBtn.addEventListener('click', () => setApart(want < .5));
     // on a phone, tilting it walks you round the product
