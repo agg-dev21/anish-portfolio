@@ -128,7 +128,7 @@
 <style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #241a6e; }</style>
 <link rel="stylesheet" href="mobile.css" />
 <link href="fonts/portfolios.css" rel="stylesheet" />
-<link rel="stylesheet" href="inventory.css?v=2" />
+<link rel="stylesheet" href="inventory.css?v=3" />
 </head>
 <body>
 <div id="abyss" aria-hidden="true"></div>
@@ -154,6 +154,13 @@
         <div><p>Not my main line of work, but a whole semester of it. Ten things I built in Rhino and rendered in KeyShot, one a week, each one teaching the next. Open any of them to turn it over and see the renders.</p>
         <p class="facts"><span>IDUS 231 at SCAD</span><span>10 weeks</span><span>Rhino 8, Grasshopper, KeyShot</span></p></div>
       </div>
+      <div class="drop3d" id="drop3d" style="--rc:#ffb52e">
+        <div class="ped"><model-viewer id="dropMV" src="models/idus/a9.glb" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="0" exposure="1.1" camera-orbit="30deg 70deg auto" disable-zoom alt="The stepped pyramid, turning"></model-viewer><span class="sparks" aria-hidden="true"><i style="left:38%;animation-delay:0s"></i><i style="left:52%;animation-delay:0.7s"></i><i style="left:61%;animation-delay:1.5s"></i><i style="left:45%;animation-delay:2.1s"></i><i style="left:57%;animation-delay:2.8s"></i></span></div>
+        <div><span class="rar">Legendary drop · week 9</span><h2>Stepped pyramid</h2><p>Generated in Grasshopper. Change one number and every layer rebuilds. Drag it to turn it.</p>
+          <div class="acts"><button type="button" id="dropInspect">Inspect it</button><button type="button" class="ghost" id="dropNext">Next legendary</button></div></div>
+      </div>
+      <div class="xp"><div class="row"><span>Semester XP</span><span><b>10 / 10</b> quests complete</span></div><div class="bar"><i id="xpBar"></i></div></div>
+      <div class="rfil" id="rfil" role="group" aria-label="Show by rarity"><button type="button" aria-pressed="true" data-r="">All</button><button type="button" aria-pressed="false" data-r="legendary" style="--c:#ffb52e">Legendary</button><button type="button" aria-pressed="false" data-r="epic" style="--c:#b56bff">Epic</button><button type="button" aria-pressed="false" data-r="rare" style="--c:#4aa3ff">Rare</button><button type="button" aria-pressed="false" data-r="common" style="--c:#9aa6b2">Common</button></div>
       <div class="bag">
         <div class="bag-top"><span>Inventory</span><span>Items <b id="bagCount"></b></span></div>
         <div class="slots" id="slots"></div>
@@ -171,8 +178,9 @@
   </div>
 </footer>
 
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <script src="cut.js"></script>
-<script src="inventory.js?v=2" defer></script>
+<script src="inventory.js?v=3" defer></script>
 <script src="mobile.js"></script>
 </body>
 </html>

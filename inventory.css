@@ -99,3 +99,38 @@
 .sidequest .loot3 img:first-child { margin-left: 0; }
 .sidequest .go { font-weight: 700; white-space: nowrap; color: #9dff7a; }
 @media (max-width: 700px) { .sidequest a { grid-template-columns: 1fr; gap: 12px; } }
+
+.sidequest .bagwrap { display: flex; align-items: center; gap: 14px; }
+.sidequest .bagi { width: 64px; height: 64px; flex: none; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .5)); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.sidequest a:hover .bagi { transform: rotate(-10deg) translateY(-4px); }
+.sidequest a:hover .loot3 img { transform: translateY(-6px) rotate(var(--r, 0deg)); }
+.sidequest .loot3 img { transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.sidequest .loot3 img:nth-child(1) { --r: -6deg; transition-delay: .03s; } .sidequest .loot3 img:nth-child(2) { --r: 4deg; transition-delay: .07s; } .sidequest .loot3 img:nth-child(3) { --r: -3deg; transition-delay: .11s; }
+
+/* ── the 3D page, levelled up: the legendary drop on a pedestal, an XP bar, rarity filters ── */
+.drop3d { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 30px; align-items: center; margin: 10px 0 46px; padding: clamp(18px, 3vw, 36px); border-radius: 22px; overflow: hidden;
+  background: radial-gradient(60% 80% at 30% 60%, color-mix(in oklab, var(--rc) 22%, transparent), transparent 70%), #080b10; box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--rc) 45%, transparent), 0 50px 100px -50px #000; }
+.drop3d .ped { position: relative; height: clamp(320px, 42vw, 520px); }
+.drop3d .ped::before { content: ""; position: absolute; left: 50%; bottom: 4%; width: 60%; height: 16%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--rc) 70%, transparent), transparent); filter: blur(6px); }
+.drop3d .ped::after { content: ""; position: absolute; left: 50%; bottom: 10%; width: 34%; height: 90%; transform: translateX(-50%); background: linear-gradient(to top, color-mix(in oklab, var(--rc) 40%, transparent), transparent 80%); filter: blur(18px); opacity: .7; animation: beam 3s ease-in-out infinite; pointer-events: none; }
+@keyframes beam { 50% { opacity: .35; } }
+.drop3d model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; --poster-color: transparent; background: transparent; z-index: 1; }
+.drop3d .sparks i { position: absolute; bottom: 12%; width: 4px; height: 4px; border-radius: 50%; background: var(--rc); box-shadow: 0 0 8px var(--rc); animation: rise 3.4s linear infinite; z-index: 2; pointer-events: none; }
+@keyframes rise { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-260px); opacity: 0; } }
+.drop3d .rar { font: 700 13px/1 "Silkscreen", monospace; color: var(--rc); }
+.drop3d h2 { margin: 10px 0 12px; font-size: clamp(36px, 4.4vw, 64px); font-weight: 800; font-stretch: 78%; line-height: .9; letter-spacing: -.035em; }
+.drop3d p { color: #c3ccd4; max-width: 40ch; font-size: 17px; }
+.drop3d .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.drop3d .acts button { font: inherit; font-weight: 700; font-size: 15px; padding: 11px 18px; border-radius: 999px; cursor: pointer; border: 0; background: var(--rc); color: #0b0820; }
+.drop3d .acts button.ghost { background: transparent; color: var(--ink, #ece4d0); box-shadow: inset 0 0 0 1px rgba(236, 228, 208, .3); }
+.xp { margin: 0 0 22px; }
+.xp .row { display: flex; justify-content: space-between; font: 700 12px/1 "Silkscreen", monospace; color: #8a96a3; margin-bottom: 8px; } .xp b { color: #9dff7a; }
+.xp .bar { height: 12px; border-radius: 99px; background: #0b0f14; box-shadow: inset 0 0 0 1px #26313c; overflow: hidden; }
+.xp .bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #9aa6b2, #4aa3ff, #b56bff, #ffb52e); transition: width 1.6s cubic-bezier(.22, 1, .36, 1); }
+.rfil { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.rfil button { font: 700 12px/1 "Silkscreen", monospace; padding: 9px 13px; border-radius: 8px; border: 0; cursor: pointer; color: var(--c, #ece4d0); background: #0b0f14; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--c, #ece4d0) 40%, transparent); }
+.rfil button[aria-pressed="true"] { background: var(--c, #ece4d0); color: #0b0820; }
+.slots .slot.dim, .qlog li.dim { opacity: .18; filter: grayscale(1); pointer-events: none; }
+.slots .slot, .qlog li { transition: opacity .3s, filter .3s; }
+@media (max-width: 860px) { .drop3d { grid-template-columns: 1fr; } .drop3d .ped { height: 320px; } }
+@media (prefers-reduced-motion: reduce) { .drop3d .ped::after, .drop3d .sparks i { animation: none; } }

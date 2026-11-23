@@ -70,6 +70,27 @@ ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}
   const close = () => { box.classList.remove('on'); $('inspView').innerHTML = ''; document.documentElement.style.overflow = ''; if (opener) opener.focus(); };
   const step = d => { cur = (cur + d + ITEMS.length) % ITEMS.length; pic = 0; mode = ITEMS[cur].model && !ITEMS[cur].scene ? '3d' : 'pics'; if (mode === '3d') loadMV(); render(); };
   host.addEventListener('click', e => { const s = e.target.closest('.slot'); if (s) open(+s.dataset.i, s); });
+  // the featured drop: the legendary pieces take turns on the pedestal
+  const drop = document.getElementById('drop3d');
+  if (drop) {
+    const legs = ITEMS.map((o, i) => i).filter(i => ITEMS[i].r === 'legendary' || ITEMS[i].r === 'epic').filter(i => ITEMS[i].model);
+    let d = legs.indexOf(ITEMS.findIndex(o => o.w === 9)); if (d < 0) d = 0;
+    const show = () => { const o = ITEMS[legs[d]], [rn, rc] = R[o.r]; drop.style.setProperty('--rc', rc);
+      drop.querySelector('.rar').textContent = `${rn} drop · week ${o.w}`; drop.querySelector('h2').textContent = o.name; drop.querySelector('p').textContent = o.line + ' Drag it to turn it.';
+      document.getElementById('dropMV').setAttribute('src', o.model); };
+    document.getElementById('dropNext').textContent = 'Next rare drop';
+    document.getElementById('dropNext').addEventListener('click', () => { d = (d + 1) % legs.length; show(); });
+    document.getElementById('dropInspect').addEventListener('click', e => open(legs[d], e.currentTarget));
+  }
+  // the XP bar fills when it comes into view
+  const xp = document.getElementById('xpBar');
+  if (xp) new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { xp.style.width = '100%'; ob.disconnect(); } }).observe(xp);
+  // filter the bag and the log by rarity
+  const rfil = document.getElementById('rfil');
+  if (rfil) rfil.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; const r = b.dataset.r;
+    rfil.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    host.querySelectorAll('.slot').forEach(sl => sl.classList.toggle('dim', !!r && sl.dataset.r !== r));
+    if (log) log.querySelectorAll('li').forEach((li, i) => li.classList.toggle('dim', !!r && ITEMS[i].r !== r)); });
   if (log) log.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) open(+b.dataset.i, b); });
   $('m3d').addEventListener('click', () => { mode = '3d'; loadMV(); render(); });
   $('mPics').addEventListener('click', () => { mode = 'pics'; render(); });
