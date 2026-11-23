@@ -485,7 +485,7 @@ const heroCss = `
 @keyframes sxFade { from { opacity: 0; } }
 html.sx-page .cs-full.sx-hero { background: radial-gradient(70% 80% at 30% 50%, #201e1f, #121112); }
 .sx-hero .bd, .sx-hero > img { display: none; }
-.sx-hero .sx-hk { position: absolute; z-index: 1; right: max(0px, calc((100% - 1480px) / 2)); top: 64px; bottom: 0; aspect-ratio: 860 / 803; transform: translate(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -8px)); transition: transform .4s ease-out; }
+.sx-hero .sx-hk { position: absolute; z-index: 1; right: max(0px, calc((100% - 1480px) / 2)); bottom: 0; width: min(58%, calc((100% - 64px) * 860 / 803)); max-height: calc(100% - 64px); aspect-ratio: 860 / 803; transform: translate(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -8px)); transition: transform .4s ease-out; }
 .sx-hero .sx-hk img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; display: block; filter: none; animation: sxFade 1s ease both; image-rendering: auto;
   -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .sx-hero .sx-glow { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity .5s; background: radial-gradient(22% 40% at var(--gx, 30%) var(--gy, 50%), var(--gc, #e0a64a), transparent 70%); }
@@ -500,7 +500,7 @@ html.sx-page .cs-full.sx-hero { background: radial-gradient(70% 80% at 30% 50%, 
 .sx-hero .sx-name b { display: block; font-size: 20px; font-weight: 900; font-stretch: 85%; letter-spacing: -.02em; color: var(--gc); }
 .sx-hero .sx-name small { font: 700 10px/1.6 "Silkscreen", monospace; letter-spacing: .06em; color: var(--soft); }
 .sx-hero .sx-name span { display: block; font-size: 14px; color: var(--ink); margin-top: 4px; }
-.sx-hero .sx-left { position: absolute; z-index: 2; left: max(var(--gut, 32px), calc((100% - 1480px) / 2 + var(--gut, 32px))); top: 50%; transform: translateY(-42%); width: min(46vw, 640px); }
+.sx-hero .sx-left { position: absolute; z-index: 2; left: max(var(--gut, 32px), calc((100% - 1480px) / 2 + var(--gut, 32px))); top: 50%; transform: translateY(-42%); width: min(37%, 600px); }
 .sx-hero .sx-title { width: 100%; aspect-ratio: 1120 / 290; background: url('${I}box-top-hd.jpg') 50% 1% / 104% auto no-repeat;
   -webkit-mask: radial-gradient(closest-side, #000 72%, transparent); mask: radial-gradient(closest-side, #000 72%, transparent); mix-blend-mode: lighten; }
 .sx-hero .sx-left p { margin: 22px 0 0; font-size: clamp(22px, 2.1vw, 32px); line-height: 1.1; font-weight: 800; font-stretch: 85%; letter-spacing: -.02em; color: var(--ink); }

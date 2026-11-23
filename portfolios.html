@@ -858,6 +858,8 @@ window.PX = window.PX || {};   /* hooks the phone version (portfolios-phone.js) 
 {
   const cv = $('#clothCv'), stage = cv.parentElement, COLS = 30, ROWS = 22;
   let g, tex = document.createElement('canvas'), P = [], C = [], rest = 0, grab = null, gustT = -1e9, ox = 0, oy = 0, cw = 0, ch = 0;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  let gx = 0, tiltAsked = false;                       /* on a phone, tilting it swings the cloth like gravity would */
   // the cloth itself: madder red, a cream-and-indigo cross-stitch band top and bottom, her name woven through the middle
   function weave() {
     const W = 1200, H = Math.round(W * ch / cw); tex.width = W; tex.height = H; const c = tex.getContext('2d');
@@ -892,13 +894,28 @@ window.PX = window.PX || {};   /* hooks the phone version (portfolios-phone.js) 
   new ResizeObserver(build).observe(cv); build();
   if (document.fonts) document.fonts.load('600 40px "Fraunces"').then(() => g && weave());
   const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  const nearest = (x, y) => { let best = -1, bd = 1e9; P.forEach((p, k) => { if (p.pin) return; const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = k; } }); return [best, bd]; };
+  const onCloth = (x, y) => { let x0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of P) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); } return x > x0 - 24 && x < x1 + 24 && y > oy - 20 && y < y1 + 30; };
+  const askTilt = () => {
+    if (tiltAsked || !coarse || still || typeof DeviceOrientationEvent === 'undefined') return; tiltAsked = true;
+    const go = () => addEventListener('deviceorientation', e => { if (e.gamma != null) gx = clamp(e.gamma / 45, -1, 1) * .3; });
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') DeviceOrientationEvent.requestPermission().then(r => r === 'granted' && go()).catch(() => {}); else go();
+  };
+  /* a finger on the cloth holds the cloth, not the page; anywhere else still scrolls */
+  stage.addEventListener('touchstart', e => { const b = cv.getBoundingClientRect(), t = e.touches[0]; if (onCloth(t.clientX - b.left, t.clientY - b.top)) e.preventDefault(); }, { passive: false });
+  stage.addEventListener('touchend', askTilt, { passive: true });
   stage.addEventListener('pointerdown', e => {
-    const [x, y] = pos(e); let best = -1, bd = 1e9;
-    P.forEach((p, k) => { if (p.pin) return; const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = k; } });
-    if (best >= 0 && bd < (rest * 3) ** 2) { grab = { k: best, x, y, id: e.pointerId }; stage.setPointerCapture(e.pointerId); stage.classList.add('held'); }
+    const [x, y] = pos(e), [best, bd] = nearest(x, y);
+    if (best >= 0 && bd < (rest * (coarse ? 5 : 3)) ** 2) { grab = { k: best, x, y, sx: x, sy: y, t: performance.now(), id: e.pointerId }; try { stage.setPointerCapture(e.pointerId); } catch (_) {} stage.classList.add('held'); }
   });
   stage.addEventListener('pointermove', e => { if (grab && grab.id === e.pointerId) [grab.x, grab.y] = pos(e); });
-  const drop = () => { grab = null; stage.classList.remove('held'); };
+  const drop = () => {
+    /* a quick tap flicks the cloth: a ripple runs out from where you touched it */
+    if (grab && performance.now() - grab.t < 220 && Math.hypot(grab.x - grab.sx, grab.y - grab.sy) < 12) {
+      for (const p of P) { if (p.pin) continue; const d = Math.hypot(p.x - grab.sx, p.y - grab.sy), k = Math.max(0, 1 - d / (rest * 8)); p.px -= (p.x - grab.sx) / (d || 1) * k * 14; p.py -= (k * 10); }
+    }
+    grab = null; stage.classList.remove('held');
+  };
   stage.addEventListener('pointerup', drop); stage.addEventListener('pointercancel', drop);
   $('#clothGust').addEventListener('click', () => { gustT = performance.now(); });
   PX.cloth = { stage };
@@ -922,7 +939,7 @@ window.PX = window.PX || {};   /* hooks the phone version (portfolios-phone.js) 
     for (const p of P) {
       if (p.pin) continue;
       const vx = (p.x - p.px) * .985, vy = (p.y - p.py) * .985; p.px = p.x; p.py = p.y;
-      p.x += vx + wind * (.4 + p.v) * (1 + Math.sin(t / 300 + p.v * 6 + p.u * 3) * .4); p.y += vy + .35;
+      p.x += vx + wind * (.4 + p.v) * (1 + Math.sin(t / 300 + p.v * 6 + p.u * 3) * .4) + gx * p.v; p.y += vy + .35;
     }
     if (grab) { const p = P[grab.k]; p.x += (grab.x - p.x) * .5; p.y += (grab.y - p.y) * .5; }
     for (let it = 0; it < 5; it++) for (const [a, b, L] of C) {
@@ -1085,7 +1102,7 @@ if ($('#rig')) {
 </script>
 <script src="cut.js"></script>
 <script src="mobile.js"></script>
-<script src="portfolios-phone.js?v=2"></script>
+<script src="portfolios-phone.js?v=3"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js","three/addons/":"https://unpkg.com/three@0.164.1/examples/jsm/"}}</script>
 <script type="module">
 // Mudit's products: turn them, then take them apart, the way his own site does
