@@ -246,7 +246,15 @@ form.addEventListener('submit', async e => {
     // Web3Forms delivers to anishgoel.design@gmail.com; the access key is public by design
     const r = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: FORM_KEY, subject: `Portfolio: ${name}, ${about.toLowerCase()}`, from_name: 'Anish Goel portfolio', replyto: email, name, email, 'I am a': who, 'It is about': about, 'Company or school': v('#fOrg') || '-', When: v('#fWhen') || '-', Link: v('#fLink') || '-', message })
+      // only what they actually filled in goes into the email, in the order it's worth reading
+      body: JSON.stringify(Object.fromEntries(Object.entries({
+        access_key: FORM_KEY, from_name: 'Anish Goel portfolio', replyto: email,
+        subject: `New message from ${name}${form.about.value ? ', about ' + about.toLowerCase() : ''}`,
+        Message: message, From: name, Email: email,
+        Who: form.who.value ? who : '', About: form.about.value ? about : '',
+        'Company or school': v('#fOrg'), When: v('#fWhen'), Link: v('#fLink'),
+        botcheck: '',
+      }).filter(([k, val]) => val || k === 'botcheck')))
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'not sent');
