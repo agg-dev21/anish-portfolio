@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Key art for Midnight at Marlowe Manor, drawn in code like the game itself.
+     ?v=cover | dark | suspects. Render at 1600 x 1000 with headless Chrome. -->
+<html><head><meta charset="utf-8">
+<link href="../fonts/portfolios.css" rel="stylesheet" />
+<style>html,body{margin:0;width:1600px;height:1000px;overflow:hidden;background:#000}canvas{display:block}</style>
+</head><body><canvas id="c" width="1600" height="1000"></canvas>
+<script>
+const W = 1600, H = 1000, v = new URLSearchParams(location.search).get('v') || 'cover';
+const c = document.getElementById('c'), x = c.getContext('2d');
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const CREAM = '#efe4c8', INK = '#0b0a0d', WARM = '#ffcf7a';
+
+function grain(a = .07) {
+  const img = x.getImageData(0, 0, W, H), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (rnd() - .5) * 255 * a; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  x.putImageData(img, 0, 0);
+}
+function vignette(s = .75) {
+  const g = x.createRadialGradient(W / 2, H * .48, H * .2, W / 2, H / 2, H * .95);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${s})`); x.fillStyle = g; x.fillRect(0, 0, W, H);
+}
+function rain(n, a, len) {
+  x.strokeStyle = `rgba(200,210,230,${a})`; x.lineWidth = 1.2;
+  for (let i = 0; i < n; i++) { const px = rnd() * W * 1.2 - 100, py = rnd() * H, l = len * (.6 + rnd() * .8); x.beginPath(); x.moveTo(px, py); x.lineTo(px - l * .22, py + l); x.stroke(); }
+}
+// the manor: a gabled house with two towers, drawn as one silhouette
+function manor(cx, base, s, fill) {
+  x.save(); x.translate(cx, base); x.scale(s, s); x.fillStyle = fill; x.beginPath();
+  x.moveTo(-430, 0); x.lineTo(-430, -260); x.lineTo(-470, -260); x.lineTo(-360, -380); x.lineTo(-250, -260); x.lineTo(-290, -260); x.lineTo(-290, -300);
+  x.lineTo(-150, -300); x.lineTo(-150, -470); x.lineTo(-175, -470); x.lineTo(-110, -600); x.lineTo(-45, -470); x.lineTo(-70, -470); x.lineTo(-70, -390);
+  x.lineTo(0, -520); x.lineTo(70, -390); x.lineTo(70, -470); x.lineTo(45, -470); x.lineTo(110, -600); x.lineTo(175, -470); x.lineTo(150, -470); x.lineTo(150, -300);
+  x.lineTo(290, -300); x.lineTo(290, -260); x.lineTo(250, -260); x.lineTo(360, -380); x.lineTo(470, -260); x.lineTo(430, -260); x.lineTo(430, 0); x.closePath(); x.fill();
+  // chimneys and finials
+  x.fillRect(-330, -420, 26, 70); x.fillRect(300, -410, 26, 60); x.fillRect(-112, -650, 4, 50); x.fillRect(108, -650, 4, 50);
+  x.restore();
+}
+function windows(cx, base, s, lit) {
+  const ws = [[-380, -200], [-330, -200], [-220, -200], [-110, -200], [-110, -380], [110, -380], [110, -200], [220, -200], [330, -200], [380, -200], [-30, -200], [30, -200]];
+  ws.forEach(([wx, wy], i) => {
+    const on = lit.includes(i), X = cx + wx * s, Y = base + wy * s, w = 34 * s, h = 70 * s;
+    if (on) { const g = x.createRadialGradient(X, Y, 0, X, Y, 180 * s); g.addColorStop(0, 'rgba(255,190,90,.35)'); g.addColorStop(1, 'rgba(255,190,90,0)'); x.fillStyle = g; x.fillRect(X - 200 * s, Y - 200 * s, 400 * s, 400 * s); }
+    x.fillStyle = on ? WARM : '#1c1a22'; x.fillRect(X - w / 2, Y - h / 2, w, h);
+    x.fillStyle = on ? '#b07a2c' : '#121016'; x.fillRect(X - 1.5 * s, Y - h / 2, 3 * s, h); x.fillRect(X - w / 2, Y - 2 * s, w, 4 * s);
+  });
+}
+function figureInWindow(X, Y, s) { // a silhouette standing in a lit window, watching
+  x.fillStyle = 'rgba(30,18,10,.92)'; x.beginPath(); x.arc(X, Y - 18 * s, 8 * s, 0, 7); x.fill();
+  x.beginPath(); x.moveTo(X - 13 * s, Y + 34 * s); x.lineTo(X - 9 * s, Y - 6 * s); x.lineTo(X + 9 * s, Y - 6 * s); x.lineTo(X + 13 * s, Y + 34 * s); x.fill();
+}
+function lightning(x0, y0, len) {
+  x.save(); x.shadowColor = 'rgba(190,210,255,.9)'; x.shadowBlur = 30; x.strokeStyle = '#eef3ff'; x.lineWidth = 3; x.beginPath(); x.moveTo(x0, y0);
+  let px = x0, py = y0; while (py < y0 + len) { px += (rnd() - .5) * 70; py += 30 + rnd() * 40; x.lineTo(px, py); if (rnd() < .2) { const bx = px, by = py; x.moveTo(bx, by); x.lineTo(bx + (rnd() - .3) * 90, by + 60); x.moveTo(bx, by); } }
+  x.stroke(); x.restore();
+}
+function title(t1, t2, sub, y, size = 150) {
+  x.textAlign = 'center'; x.fillStyle = CREAM;
+  x.font = `600 22px Silkscreen, monospace`; x.globalAlpha = .8; x.fillText(sub, W / 2, y - size * .95); x.globalAlpha = 1;
+  x.font = `400 ${size}px "Instrument Serif", Georgia, serif`; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 24;
+  x.fillText(t1, W / 2, y); x.fillText(t2, W / 2, y + size * .9); x.shadowBlur = 0;
+}
+
+if (v === 'cover') {
+  // a storm over the manor, one window lit, someone watching
+  const sky = x.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#0d0b1c'); sky.addColorStop(.55, '#241b3a'); sky.addColorStop(1, '#0a080e'); x.fillStyle = sky; x.fillRect(0, 0, W, H);
+  const moon = x.createRadialGradient(1170, 250, 10, 1170, 250, 420); moon.addColorStop(0, 'rgba(255,240,210,.55)'); moon.addColorStop(1, 'rgba(255,240,210,0)'); x.fillStyle = moon; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#f3e7cc'; x.beginPath(); x.arc(1170, 250, 92, 0, 7); x.fill();
+  x.fillStyle = 'rgba(160,140,120,.25)'; [[1140, 225, 18], [1205, 270, 13], [1160, 300, 9]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); });
+  // clouds drift across the moon
+  x.save(); x.filter = 'blur(26px)'; for (let i = 0; i < 16; i++) { const cx = rnd() * W, cy = 140 + rnd() * 240, w = 260 + rnd() * 420; x.fillStyle = `rgba(${18 + rnd() * 14},${14 + rnd() * 10},${30 + rnd() * 16},${.55 + rnd() * .3})`; x.beginPath(); x.ellipse(cx, cy, w / 2, w / 9, 0, 0, 7); x.fill(); } x.restore();
+  lightning(330, 0, 520);
+  const flash = x.createRadialGradient(330, 200, 0, 330, 200, 700); flash.addColorStop(0, 'rgba(170,190,255,.22)'); flash.addColorStop(1, 'rgba(170,190,255,0)'); x.fillStyle = flash; x.fillRect(0, 0, W, H);
+  // dead trees either side
+  const tree = (tx, s) => { x.strokeStyle = '#08070b'; x.lineCap = 'round'; const br = (px, py, a, l, w) => { if (l < 14) return; const nx = px + Math.cos(a) * l, ny = py + Math.sin(a) * l; x.lineWidth = w; x.beginPath(); x.moveTo(px, py); x.lineTo(nx, ny); x.stroke(); br(nx, ny, a - .45 - rnd() * .2, l * .72, w * .68); br(nx, ny, a + .4 + rnd() * .2, l * .68, w * .68); }; br(tx, H - 120, -Math.PI / 2, 150 * s, 18 * s); };
+  tree(120, 1.25); tree(1480, 1.1);
+  manor(W / 2, H - 120, .86, '#07060a');
+  windows(W / 2, H - 120, .86, [4, 9]);
+  figureInWindow(W / 2 - 110 * .86, H - 120 - 380 * .86 + 5, .86);
+  // the drive and its puddles catch the window light
+  x.fillStyle = '#050407'; x.fillRect(0, H - 124, W, 124);
+  x.globalAlpha = .35; x.save(); x.translate(0, 2 * (H - 122)); x.scale(1, -1); manor(W / 2, H - 120, .86, '#0c0a12'); windows(W / 2, H - 120, .86, [4, 9]); x.restore(); x.globalAlpha = 1;
+  const fade = x.createLinearGradient(0, H - 124, 0, H); fade.addColorStop(0, 'rgba(5,4,7,.2)'); fade.addColorStop(1, 'rgba(5,4,7,.95)'); x.fillStyle = fade; x.fillRect(0, H - 124, W, 124);
+  rain(900, .16, 46); rain(260, .3, 80);
+  vignette(.7);
+  title('Midnight at', 'Marlowe Manor', 'A HORROR MYSTERY, 1926', 205, 118);
+  grain(.06);
+}
+
+if (v === 'dark') {
+  // the lights are out: only the lantern shows the study, and someone is at the edge of it
+  x.fillStyle = '#020203'; x.fillRect(0, 0, W, H);
+  const LX = 760, LY = 560, R = 430;
+  x.save(); x.beginPath(); x.arc(LX, LY, R, 0, 7); x.clip();
+  const wall = x.createLinearGradient(0, 200, 0, H); wall.addColorStop(0, '#3b2b22'); wall.addColorStop(1, '#1d140f'); x.fillStyle = wall; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#2a1d16'; for (let i = 0; i < 16; i++) x.fillRect(i * 110, 0, 3, 760);   // panelling
+  x.fillStyle = '#16100c'; x.fillRect(0, 760, W, 300);                                    // floor
+  x.fillStyle = '#5a1f1b'; x.beginPath(); x.ellipse(760, 860, 360, 60, 0, 0, 7); x.fill();  // rug
+  // the desk, the cup of cold tea, the portrait
+  x.fillStyle = '#3c2a1e'; x.fillRect(470, 640, 420, 26); x.fillStyle = '#2c1f16'; x.fillRect(490, 666, 380, 120);
+  x.fillStyle = '#d9cfb8'; x.beginPath(); x.ellipse(560, 632, 26, 8, 0, 0, 7); x.fill(); x.fillRect(536, 610, 48, 22); x.strokeStyle = '#d9cfb8'; x.lineWidth = 5; x.beginPath(); x.arc(592, 620, 9, -1.4, 1.4); x.stroke();
+  x.fillStyle = '#e8dcc0'; x.fillRect(660, 624, 120, 14); x.save(); x.translate(720, 628); x.rotate(-.06); x.fillStyle = '#c9bc9e'; x.fillRect(-58, -4, 116, 8); x.restore();
+  x.fillStyle = '#7a5a2a'; x.fillRect(640, 260, 230, 290); x.fillStyle = '#1c1612'; x.fillRect(656, 276, 198, 258);
+  x.fillStyle = '#3a2c22'; x.beginPath(); x.ellipse(755, 380, 46, 58, 0, 0, 7); x.fill(); x.fillRect(700, 430, 110, 104);
+  x.restore();
+  // lantern falloff
+  const g = x.createRadialGradient(LX, LY, R * .15, LX, LY, R); g.addColorStop(0, 'rgba(255,200,120,.18)'); g.addColorStop(.7, 'rgba(0,0,0,.25)'); g.addColorStop(1, 'rgba(2,2,3,1)'); x.fillStyle = g; x.beginPath(); x.arc(LX, LY, R + 2, 0, 7); x.fill();
+  // the figure at the edge of the light: pale face, dark dress
+  const FX = 1150, FY = 610;
+  const fg = x.createRadialGradient(FX, FY - 120, 0, FX, FY - 120, 160); fg.addColorStop(0, 'rgba(230,220,255,.10)'); fg.addColorStop(1, 'rgba(230,220,255,0)'); x.fillStyle = fg; x.fillRect(FX - 200, FY - 300, 400, 400);
+  x.fillStyle = '#2b1838'; x.beginPath(); x.moveTo(FX - 70, FY + 220); x.quadraticCurveTo(FX - 40, FY - 40, FX, FY - 70); x.quadraticCurveTo(FX + 40, FY - 40, FX + 70, FY + 220); x.fill();
+  x.fillStyle = '#100a14'; x.beginPath(); x.arc(FX, FY - 112, 46, 0, 7); x.fill();
+  x.fillStyle = '#e7e2ee'; x.beginPath(); x.ellipse(FX, FY - 106, 30, 38, 0, 0, 7); x.fill();
+  x.fillStyle = '#0a070c'; x.beginPath(); x.ellipse(FX - 11, FY - 112, 7, 9, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(FX + 11, FY - 112, 7, 9, 0, 0, 7); x.fill();
+  x.fillRect(FX - 10, FY - 86, 20, 3);
+  // the hand holding the lantern
+  x.fillStyle = '#ffcf7a'; x.shadowColor = '#ffb34a'; x.shadowBlur = 40; x.fillRect(LX - 8, LY + 330, 16, 22); x.shadowBlur = 0;
+  vignette(.5);
+  x.textAlign = 'left'; x.fillStyle = CREAM; x.font = '400 96px "Instrument Serif", Georgia, serif'; x.fillText('Then the lights', 90, 180); x.fillText('go out.', 90, 270);
+  x.font = '600 20px Silkscreen, monospace'; x.globalAlpha = .7; x.fillText('ACT TWO', 92, 96); x.globalAlpha = 1;
+  grain(.08);
+}
+
+if (v === 'suspects') {
+  // four suspects pinned to the case board
+  x.fillStyle = '#2a1e16'; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(${60 + rnd() * 40},${40 + rnd() * 30},${25 + rnd() * 20},.35)`; x.fillRect(rnd() * W, rnd() * H, 2 + rnd() * 3, 2 + rnd() * 3); }   // cork
+  const S = [['Mr. Finch', 'the butler', '#2a2a30', -.04], ['Clara Marlowe', 'the niece', '#3a1f45', .03], ['Rosa', 'the cook', '#5a3a2a', -.02], ['Tom', 'the gardener', '#2f4a2e', .05]];
+  const pins = [];
+  S.forEach(([n, role, dress, rot], i) => {
+    const cx = 250 + i * 370, cy = 560;
+    x.save(); x.translate(cx, cy); x.rotate(rot);
+    x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(-142, -212, 300, 420);                           // shadow
+    x.fillStyle = '#ece2c6'; x.fillRect(-150, -220, 300, 420);                                   // card
+    x.fillStyle = '#d7cba8'; x.fillRect(-130, -200, 260, 280);
+    // portrait in the game's style: a pale mask face, dark eyes, a dark body
+    x.fillStyle = dress; x.beginPath(); x.moveTo(-90, 80); x.quadraticCurveTo(-70, -40, 0, -50); x.quadraticCurveTo(70, -40, 90, 80); x.fill();
+    x.fillStyle = '#16121a'; x.beginPath(); x.arc(0, -96, 50, 0, 7); x.fill();
+    x.fillStyle = '#f2eee8'; x.beginPath(); x.ellipse(0, -90, 34, 42, 0, 0, 7); x.fill();
+    x.fillStyle = '#0d0a10'; x.beginPath(); x.ellipse(-12, -98, 8, 10, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(12, -98, 8, 10, 0, 0, 7); x.fill();
+    x.fillRect(-12, -66, 24, 3);
+    if (i === 0) { x.save(); x.strokeStyle = '#8f1d1d'; x.lineWidth = 10; x.globalAlpha = .85; x.beginPath(); x.moveTo(-120, -190); x.lineTo(120, 70); x.moveTo(120, -190); x.lineTo(-120, 70); x.stroke(); x.restore(); }
+    x.fillStyle = '#1a1410'; x.textAlign = 'center'; x.font = '400 46px "Instrument Serif", Georgia, serif'; x.fillText(n, 0, 140);
+    x.font = '600 15px Silkscreen, monospace'; x.fillStyle = '#6d5a40'; x.fillText(role.toUpperCase(), 0, 172);
+    x.restore();
+    pins.push([cx + Math.sin(rot) * 0, cy - 210]);
+  });
+  // red string between the pins
+  x.strokeStyle = '#b3201e'; x.lineWidth = 3; x.beginPath(); pins.forEach(([a, b], i) => i ? x.lineTo(a, b + (i % 2 ? 18 : -8)) : x.moveTo(a, b)); x.stroke();
+  x.beginPath(); x.moveTo(pins[0][0], pins[0][1]); x.lineTo(pins[2][0], pins[2][1] - 4); x.moveTo(pins[1][0], pins[1][1] + 18); x.lineTo(pins[3][0], pins[3][1] + 18); x.stroke();
+  pins.forEach(([a, b], i) => { x.fillStyle = '#d33'; x.beginPath(); x.arc(a, b + (i % 2 ? 18 : -8), 11, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.arc(a - 3, b - 3 + (i % 2 ? 18 : -8), 3.5, 0, 7); x.fill(); });
+  x.textAlign = 'center'; x.fillStyle = CREAM; x.font = '400 92px "Instrument Serif", Georgia, serif'; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 20; x.fillText('One of them did it.', W / 2, 150); x.shadowBlur = 0;
+  vignette(.6); grain(.05);
+}
+document.title = 'ready';
+</script></body></html>

@@ -12,11 +12,12 @@
     { w: 5, name: 'Tap and vanity', r: 'rare', n: 8, line: 'A curved tap on a marble vanity, with orthographic drawings.', learned: 'Orthographic drawings and stone' },
     { w: 6, name: 'Razer trade booth', r: 'epic', n: 12, scene: 1, line: 'A glass-walled trade show booth for Razer: demo stations, chairs, headsets, all in Razer green.', learned: 'Building and lighting a whole space' },
     { w: 7, name: 'Spork', r: 'rare', n: 2, line: 'A spork written as a Python script in Rhino, so its shape is tuned with numbers.', learned: 'Scripting geometry' },
-    { w: 8, name: 'Practicality packaging', r: 'epic', n: 10, line: 'Packaging for the spork, with a sliding box, a foam insert and its own brand.', learned: 'Packaging and branding' },
+    { w: 8, name: 'Practicality packaging', r: 'epic', n: 10, line: 'Packaging for the spork: the lid slides open over a foam insert, under its own brand.', learned: 'Packaging and branding' },
     { w: 9, name: 'Stepped pyramid', r: 'legendary', n: 4, line: 'A pyramid generated in Grasshopper. Change one number and every layer rebuilds.', learned: 'Parametric design' },
     { w: 10, name: 'Executive desk', r: 'legendary', n: 5, scene: 1, line: 'The final project: a wooden desk and chair, rendered in an office and on their own.', learned: 'Everything, in one finished piece' },
   ];
-  ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}-${i + 1}.jpg`); o.model = o.glb === 0 ? null : `${M}a${o.w}.glb`; });
+  const KS = [7, 8, 9];   // my own studio renders, shown after the originals
+ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}-${i + 1}.jpg`).concat(KS.includes(o.w) ? [`${I}ks-a${o.w}.jpg`] : []); o.model = o.glb === 0 ? null : `${M}a${o.w}.glb`; });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   host.innerHTML = ITEMS.map((o, i) => `<button class="slot" data-i="${i}" data-r="${o.r}" style="--rc:${R[o.r][1]}" aria-label="${esc(o.name)}, ${R[o.r][0].toLowerCase()}, week ${o.w}. Inspect it.">
@@ -58,7 +59,7 @@
     $('inspThumbs').hidden = mode === '3d';
     $('inspThumbs').innerHTML = o.pics.map((p, k) => `<button data-k="${k}" aria-current="${k === pic}" aria-label="Render ${k + 1}"><img src="${p}" alt="" loading="lazy" /></button>`).join('');
     $('inspView').innerHTML = mode === '3d'
-      ? `<model-viewer src="${o.model}" poster="${I}icon-${o.w}.jpg" camera-controls ${o.w === 6 ? 'camera-orbit="200deg 68deg auto"' : o.w === 3 ? 'camera-orbit="180deg 78deg auto"' : ''} auto-rotate auto-rotate-delay="0" rotation-per-second="28deg" shadow-intensity="1.1" shadow-softness=".9" exposure="1.1" environment-image="neutral" interaction-prompt="none" alt="${esc(o.name)}, a 3D model you can turn"></model-viewer>`
+      ? `<model-viewer src="${o.model}" poster="${I}icon-${o.w}.jpg" camera-controls ${o.w === 8 ? 'autoplay camera-orbit="18deg 58deg auto"' : ''} ${o.w === 6 ? 'camera-orbit="200deg 68deg auto"' : o.w === 3 ? 'camera-orbit="180deg 78deg auto"' : ''} auto-rotate auto-rotate-delay="0" rotation-per-second="28deg" shadow-intensity="1.1" shadow-softness=".9" exposure="1.1" environment-image="neutral" interaction-prompt="none" alt="${esc(o.name)}, a 3D model you can turn"></model-viewer>`
       : `<img class="inv-still" src="${o.pics[pic]}" alt="${esc(o.name)}, render ${pic + 1} of ${o.pics.length}" />`;
   }
   const open = (i, from) => { cur = i; pic = 0; mode = 'pics'; if (ITEMS[i].model && !ITEMS[i].scene) { mode = '3d'; loadMV(); } opener = from || null; render(); box.classList.add('on'); document.documentElement.style.overflow = 'hidden'; tip.classList.remove('on'); $('iClose').focus(); };
