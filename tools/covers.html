@@ -34,6 +34,12 @@
   .forsyth .plate h1 { margin: 0; font: 400 170px/1 "Playfair Display", Georgia, serif; letter-spacing: -.01em; }
   .forsyth .plate p { margin: 14px 0 0; font: 600 30px/1 Georgia, serif; font-style: italic; color: #e63946; }
   .tall.forsyth .plate h1 { font-size: 150px; }
+  /* Buko Break: its own label on its own yellow, beside the finished tube */
+  .buko { background: radial-gradient(70% 80% at 50% 45%, #f6cf78, #e9b85a); }
+  .buko .in { grid-auto-flow: column; align-items: center; gap: 30px; }
+  .buko .lab { height: 860px; border-radius: 10px; box-shadow: 0 30px 60px rgba(70, 40, 0, .3); }
+  .buko .tube { height: 860px; width: 560px; object-fit: cover; object-position: 38% 50%; border-radius: 10px; box-shadow: 0 30px 60px rgba(70, 40, 0, .3); }
+  .tall.buko .in { grid-auto-flow: row; } .tall.buko .tube { display: none; } .tall.buko .lab { height: 1340px; }
   /* Cogniva: the name and the robot, on the pitch deck's own grey */
   .cogniva { background: radial-gradient(60% 60% at 50% 45%, #5a5a5c, #444446 75%); color: #fff; }
   .cogniva .in { grid-auto-flow: column; align-items: center; gap: 60px; }
@@ -52,6 +58,7 @@ const HTML = {
     <svg viewBox="0 0 1100 160"><defs><linearGradient id="g"><stop offset="0" stop-color="#e2867a"/><stop offset=".5" stop-color="#f0c27e"/><stop offset="1" stop-color="#a6c98f"/></linearGradient></defs><path d="${wave(1100, 160)}" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`,
   strife: `<div class="in"><div class="art"></div><div class="title"></div></div>`,
   forsyth: `<div class="plate"><h1>Forsyth</h1><p>patterns from the park</p></div>`,
+  buko: `<div class="in"><img class="lab" src="../images/buko/label-final.jpg" alt=""><img class="tube" src="../images/buko/render.jpg" alt=""></div>`,
   cogniva: `<div class="in"><img src="../images/covers/cogniva-robot.png" alt=""><h1>Cogniva</h1></div>`,
 };
 document.body.innerHTML = `<div class="c ${shape} ${id}">${HTML[id]}</div>`;

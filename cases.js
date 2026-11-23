@@ -190,6 +190,25 @@ const CASES = {
     more: ['forsyth/unit-light.jpg', 'forsyth/unit-dark.jpg'],
   },
 
+  buko: {
+    kind: 'design',
+    hook: 'Puro Buko, Puro Sarap.',
+    sub: 'Buko Break is a Philippine coconut-chocolate candy shaped like billiard balls. I researched it, branded it, then modelled and animated the pack in Blender.',
+    reel: { video: 'buko/animation.mp4', poster: 'buko/poster.jpg' },
+    part: [['Role', 'Research, label design, 3D modelling and animation'], ['Course', 'FOUN 112, colour theory at SCAD'], ['Tools', 'Blender, Photoshop'], ['Year', '2026']],
+    did: ['Built moodboards for three candy cultures.', 'Shot real packaging in stores for research.', 'Sketched ten concepts and chose one.', 'Designed the label, then modelled, textured and animated it in Blender.'],
+    beats: [
+      { tag: 'Research', claim: 'Three candy cultures.', desc: 'Moodboards for the Philippines, Japan and Thailand: the snacks, the colours, the festivals and the way each one packages a treat.', pairs: [['Philippines', 'buko/mood-philippines.jpg'], ['Japan', 'buko/mood-japan.jpg'], ['Thailand', 'buko/mood-thailand.jpg']] },
+      { tag: 'Field work', claim: 'A scavenger hunt in real shops.', desc: 'I went looking at how real candy and snack packs get your attention on a crowded shelf: novelty shapes, loud type and characters.', pairs: [['Southern pantry', 'buko/hunt-1.jpg'], ['Loud type', 'buko/hunt-2.jpg'], ['Colour blocking', 'buko/hunt-3.jpg'], ['The tin as the gift', 'buko/hunt-4.jpg'], ['Toys that dispense', 'buko/hunt-5.jpg'], ['Characters', 'buko/hunt-6.jpg']] },
+      { tag: 'Ideas', claim: 'Ten concepts, one break.', desc: 'Ten sketched products, from coconut-shell boxes to a palm-tree sleeve. The one that stuck: coconut-chocolate candies shaped as billiard balls, stacked in a tube with an 8-ball cap.', pairs: [['Concepts', 'buko/sketch-1.jpg'], ['Concepts', 'buko/sketch-2.jpg'], ['Concepts', 'buko/sketch-4.jpg'], ['Concepts', 'buko/sketch-6.jpg'], ['The chosen concept', 'buko/sketch-chosen.jpg']] },
+      { tag: 'Label', claim: 'From version one to final.', desc: 'The first label had the parts. The final tightened the type, gave the name a cue ball for its O, and let the coconut, the price burst and the village skyline sit together.', pairs: [['Version 1', 'buko/label-v1.jpg'], ['Final', 'buko/label-final.jpg']] },
+      { tag: 'Blender', claim: 'Modelled, textured, lit.', desc: 'The tube, the 8-ball cap and every billiard-ball candy built and textured in Blender, then staged on a pool table before the final scene.', pairs: [['The billiard table scene', 'buko/blender-1.jpg'], ['The tube', 'buko/blender-tube.jpg'], ['A candy, textured', 'buko/blender-ball.jpg'], ['Laying out the shot', 'buko/blender-3.jpg'], ['Lighting and nodes', 'buko/blender-4.jpg']] },
+      { tag: 'Final', claim: 'The break.', desc: 'The finished render: the tube in tropical light, palm shadows behind it, as the candies break out like a rack on the table.', img: 'buko/render.jpg' },
+    ],
+    outcome: 'A culture, a label and a pack you can watch break open.',
+    more: ['buko/blender-2.jpg', 'buko/sketch-3.jpg', 'buko/sketch-5.jpg'],
+  },
+
   ecgc: {
     kind: 'film',
     hook: 'I voice the lead.',
