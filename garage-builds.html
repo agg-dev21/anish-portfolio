@@ -9,8 +9,8 @@
 <link rel="icon" href="favicon-ag.svg">
 <link href="fonts/portfolios.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link href="garage-kit.css?v=26112314" rel="stylesheet">
-<script src="garage-img.js?v=26112314"></script>
+<link href="garage-kit.css?v=26112328" rel="stylesheet">
+<script src="garage-img.js?v=26112328"></script>
 <!-- The workshop's portfolio service page: the showroom (finished builds running live on a shop monitor)
      and a spec sheet a visitor fills in to get an opening pitched for their own work. -->
 <style>
@@ -72,10 +72,10 @@
   #rTomas { --lb: #f1e2c4; --lk: #3a2416; --la: #e8457a; }
   #rTomas h3 { font: 800 clamp(50px, 6.6vw, 108px)/.9 "Bricolage Grotesque", system-ui, sans-serif; color: #e8457a; letter-spacing: -.04em; }
   #lFlip { cursor: ew-resize; touch-action: pan-y; background: #8a5a36; }
-  /* Mei: a cutting mat, indigo washi, a red seal */
+  /* Mei: a walnut desk under a lamp, indigo washi, a red seal */
   #rMei { --lb: #e9efe6; --lk: #1c2a5a; --la: #c8102e; }
   #rMei h3 { font: 600 clamp(52px, 7vw, 112px)/.9 "Fraunces", Georgia, serif; color: #1c2a5a; letter-spacing: -.02em; }
-  #lFold { cursor: grab; touch-action: pan-y; background: #2f6b55; }
+  #lFold { cursor: grab; touch-action: none; background: #2e1c11; }
   #lFold .redo[hidden] { display: none; }
   @media (max-width: 760px) { .lwho { grid-template-columns: 1fr; grid-template-areas: "tag" "name" "why"; } .lstage { height: clamp(380px, 70svh, 560px); } }
   .mon iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; background: #fff; }
@@ -165,16 +165,16 @@
       <div class="lstage" id="lWok" tabindex="0" aria-label="Tolu Adeyemi's name, chopped, in a wok over a flame. Drag the wok and flick it up to toss; Space tosses too."><canvas></canvas><span class="chip">Grab the wok and flick it up</span></div>
     </section>
     <section class="lroom" id="rElena" aria-labelledby="hElena">
-      <div class="lwho"><span class="ltag">Lot 2 · Glassblower, Murano</span><h3 id="hElena">Elena Moretti</h3><p>She blows glass, so her name is in a gather of it, still molten. Press and hold to blow it up. Let go and it cools into a piece all its own. Blow too far and it's gone.</p></div>
-      <div class="lstage" id="lGlass" tabindex="0" aria-label="Elena Moretti's name in molten glass on a blowpipe. Press and hold, or hold Space, to blow; let go to cool it, then tap to set it on the shelf."><canvas></canvas><span class="chip">Press and hold to blow</span></div>
+      <div class="lwho"><span class="ltag">Lot 2 · Glassblower, Murano</span><h3 id="hElena">Elena Moretti</h3><p>She blows glass, so you blow her name, one letter at a time. Hold to fill each iron mould with molten glass and let go when it’s full. Too little and it goes back in the furnace; too much and it cracks.</p></div>
+      <div class="lstage" id="lGlass" tabindex="0" aria-label="Elena Moretti's name in molten glass on a blowpipe. Press and hold, or hold Space, to blow; let go to cool it, then tap to set it on the shelf."><canvas></canvas><span class="chip">Hold to blow, let go when it’s full</span></div>
     </section>
     <section class="lroom" id="rTomas" aria-labelledby="hTomas">
       <div class="lwho"><span class="ltag">Lot 3 · Stop-motion animator, Mexico City</span><h3 id="hTomas">Tomás Reyes</h3><p>He animates clay a frame at a time, so his name lives in a flipbook. Flick the pages: fast and it comes alive, slow and you see every frame. Flick back and it runs backwards.</p></div>
       <div class="lstage" id="lFlip" tabindex="0" aria-label="A flipbook of clay letters spelling Tomás Reyes. Drag sideways to flip the pages; arrow keys step a frame."><canvas></canvas><span class="chip">Flick the pages</span></div>
     </section>
     <section class="lroom" id="rMei" aria-labelledby="hMei">
-      <div class="lwho"><span class="ltag">Lot 4 · Paper engineer, Taipei</span><h3 id="hMei">Mei Lin</h3><p>She designs in paper, so her name is printed on a square of it. Grab any part of the sheet and fold it over, then fold again. Her name breaks apart differently every time.</p></div>
-      <div class="lstage" id="lFold" tabindex="0" aria-label="A square of paper with Mei Lin's name on it. Drag any part of it to fold it; Space folds a corner, U unfolds."><canvas></canvas><span class="chip">Drag to fold the paper</span><button type="button" class="redo" id="foldReset" hidden>Unfold it</button></div>
+      <div class="lwho"><span class="ltag">Lot 4 · Paper engineer, Taipei</span><h3 id="hMei">Mei Lin</h3><p>She engineers pop-ups, so her name is one. Drag the card open and the letters rise off the page. Then pull the paper tab, or tap a letter, and watch the mechanism work.</p></div>
+      <div class="lstage" id="lFold" tabindex="0" aria-label="A pop-up card with Mei Lin's name inside. Drag up or press Space to open it; once open, pull the tab or press Enter to flip the letters."><canvas></canvas><span class="chip">Drag the card open</span></div>
     </section>
   </div>
 
@@ -242,10 +242,10 @@ $('#pick').addEventListener('change', () => {
 });
 })();
 </script>
-<script src="garage-showroom.js?v=26112314"></script>
-<script src="garage-lot.js?v=26112314"></script>
-<script src="garage-shell.js?v=26112314"></script>
-<script src="garage-phone.js?v=26112314"></script>
-<script src="garage-radio.js?v=26112314"></script>
+<script src="garage-showroom.js?v=26112328"></script>
+<script src="garage-lot.js?v=26112328"></script>
+<script src="garage-shell.js?v=26112328"></script>
+<script src="garage-phone.js?v=26112328"></script>
+<script src="garage-radio.js?v=26112328"></script>
 </body>
 </html>

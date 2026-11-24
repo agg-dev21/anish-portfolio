@@ -73,11 +73,11 @@
   if (page === 'garage-builds.html') {
     const say = (sel, t) => { const p = document.querySelector(sel); if (p) p.textContent = t; };
     say('#rTolu .lwho p', 'She cooks over a fierce flame, so her name is chopped up in her wok. Drag the wok and flick it up, or just shake your phone to toss. Leave it and it settles back into her name.');
-    say('#rElena .lwho p', 'She blows glass, so her name is in a gather of it, still molten. Press and hold with your thumb to blow. Let go and it cools; tap to set it on the shelf. Too far and it pops.');
+    say('#rElena .lwho p', 'She blows glass, so you blow her name, one letter at a time. Hold your thumb down to fill each mould, and let go when it’s full. Too little and it goes back in the furnace; too much and it cracks.');
     say('#rTomas .lwho p', 'He animates clay a frame at a time, so his name lives in a flipbook. Flick the pages with your thumb: fast and it comes alive, slow and you see every frame.');
-    say('#rMei .lwho p', 'She designs in paper, so her name is printed on a square of it. Put your thumb on the sheet and drag to fold it over, then fold again. Every crease is real.');
+    say('#rMei .lwho p', 'She engineers pop-ups, so her name is one. Swipe the card open with your thumb and the letters rise off the page. Pull the paper tab, or tap a letter, to work the mechanism.');
     const chip = (sel, t) => { const c = document.querySelector(sel + ' .chip'); if (c) c.textContent = t; };
-    chip('#lWok', 'Flick the wok, or shake'); chip('#lGlass', 'Hold to blow'); chip('#lFlip', 'Flick the pages'); chip('#lFold', 'Drag to fold');
+    chip('#lWok', 'Flick the wok, or shake'); chip('#lGlass', 'Hold to blow'); chip('#lFlip', 'Flick the pages'); chip('#lFold', 'Swipe the card open');
     motionButton(document.querySelector('#rTolu .lwho'), 'Toss with a shake');
     let lastShake = 0;
     addEventListener('devicemotion', e => { const g = e.accelerationIncludingGravity || e.acceleration; if (!g || !window.LX || !LX.chef) return; const m = Math.hypot(g.x || 0, g.y || 0, g.z || 0), now = performance.now(); if (m > 22 && now - lastShake > 500) { lastShake = now; LX.chef.toss(Math.min(1.4, (m - 14) / 14)); } });
