@@ -736,8 +736,8 @@
   .v-cmdk .q .ghost { color: #6f66c4; }
   .v-cmdk .bar kbd { font: 700 10px/1 "Silkscreen", monospace; letter-spacing: .06em; padding: 6px 8px; border-radius: 6px; background: #ffd447; color: #241a6e; animation: kb 2.4s ease-in-out infinite; }
   @keyframes kb { 50% { box-shadow: 0 0 0 5px rgba(255, 212, 71, .2); } }
-  .v-cmdk .res { list-style: none; margin: 0; padding: 8px; max-height: min(40cqh, 330px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 212, 71, .35) transparent; }
-  .v-cmdk .res::-webkit-scrollbar { width: 6px; } .v-cmdk .res::-webkit-scrollbar-thumb { background: rgba(255, 212, 71, .35); border-radius: 6px; }
+  .v-cmdk .res { list-style: none; margin: 0; padding: 8px; max-height: min(40cqh, 330px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .v-cmdk .res::-webkit-scrollbar { display: none; }
   .v-cmdk .res li { display: flex; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 10px; color: #ddd7ff; cursor: pointer; font-size: max(13px, 1.6cqmin); }
   .v-cmdk .res li .ico { flex: none; width: 30px; height: 30px; border-radius: 8px; overflow: hidden; background: var(--bg, #2a2070); display: grid; place-items: center; font: 700 9px/1 "Silkscreen", monospace; color: #fff; }
   .v-cmdk .res li .ico svg { width: 100%; height: 100%; display: block; }
