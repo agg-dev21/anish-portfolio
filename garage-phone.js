@@ -73,21 +73,18 @@
   if (page === 'garage-builds.html') {
     const say = (sel, t) => { const p = document.querySelector(sel); if (p) p.textContent = t; };
     say('#rReza .lwho p', 'He makes marionettes, so every letter of his name hangs on strings. Drag the control bar with your thumb, or tilt your phone and the whole cast swings with it.');
-    say('#rMaya .lwho p', 'She plays records, so her name is pressed into one. Put your thumb on the record and scratch it back and forth. You’ll feel every turn. Sound on.');
+    say('#rMaya .lwho p', 'She plays records, so her name is pressed into one. Tap the record to drop the needle, tap a pad to jump to another part, or drag your thumb to scratch. Sound on.');
     say('#rTomas .lwho p', 'He animates clay a frame at a time, so his name lives in a flipbook. Flick the pages with your thumb: fast and it comes alive, slow and you see every frame.');
-    say('#rInes .lwho p', 'She designs pinball tables, so her name is the bumpers. Pull the plunger down with your thumb, then tap the left and right sides to flip. Tip the phone to nudge the table, gently.');
+    say('#rMei .lwho p', 'She designs in paper, so her name is printed on a square of it. Put your thumb on the sheet and drag to fold it over, then fold again. Every crease is real.');
     const chip = (sel, t) => { const c = document.querySelector(sel + ' .chip'); if (c) c.textContent = t; };
-    chip('#lPuppet', 'Drag or tilt'); chip('#lRecord', 'Scratch with your thumb'); chip('#lFlip', 'Flick the pages'); chip('#lPinball', 'Pull down to launch');
+    chip('#lPuppet', 'Drag or tilt'); chip('#lRecord', 'Scratch with your thumb'); chip('#lFlip', 'Flick the pages'); chip('#lFold', 'Drag to fold');
     motionButton(document.querySelector('#rReza .lwho'), 'Work it with tilt');
-    motionButton(document.querySelector('#rInes .lwho'), 'Nudge with tilt');
     let rest = null, lastG = null;
     addEventListener('deviceorientation', e => {
       if (e.gamma == null || e.beta == null || !window.LX) return;
       if (rest == null) rest = e.beta; rest += (e.beta - rest) * .003;
       const gx = e.gamma, gy = e.beta - rest;
       if (LX.reza) LX.reza.tilt(gx, gy);
-      // a sharp flick of the wrist nudges the pinball table
-      if (LX.ines && lastG != null && Math.abs(gx - lastG) > 14) LX.ines.nudge(gx - lastG);
       lastG = gx;
     });
   }

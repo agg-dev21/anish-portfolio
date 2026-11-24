@@ -9,9 +9,9 @@
 <link rel="icon" href="favicon-ag.svg">
 <link href="fonts/portfolios.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rye&display=swap" rel="stylesheet">
-<link href="garage-kit.css?v=26112305" rel="stylesheet">
-<script src="garage-img.js?v=26112305"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rye&display=swap" rel="stylesheet">
+<link href="garage-kit.css?v=26112308" rel="stylesheet">
+<script src="garage-img.js?v=26112308"></script>
 <!-- The workshop's portfolio service page: the showroom (finished builds running live on a shop monitor)
      and a spec sheet a visitor fills in to get an opening pitched for their own work. -->
 <style>
@@ -73,10 +73,11 @@
   #rTomas { --lb: #f1e2c4; --lk: #3a2416; --la: #e8457a; }
   #rTomas h3 { font: 800 clamp(50px, 6.6vw, 108px)/.9 "Bricolage Grotesque", system-ui, sans-serif; color: #e8457a; letter-spacing: -.04em; }
   #lFlip { cursor: ew-resize; touch-action: pan-y; background: #8a5a36; }
-  /* Ines: an arcade at night */
-  #rInes { --lb: #0d0b2a; --lk: #e9e6ff; --la: #19d3ff; }
-  #rInes h3 { font: 400 clamp(48px, 6.4vw, 104px)/.92 "Bungee", system-ui, sans-serif; color: #ffe14a; text-shadow: 0 0 22px rgba(255, 225, 74, .35); }
-  #lPinball { cursor: pointer; touch-action: manipulation; background: #07061a; }
+  /* Mei: a cutting mat, indigo washi, a red seal */
+  #rMei { --lb: #e9efe6; --lk: #1c2a5a; --la: #c8102e; }
+  #rMei h3 { font: 600 clamp(52px, 7vw, 112px)/.9 "Fraunces", Georgia, serif; color: #1c2a5a; letter-spacing: -.02em; }
+  #lFold { cursor: grab; touch-action: pan-y; background: #2f6b55; }
+  #lFold .redo[hidden] { display: none; }
   @media (max-width: 760px) { .lwho { grid-template-columns: 1fr; grid-template-areas: "tag" "name" "why"; } .lstage { height: clamp(380px, 70svh, 560px); } }
   .mon iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; background: #fff; }
   .mon .cover { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(transparent 55%, rgba(0, 0, 0, .55)); cursor: pointer; }
@@ -165,16 +166,16 @@
       <div class="lstage" id="lPuppet" tabindex="0" aria-label="Reza Karimi's name as marionettes on strings. Drag to move the control bar; arrow keys work it too."><canvas></canvas><span class="chip">Drag the control bar</span></div>
     </section>
     <section class="lroom" id="rMaya" aria-labelledby="hMaya">
-      <div class="lwho"><span class="ltag">Lot 2 · DJ and producer, London</span><h3 id="hMaya">Maya Oyelaran</h3><p>She plays records, so her name is pressed into one. Grab the record and scratch it, backwards and forwards. Let go and it spins back up. Turn your sound on.</p></div>
-      <div class="lstage" id="lRecord" tabindex="0" aria-label="A spinning record with Maya Oyelaran's name on it. Drag round the record to scratch it; arrow keys nudge it."><canvas></canvas><span class="chip">Grab the record and scratch</span></div>
+      <div class="lwho"><span class="ltag">Lot 2 · DJ and producer, London</span><h3 id="hMaya">Maya Oyelaran</h3><p>She plays records, so her name is pressed into one. Tap anywhere on the record to drop the needle there, hit a pad to jump to another part, or grab it and scratch. Sound on.</p></div>
+      <div class="lstage" id="lRecord" tabindex="0" aria-label="A spinning record with Maya Oyelaran's name on it. Drag round the record to scratch it; arrow keys nudge it."><canvas></canvas><span class="chip">Tap the record, or scratch it</span></div>
     </section>
     <section class="lroom" id="rTomas" aria-labelledby="hTomas">
       <div class="lwho"><span class="ltag">Lot 3 · Stop-motion animator, Mexico City</span><h3 id="hTomas">Tomás Reyes</h3><p>He animates clay a frame at a time, so his name lives in a flipbook. Flick the pages: fast and it comes alive, slow and you see every frame. Flick back and it runs backwards.</p></div>
       <div class="lstage" id="lFlip" tabindex="0" aria-label="A flipbook of clay letters spelling Tomás Reyes. Drag sideways to flip the pages; arrow keys step a frame."><canvas></canvas><span class="chip">Flick the pages</span></div>
     </section>
-    <section class="lroom" id="rInes" aria-labelledby="hInes">
-      <div class="lwho"><span class="ltag">Lot 4 · Pinball designer, Seoul</span><h3 id="hInes">Ines Park</h3><p>She designs pinball tables, so her name is the bumpers. Pull the plunger and let go, then flip with the left and right sides. Light every letter for the jackpot.</p></div>
-      <div class="lstage" id="lPinball" tabindex="0" aria-label="A pinball table whose bumpers spell Ines Park. Hold Space or drag down to pull the plunger; left and right arrows flip."><canvas></canvas><span class="chip">Pull the plunger</span></div>
+    <section class="lroom" id="rMei" aria-labelledby="hMei">
+      <div class="lwho"><span class="ltag">Lot 4 · Paper engineer, Taipei</span><h3 id="hMei">Mei Lin</h3><p>She designs in paper, so her name is printed on a square of it. Grab any part of the sheet and fold it over, then fold again. Her name breaks apart differently every time.</p></div>
+      <div class="lstage" id="lFold" tabindex="0" aria-label="A square of paper with Mei Lin's name on it. Drag any part of it to fold it; Space folds a corner, U unfolds."><canvas></canvas><span class="chip">Drag to fold the paper</span><button type="button" class="redo" id="foldReset" hidden>Unfold it</button></div>
     </section>
   </div>
 
@@ -242,10 +243,10 @@ $('#pick').addEventListener('change', () => {
 });
 })();
 </script>
-<script src="garage-showroom.js?v=26112305"></script>
-<script src="garage-lot.js?v=26112305"></script>
-<script src="garage-shell.js?v=26112305"></script>
-<script src="garage-phone.js?v=26112305"></script>
-<script src="garage-radio.js?v=26112305"></script>
+<script src="garage-showroom.js?v=26112308"></script>
+<script src="garage-lot.js?v=26112308"></script>
+<script src="garage-shell.js?v=26112308"></script>
+<script src="garage-phone.js?v=26112308"></script>
+<script src="garage-radio.js?v=26112308"></script>
 </body>
 </html>
