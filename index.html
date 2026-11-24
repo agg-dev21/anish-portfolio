@@ -736,7 +736,8 @@
   .v-cmdk .q .ghost { color: #6f66c4; }
   .v-cmdk .bar kbd { font: 700 10px/1 "Silkscreen", monospace; letter-spacing: .06em; padding: 6px 8px; border-radius: 6px; background: #ffd447; color: #241a6e; animation: kb 2.4s ease-in-out infinite; }
   @keyframes kb { 50% { box-shadow: 0 0 0 5px rgba(255, 212, 71, .2); } }
-  .v-cmdk .res { list-style: none; margin: 0; padding: 8px; max-height: min(40cqh, 330px); overflow: hidden; }
+  .v-cmdk .res { list-style: none; margin: 0; padding: 8px; max-height: min(40cqh, 330px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 212, 71, .35) transparent; }
+  .v-cmdk .res::-webkit-scrollbar { width: 6px; } .v-cmdk .res::-webkit-scrollbar-thumb { background: rgba(255, 212, 71, .35); border-radius: 6px; }
   .v-cmdk .res li { display: flex; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 10px; color: #ddd7ff; cursor: pointer; font-size: max(13px, 1.6cqmin); }
   .v-cmdk .res li .ico { flex: none; width: 30px; height: 30px; border-radius: 8px; overflow: hidden; background: var(--bg, #2a2070); display: grid; place-items: center; font: 700 9px/1 "Silkscreen", monospace; color: #fff; }
   .v-cmdk .res li .ico svg { width: 100%; height: 100%; display: block; }
@@ -1734,10 +1735,12 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
     const fz = (s) => { let j = 0; s = s.toLowerCase(); for (const c of q) { j = s.indexOf(c, j); if (j < 0) return false; j++; } return true; };
     list = q ? ITEMS.filter(it => fz(it.name + ' ' + it.kind)) : ITEMS;
     sel = Math.min(sel, Math.max(0, list.length - 1));
-    res.innerHTML = list.length ? list.slice(0, 7).map((it, i) => `<li role="option" data-i="${i}" class="${i === sel ? 'on' : ''}"><span class="ico" style="--bg:${it.ic ? it.ic.bg : '#2a2070'}">${it.ic ? it.ic.svg : it.txt}</span><b>${hl(it.name, q)}</b><small>${it.kind}</small></li>`).join('')
+    res.innerHTML = list.length ? list.map((it, i) => `<li role="option" data-i="${i}" class="${i === sel ? 'on' : ''}"><span class="ico" style="--bg:${it.ic ? it.ic.bg : '#2a2070'}">${it.ic ? it.ic.svg : it.txt}</span><b>${hl(it.name, q)}</b><small>${it.kind}</small></li>`).join('')
       : `<li class="none">No match. Press Enter to try it as a command.</li>`;
     preview();
   }
+  // the highlighted row stays in the list's view, without moving the page
+  function keepInView() { const li = res.children[sel]; if (!li) return; const r = res.getBoundingClientRect(), l = li.getBoundingClientRect(); if (l.top < r.top) res.scrollTop -= r.top - l.top + 8; else if (l.bottom > r.bottom) res.scrollTop += l.bottom - r.bottom + 8; }
   function preview() {
     const it = list[sel]; if (!it) { prev.innerHTML = ''; return; }
     prev.innerHTML = `<div class="art" style="--bg:${it.ic ? it.ic.bg : '#2a2070'}">${it.ic ? it.ic.svg : ''}</div><h3>${esc(it.name)}</h3><p>${esc(it.line)}</p><span class="k">${esc(it.kind)}${it.year ? ' · ' + esc(it.year) : ''} · Enter to open</span>`;
@@ -1748,7 +1751,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
   addEventListener('keydown', e => {
     if (zoom.k !== 0 || !zoom.pinned() || e.metaKey || e.ctrlKey || e.altKey) return;
     const q = cmd.textContent.trim();
-    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && q) { sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + Math.min(7, list.length)) % Math.min(7, list.length); [...res.children].forEach((x, i) => x.classList.toggle('on', i === sel)); preview(); e.preventDefault(); e.stopImmediatePropagation(); }
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && q) { sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length; [...res.children].forEach((x, i) => x.classList.toggle('on', i === sel)); keepInView(); preview(); e.preventDefault(); e.stopImmediatePropagation(); }
     // Enter opens the highlighted result; an exact hidden name or a command still goes to the terminal underneath
     else if (e.key === 'Enter' && q && list[sel] && !WORK.some(w => w.hidden && (w.id === q.toLowerCase().replace(/[^a-z0-9]/g, '') || w.name.toLowerCase() === q.toLowerCase()))) { e.preventDefault(); e.stopImmediatePropagation(); const it = list[sel]; cmd.textContent = ''; it.go(); }
   }, true);
