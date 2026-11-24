@@ -1737,8 +1737,11 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
     sel = Math.min(sel, Math.max(0, list.length - 1));
     res.innerHTML = list.length ? list.map((it, i) => `<li role="option" data-i="${i}" class="${i === sel ? 'on' : ''}"><span class="ico" style="--bg:${it.ic ? it.ic.bg : '#2a2070'}">${it.ic ? it.ic.svg : it.txt}</span><b>${hl(it.name, q)}</b><small>${it.kind}</small></li>`).join('')
       : `<li class="none">No match. Press Enter to try it as a command.</li>`;
-    preview();
+    fitRows(); preview();
   }
+  // the list keeps its size but ends on a whole row, so nothing peeks in half-cut below
+  function fitRows() { res.style.maxHeight = ''; const li = res.children; if (li.length < 2) return; const max = parseFloat(getComputedStyle(res).maxHeight); if (!max) return; const a = li[0].getBoundingClientRect(), b = li[1].getBoundingClientRect(), top = a.top - res.getBoundingClientRect().top, row = b.top - a.top, n = Math.max(1, Math.floor((max - top + (row - a.height)) / row)); if (li.length > n) res.style.maxHeight = (top + n * row - (row - a.height)) + 'px'; }
+  addEventListener('resize', () => fitRows());
   // the highlighted row stays in the list's view, without moving the page
   function keepInView() { const li = res.children[sel]; if (!li) return; const r = res.getBoundingClientRect(), l = li.getBoundingClientRect(); if (l.top < r.top) res.scrollTop -= r.top - l.top + 8; else if (l.bottom > r.bottom) res.scrollTop += l.bottom - r.bottom + 8; }
   function preview() {
