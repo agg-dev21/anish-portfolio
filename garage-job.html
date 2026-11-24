@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job sheet, Anish Goel's workshop</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon-ag.svg">
+<link href="fonts/portfolios.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="garage-kit.css?v=26112304" rel="stylesheet">
+<script src="garage-img.js?v=26112304"></script>
+<!-- The workshop's project page, as a run of shop stations:
+     a split-flap board flips the job in; the piece rises on the lift; my part is a toolbox you open drawer by drawer;
+     the process hangs on a clothesline; the playable bits are on the shop TV; the off-cuts are in the scrap bin;
+     the result prints off the receipt printer; the next jobs ride the conveyor. Reads WORK and CASES. -->
+<style>
+  main.wrap { padding-bottom: 20px; }
+  .station { margin-top: 70px; }
+  .slabel { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; padding: 7px 14px 6px; background: var(--tape); color: var(--ink); font: 400 clamp(17px, 1.8vw, 22px)/1.1 "Permanent Marker", cursive; transform: rotate(-1.2deg); box-shadow: 0 4px 8px -2px rgba(0, 0, 0, .35); }
+
+  /* ── the split-flap board ── */
+  .flapboard { margin-top: 30px; padding: clamp(16px, 2.4vw, 28px); border-radius: 14px; background: #121212; box-shadow: inset 0 0 0 3px #2a2a2a, inset 0 0 0 8px #0b0b0b, 0 40px 80px -30px #000; }
+  .fb-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; font: 700 12px/1 "Space Mono", monospace; letter-spacing: .2em; color: #8a8f96; }
+  .fb-top .live::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #ffb52e; box-shadow: 0 0 10px #ffb52e; vertical-align: 1px; }
+  .flaps { display: flex; flex-wrap: wrap; gap: 4px; row-gap: 8px; }
+  .flaps .word { display: flex; gap: 4px; margin-right: clamp(10px, 1.6vw, 22px); }
+  .flap { position: relative; width: clamp(26px, 3.6vw, 52px); height: clamp(38px, 5.2vw, 74px); border-radius: 5px; background: linear-gradient(#2c2c2c 0 49%, #000 49% 51%, #262626 51%); color: #f4efe4; display: grid; place-items: center; font: 900 clamp(22px, 3.4vw, 50px)/1 "Big Shoulders Display", Impact, sans-serif; box-shadow: inset 0 -2px 0 rgba(255, 255, 255, .06), 0 2px 0 #000; overflow: hidden; }
+  .flap.tick { animation: flick .07s; }
+  @keyframes flick { 50% { transform: scaleY(.82); filter: brightness(1.4); } }
+  .fb-rows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+  .fb-rows div { padding: 10px 12px; border-radius: 6px; background: #1d1d1d; box-shadow: inset 0 0 0 1px #2e2e2e; }
+  .fb-rows span { display: block; font: 700 10.5px/1 "Space Mono", monospace; letter-spacing: .18em; color: #8a8f96; margin-bottom: 6px; }
+  .fb-rows b { font: 700 15px/1.25 "Space Mono", monospace; color: #ffb52e; }
+  .hook { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-top: 22px; }
+  .hook p { margin: 0; max-width: 46ch; color: var(--paint); font: 400 clamp(22px, 2.4vw, 32px)/1.2 "Permanent Marker", cursive; }
+  .hook .acts { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* ── the lift ── */
+  .lift { position: relative; padding-bottom: 70px; }
+  .lift .bay { position: relative; z-index: 1; transform: translateY(110px); transition: transform 1.4s cubic-bezier(.2, .8, .2, 1); }
+  .lift.up .bay { transform: none; }
+  .lift .platform { position: relative; padding: 14px 14px 22px; border-radius: 8px; background: linear-gradient(#3a3d42, #26282c); box-shadow: 0 30px 60px -24px #000; }
+  .lift .platform::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: -16px; height: 18px; border-radius: 4px; background: repeating-linear-gradient(-45deg, #f2d25a 0 18px, #1b1611 18px 36px); }
+  .lift img, .lift video, .lift iframe { display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: 4px; background: #000; }
+  .lift iframe { aspect-ratio: 3 / 2; border: 0; }
+  .lift .post { position: absolute; bottom: 0; width: 34px; height: calc(40px + var(--h, 0px)); background: linear-gradient(90deg, #8a9096, #d7dbdf, #8a9096); border-radius: 4px 4px 0 0; transition: height 1.4s cubic-bezier(.2, .8, .2, 1); }
+  .lift .post.l { left: 8%; } .lift .post.r { right: 8%; }
+  .lift.up .post { --h: 110px; }
+  .lift .floor { position: absolute; left: -16px; right: -16px; bottom: 0; height: 14px; background: #1b1611; border-radius: 3px; }
+  .lift .playit { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 46px; border-radius: 6px; overflow: hidden; background: linear-gradient(#c7cbd0, #a9afb5); box-shadow: inset 0 0 0 2px #7d838a, 0 20px 40px -20px #000; }
+  .facts div { position: relative; padding: 18px 20px; border-right: 2px solid rgba(0, 0, 0, .12); } .facts div:last-child { border-right: 0; }
+  .facts div::before { content: ""; position: absolute; right: 8px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #6c7177); }
+  .facts span { display: block; font: 700 11px/1 "Space Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #3d4247; margin-bottom: 6px; }
+  .facts b { font-size: 15.5px; color: #1b1e22; }
+
+  /* ── the toolbox ── */
+  .box { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 26px; align-items: start; }
+  .chest { padding: 14px; border-radius: 10px; background: linear-gradient(#d63b2a, #a82a1d); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .25), 0 30px 50px -20px #000; }
+  .drawer { position: relative; display: block; width: 100%; margin-bottom: 10px; border-radius: 6px; overflow: visible; text-align: left; }
+  .drawer:last-child { margin-bottom: 0; }
+  .drawer .front { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: 6px; background: linear-gradient(#e8493a, #c8392b); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .18); color: #fff; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+  .drawer .front b { font: 900 18px/1 "Big Shoulders Display", Impact; letter-spacing: .04em; text-transform: uppercase; }
+  .drawer .front i { width: 70px; height: 10px; border-radius: 5px; background: linear-gradient(#e2e5e8, #8a9096); box-shadow: 0 2px 0 rgba(0, 0, 0, .3); }
+  .drawer .inside { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.3, 1.2, .5, 1); }
+  .drawer .inside > div { overflow: hidden; }
+  .drawer .inside p { margin: 8px 6px 2px; padding: 14px 16px; border-radius: 4px; background: #f6f1e6; color: var(--ink); font-size: 16px; box-shadow: inset 0 3px 8px rgba(0, 0, 0, .25); }
+  .drawer[aria-expanded="true"] .front { transform: translateX(14px); }
+  .drawer[aria-expanded="true"] .inside { grid-template-rows: 1fr; }
+  .note { color: var(--paint); font: 400 clamp(20px, 2vw, 28px)/1.3 "Permanent Marker", cursive; transform: rotate(-1deg); }
+  .note small { display: block; margin-bottom: 8px; font: 700 12px/1 "Space Mono", monospace; letter-spacing: .1em; color: var(--tape); transform: none; }
+
+  /* ── the clothesline ── */
+  .line { position: relative; padding-top: 34px; margin-bottom: 30px; }
+  .line::before { content: ""; position: absolute; left: -3%; right: -3%; top: 14px; height: 40px; border-top: 3px solid #d9cfbd; border-radius: 50% 50% 0 0 / 30px 30px 0 0; transform: scaleY(-1); transform-origin: top; }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+  .card { position: relative; padding: 18px 16px 16px; background: #fbf7ee; border-radius: 2px; box-shadow: 0 18px 30px -16px rgba(0, 0, 0, .75); transform-origin: 50% -16px; animation: sway var(--sp, 5s) ease-in-out infinite alternate; animation-delay: var(--dl, 0s); }
+  @keyframes sway { from { transform: rotate(var(--a, -1.6deg)); } to { transform: rotate(calc(var(--a, -1.6deg) * -1)); } }
+  .card:hover { animation-play-state: paused; }
+  .card::before { content: ""; position: absolute; left: 50%; top: -22px; width: 14px; height: 40px; margin-left: -7px; border-radius: 3px; background: linear-gradient(90deg, #c49a64, #e2c28f, #c49a64); box-shadow: 0 2px 3px rgba(0, 0, 0, .4); }
+  .card .t { font: 700 11.5px/1 "Space Mono", monospace; letter-spacing: .08em; color: var(--red); text-transform: uppercase; }
+  .card h3 { margin: 6px 0 8px; font: 900 30px/.95 "Big Shoulders Display", Impact; text-transform: uppercase; }
+  .card p { margin: 0 0 10px; font-size: 15.5px; }
+  .card img { display: block; width: 100%; max-height: 380px; object-fit: contain; background: #e9e2d2; border-radius: 2px; margin-top: 8px; cursor: zoom-in; }
+  .card .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 6px; }
+  .card .thumbs img { margin: 0; aspect-ratio: 1; object-fit: cover; max-height: none; }
+  .card .nums { display: flex; gap: 14px; flex-wrap: wrap; } .card .nums b { display: block; font: 900 40px/1 "Big Shoulders Display", Impact; color: var(--red); } .card .nums span { font-size: 13px; }
+  .card .cap { font-size: 13.5px; color: #4a3f2c; }
+
+  /* ── the shop TV ── */
+  .tvwrap { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 3fr); gap: 20px; align-items: start; }
+  .shoptv { padding: 18px 18px 50px; border-radius: 22px; background: linear-gradient(#5a4632, #3e2f20); box-shadow: inset 0 0 0 4px #2a1f14, 0 40px 70px -30px #000; position: relative; }
+  .shoptv .glass { position: relative; border-radius: 22px / 26px; overflow: hidden; padding: clamp(10px, 2vw, 20px); background: radial-gradient(120% 90% at 50% 0%, #0d1a20, #071014); box-shadow: inset 0 0 50px rgba(0, 0, 0, .8), 0 0 0 10px #1b1611;
+    --ink: #ece4d0; --soft: #9aa6a2; --line: rgba(236, 228, 208, .15); --lamp: #e9b44c; --bg: #071014; color: #ece4d0; font-family: "Archivo", system-ui, sans-serif; }
+  .shoptv .glass::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, .14) 2px 3px); }
+  .shoptv .glass.zap > div { animation: crtOn .55s ease-out; }
+  @keyframes crtOn { 0% { clip-path: inset(49% 0 49% 0); filter: brightness(3); } 60% { clip-path: inset(0); filter: brightness(1.4); } 100% { filter: none; } }
+  .shoptv .brand { position: absolute; right: 26px; bottom: 16px; font: 700 11px/1 "Space Mono", monospace; letter-spacing: .2em; color: #d9c7a8; }
+  .chan { display: grid; gap: 10px; }
+  .chan button { display: grid; gap: 4px; text-align: left; padding: 12px 14px; border-radius: 8px; background: #2a2622; color: #e9dfc8; box-shadow: inset 0 0 0 2px #3e3833; }
+  .chan button span { font: 700 11px/1 "Space Mono", monospace; letter-spacing: .14em; color: #ffb52e; }
+  .chan button b { font: 900 18px/1.05 "Big Shoulders Display", Impact; text-transform: uppercase; }
+  .chan button[aria-pressed="true"] { background: var(--tape); color: var(--ink); box-shadow: none; } .chan button[aria-pressed="true"] span { color: var(--red); }
+
+  /* ── the scrap bin ── */
+  .bin { position: relative; padding: 40px 30px 30px; border-radius: 10px 10px 18px 18px; background: linear-gradient(#6c7177, #4a4f55); box-shadow: inset 0 10px 20px rgba(0, 0, 0, .4), 0 30px 50px -24px #000; min-height: 220px; }
+  .bin .scraps { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; }
+  .bin .scraps img { width: clamp(120px, 18vw, 220px); aspect-ratio: 4 / 3; object-fit: cover; margin: -10px; border: 8px solid #fbf7ee; box-shadow: 0 10px 20px rgba(0, 0, 0, .5); transform: rotate(var(--r)) translateY(var(--y)); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); cursor: zoom-in; }
+  .bin .scraps img:hover { transform: rotate(0) translateY(-14px) scale(1.08); z-index: 2; position: relative; }
+  .bin .tag { position: absolute; left: 50%; top: -14px; transform: translateX(-50%) rotate(-2deg); padding: 6px 14px; background: var(--tape); font: 900 18px/1 "Big Shoulders Display", Impact; text-transform: uppercase; }
+
+  /* ── the receipt printer ── */
+  .till { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 30px; align-items: start; }
+  .printer { position: relative; padding: 22px; border-radius: 14px 14px 8px 8px; background: linear-gradient(#e2ddd2, #bdb6a6); box-shadow: inset 0 -8px 0 #9a9384, 0 30px 50px -20px #000; }
+  .printer .mouth { height: 14px; margin: 0 6%; border-radius: 4px; background: #1b1611; }
+  .printer .led { position: absolute; right: 18px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #2fbf5b; box-shadow: 0 0 8px #2fbf5b; }
+  .printer .paper { margin: -4px 9% 0; overflow: hidden; max-height: 0; transition: max-height 2.2s steps(22); }
+  .printer.go .paper { max-height: 900px; }
+  .receipt { padding: 18px 18px 26px; background: #fffdf6; color: #222; font: 400 14px/1.5 "Space Mono", monospace; box-shadow: 0 10px 20px rgba(0, 0, 0, .3); clip-path: polygon(0 0, 100% 0, 100% 100%, 95% 97%, 90% 100%, 85% 97%, 80% 100%, 75% 97%, 70% 100%, 65% 97%, 60% 100%, 55% 97%, 50% 100%, 45% 97%, 40% 100%, 35% 97%, 30% 100%, 25% 97%, 20% 100%, 15% 97%, 10% 100%, 5% 97%, 0 100%); }
+  .receipt h4 { margin: 0; text-align: center; font: 700 16px/1.3 "Space Mono", monospace; }
+  .receipt .rule { border-top: 2px dashed #999; margin: 10px 0; }
+  .receipt .row2 { display: flex; justify-content: space-between; gap: 10px; }
+  .receipt .big { font-weight: 700; font-size: 16px; }
+  .receipt .bars { height: 40px; margin-top: 12px; background: repeating-linear-gradient(90deg, #222 0 2px, transparent 2px 4px, #222 4px 7px, transparent 7px 9px, #222 9px 10px, transparent 10px 13px); }
+  .till .outcome { color: var(--paint); }
+  .till .outcome b { display: block; font: 900 clamp(34px, 4vw, 58px)/.95 "Big Shoulders Display", Impact; text-transform: uppercase; text-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
+
+  /* ── the conveyor ── */
+  .conv { position: relative; margin-top: 30px; padding: 0 0 40px; }
+  .belt { position: absolute; left: -2%; right: -2%; bottom: 0; height: 30px; border-radius: 15px; background: repeating-linear-gradient(90deg, #2b2b2b 0 30px, #3a3a3a 30px 60px); background-size: 60px 30px; animation: belt 1.4s linear infinite; box-shadow: inset 0 4px 0 rgba(255, 255, 255, .08), 0 10px 20px -6px #000; }
+  @keyframes belt { to { background-position: 60px 0; } }
+  .crates { position: relative; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .crate { flex: 1 1 260px; max-width: 420px; display: block; text-decoration: none; padding: 18px 20px; margin-bottom: 30px; border-radius: 4px; color: var(--ink); background: repeating-linear-gradient(90deg, #c8955a 0 60px, #b98448 60px 62px); box-shadow: inset 0 0 0 4px #8a5e30, 0 14px 20px -10px #000; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+  .crate:hover { transform: translateY(-8px) rotate(-1deg); }
+  .crate small { display: block; font: 700 11.5px/1 "Space Mono", monospace; letter-spacing: .1em; color: #3d2a14; margin-bottom: 6px; }
+  .crate b { display: block; font: 900 28px/1 "Big Shoulders Display", Impact; text-transform: uppercase; }
+  .crate.next { text-align: right; }
+  .lb { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(10, 8, 6, .9); padding: 20px; cursor: zoom-out; } .lb.on { display: grid; } .lb img { max-width: 100%; max-height: 92vh; }
+  @media (max-width: 900px) { .fb-rows, .facts { grid-template-columns: 1fr 1fr; } .box, .tvwrap, .till { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; } .chan { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .card { animation: none; } .belt { animation: none; } }
+</style>
+</head>
+<body>
+<header class="gtop"></header>
+<main class="wrap" id="job"></main>
+<div class="lb" id="lb" role="dialog" aria-label="Picture"><img alt=""></div>
+<script>window.PROJECT_ID = "garage-job";</script>
+<script src="work.js?v=26112304"></script>
+<script src="strife.js?v=26112304"></script>
+<script src="cogniva.js?v=26112304"></script>
+<script src="buko.js?v=26112304"></script>
+<script src="cases.js?v=26112304"></script>
+<script>
+(() => {
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const qs = new URLSearchParams(location.search), id = qs.get('job') || qs.get('p'), all = WORK, i = all.findIndex(w => w.id === id), w = all[i];
+const c = (typeof CASES !== 'undefined' ? CASES : {})[id] || {};
+const job = document.getElementById('job'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const img = p => p ? (p.startsWith('http') ? p : gimg(p.startsWith('images/') ? p : 'images/' + p)) : '';
+
+/* the board flips a name in, one letter at a time */
+function flip(text) {
+  const box = document.getElementById('flaps'), chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  box.innerHTML = text.toUpperCase().split(' ').map(word => `<span class="word">${[...word].map(ch => `<span class="flap" data-ch="${esc(ch)}"></span>`).join('')}</span>`).join('');
+  [...box.querySelectorAll('.flap')].forEach((f, n) => {
+    const target = f.dataset.ch; if (still) { f.textContent = target; return; }
+    let k = 0; const turns = 6 + n % 5 + Math.floor(n / 3);
+    const go = () => { k++; f.textContent = k >= turns ? target : chars[Math.random() * chars.length | 0]; f.classList.remove('tick'); void f.offsetWidth; f.classList.add('tick'); if (k < turns) setTimeout(go, 55); };
+    setTimeout(go, 200 + n * 35);
+  });
+}
+
+if (!w) {
+  job.innerHTML = `<section class="flapboard"><div class="fb-top"><span>WORKSHOP · JOB BOARD</span><span class="live">LIVE</span></div><div class="flaps" id="flaps"></div>
+    <div class="fb-rows"><div><span>STATUS</span><b>NOT FOUND</b></div><div><span>TICKET</span><b>????</b></div><div><span>BAY</span><b>EMPTY</b></div><div><span>NEXT</span><b>SEE ALL JOBS</b></div></div></section>
+    <div class="hook"><p>That ticket isn't in the drawer. Everything that came through the shop is on the rail.</p><div class="acts"><a class="gbtn" href="garage-work.html">Every job</a><a class="gbtn dark" href="garage.html">The workshop</a></div></div>`;
+  flip('NO SUCH JOB'); return;
+}
+document.title = `${w.name}, a job from Anish Goel's workshop`;
+const kind = ({ games: 'Game', ux: 'UX case', brand: 'Brand', film: 'Film' })[w.type] || 'Project';
+const no = String(1000 + i * 37).padStart(4, '0');
+const part = c.part || [['Kind', w.label], ['Year', w.year]];
+const reel = c.reel || {};
+const playLink = w.play ? `<a class="gbtn" href="${esc(w.play)}" target="_blank" rel="noopener">▶ ${esc(w.playLabel || 'Start it up')}</a>` : '';
+const beats = c.beats || [], hang = beats.filter(b => !b.widget), shows = beats.filter(b => b.widget);
+const hero = reel.game ? `<div style="position:relative"><img src="${img(reel.poster)}" alt="${esc(w.name)}"><button type="button" class="gbtn playit" id="playNow">▶ Play it right here</button></div>`
+  : reel.video ? `<video src="${img(reel.video)}" controls playsinline poster="${img(reel.poster)}"></video>` : `<img src="${img(reel.img || reel.poster || w.cover)}" alt="${esc(w.name)}">`;
+const cardHTML = (b, k) => {
+  let body = '';
+  if (b.img) body += `<img src="${img(b.img)}" alt="" loading="lazy" data-z>`;
+  if (b.cards) body += `<div class="thumbs">${b.cards.filter(x => x[2]).map(x => `<img src="${img(x[2])}" alt="${esc(x[0])}" loading="lazy" data-z>`).join('')}</div>` + b.cards.map(x => `<p class="cap"><b>${esc(x[0])}</b>${x[1] ? ': ' + esc(x[1]) : ''}</p>`).join('');
+  if (b.pairs) body += `<div class="thumbs">${b.pairs.map(x => `<img src="${img(x[1])}" alt="${esc(x[0])}" title="${esc(x[0])}" loading="lazy" data-z>`).join('')}</div>`;
+  if (b.phones) body += `<div class="thumbs">${b.phones.map(x => `<img src="${img(x)}" alt="" loading="lazy" data-z>`).join('')}</div>`;
+  if (b.list) body += `<ul style="margin:6px 0 0;padding-left:18px">${b.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  if (b.nums) body += `<div class="nums">${b.nums.map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`;
+  return `<article class="card" style="--a:${[-1.6, 1.3, -1.1, 1.8][k % 4]}deg;--sp:${4.4 + (k % 3) * .7}s;--dl:${-k * .9}s"><span class="t">${esc(b.tag)}</span><h3>${esc(b.claim)}</h3>${b.desc ? `<p>${esc(b.desc)}</p>` : ''}${body}</article>`;
+};
+const rows = []; for (let k = 0; k < hang.length; k += 2) rows.push(hang.slice(k, k + 2));
+const prev = all[(i - 1 + all.length) % all.length], next = all[(i + 1) % all.length];
+const did = c.did || [w.did].filter(Boolean);
+job.innerHTML = `
+  <section class="flapboard" aria-label="${esc(w.name)}"><div class="fb-top"><span>WORKSHOP · JOB Nº ${no}</span><span class="live">IN THE SHOP</span></div><div class="flaps" id="flaps" aria-hidden="true"></div>
+    <div class="fb-rows"><div><span>TYPE</span><b>${esc(kind.toUpperCase())}</b></div><div><span>YEAR</span><b>${esc(w.year)}</b></div><div><span>STATUS</span><b>${esc((w.award || 'DONE').toUpperCase())}</b></div><div><span>TICKET</span><b>${no}</b></div></div></section>
+  <h1 style="position:absolute;left:-9999px">${esc(w.name)}</h1>
+  <div class="hook"><p>${esc(c.hook || w.line)}</p><div class="acts">${playLink}<a class="gbtn dark" href="garage-contact.html">Ask me about this job</a></div></div>
+  ${c.sub ? `<p style="color:#efe7d6;font-size:18px;max-width:60ch;margin:14px 0 0">${esc(c.sub)}</p>` : ''}
+
+  <section class="station"><span class="slabel">On the lift</span>
+    <div class="lift" id="lift"><span class="post l"></span><span class="post r"></span><span class="floor"></span><div class="bay"><div class="platform" id="arcade">${hero}</div></div></div>
+    <div class="facts">${part.slice(0, 4).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></section>
+
+  <section class="station box"><div><span class="slabel">My part, drawer by drawer</span>
+      <div class="chest" id="chest">${did.map((d, k) => `<button type="button" class="drawer" aria-expanded="${k === 0}"><span class="front"><b>Drawer ${k + 1}</b><i></i></span><span class="inside"><div><p>${esc(d)}</p></div></span></button>`).join('')}</div></div>
+    <div class="note"><small>THE PROBLEM, IN THE MARGIN</small>${esc(w.problem || w.line)}</div></section>
+
+  ${rows.length ? `<section class="station"><span class="slabel">How it got built, on the line</span>${rows.map(r => `<div class="line"><div class="row">${r.map(b => cardHTML(b, hang.indexOf(b))).join('')}</div></div>`).join('')}</section>` : ''}
+
+  ${shows.length ? `<section class="station"><span class="slabel">Try it on the shop TV</span><div class="tvwrap"><div class="shoptv"><div class="glass" id="glass"></div><span class="brand">GOEL-VISION</span></div>
+    <div class="chan" role="group" aria-label="Channels">${shows.map((b, k) => `<button type="button" data-k="${k}" aria-pressed="${!k}"><span>CH ${k + 1}</span><b>${esc(b.claim)}</b></button>`).join('')}</div></div></section>` : ''}
+
+  ${c.more && c.more.length ? `<section class="station"><span class="slabel">Off-cuts, in the scrap bin</span><div class="bin"><span class="tag">Scrap</span><div class="scraps">${c.more.map((m, k) => `<img src="${img(m)}" alt="" loading="lazy" data-z style="--r:${[-8, 6, -4, 9, -6][k % 5]}deg;--y:${[0, 12, -6, 8, -2][k % 5]}px">`).join('')}</div></div></section>` : ''}
+
+  <section class="station till"><div><span class="slabel">Signed off</span>
+      <div class="printer" id="printer"><span class="led"></span><div class="mouth"></div><div class="paper"><div class="receipt">
+        <h4>ANISH GOEL'S WORKSHOP</h4><div style="text-align:center">Savannah, GA · Open for work</div><div class="rule"></div>
+        <div class="row2"><span>JOB Nº</span><span>${no}</span></div><div class="row2"><span>ITEM</span><span>${esc(w.name.toUpperCase())}</span></div><div class="row2"><span>TYPE</span><span>${esc(kind.toUpperCase())}</span></div><div class="row2"><span>YEAR</span><span>${esc(w.year)}</span></div>
+        <div class="rule"></div>${did.slice(0, 4).map(d => `<div>· ${esc(d)}</div>`).join('')}<div class="rule"></div>
+        <div class="row2 big"><span>RESULT</span><span>DONE</span></div><div style="text-align:center;margin-top:10px">THANK YOU · COME AGAIN</div><div class="bars"></div></div></div></div></div>
+    <div class="outcome"><span class="label" style="color:var(--tape)">The result</span><b>${esc(c.outcome || w.result || 'Finished.')}</b><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">${playLink}<a class="gbtn tapey" href="garage-contact.html">Start a job like this</a></div></div></section>
+
+  <section class="station conv"><span class="slabel">Next off the line</span><div class="crates"><a class="crate" href="garage-job.html?job=${prev.id}"><small>← PREVIOUS JOB</small><b>${esc(prev.name)}</b></a><a class="crate next" href="garage-job.html?job=${next.id}"><small>NEXT JOB →</small><b>${esc(next.name)}</b></a></div><div class="belt"></div></section>`;
+flip(w.name.replace(/[^A-Za-z0-9 ]/g, ''));
+
+/* the lift rises and the printer prints when they come into view */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add(e.target.id === 'lift' ? 'up' : 'go'); io.unobserve(e.target); } }), { threshold: .25 });
+['lift', 'printer'].forEach(n => { const el = document.getElementById(n); if (el) io.observe(el); });
+
+/* the drawers */
+const chest = document.getElementById('chest');
+if (chest) chest.addEventListener('click', e => { const d = e.target.closest('.drawer'); if (d) d.setAttribute('aria-expanded', d.getAttribute('aria-expanded') !== 'true'); });
+
+/* the shop TV: one channel at a time */
+const glass = document.getElementById('glass');
+const tune = k => {
+  if (!glass) return; const b = shows[k];
+  glass.innerHTML = `<div data-widget="${b.widget}"></div>`; glass.classList.remove('zap'); void glass.offsetWidth; glass.classList.add('zap');
+  const f = window.WIDGETS && WIDGETS[b.widget]; if (f) f(glass.firstChild);
+  document.querySelectorAll('.chan button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.k === k));
+};
+if (shows.length) { tune(0); document.querySelector('.chan').addEventListener('click', e => { const bt = e.target.closest('[data-k]'); if (bt) tune(+bt.dataset.k); }); }
+
+/* the game, played on the lift */
+const playNow = document.getElementById('playNow');
+if (playNow) playNow.addEventListener('click', () => { const a = document.getElementById('arcade'); a.innerHTML = `<iframe src="${reel.game}" title="Play ${esc(w.name)}" allow="fullscreen; autoplay" allowfullscreen></iframe>`; a.querySelector('iframe').focus(); });
+
+/* pictures open big */
+const lb = document.getElementById('lb');
+job.addEventListener('click', e => { const t = e.target.closest('[data-z]'); if (!t) return; lb.querySelector('img').src = t.src; lb.classList.add('on'); });
+lb.addEventListener('click', () => lb.classList.remove('on'));
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+})();
+</script>
+<script src="garage-shell.js?v=26112304"></script>
+<script src="garage-phone.js?v=26112304"></script>
+<script src="garage-radio.js?v=26112304"></script>
+</body>
+</html>

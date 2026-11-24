@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the owner, Anish Goel's workshop</title>
+<meta name="description" content="Anish Goel: game designer and UX designer at SCAD, Savannah. Code, cameras, graphic design, UX, and now games.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon-ag.svg">
+<link href="fonts/portfolios.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="garage-kit.css?v=26112304" rel="stylesheet">
+<script src="garage-img.js?v=26112304"></script>
+<!-- The workshop's About page: the owner's licence on the wall, the path that led here as a run of past jobs,
+     the tools on the rack, and what he does off the clock. -->
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 34px 48px; align-items: center; margin-top: 34px; }
+  /* the owner's photo, pinned up like a shop licence */
+  .licence { position: relative; padding: 16px 16px 18px; background: #f6f1e6; border-radius: 4px; box-shadow: 0 30px 60px -24px #000; transform: rotate(-2deg); }
+  .licence::before { content: ""; position: absolute; left: 50%; top: -14px; width: 110px; height: 28px; margin-left: -55px; background: rgba(242, 210, 90, .9); transform: rotate(2deg); }
+  .licence img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; filter: saturate(1.05); }
+  .licence .cap { display: flex; justify-content: space-between; align-items: end; gap: 10px; margin-top: 12px; }
+  .licence .cap b { font: 900 26px/1 "Big Shoulders Display", Impact; text-transform: uppercase; }
+  .licence .cap .stamp { padding: 6px 10px; border: 3px solid #1f7a3a; color: #1f7a3a; font: 900 15px/1 "Big Shoulders Display", Impact; letter-spacing: .06em; transform: rotate(6deg); border-radius: 3px; }
+  .story .tape { margin-bottom: 18px; }
+  .story h1 { margin: 0; color: var(--paint); font: 900 clamp(40px, 5.6vw, 80px)/.92 "Big Shoulders Display", Impact; text-transform: uppercase; text-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+  .story h1 em { font-style: normal; display: inline-block; padding: 0 .12em; margin: .04em 0; border-radius: 6px; color: var(--ink); }
+  .story h1 .c1 { background: #9fd3ff; } .story h1 .c2 { background: #ff9f8f; } .story h1 .c3 { background: var(--tape); } .story h1 .c4 { background: #b9f0c4; } .story h1 .c5 { background: #e6b8ff; }
+  .story p { color: #f1e9da; font-size: 18px; max-width: 46ch; margin: 18px 0 0; }
+  /* the spec plate: what he studies, builds and designs with */
+  .plate { margin-top: 50px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-radius: 6px; overflow: hidden; background: #f6f1e6; box-shadow: 0 20px 40px -20px #000; }
+  .plate div { padding: 20px 22px; border-right: 2px dashed #d7cbb2; } .plate div:last-child { border-right: 0; }
+  .plate .label { display: block; margin-bottom: 8px; color: var(--red); }
+  .plate p { margin: 0; font-size: 15.5px; line-height: 1.45; }
+  /* past jobs, as a ring of punched time cards */
+  .cards { margin-top: 60px; }
+  .cards h2, .rack h2, .off h2 { margin: 0 0 22px; color: var(--paint); font: 900 clamp(32px, 4vw, 54px)/.95 "Big Shoulders Display", Impact; text-transform: uppercase; text-shadow: 0 3px 0 rgba(60, 35, 12, .45); }
+  .tc { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .tc li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0; background: #f6f1e6; border-radius: 4px; overflow: hidden; box-shadow: 0 12px 24px -14px rgba(0, 0, 0, .7); transform: rotate(var(--r, 0deg)); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+  .tc li:hover { transform: rotate(0deg) translateX(6px); }
+  .tc .when { display: grid; align-content: center; justify-items: center; gap: 6px; padding: 14px; background: #e9dfc8; border-right: 3px dashed #c9bda6; font: 700 13px/1.2 "Space Mono", monospace; text-align: center; color: #4a3f2c; }
+  .tc .when i { width: 18px; height: 18px; border-radius: 50%; background: #2b2420; box-shadow: inset 0 0 0 3px #e9dfc8; }
+  .tc .what { padding: 16px 20px; }
+  .tc .what b { display: block; font: 900 24px/1 "Big Shoulders Display", Impact; text-transform: uppercase; }
+  .tc .what span { display: block; margin-top: 3px; font-weight: 700; color: var(--blue); font-size: 14.5px; }
+  .tc .what p { margin: 8px 0 0; font-size: 15.5px; color: #3d3324; }
+  .tc .now .when { background: var(--tape); }
+  /* the tools he works with, hung on the rack */
+  .rack { margin-top: 60px; }
+  .rack .peg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .tool { background: #f6f1e6; border-radius: 4px; padding: 16px; box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .6); position: relative; }
+  .tool::before { content: ""; position: absolute; left: 50%; top: -12px; width: 70px; height: 22px; margin-left: -35px; background: rgba(242, 210, 90, .9); transform: rotate(-2deg); }
+  .tool b { display: block; font: 900 22px/1 "Big Shoulders Display", Impact; text-transform: uppercase; margin-bottom: 8px; }
+  .tool ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tool li { padding: 5px 10px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink); font-size: 13.5px; font-weight: 600; }
+  /* off the clock, and the way back to work */
+  .off { margin-top: 60px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: stretch; }
+  .off .paper { padding: 22px 24px; }
+  .off .paper p { margin: 8px 0 0; font-size: 16px; }
+  .off .hire { display: grid; align-content: center; gap: 14px; padding: 24px; border-radius: 6px; background: var(--tape); box-shadow: 0 20px 40px -20px #000; }
+  .off .hire .stencil { font-size: clamp(28px, 3vw, 40px); }
+  .off .hire .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  @media (max-width: 900px) { .hero, .off { grid-template-columns: 1fr; } .plate, .rack .peg { grid-template-columns: 1fr 1fr; } .plate div:nth-child(2) { border-right: 0; } .licence { max-width: 420px; } }
+  @media (max-width: 560px) { .plate, .rack .peg { grid-template-columns: 1fr; } .plate div { border-right: 0; border-bottom: 2px dashed #d7cbb2; } .tc li { grid-template-columns: 1fr; } .tc .when { border-right: 0; border-bottom: 3px dashed #c9bda6; grid-auto-flow: column; justify-content: start; } }
+</style>
+</head>
+<body>
+<header class="gtop"></header>
+<main class="wrap">
+  <section class="hero">
+    <figure class="licence" style="margin:0"><img src="images/g/me/anish-steps.webp" alt="Anish Goel, sitting on stone steps"><figcaption class="cap"><span><span class="label">Owner and operator</span><br><b>Anish Goel</b></span><span class="stamp">LICENSED</span></figcaption></figure>
+    <div class="story"><span class="tape">About the owner</span>
+      <h1>Started with <em class="c1">code</em>, then <em class="c2">cameras</em>, then <em class="c3">graphic design</em>, then <em class="c4">UX</em>. Now <em class="c5">games</em>, where all of it meets.</h1>
+      <p>I'm a game designer and UX designer at SCAD in Savannah. Every job in this shop uses more than one of those trades: a board game needs a rulebook, a box and a brand; an app needs research, a voice and a prototype that works.</p></div>
+  </section>
+
+  <section class="plate" aria-label="The basics">
+    <div><span class="label">Studying</span><p>BFA Interactive Design and Game Development, minor in UX Design. SCAD, class of 2029.</p></div>
+    <div><span class="label">Builds games in</span><p>Unity, Unreal Engine and Twine.</p></div>
+    <div><span class="label">Designs in</span><p>Figma, then HTML, CSS and JavaScript when it needs to be real.</p></div>
+    <div><span class="label">Also does</span><p>Visual identity and brand systems. Direction, cinematography and editing.</p></div>
+  </section>
+
+  <section class="cards"><h2>Where I've clocked in</h2>
+    <ul class="tc">
+      <li class="now" style="--r:-.6deg"><span class="when"><i></i>NOW</span><div class="what"><b>Web and graphic designer</b><span>Range of View Studios, Savannah</span><p>The studio's website, and anything else that has to carry its name.</p></div></li>
+      <li style="--r:.5deg"><span class="when"><i></i>2023 TO 2024</span><div class="what"><b>Head of graphic design</b><span>ZEAL, a Gen Z non-profit</span><p>Joined as a designer, left running the team. Built the identity, ran the campaigns, and brought up two junior designers.</p></div></li>
+      <li style="--r:-.4deg"><span class="when"><i></i>2024</span><div class="what"><b>Writer and director</b><span>IB Film Fest</span><p>A short film of the Ramayana. Wrote it, shot it, cut it, and talked a cast of first-time actors through every take.</p></div></li>
+      <li style="--r:.7deg"><span class="when"><i></i>2024</span><div class="what"><b>Content writer</b><span>Project ACT</span><p>Four published pieces on climate and sustainability, each one researched before it was argued.</p></div></li>
+      <li style="--r:-.5deg"><span class="when"><i></i>GRADES 8 TO 12</span><div class="what"><b>Audio-visual lead</b><span>Podar International School</span><p>Five years of Annual Day and Independence Day films. Each played once, to a full hall, so it had to be right the first time.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="rack"><h2>Tools on the rack</h2>
+    <div class="peg">
+      <div class="tool"><b>Games</b><ul><li>Unity</li><li>Unreal Engine</li><li>Twine</li><li>Processing</li></ul></div>
+      <div class="tool"><b>UX and UI</b><ul><li>Figma</li><li>Research</li><li>Prototyping</li><li>HTML, CSS, JS</li></ul></div>
+      <div class="tool"><b>3D</b><ul><li>Rhino</li><li>Grasshopper</li><li>KeyShot</li><li>Blender</li></ul></div>
+      <div class="tool"><b>Visual</b><ul><li>Photoshop</li><li>Affinity Designer</li><li>Brand systems</li><li>Film and editing</li></ul></div>
+    </div>
+  </section>
+
+  <section class="off">
+    <div class="paper"><span class="label">Off the clock</span><div class="stencil" style="font-size:32px;margin-top:6px">Keys</div>
+      <p>Electronic keyboard, Trinity College London. Five graded exams, Initial through Grade 4, with distinctions at Initial and Grade 3.</p>
+      <p>I also build portfolio sites for other people. If your work is good and your site doesn't show it, I'll design and build one that does. <a href="garage-builds.html" style="font-weight:700;color:var(--blue)">See the custom builds →</a></p></div>
+    <div class="hire"><span class="label" style="color:#4a3f2c">Hiring for games or UX?</span><div class="stencil">Let's get to work</div>
+      <div class="row"><a class="gbtn" href="garage-contact.html">Open a service request</a><a class="gbtn dark" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">The résumé ↗</a></div></div>
+  </section>
+</main>
+<script src="garage-shell.js?v=26112304"></script>
+<script src="garage-phone.js?v=26112304"></script>
+<script src="garage-radio.js?v=26112304"></script>
+</body>
+</html>

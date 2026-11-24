@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service desk, Anish Goel's workshop</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon-ag.svg">
+<link href="fonts/portfolios.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="garage-kit.css?v=26112304" rel="stylesheet">
+<script src="garage-img.js?v=26112304"></script>
+<!-- The workshop's contact page: a service request you fill in at the counter. It sends to the same inbox as the normal contact form. -->
+<style>
+  .desk { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 30px; align-items: start; margin-top: 26px; }
+  /* the request pad: a carbon-copy form on a clipboard */
+  .pad { position: relative; padding: 46px 16px 18px; border-radius: 12px; background: #a8743f; box-shadow: 0 30px 60px -24px #000; }
+  .pad::before { content: ""; position: absolute; left: 50%; top: -22px; width: 150px; height: 58px; margin-left: -75px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46'%3E%3Cpath d='M30 8h60l8 30H22z' fill='%232a2b2e'/%3E%3Cpath d='M30 8h60l2 8H28z' fill='%23595b60'/%3E%3Cpath d='M40 8c0-10 40-10 40 0' fill='none' stroke='%23b8bcc2' stroke-width='4'/%3E%3Crect x='22' y='36' width='76' height='8' rx='2' fill='%231b1c1e'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 3px 3px rgba(0,0,0,.4)); }
+  form.sheet { position: relative; padding: clamp(18px, 3vw, 34px); background: #fbf7ee; border-radius: 3px; box-shadow: 0 2px 0 #e6dcc6, 0 4px 0 #f1e7d2, 0 6px 0 #e3d8c0; }
+  .sheet .hd { display: flex; justify-content: space-between; align-items: start; gap: 12px; border-bottom: 3px solid var(--ink); padding-bottom: 12px; margin-bottom: 18px; }
+  .sheet .hd .stencil { font-size: clamp(30px, 4vw, 46px); }
+  .sheet .hd .no { text-align: right; } .sheet .hd .no b { display: block; font: 700 18px "Space Mono", monospace; color: var(--red); }
+  fieldset { border: 0; margin: 0 0 18px; padding: 0; }
+  legend { font: 700 12px/1 "Space Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b5a3a; margin-bottom: 10px; padding: 0; }
+  .jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .jobs input { position: absolute; opacity: 0; pointer-events: none; }
+  .jobs label { display: grid; gap: 4px; padding: 14px; border: 2px solid var(--ink); border-radius: 6px; cursor: pointer; background: #fff; transition: background .2s, transform .2s; }
+  .jobs label b { font: 900 22px/1 "Big Shoulders Display", Impact; text-transform: uppercase; }
+  .jobs label span { font-size: 13.5px; line-height: 1.35; color: #4a3f2c; }
+  .jobs label:hover { transform: translateY(-2px); }
+  .jobs input:checked + label { background: var(--tape); box-shadow: 4px 4px 0 var(--ink); }
+  .jobs input:focus-visible + label { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+  .f { margin-bottom: 16px; }
+  .f label { display: flex; justify-content: space-between; font: 700 12px/1 "Space Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b5a3a; margin-bottom: 6px; }
+  .f label i { font-style: normal; text-transform: none; letter-spacing: 0; opacity: .8; }
+  /* fields write on the line, in a pen colour */
+  .f input, .f textarea, .f select { width: 100%; border: 0; border-bottom: 2px solid #b9ae98; background: transparent; padding: 8px 2px; font: 600 18px/1.4 "Archivo", sans-serif; color: #1a3d8f; border-radius: 0; transition: border-color .2s, background .2s; }
+  .f textarea { min-height: 150px; resize: vertical; border: 2px solid #b9ae98; border-radius: 4px; padding: 10px; background: repeating-linear-gradient(transparent 0 31px, rgba(40, 90, 160, .12) 31px 32px); line-height: 32px; }
+  .f input:focus, .f textarea:focus, .f select:focus { outline: none; border-color: var(--ink); background: rgba(242, 210, 90, .12); }
+  .f input::placeholder, .f textarea::placeholder { color: #b4a78f; font-weight: 400; }
+  .f .note { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; color: #6b5a3a; }
+  .hp { position: absolute; left: -9999px; }
+  .send { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 2px dashed #b9ae98; padding-top: 16px; margin-top: 4px; }
+  .status { margin: 0; font-weight: 600; font-size: 15px; } .status.bad { color: var(--red); }
+  .hide { display: none; }
+  /* filed: the sheet gets stamped */
+  .stampd { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-12deg) scale(2.4); padding: 12px 26px; border: 6px solid var(--red); color: var(--red); border-radius: 8px; font: 900 64px/1 "Big Shoulders Display", Impact; letter-spacing: .06em; opacity: 0; pointer-events: none; background: rgba(251, 247, 238, .85); }
+  .filed .stampd { animation: stamp .45s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+  @keyframes stamp { to { opacity: .92; transform: translate(-50%, -50%) rotate(-12deg) scale(1); } }
+  .filed .after { display: block; }
+  .after { display: none; margin-top: 16px; font-size: 16px; }
+  /* the counter: other ways to reach me, on the wall */
+  .wall { display: grid; gap: 16px; }
+  .card { padding: 18px 20px; }
+  .card .stencil { font-size: 28px; }
+  .card p { margin: 6px 0 0; font-size: 15px; }
+  .hours { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin-top: 8px; font-size: 14.5px; } .hours b { font-weight: 700; }
+  .open { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: #1f7a3a; } .open::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #2fbf5b; box-shadow: 0 0 10px #2fbf5b; }
+  .links { display: grid; gap: 8px; margin-top: 10px; }
+  .links a, .links button { display: flex; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: 6px; background: #fff; border: 2px solid var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; text-align: left; }
+  .links a span, .links button span { font-weight: 500; color: #6b5a3a; overflow: hidden; text-overflow: ellipsis; }
+  .bell { justify-self: start; }
+  @media (max-width: 860px) { .desk { grid-template-columns: 1fr; } .jobs { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; } .stampd { font-size: 44px; } }
+</style>
+</head>
+<body>
+<header class="gtop"><a class="me" href="garage.html">Anish Goel's workshop</a>
+  <nav aria-label="Workshop"><a href="garage.html">Home</a><a href="garage-work.html">All jobs</a><a href="garage-3d.html">3D shelf</a><a href="garage-builds.html">Custom builds</a><a href="garage-contact.html" aria-current="page">Service desk</a><a class="cv" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="index.html">Normal theme</a></nav></header>
+
+<main class="wrap">
+  <div style="margin-top:34px" class="sign"><h1>Service desk</h1><small>FILE A JOB · I REPLY WITHIN A DAY</small></div>
+  <div class="desk">
+    <div class="pad">
+      <form class="sheet" id="form" novalidate>
+        <div class="hd"><div><span class="label">Service request</span><div class="stencil">Anish Goel</div></div><div class="no"><span class="label">Ticket</span><b id="tno">#0000</b></div></div>
+        <fieldset><legend>What's the job?</legend>
+          <div class="jobs">
+            <input type="radio" name="path" id="pHire" value="hire"><label for="pHire"><b>I'm hiring</b><span>A role, an internship or a contract.</span></label>
+            <input type="radio" name="path" id="pProject" value="project"><label for="pProject"><b>A build</b><span>A portfolio site, a game, an app or a brand.</span></label>
+            <input type="radio" name="path" id="pOther" value="other"><label for="pOther"><b>Something else</b><span>A collaboration, a question, a hello.</span></label>
+          </div>
+        </fieldset>
+        <div class="row hide" id="hire">
+          <div class="f"><label for="fOrg">Company or studio</label><input id="fOrg" maxlength="100" autocomplete="organization" placeholder="Where the role is"></div>
+          <div class="f"><label for="fRole">The role <i>optional</i></label><select id="fRole"><option value="">Pick one</option><option>Full-time</option><option>Internship</option><option>Contract or part-time</option></select></div>
+        </div>
+        <div class="row hide" id="project">
+          <div class="f"><label for="fKind">What you need</label><select id="fKind"><option value="">Pick one</option><option>Portfolio site</option><option>Website</option><option>Game or prototype</option><option>App or UX design</option><option>Brand identity</option></select></div>
+          <div class="f"><label for="fBudget">Budget <i>optional</i></label><select id="fBudget"><option value="">Pick one</option><option>Under $500</option><option>$500 to $1,500</option><option>$1,500 to $5,000</option><option>Over $5,000</option></select></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="fName">Your name</label><input id="fName" required maxlength="80" autocomplete="name" placeholder="Jordan Lee"></div>
+          <div class="f"><label for="fEmail">Your email</label><input id="fEmail" type="email" required maxlength="120" autocomplete="email" placeholder="you@studio.com"></div>
+        </div>
+        <div class="f"><label for="fMsg"><span>The job, in your words</span><i id="count">0 / 1500</i></label><textarea id="fMsg" required maxlength="1500" placeholder="What you have in mind."></textarea></div>
+        <div class="f"><label for="fFile">A file to share <i>optional</i></label><input id="fFile" type="url" maxlength="400" placeholder="https://drive.google.com/…">
+          <p class="note">Share a brief, deck or PDF as a Google Drive, Dropbox, OneDrive, Figma, Behance or GitHub link. No uploads, so everything opens in a viewer first. Anything else you'd like to share, we can go over it on a call.</p></div>
+        <div class="hp" aria-hidden="true"><label for="fHp">Leave this empty</label><input id="fHp" tabindex="-1" autocomplete="off"></div>
+        <div class="send"><button class="gbtn" type="submit" id="send">File the request</button><p class="status" id="status" role="status" aria-live="polite"></p></div>
+        <p class="after" id="after"></p>
+        <div class="stampd" aria-hidden="true">FILED</div>
+      </form>
+    </div>
+    <div class="wall">
+      <div class="card paper"><div class="stencil">Shop hours</div>
+        <p class="open">Open for work</p>
+        <div class="hours"><b>Based in</b><span>Savannah, GA <span id="clock"></span></span><b>Replies</b><span>Within a day</span><b>Takes</b><span>Roles, internships, contracts, builds</span></div></div>
+      <div class="card paper"><div class="stencil">Rather go direct?</div>
+        <div class="links">
+          <button type="button" id="copy">Copy my email <span>anishgoel.design@gmail.com</span></button>
+          <a href="https://linkedin.com/in/anishg-design" target="_blank" rel="noopener">LinkedIn <span>anishg-design</span></a>
+          <a href="https://instagram.com/anishg_dsgn" target="_blank" rel="noopener">Instagram <span>@anishg_dsgn</span></a>
+          <a href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé <span>PDF</span></a>
+        </div></div>
+      <span class="tape bell">Ring the bell, I'll be right out.</span>
+    </div>
+  </div>
+</main>
+<p class="gfoot">A concept theme. <a href="index.html">The normal site</a> has the same work.</p>
+<script>
+(() => {
+const FORM_KEY = 'bd7b5b49-a58f-429c-8d06-c9ccaa8e6367';   // public by design; Web3Forms sends to my inbox
+const $ = s => document.querySelector(s), form = $('#form'), status = $('#status'), btn = $('#send');
+$('#tno').textContent = '#' + String(Date.now() % 10000).padStart(4, '0');
+const t = () => { try { $('#clock').textContent = '· ' + new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' here'; } catch (_) {} }; t(); setInterval(t, 30000);
+$('#fMsg').addEventListener('input', e => { $('#count').textContent = `${e.target.value.length} / 1500`; });
+// arriving from "spec your build": the request is already half filled in
+const build = new URLSearchParams(location.search).get('build');
+if (build) {
+  $('#pProject').checked = true; $('#project').classList.remove('hide');
+  $('#fKind').value = 'Portfolio site';
+  $('#fMsg').value = `I'd like a portfolio build. I'm a ${build}. `; $('#count').textContent = `${$('#fMsg').value.length} / 1500`;
+}
+form.addEventListener('change', e => { if (e.target.name !== 'path') return; $('#hire').classList.toggle('hide', e.target.value !== 'hire'); $('#project').classList.toggle('hide', e.target.value !== 'project'); });
+$('#copy').addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText('anishgoel.design@gmail.com'); $('#copy span').textContent = 'Copied'; setTimeout(() => { $('#copy span').textContent = 'anishgoel.design@gmail.com'; }, 1600); });
+const say = (m, bad) => { status.className = 'status' + (bad ? ' bad' : ''); status.textContent = m; };
+const HOSTS = ['drive.google.com', 'docs.google.com', 'dropbox.com', 'onedrive.live.com', '1drv.ms', 'sharepoint.com', 'box.com', 'figma.com', 'behance.net', 'github.com'];
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim(), path = (form.querySelector('input[name="path"]:checked') || {}).value || '';
+  const name = v('#fName'), email = v('#fEmail'), message = v('#fMsg');
+  if (!path) return say('Pick what the job is first.', true);
+  if (!name) { $('#fName').focus(); return say('Add your name so I know who to write back to.', true); }
+  if (!email || !$('#fEmail').checkValidity()) { $('#fEmail').focus(); return say('That email doesn\'t look complete.', true); }
+  if (message.length < 10) { $('#fMsg').focus(); return say('Tell me a little more, even one sentence.', true); }
+  if (v('#fFile')) { let ok = false; try { const u = new URL(v('#fFile')); ok = u.protocol === 'https:' && HOSTS.some(h => u.hostname === h || u.hostname.endsWith('.' + h)); } catch (_) {} if (!ok) { $('#fFile').focus(); return say('For files, use a Google Drive, Dropbox, OneDrive, Figma, Behance or GitHub link.', true); } }
+  if ($('#fHp').value) return;
+  const fields = path === 'hire' ? { 'Looking for': 'Someone to hire', Company: v('#fOrg'), Role: v('#fRole') } : path === 'project' ? { 'Looking for': 'A project', Needs: v('#fKind'), Budget: v('#fBudget') } : { 'Looking for': 'Something else' };
+  const subject = path === 'hire' ? `Hiring${v('#fOrg') ? ' at ' + v('#fOrg') : ''}, from ${name}` : path === 'project' ? `Project: ${(v('#fKind') || 'a build').toLowerCase()}, from ${name}` : `Message from ${name}`;
+  btn.disabled = true; btn.textContent = 'Filing…'; say('');
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.fromEntries(Object.entries({ access_key: FORM_KEY, from_name: 'Anish Goel portfolio (workshop)', replyto: email, subject, ...fields, 'Shared file': v('#fFile'), Message: message, Name: name, Email: email, botcheck: '' }).filter(([k, val]) => val || k === 'botcheck'))) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'not sent');
+    form.classList.add('filed'); btn.textContent = 'Filed'; $('#after').textContent = `Thanks, ${name.split(/\s+/)[0]}. I'll write back to ${email} within a day.`;
+  } catch (err) { btn.disabled = false; btn.textContent = 'File the request'; say('That didn\'t go through. Try again, or copy my email on the right.', true); }
+});
+})();
+</script>
+<script src="garage-shell.js?v=26112304"></script>
+<script src="garage-phone.js?v=26112304"></script>
+<script src="garage-radio.js?v=26112304"></script>
+</body>
+</html>

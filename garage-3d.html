@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D shelf, Anish Goel's workshop</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon-ag.svg">
+<link href="fonts/portfolios.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="garage-kit.css?v=26112304" rel="stylesheet">
+<script src="garage-img.js?v=26112304"></script>
+<!-- The workshop's 3D page: ten parts boxed on steel shelving, one per week. Take a box down and it opens on the bench. -->
+<style>
+  .head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px 40px; align-items: end; margin: 34px 0 26px; }
+  .head p { margin: 0; color: var(--paint); max-width: 52ch; font-size: 17px; }
+  /* steel shelving */
+  .rack { position: relative; padding: 18px 18px 0; border-radius: 6px; background: #3b3f44; box-shadow: inset 6px 0 0 #7d8389, inset -6px 0 0 #7d8389, 0 30px 60px -24px #000; }
+  .shelf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: end; padding: 18px 10px 0; border-bottom: 14px solid #9aa0a6; box-shadow: 0 10px 0 -4px #5f656b; margin-bottom: 40px; min-height: 230px; }
+  .box { position: relative; display: grid; align-content: end; text-align: left; padding: 10px 10px 12px; border-radius: 4px; background: linear-gradient(#cfa36b, #b98448); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .12), 0 8px 12px -6px rgba(0, 0, 0, .6); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); cursor: pointer; }
+  .box:hover, .box:focus-visible { transform: translateY(-10px) rotate(-1.5deg); outline: none; }
+  .box::before { content: ""; position: absolute; left: 0; right: 0; top: 26%; border-top: 3px solid rgba(90, 58, 26, .35); }
+  .box img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 3px #f6f1e6; margin-bottom: 10px; background: #fff; }
+  .box .lb { background: #f6f1e6; padding: 6px 8px; border-radius: 2px; }
+  .box .lb b { display: block; font: 900 18px/1 "Big Shoulders Display", Impact; text-transform: uppercase; }
+  .box .lb span { font: 700 10.5px/1.3 "Space Mono", monospace; color: var(--r); letter-spacing: .04em; text-transform: uppercase; }
+  .box .wk { position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 900 15px/1 "Big Shoulders Display", Impact; background: var(--r); color: #111; box-shadow: 0 2px 4px rgba(0, 0, 0, .4); }
+  /* the bench where a box opens */
+  .open { position: fixed; inset: 0; z-index: 30; display: none; background: rgba(15, 12, 9, .75); backdrop-filter: blur(3px); padding: 16px; place-items: center; }
+  .open.on { display: grid; }
+  .wb { width: min(1120px, 100%); max-height: calc(100svh - 32px); overflow: auto; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border-radius: 12px; background: #2b2420; color: var(--paint); box-shadow: 0 40px 80px -20px #000; }
+  .wb .stage { position: relative; min-height: 460px; background: radial-gradient(70% 70% at 50% 45%, #463b31, #1d1915); }
+  .wb model-viewer, .wb .still { position: absolute; inset: 0; width: 100%; height: 100%; --poster-color: transparent; background: transparent; object-fit: contain; padding: 0; }
+  .wb .still { padding: 30px; }
+  .wb .thumbs { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 6px; overflow-x: auto; z-index: 2; }
+  .wb .thumbs button { flex: none; width: 58px; height: 58px; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 2px rgba(255, 255, 255, .25); }
+  .wb .thumbs button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--tape); }
+  .wb .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .wb .info { padding: 26px; display: grid; align-content: start; gap: 12px; }
+  .wb .info .stencil { font-size: clamp(34px, 3.6vw, 48px); }
+  .wb .info p { margin: 0; font-size: 16px; line-height: 1.55; color: #efe7d6; }
+  .wb .rar { font: 700 12px/1 "Space Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--r); }
+  .wb dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 6px 0 0; font-size: 14.5px; } .wb dt { color: #b9ae98; } .wb dd { margin: 0; font-weight: 600; }
+  .wb .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .wb .acts button { font-weight: 700; font-size: 14px; padding: 10px 14px; border-radius: 6px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+  .wb .acts .x { background: var(--tape); color: var(--ink); box-shadow: none; }
+  @media (max-width: 900px) { .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } .head { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) { .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wb { grid-template-columns: 1fr; } .wb .stage { min-height: 340px; } .open { padding: 0; } .wb { max-height: 100svh; border-radius: 0; } }
+</style>
+</head>
+<body>
+<header class="gtop"><a class="me" href="garage.html">Anish Goel's workshop</a>
+  <nav aria-label="Workshop"><a href="garage.html">Home</a><a href="garage-work.html">All jobs</a><a href="garage-3d.html" aria-current="page">3D shelf</a><a href="garage-builds.html">Custom builds</a><a href="garage-contact.html">Service desk</a><a class="cv" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="index.html">Normal theme</a></nav></header>
+<main class="wrap">
+  <div class="head"><div class="sign"><h1>The 3D shelf</h1><small>RHINO · GRASSHOPPER · KEYSHOT</small></div>
+    <p>Not my main line of work, but a whole semester of it: ten parts I modelled in Rhino, one a week, each one teaching the next. Take a box down to turn it over and read about it.</p></div>
+  <div class="rack" id="rack"></div>
+</main>
+<div class="open" id="open" role="dialog" aria-modal="true" aria-labelledby="oName">
+  <div class="wb"><div class="stage" id="stage"><div class="thumbs" id="thumbs"></div></div>
+    <div class="info"><span class="rar" id="oRar"></span><div class="stencil" id="oName"></div><p id="oDesc"></p>
+      <dl><dt>Unlocked</dt><dd id="oLearn"></dd><dt>Made in</dt><dd>Rhino 8 and KeyShot</dd><dt>Course</dt><dd id="oWk"></dd></dl>
+      <div class="acts"><button type="button" id="oPrev">← Previous box</button><button type="button" id="oNext">Next box →</button><button type="button" class="x" id="oClose">Put it back</button></div></div></div>
+</div>
+<p class="gfoot">A concept theme. <a href="index.html">The normal site</a> has the same work.</p>
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+(() => {
+const I = 'images/idus/', M = 'models/idus/';
+const R = { common: ['Common', '#b8c2cc'], rare: ['Rare', '#6db6ff'], epic: ['Epic', '#c58cff'], legendary: ['Legendary', '#ffb52e'] };
+const ITEMS = [
+    { w: 1, name: 'Letterforms', r: 'common', n: 2, glb: 0, desc: 'The first week was about drawing exactly: every letter built from lines and arcs to set measurements, with nothing done by eye. It is the habit everything after it depends on.', line: 'Letters drawn from lines and arcs to exact dimensions.', learned: 'Precise 2D curves' },
+    { w: 2, name: 'Pull toy', r: 'common', n: 2, desc: 'A pull toy made of solid shapes joined and cut into each other. Getting the wheels, axles and body to meet cleanly taught me how Rhino thinks about solids.', line: 'A rolling toy on a string: a glossy body on four chunky wheels.', learned: 'Solids and booleans' },
+    { w: 3, name: 'Penguin', r: 'common', n: 2, desc: 'Where the toy was hard edges, the penguin is all soft surfaces. I shaped its body from curves and smoothed them into one form with no seams.', line: 'A soft-bodied penguin built from smooth surfaces.', learned: 'Organic surfaces' },
+    { w: 4, name: 'Toy hammer', r: 'common', n: 3, desc: 'A toy hammer with a rubber grip, rendered twice: alone, to show the materials, and in a scene, to show it at its real size next to other things.', line: 'A toy hammer with a rubber grip, rendered alone and in a scene.', learned: 'Materials and placing things in a scene' },
+    { w: 5, name: 'Tap and vanity', r: 'rare', n: 8, desc: 'A curved tap on a marble vanity, with the orthographic drawings a manufacturer would need. The stone and the chrome had to read as real in KeyShot.', line: 'A curved tap on a marble vanity, with orthographic drawings.', learned: 'Orthographic drawings and stone' },
+    { w: 6, name: 'Razer trade booth', r: 'legendary', n: 12, scene: 1, desc: 'A complete trade show booth for Razer: glass walls, demo stations, chairs and headsets, all in Razer green. It was my first time building and lighting a whole space, not just an object.', line: 'A glass-walled trade show booth for Razer: demo stations, chairs, headsets, all in Razer green.', learned: 'Building and lighting a whole space' },
+    { w: 7, name: 'Spork', r: 'rare', n: 2, desc: 'A spork written as a Python script inside Rhino. Its length, bowl and tines are numbers in the code, so changing the design means changing a value, not redrawing.', line: 'A spork written as a Python script in Rhino, so its shape is tuned with numbers.', learned: 'Scripting geometry' },
+    { w: 8, name: 'Practicality packaging', r: 'epic', n: 10, desc: 'Packaging for the spork, under a brand I made for it. The lid slides open over a foam insert cut to hold the spork. Open it and the lid slides here too.', line: 'Packaging for the spork: the lid slides open over a foam insert, under its own brand.', learned: 'Packaging and branding' },
+    { w: 9, name: 'Stepped pyramid', r: 'epic', n: 4, desc: 'A stepped pyramid generated in Grasshopper. Every layer is worked out from a few numbers, so changing one rebuilds the whole thing. It is where I started thinking in systems instead of shapes.', line: 'A pyramid generated in Grasshopper. Change one number and every layer rebuilds.', learned: 'Parametric design' },
+    { w: 10, name: 'Executive desk', r: 'legendary', n: 5, scene: 1, desc: 'The final project: a wooden executive desk and chair, modelled in full and rendered on their own and in an office. Everything from the ten weeks went into it.', line: 'The final project: a wooden desk and chair, rendered in an office and on their own.', learned: 'Everything, in one finished piece' },
+  ];
+const KS = [5, 6, 7, 8, 9, 10];
+ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}-${i + 1}.jpg`).concat(KS.includes(o.w) ? [`${I}ks-a${o.w}.jpg`] : []); o.model = o.glb === 0 ? null : `${M}a${o.w}.glb`; });
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const rack = document.getElementById('rack');
+rack.innerHTML = [ITEMS.slice(0, 5), ITEMS.slice(5)].map((row, r) => `<div class="shelf">${row.map((o, k) => { const i = r * 5 + k; return `<button type="button" class="box" data-i="${i}" style="--r:${R[o.r][1]}" aria-label="${esc(o.name)}, week ${o.w}"><span class="wk">${o.w}</span><img src="${I}icon-${o.w}.jpg" alt="" loading="lazy"><span class="lb"><b>${esc(o.name)}</b><span>${R[o.r][0]} · week ${o.w}</span></span></button>`; }).join('')}</div>`).join('');
+const open = document.getElementById('open'), stage = document.getElementById('stage'), thumbs = document.getElementById('thumbs');
+let cur = 0, view = 'm', opener = null;
+const show = () => {
+  const o = ITEMS[cur], [rn, rc] = R[o.r]; open.querySelector('.wb').style.setProperty('--r', rc);
+  document.getElementById('oRar').textContent = `${rn} part · week ${o.w} of 10`; document.getElementById('oName').textContent = o.name;
+  document.getElementById('oDesc').textContent = o.desc || o.line; document.getElementById('oLearn').textContent = o.learned; document.getElementById('oWk').textContent = `IDUS 231 at SCAD, week ${o.w}`;
+  const opts = (o.model ? [['m', 'Turn it']] : []).concat(o.pics.map((p, k) => ['p' + k, p]));
+  if (!o.model && view === 'm') view = 'p0';
+  [...stage.querySelectorAll('model-viewer, .still')].forEach(n => n.remove());
+  if (view === 'm') stage.insertAdjacentHTML('afterbegin', `<model-viewer src="${o.model}" camera-controls auto-rotate rotation-per-second="20deg" interaction-prompt="none" exposure="1.1" alt="${esc(o.name)}"></model-viewer>`);
+  else stage.insertAdjacentHTML('afterbegin', `<img class="still" src="${gimg(o.pics[+view.slice(1)])}" alt="${esc(o.name)}">`);
+  thumbs.innerHTML = opts.map(([k, p]) => `<button type="button" data-v="${k}" aria-pressed="${k === view}" aria-label="${k === 'm' ? 'Turn the 3D model' : 'Render'}">${k === 'm' ? '<span style="display:grid;place-items:center;height:100%;font:900 16px/1 \'Big Shoulders Display\';background:#f2d25a;color:#1b1611">3D</span>' : `<img src="${p}" alt="">`}</button>`).join('');
+};
+const go = (i, from) => { cur = (i + ITEMS.length) % ITEMS.length; view = ITEMS[cur].model && !ITEMS[cur].scene ? 'm' : 'p0'; if (from) opener = from; show(); open.classList.add('on'); document.getElementById('oClose').focus(); };
+const close = () => { open.classList.remove('on'); if (opener) opener.focus(); };
+rack.addEventListener('click', e => { const b = e.target.closest('.box'); if (b) go(+b.dataset.i, b); });
+thumbs.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { view = b.dataset.v; show(); } });
+document.getElementById('oPrev').onclick = () => go(cur - 1); document.getElementById('oNext').onclick = () => go(cur + 1); document.getElementById('oClose').onclick = close;
+open.addEventListener('click', e => { if (e.target === open) close(); });
+addEventListener('keydown', e => { if (!open.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+})();
+</script>
+<script src="garage-shell.js?v=26112304"></script>
+<script src="garage-phone.js?v=26112304"></script>
+<script src="garage-radio.js?v=26112304"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All jobs, Anish Goel's workshop</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon-ag.svg">
+<link href="fonts/portfolios.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="garage-kit.css?v=26112304" rel="stylesheet">
+<script src="garage-img.js?v=26112304"></script>
+<!-- The workshop's work page: the key cabinet. Every job is a key on a hook with a paper tag.
+     Keys swing when you pass them; take one down and its tag turns over to show the job.
+     The colour of the key ring says what kind of job it is. -->
+<style>
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin: 34px 0 26px; }
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; }
+  .legend button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: rgba(20, 16, 12, .6); color: var(--paint); font-weight: 700; font-size: 14px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+  .legend button i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--k), 0 0 0 2px rgba(0, 0, 0, .3); }
+  .legend button[aria-pressed="true"] { background: var(--paint); color: var(--ink); }
+  /* the cabinet: a steel box with its door swung open */
+  .cab { position: relative; padding: 36px clamp(16px, 3vw, 40px) 40px; border-radius: 12px; background: linear-gradient(#5f656b, #44494f); box-shadow: inset 0 0 0 6px #33373c, inset 0 0 0 9px #6c7177, 0 40px 80px -30px #000; }
+  .cab::before { content: ""; position: absolute; left: -26px; top: 20px; bottom: 20px; width: 22px; border-radius: 6px 0 0 6px; background: linear-gradient(90deg, #33373c, #5f656b); transform: perspective(400px) rotateY(-50deg); transform-origin: right; box-shadow: -10px 10px 20px rgba(0, 0, 0, .4); }
+  .cab .plate { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); padding: 7px 16px; border-radius: 4px; background: var(--tape); font: 900 18px/1 "Big Shoulders Display", Impact; text-transform: uppercase; letter-spacing: .06em; box-shadow: 0 4px 8px rgba(0, 0, 0, .35); white-space: nowrap; }
+  .hooks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 46px 24px; padding-top: 10px; }
+  .slotk { position: relative; height: 350px; perspective: 900px; }
+  .key::after { content: ""; position: absolute; left: 50%; top: 128px; width: 2px; height: 26px; margin-left: -1px; background: #d9cfbd; z-index: -1; }
+  .slotk.off { display: none; }
+  .slotk::before { content: ""; position: absolute; left: 50%; top: 0; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e2e5e8, #6c7177); box-shadow: 0 2px 3px rgba(0, 0, 0, .5); z-index: 3; }
+  .key { position: absolute; left: 50%; top: 6px; width: 190px; margin-left: -95px; transform-origin: 50% 0; animation: swing 4s ease-in-out infinite; animation-delay: var(--d); }
+  .key.wobble { animation: swingHard 1.2s ease-out; }
+  @keyframes swing { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+  @keyframes swingHard { 0% { transform: rotate(14deg); } 30% { transform: rotate(-9deg); } 55% { transform: rotate(5deg); } 80% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
+  .key svg.ring { display: block; width: 46px; height: 46px; margin: 0 auto; }
+  .key svg.blade { display: block; width: 34px; height: 92px; margin: -8px auto 0; }
+  /* the tag: paper with a reinforced hole, on a string, flips to show the job */
+  .tag { position: relative; display: block; width: 190px; height: 190px; margin-top: 14px; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, 1.3, .5, 1); cursor: pointer; text-align: left; }
+  .tag.flip { transform: rotateY(180deg); }
+  .tag .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 6px 6px 6px 40px; background: #f6edd7; box-shadow: 0 16px 26px -12px rgba(0, 0, 0, .7); padding: 34px 14px 14px; color: var(--ink); overflow: hidden; }
+  .tag .face::before { content: ""; position: absolute; left: 50%; top: 10px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #44494f; box-shadow: 0 0 0 4px var(--k); }
+  .tag .front .no { display: block; font: 700 11.5px/1 "Space Mono", monospace; color: #8a7d66; letter-spacing: .08em; }
+  .tag .front b { display: block; margin: 8px 0 8px; font: 900 28px/.92 "Big Shoulders Display", Impact; text-transform: uppercase; }
+  .tag .front .kind { display: inline-block; padding: 4px 8px; border-radius: 3px; background: var(--k); color: #fff; font: 700 11px/1 "Space Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+  .tag .front em { position: absolute; left: 14px; bottom: 12px; font: 400 15px/1 "Permanent Marker", cursive; color: #4a3f2c; font-style: normal; }
+  .tag .front .award { position: absolute; right: 10px; bottom: 34px; padding: 4px 8px; border: 2px solid var(--red); color: var(--red); font: 900 12px/1 "Big Shoulders Display", Impact; font-style: normal; transform: rotate(-8deg); text-transform: uppercase; max-width: 120px; }
+  .tag .back { transform: rotateY(180deg); padding: 10px; display: grid; grid-template-rows: auto 1fr auto; gap: 6px; }
+  .tag .back img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 3px; background: #111; }
+  .tag .back p { margin: 0; font-size: 12.5px; line-height: 1.35; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  .tag .back a { font-weight: 800; font-size: 13px; color: var(--blue); text-decoration: none; }
+  .hint { margin: 18px 0 0; color: #e7dcc6; font-size: 15px; }
+  @media (prefers-reduced-motion: reduce) { .key { animation: none; } }
+</style>
+</head>
+<body>
+<header class="gtop"></header>
+<main class="wrap">
+  <div class="head"><div class="sign"><h1>All jobs</h1><small>EVERY KEY IN THE CABINET</small></div>
+    <div class="legend" id="legend" role="group" aria-label="Show jobs by kind"></div></div>
+  <section class="cab"><span class="plate">Keys to every job</span><div class="hooks" id="hooks"></div></section>
+  <p class="hint">Pass a key to set it swinging. Click its tag to turn it over, then open the job.</p>
+</main>
+<script src="work.js?v=26112304"></script>
+<script>
+(() => {
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const KIND = { games: ['Games', '#d63b2a'], ux: ['UX', '#1f6fd1'], brand: ['Brand', '#2f9a5e'], film: ['Film', '#7b5cff'] };
+const BRASS = ['#c9a23a', '#b8b8b8', '#d4a24a', '#a9a9a9'];
+const ring = k => `<svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="17" fill="none" stroke="${k}" stroke-width="6"/><circle cx="23" cy="23" r="17" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="10 40"/></svg>`;
+const blade = (b, n) => `<svg class="blade" viewBox="0 0 34 92" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="${b}" stroke="#1b1611" stroke-width="2"/><circle cx="17" cy="14" r="5" fill="#44494f" stroke="#1b1611" stroke-width="2"/><path d="M13 30h8v46l-4 8-4-8z" fill="${b}" stroke="#1b1611" stroke-width="2"/><path d="M21 ${44 + n % 3 * 4}h6v4h-6M21 ${58 - n % 2 * 4}h8v4h-8M21 70h5v4h-5" fill="${b}" stroke="#1b1611" stroke-width="2"/></svg>`;
+const used = [...new Set(WORK.map(w => w.type))];
+document.getElementById('legend').innerHTML = `<button type="button" data-k="" aria-pressed="true">Every key</button>` + used.map(t => `<button type="button" data-k="${t}" aria-pressed="false" style="--k:${(KIND[t] || ['', '#888'])[1]}"><i></i>${(KIND[t] || [t])[0]}</button>`).join('');
+document.getElementById('hooks').innerHTML = WORK.map((w, i) => {
+  const [kn, kc] = KIND[w.type] || ['Job', '#888'];
+  return `<div class="slotk" data-k="${w.type}"><div class="key" style="--d:${(-i * .7).toFixed(1)}s">${ring(kc)}${blade(BRASS[i % 4], i)}
+    <div class="tag" role="button" tabindex="0" style="--k:${kc}" aria-label="${esc(w.name)}: turn the tag over">
+      <span class="face front"><span class="no">Nº ${String(1000 + i * 37).padStart(4, '0')}</span><b>${esc(w.name)}</b><span class="kind">${esc(kn)} · ${esc(w.year)}</span>${w.award ? `<i class="award">${esc(w.award)}</i>` : ''}<em>turn me over ↻</em></span>
+      <span class="face back"><img src="${esc(gimg(w.cover))}" alt="" loading="lazy"><p>${esc(w.line)}</p><a href="garage-job.html?job=${w.id}">Open the job →</a></span>
+    </div></div></div>`;
+}).join('');
+const hooks = document.getElementById('hooks');
+hooks.addEventListener('pointerover', e => { const k = e.target.closest('.key'); if (!k || k.classList.contains('wobble')) return; k.classList.add('wobble'); setTimeout(() => k.classList.remove('wobble'), 1250); });
+hooks.addEventListener('click', e => { if (e.target.closest('a')) return; const t = e.target.closest('.tag'); if (t) t.classList.toggle('flip'); });
+hooks.addEventListener('keydown', e => { const t = e.target.closest('.tag'); if (t && e.target === t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); t.classList.toggle('flip'); } });
+document.getElementById('legend').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k;
+  document.querySelectorAll('#legend button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.slotk').forEach(s => s.classList.toggle('off', !!k && s.dataset.k !== k)); });
+})();
+</script>
+<script src="garage-shell.js?v=26112304"></script>
+<script src="garage-phone.js?v=26112304"></script>
+<script src="garage-radio.js?v=26112304"></script>
+</body>
+</html>

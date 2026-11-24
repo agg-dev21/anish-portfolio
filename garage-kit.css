@@ -1,0 +1,135 @@
+/* The workshop theme's shared kit: the garage wall, the pegboard, tape, tickets and the shop nav.
+   Every garage page links this, so the theme is one place, not a pile of copies. */
+:root { --board: #c8955a; --board2: #b98448; --hole: #4a3018; --paint: #f4efe4; --ink: #1b1611; --tape: #f2d25a; --red: #d63b2a; --blue: #1f6fd1; --enamel: #23443a; --steel: #9aa0a6; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { font: 400 17px/1.55 "Archivo", system-ui, sans-serif; color: var(--ink); overflow-x: hidden; background: radial-gradient(120% 70% at 50% -10%, #a19d95, #6b6862 60%, #4d4b47) fixed; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.wrap { width: min(1240px, calc(100% - 32px)); margin: 0 auto; }
+
+/* the shop nav */
+.gtop { position: relative; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 26px clamp(16px, 4vw, 48px) 0; color: var(--paint); }
+.gtop .me { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -.01em; text-decoration: none; }
+.gtop .me::before { content: ""; width: 26px; height: 26px; border-radius: 6px; background: var(--tape) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 3l7 7-3 3-2-2-7 7H6v-3l7-7-2-2z' fill='%231b1611'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.gtop nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.gtop nav a, .gtop nav button { font-weight: 600; font-size: 14px; text-decoration: none; padding: 9px 14px; border-radius: 8px; background: rgba(20, 16, 12, .55); color: var(--paint); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); display: inline-flex; align-items: center; gap: 6px; }
+.gtop nav a:hover, .gtop nav button:hover { background: rgba(20, 16, 12, .85); }
+.gtop nav a[aria-current="page"] { background: var(--paint); color: var(--ink); box-shadow: none; }
+.gtop nav .cv { background: var(--tape); color: var(--ink); box-shadow: none; }
+@media (max-width: 760px) { .gtop { flex-direction: column; align-items: flex-start; padding-top: 22px; } .gtop nav a, .gtop nav button { font-size: 13px; padding: 8px 11px; } }
+
+/* the enamel shop sign: solid letters, screwed to the board */
+.sign { position: relative; display: inline-block; padding: clamp(14px, 2vw, 22px) clamp(20px, 3vw, 34px) clamp(12px, 1.6vw, 18px); background: linear-gradient(170deg, #2b5246, var(--enamel)); color: var(--paint); border-radius: 10px;
+  box-shadow: inset 0 0 0 4px #e9dfc8, inset 0 0 0 7px var(--enamel), 0 14px 26px -10px rgba(0, 0, 0, .6); transform: rotate(-.8deg); }
+.sign::before, .sign::after { content: ""; position: absolute; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #eee, #888 60%, #444); }
+.sign::before { left: 12px; } .sign::after { right: 12px; }
+.sign h1, .sign .t { margin: 0; font: 900 clamp(40px, 6.6vw, 96px)/.88 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+.sign small { display: block; margin-top: 8px; font: 700 13px/1 "Space Mono", monospace; letter-spacing: .12em; color: var(--tape); }
+
+/* the pegboard panel */
+.peg { position: relative; border-radius: 10px; padding: clamp(18px, 3vw, 40px); background: radial-gradient(circle, var(--hole) 0 3.2px, transparent 3.8px) 0 0 / 26px 26px, linear-gradient(170deg, var(--board), var(--board2));
+  box-shadow: inset 0 0 0 10px #8a5e30, inset 0 0 0 12px #5c3c1c, 0 30px 60px -20px rgba(0, 0, 0, .7); }
+@media (max-width: 760px) { .peg { padding: 18px 14px; box-shadow: inset 0 0 0 6px #8a5e30, inset 0 0 0 8px #5c3c1c, 0 20px 40px -16px rgba(0, 0, 0, .7); } }
+
+/* masking tape and paper */
+.tape { display: inline-block; padding: 9px 16px 7px; background: var(--tape); color: var(--ink); font: 400 clamp(18px, 2vw, 24px)/1.2 "Permanent Marker", cursive; transform: rotate(-1deg); box-shadow: 0 4px 8px -2px rgba(0, 0, 0, .35);
+  clip-path: polygon(0 4%, 2% 0, 98% 3%, 100% 0, 99% 96%, 100% 100%, 1% 97%, 0 100%); }
+.paper { background: #f6f1e6; color: var(--ink); border-radius: 3px; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .6); }
+.label { font: 700 12px/1 "Space Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #8a7d66; }
+.stencil { font: 900 clamp(30px, 3.6vw, 48px)/.95 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+
+/* buttons: a red machine button and a dark one */
+.gbtn { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; padding: 13px 20px; border-radius: 8px; text-decoration: none; background: var(--red); color: #fff; box-shadow: 0 5px 0 #8c2216; transition: transform .1s, box-shadow .1s; border: 0; cursor: pointer; }
+.gbtn:active { transform: translateY(4px); box-shadow: 0 1px 0 #8c2216; }
+.gbtn.dark { background: var(--ink); color: var(--paint); box-shadow: 0 5px 0 #000; }
+.gbtn.tapey { background: var(--tape); color: var(--ink); box-shadow: 0 5px 0 #b89a2a; }
+.gfoot { text-align: center; color: rgba(244, 239, 228, .85); font-size: 14px; padding: 30px 16px 50px; }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; animation: none !important; } }
+
+/* ── the shell: footer, phone tab bar, shutter (garage-shell.js builds them) ── */
+.gfooter { margin-top: 60px; padding: 34px clamp(16px, 4vw, 48px) 40px; background: repeating-linear-gradient(-45deg, #2b2420 0 22px, #2f2722 22px 44px); color: var(--paint); border-top: 8px solid var(--tape); }
+.gf-in { width: min(1240px, 100%); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; align-items: start; }
+.gf-sign { display: grid; gap: 6px; } .gf-sign b { font: 900 30px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; } .gf-sign span { color: #d9cfbd; font-size: 15px; }
+.gf-open { display: inline-flex; align-items: center; gap: 8px; color: #b9f0c4 !important; font-weight: 700; } .gf-open::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #2fbf5b; box-shadow: 0 0 10px #2fbf5b; }
+.gfooter nav, .gf-end { display: grid; gap: 8px; } .gfooter a { color: var(--paint); text-decoration: none; font-weight: 600; } .gfooter a:hover { color: var(--tape); }
+.gf-small { grid-column: 1 / -1; margin: 10px 0 0; padding-top: 16px; border-top: 1px dashed rgba(244, 239, 228, .2); font-size: 13.5px; color: #cfc4b0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.gf-small a { color: var(--tape); }
+.gtab { display: none; }
+@media (max-width: 760px) {
+  .gf-in { grid-template-columns: 1fr; }
+  body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .gtab { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; z-index: 40; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 6px; border-radius: 16px;
+    background: linear-gradient(#2f2a25, #1f1b17); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 14px 30px -10px #000; }
+  .gtab a { display: grid; justify-items: center; gap: 3px; padding: 7px 2px; border-radius: 11px; color: #d9cfbd; text-decoration: none; font: 700 11px/1 "Archivo", sans-serif; }
+  .gtab svg { width: 22px; height: 22px; }
+  .gtab a[aria-current="page"] { background: var(--tape); color: var(--ink); }
+  .gtop nav { display: none; }
+}
+.gshutter { position: fixed; inset: 0; z-index: 90; pointer-events: none; transform: translateY(-101%); transition: transform .5s cubic-bezier(.6, 0, .3, 1);
+  background: repeating-linear-gradient(#9da3a8 0 46px, #7f858a 46px 50px, #b4babf 50px 54px); box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
+.gshutter.down { transform: none; }
+.gshutter.instant { transition: none; }
+.gshutter .gs-handle { position: absolute; left: 50%; bottom: 30px; width: 120px; height: 18px; margin-left: -60px; border-radius: 9px; background: linear-gradient(#444, #222); }
+
+/* the switch back to the normal theme */
+.gtop nav .gback { position: relative; width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: 50%; }
+.gtop nav .gback svg { width: 18px; height: 18px; }
+.gtop nav .gback::after { content: attr(data-tip); position: absolute; top: calc(100% + 8px); right: 0; padding: 6px 10px; border-radius: 8px; white-space: nowrap; font: 600 12px/1 system-ui, sans-serif; background: var(--tape); color: var(--ink); opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .2s, transform .2s; }
+.gtop nav .gback:hover::after, .gtop nav .gback:focus-visible::after { opacity: 1; transform: none; }
+@media (max-width: 760px) { .gtop nav { display: flex !important; } .gtop nav a { display: none; } .gtop nav .gback { display: inline-flex; position: fixed; right: 14px; top: 16px; z-index: 41; } }
+
+/* nothing pokes out sideways on a phone (tilted cards, the filed stamp before it lands) */
+html, body { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+
+/* ── the phone version (garage-phone.js adds body.gphone) ── */
+.gmotion { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 9px 14px; border-radius: 999px; background: rgba(20, 16, 12, .7); color: var(--paint); font-weight: 700; font-size: 13.5px; box-shadow: inset 0 0 0 1.5px rgba(244, 239, 228, .35); }
+.gmotion i { width: 9px; height: 9px; border-radius: 50%; background: #8a8f96; }
+.gmotion.on i { background: #2fbf5b; box-shadow: 0 0 8px #2fbf5b; } .gmotion.wait { opacity: .6; }
+.gphone #board { display: none; }
+.groll { padding: 40px 0 34px; }
+.groll .boardh, .groll .sub { margin-left: 16px; margin-right: 16px; }
+.groll .sub { margin-top: 8px; margin-bottom: 18px; color: #e7dcc6; font-size: 16px; }
+/* a leather roll, stitched round the edge, its pockets in a row you swipe */
+.groll .leather { position: relative; margin: 0 8px; padding: 24px 0 20px; border-radius: 14px; background: linear-gradient(#6b3f22, #4a2914); box-shadow: inset 0 2px 0 rgba(255, 220, 170, .15), 0 24px 40px -20px #000; }
+.groll .leather::before { content: ""; position: absolute; inset: 8px; border: 2px dashed rgba(255, 214, 160, .3); border-radius: 9px; pointer-events: none; }
+.groll .pockets { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 calc(50% - 115px); scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.groll .pockets::-webkit-scrollbar { display: none; }
+.gpocket { position: relative; flex: 0 0 230px; height: 300px; scroll-snap-align: center; border-radius: 10px; background: linear-gradient(#83512d, #5f3820); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .3); color: var(--paint); text-align: left; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), opacity .35s; opacity: .72; transform: scale(.94); }
+.gpocket.on { opacity: 1; transform: none; }
+.gpocket .art { position: absolute; left: 50%; top: 22px; width: 150px; height: 170px; margin-left: -75px; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .45)); }
+.gpocket .art svg { width: 100%; height: 100%; }
+.gpocket.on .art { transform: translateY(-12px) rotate(-5deg); }
+/* the pocket's front, stitched, with the tool's label on it */
+.gpocket .flap { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; display: grid; align-content: end; gap: 3px; padding: 14px 16px 16px; border-radius: 0 0 10px 10px; background: linear-gradient(#9a6038, #74452a); border-top: 2px dashed rgba(255, 214, 160, .45); box-shadow: 0 -8px 16px -8px rgba(0, 0, 0, .5); }
+.gpocket .flap small { font: 700 11px/1 "Space Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--tape); }
+.gpocket .flap b { font: 900 30px/.95 "Big Shoulders Display", Impact; text-transform: uppercase; }
+.gpocket .flap em { font-style: normal; font-weight: 700; font-size: 14px; opacity: .85; }
+.groll .ctl { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 16px; color: var(--paint); font: 700 13px "Space Mono", monospace; }
+.groll .ctl b { color: var(--tape); }
+.groll .ctl button { width: 44px; height: 44px; border-radius: 50%; background: rgba(20, 16, 12, .6); color: var(--paint); font-size: 24px; line-height: 1; box-shadow: inset 0 0 0 1.5px rgba(244, 239, 228, .3); }
+@media (prefers-reduced-motion: reduce) { .gpocket, .gpocket .art { transition: none; } }
+
+/* the radio button on a phone: a round key beside the switch back */
+@media (max-width: 760px) { .gtop nav .gradio { position: fixed; right: 60px; top: 16px; z-index: 41; width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: 50%; } .gtop nav .gradio span { display: none; } }
+
+/* the radio sits beside the switch back: a round key, no label */
+.gtop nav .gradio { position: relative; width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: 50%; }
+.gtop nav .gradio span { display: none; }
+.gtop nav .gradio::after { content: attr(data-tip); position: absolute; top: calc(100% + 8px); right: 0; padding: 6px 10px; border-radius: 8px; white-space: nowrap; font: 600 12px/1 system-ui, sans-serif; background: var(--tape); color: var(--ink); opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .2s, transform .2s; }
+.gtop nav .gradio:hover::after, .gtop nav .gradio:focus-visible::after { opacity: 1; transform: none; }
+@media (max-width: 760px) { .gtop nav .gradio { position: fixed; right: 60px; top: 16px; z-index: 41; } .gtop nav .gradio::after { display: none; } }
+
+/* the nav, condensed: one slim segmented bar, the radio and the switch back as small round keys at its end */
+@media (min-width: 761px) {
+  .gtop nav { gap: 2px; padding: 4px; border-radius: 12px; background: rgba(20, 16, 12, .6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 8px 20px -10px rgba(0, 0, 0, .6); flex-wrap: nowrap; }
+  .gtop nav a, .gtop nav button { padding: 7px 12px; font-size: 13.5px; border-radius: 8px; background: transparent; box-shadow: none; }
+  .gtop nav a:hover, .gtop nav button:hover { background: rgba(244, 239, 228, .1); }
+  .gtop nav a[aria-current="page"] { background: var(--paint); color: var(--ink); }
+  .gtop nav .cv { background: var(--tape); color: var(--ink); margin-left: 4px; }
+  .gtop nav .cv:hover { background: #f6dd7c; }
+  .gtop nav .gradio, .gtop nav .gback { width: 32px; height: 32px; padding: 0; border-radius: 8px; }
+  .gtop nav .gradio { margin-left: 4px; border-left: 0; }
+  .gtop nav .gradio svg, .gtop nav .gback svg { width: 16px; height: 16px; }
+}
