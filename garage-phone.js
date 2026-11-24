@@ -72,19 +72,20 @@
   /* ── custom builds: the concept lot, for thumbs ── */
   if (page === 'garage-builds.html') {
     const say = (sel, t) => { const p = document.querySelector(sel); if (p) p.textContent = t; };
-    say('#rReza .lwho p', 'He makes marionettes, so every letter of his name hangs on strings. Drag the control bar with your thumb, or tilt your phone and the whole cast swings with it.');
-    say('#rMaya .lwho p', 'She plays records, so her name is pressed into one. Tap the record to drop the needle, tap a pad to jump to another part, or drag your thumb to scratch. Sound on.');
+    say('#rTolu .lwho p', 'She cooks over a fierce flame, so her name is chopped up in her wok. Drag the wok and flick it up, or just shake your phone to toss. Leave it and it settles back into her name.');
+    say('#rElena .lwho p', 'She blows glass, so her name is in a gather of it, still molten. Press and hold with your thumb to blow. Let go and it cools; tap to set it on the shelf. Too far and it pops.');
     say('#rTomas .lwho p', 'He animates clay a frame at a time, so his name lives in a flipbook. Flick the pages with your thumb: fast and it comes alive, slow and you see every frame.');
     say('#rMei .lwho p', 'She designs in paper, so her name is printed on a square of it. Put your thumb on the sheet and drag to fold it over, then fold again. Every crease is real.');
     const chip = (sel, t) => { const c = document.querySelector(sel + ' .chip'); if (c) c.textContent = t; };
-    chip('#lPuppet', 'Drag or tilt'); chip('#lRecord', 'Scratch with your thumb'); chip('#lFlip', 'Flick the pages'); chip('#lFold', 'Drag to fold');
-    motionButton(document.querySelector('#rReza .lwho'), 'Work it with tilt');
+    chip('#lWok', 'Flick the wok, or shake'); chip('#lGlass', 'Hold to blow'); chip('#lFlip', 'Flick the pages'); chip('#lFold', 'Drag to fold');
+    motionButton(document.querySelector('#rTolu .lwho'), 'Toss with a shake');
+    let lastShake = 0;
+    addEventListener('devicemotion', e => { const g = e.accelerationIncludingGravity || e.acceleration; if (!g || !window.LX || !LX.chef) return; const m = Math.hypot(g.x || 0, g.y || 0, g.z || 0), now = performance.now(); if (m > 22 && now - lastShake > 500) { lastShake = now; LX.chef.toss(Math.min(1.4, (m - 14) / 14)); } });
     let rest = null, lastG = null;
     addEventListener('deviceorientation', e => {
       if (e.gamma == null || e.beta == null || !window.LX) return;
       if (rest == null) rest = e.beta; rest += (e.beta - rest) * .003;
       const gx = e.gamma, gy = e.beta - rest;
-      if (LX.reza) LX.reza.tilt(gx, gy);
       lastG = gx;
     });
   }
