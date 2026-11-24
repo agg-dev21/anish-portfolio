@@ -304,11 +304,13 @@ function play(outFrame) {          // outFrame: the garage, when we're leaving i
     const bump = Math.abs(Math.sin(t / 160)) * .045;
     scene(t, camZ, carZ, bump, Math.sin(t / 240) * .02, 0, 0, kp > .2 ? 0 : .6);
   };
-  const t0 = performance.now();
+  // the story's own clock: it starts on the first frame actually drawn, and never jumps more than a frame,
+  // so a slow page load or a hiccup delays the story instead of skipping part of it
+  let clock = 0, prevNow = null;
   const tick = now => {
     if (!isNaN(+(new URLSearchParams(location.search).get('at') || NaN)) && last !== -1) return;
     const AT = +(new URLSearchParams(location.search).get('at') || NaN);   // a test hook: freeze on one moment
-    const raw = isNaN(AT) ? now - t0 : AT, t = Math.floor(raw / 41) * 41;            // twenty-four drawings a second, like film
+    const step = prevNow == null ? 0 : Math.min(50, now - prevNow); prevNow = now; clock += step; const raw = isNaN(AT) ? clock : AT, t = Math.floor(raw / 41) * 41;            // twenty-four drawings a second, like film
     if (outFrame) {
       if (raw > O.end + 60 && isNaN(AT)) { home(); end(); return; }
       if (t !== last) { last = t; seed = 1 + (t / 41 | 0) * 7919; c.clearRect(0, 0, W, H); outro(t); out.clearRect(0, 0, cv.width, cv.height); out.drawImage(buf, 0, 0); }

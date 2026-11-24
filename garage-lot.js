@@ -401,7 +401,6 @@ const ping = (f, dur, gain, type = 'sine', at = 0) => {
       g.fillStyle = '#1f3a6e'; g.fillRect(0, 0, s, s);                                                             // the back: indigo washi, with waves
       const r = s / 15;
       for (let row = -1, y = 0; y < s + r; row++, y += r * .5) for (let x = (row % 2) * r; x < s + r; x += r * 2) for (let k = 4; k > 0; k--) { g.fillStyle = k % 2 ? '#1f3a6e' : '#e3d6bb'; g.beginPath(); g.arc(x, y + r, r * k / 4, Math.PI, TAU); g.fill(); }
-      const m = document.createElement('canvas'); mat = m;
     };
     const makeMat = () => {
       const { w, h } = S, d = S.d; mat = document.createElement('canvas'); mat.width = Math.ceil(w * d); mat.height = Math.ceil(h * d);
@@ -426,7 +425,8 @@ const ping = (f, dur, gain, type = 'sine', at = 0) => {
     });
     document.getElementById('foldReset').addEventListener('click', e => { e.stopPropagation(); reset(); crinkle(); });
     S.draw = dt => {
-      const { c, w, h } = S; if (!front) makeTex(); if (!mat || mat.width < 2) makeMat(); if (!layers.length) reset();
+      const { c, w, h } = S; if (!front) makeTex(); if (!mat) makeMat(); if (!layers.length) reset();
+      c.clearRect(0, 0, w, h);
       document.getElementById('foldReset').hidden = folds === 0;
       c.drawImage(mat, 0, 0, w, h);
       const show = drag ? fold(layers, drag.gx, drag.gy, drag.px, drag.py) : layers, { s } = geo();
