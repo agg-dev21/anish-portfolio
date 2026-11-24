@@ -30,7 +30,14 @@ if (top) {
   top.querySelector('nav').appendChild(back);
   back.addEventListener('click', () => {
     if (window.top !== window) { parent.postMessage({ garage: 'exit' }, '*'); return; }
-    try { sessionStorage.setItem('pxcut', '1'); } catch (_) {}            // the normal site arrives through its own pixel cut
+    // on a computer the drive home plays on the homepage; on a phone it's the site's own pixel cut
+    if (!matchMedia('(max-width: 760px)').matches) {
+      try { sessionStorage.setItem('gdhome', '1'); } catch (_) {}
+      const k = document.createElement('div'); k.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#000;opacity:0;transition:opacity .3s';
+      document.documentElement.appendChild(k); requestAnimationFrame(() => { k.style.opacity = '1'; }); setTimeout(() => { location.href = 'index.html'; }, 320);
+      return;
+    }
+    try { sessionStorage.setItem('pxcut', '1'); } catch (_) {}
     location.href = 'index.html';
   });
 }

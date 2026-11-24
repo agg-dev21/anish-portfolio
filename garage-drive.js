@@ -254,7 +254,7 @@ function play(outFrame) {          // outFrame: the garage, when we're leaving i
   let homed = false;
   const home = () => {
     if (homed) return; homed = true;
-    frame.remove(); document.body.style.visibility = '';
+    frame.remove(); document.body.style.visibility = ''; document.documentElement.classList.remove('gdhome');
     try { history.pushState(null, '', 'index.html'); } catch (_) {}
     document.title = "Anish Goel, game developer and designer";
   };
@@ -360,6 +360,8 @@ function play(outFrame) {          // outFrame: the garage, when we're leaving i
 window.garageDrive = play;
 window.garageDriveOut = f => play(f);
 if (/[?&]drivetest\b/.test(location.search)) setTimeout(() => window.garageDrive && window.garageDrive(), 300);
+// arriving home from a workshop page: the story of the drive home plays over the homepage
+try { if (sessionStorage.getItem('gdhome') === '1') { sessionStorage.removeItem('gdhome'); setTimeout(() => window.garageDriveOut(document.createElement('div')), 60); } } catch (_) {}
 if (/[?&]exittest\b/.test(location.search)) setTimeout(() => dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })), 2500);   // test hook: skip to the reveal
 // test hook: the way out on its own, frame by frame with &at=
 if (/[?&]outtest\b/.test(location.search)) setTimeout(() => { const f = document.createElement('iframe'); f.className = 'gd-frame shown'; f.src = 'garage.html?from=drive&embed=1'; document.documentElement.appendChild(f); window.garageDriveOut(f); }, 300);

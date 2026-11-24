@@ -14,9 +14,9 @@ const loadList = () => new Promise((res, rej) => {
   const s = document.createElement('script'); s.src = 'playlist.js'; s.onload = () => (typeof PLAYLIST !== 'undefined' ? res(PLAYLIST) : rej()); s.onerror = rej; document.head.appendChild(s);
 });
 const css = `
-.grd { position: fixed; left: 16px; bottom: 16px; z-index: 60; width: 340px; max-width: calc(100vw - 32px); padding: 14px 14px 12px; border-radius: 16px; background: linear-gradient(#7a4e2c, #573519); box-shadow: inset 0 2px 0 rgba(255,220,170,.25), inset 0 0 0 2px #3a2210, 0 24px 50px -16px rgba(0,0,0,.8); color: #f4efe4; transform: translateY(calc(100% + 30px)); transition: transform .45s cubic-bezier(.3,1.3,.5,1); font-family: inherit; }
+.grd { position: fixed; left: 16px; bottom: 16px; z-index: 60; width: 330px; max-width: calc(100vw - 32px); padding: 12px; border-radius: 16px; background: linear-gradient(#7a4e2c, #573519); box-shadow: inset 0 2px 0 rgba(255,220,170,.25), inset 0 0 0 2px #3a2210, 0 24px 50px -16px rgba(0,0,0,.8); color: #f4efe4; transform: translateY(calc(100% + 30px)); transition: transform .45s cubic-bezier(.3,1.3,.5,1); font-family: inherit; }
 .grd.up { transform: none; }
-.grd .top { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: stretch; }
+.grd .top { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: stretch; }
 .grd .grille { border-radius: 10px; background: #2a1a0c radial-gradient(circle, #8a6a44 1.3px, transparent 1.8px) 0 0 / 7px 7px; box-shadow: inset 0 0 0 2px #3a2210; position: relative; overflow: hidden; }
 .grd .grille img { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: cover; border-radius: 50%; opacity: .9; animation: grdSpin 6s linear infinite; animation-play-state: paused; box-shadow: 0 0 0 3px #1b1611; }
 .grd.playing .grille img { animation-play-state: running; }
@@ -27,16 +27,16 @@ const css = `
 .grd .t { margin: 8px 0 1px; font-weight: 800; font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .grd .a { margin: 0; font-size: 12.5px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .grd .n { position: absolute; right: 10px; bottom: 7px; font: 700 10px/1 "Space Mono", monospace; opacity: .6; }
-.grd .keys { display: flex; align-items: center; gap: 8px; margin-top: 11px; }
-.grd .keys button { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #e9dcc0, #a8946e); color: #1b1611; box-shadow: 0 3px 0 #2a1a0c, inset 0 -2px 0 rgba(0,0,0,.2); }
+.grd .keys { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+.grd .keys button { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #e9dcc0, #a8946e); color: #1b1611; box-shadow: 0 3px 0 #2a1a0c, inset 0 -2px 0 rgba(0,0,0,.2); }
 .grd .keys button:active { transform: translateY(2px); box-shadow: 0 1px 0 #2a1a0c; }
 .grd .keys svg { width: 15px; height: 15px; fill: currentColor; }
 .grd .keys .play .i-pause, .grd.playing .keys .play .i-play { display: none; } .grd.playing .keys .play .i-pause { display: block; }
 .grd .keys .state { margin-left: auto; font: 700 11px/1 "Space Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #f2d25a; }
 .grd .keys .x { width: 32px; height: 32px; background: rgba(0,0,0,.25); color: #f4efe4; box-shadow: none; }
-.grd .slot { margin-top: 11px; border-radius: 10px; overflow: hidden; background: #1b1611; min-height: 80px; }
-.grd .slot small { display: block; padding: 6px 10px 0; font: 700 10px/1 "Space Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,239,228,.55); }
-.grd .slot iframe { display: block; border: 0; }
+.grd .slot { margin-top: 10px; border-radius: 12px; overflow: hidden; background: #1b1611; height: 80px; position: relative; }
+.grd .slot small { display: none; }
+.grd .slot iframe, .grd .slot #grdFrame { display: block; border: 0; height: 80px !important; max-height: 80px; width: 100%; }
 .grd .wait { padding: 10px; font-size: 13px; color: rgba(244,239,228,.7); }
 .gradio[aria-pressed="true"] { background: var(--tape, #f2d25a) !important; color: #1b1611 !important; }
 @media (max-width: 760px) { .grd { left: 10px; right: 10px; width: auto; max-width: none; bottom: calc(84px + env(safe-area-inset-bottom)); } }
