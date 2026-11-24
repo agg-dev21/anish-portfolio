@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Ten things Anish Goel modelled in Rhino and rendered in KeyShot, one a week, at SCAD." />
+<title>3D work, Anish Goel</title>
+<meta property="og:title" content="3D work, Anish Goel" />
+<meta property="og:site_name" content="Anish Goel" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://anishg-portfolio.vercel.app/images/share/home.jpg?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="favicon-ag.svg" type="image/svg+xml" />
+<link href="fonts/contact.css" rel="stylesheet" />
+<style>
+  :root { --bg: #071014; --ink: #ece4d0; --soft: #8f9c98; --line: rgba(236, 228, 208, .14); --lamp: #e9b44c; --tide: #a8ecd9; --font: "Archivo", "Helvetica Neue", Arial, sans-serif; --gut: 32px; --ease: cubic-bezier(.22, 1, .36, 1); }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+  body { font: 400 17px/1.55 var(--font); color: var(--ink); background: transparent; overflow-x: hidden; }
+  ::selection { background: var(--lamp); color: var(--bg); }
+  #abyss { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #071014; background-image: radial-gradient(rgba(236, 228, 208, .07) 1px, transparent 1.4px); background-size: 14px 14px; background-position: 7px 7px; }
+  #board { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  a { color: inherit; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { background: none; border: 0; cursor: pointer; padding: 0; }
+  :focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+  .wrap { max-width: 1480px; margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut); }
+  .skip { position: absolute; left: -999px; z-index: 300; }
+  .skip:focus { left: 12px; top: 12px; background: var(--ink); color: var(--bg); padding: 8px 12px; }
+  .u { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); transition: transform .3s var(--ease), background .3s, color .3s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.solid { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .btn.solid:hover { background: var(--lamp); }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; transition: background .4s var(--ease); }
+  html.scrolled .nav { background: rgba(7, 16, 20, .84); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+  .nav .bar { display: flex; align-items: center; gap: 28px; max-width: 1480px; height: 66px; margin: 0 auto; padding: 0 var(--gut); }
+  .nav .me-link { margin-right: auto; font-weight: 700; font-stretch: 85%; font-size: 19px; letter-spacing: -.01em; text-decoration: none; }
+  .nav a.l { position: relative; font-size: 15px; text-decoration: none; opacity: .62; padding: 8px 0; transition: opacity .3s; }
+  .nav a.l:hover, .nav a.l[aria-current="page"] { opacity: 1; }
+  .nav a.l::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: var(--lamp); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s var(--ease); }
+  .nav a.l:hover::after, .nav a.l[aria-current="page"]::after { transform: scaleX(1); }
+  .nav .btn { height: 38px; padding: 0 16px; font-size: 15px; border-radius: 10px; }
+
+  .top { padding-top: 130px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px 72px; align-items: end; }
+  h1 { font-size: clamp(72px, 12vw, 210px); font-weight: 900; font-stretch: 75%; line-height: .82; letter-spacing: -.045em; margin-left: -.04em; }
+  .lede { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.35; max-width: 32ch; color: var(--soft); padding-bottom: 12px; }
+  .lede b { color: var(--ink); font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 48px 72px; margin-top: 72px; padding-bottom: 110px; align-items: start; }
+  form { display: grid; gap: 40px; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  legend, .lab { display: block; font: 700 13px/1 "Silkscreen", monospace; color: var(--lamp); margin-bottom: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips label { cursor: pointer; padding: 12px 18px; border-radius: 999px; font-size: 16px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--line); transition: background .25s, color .25s, box-shadow .25s, transform .25s var(--ease); user-select: none; }
+  .chips label:hover { box-shadow: inset 0 0 0 1.5px rgba(236, 228, 208, .5); transform: translateY(-1px); }
+  .chips input:checked + label { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .chips input:focus-visible + label { outline: 2px solid var(--lamp); outline-offset: 3px; }
+  /* the first choice: three big cards that decide what the rest of the form asks */
+  .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .paths input { position: absolute; opacity: 0; pointer-events: none; }
+  .paths label { display: block; cursor: pointer; padding: 20px 20px 22px; border-radius: 18px; box-shadow: inset 0 0 0 1.5px var(--line); transition: background .3s, box-shadow .3s, transform .35s var(--ease); }
+  .paths label:hover { box-shadow: inset 0 0 0 1.5px rgba(236, 228, 208, .5); transform: translateY(-2px); }
+  .paths b { display: block; font-size: 22px; font-weight: 800; font-stretch: 85%; letter-spacing: -.015em; }
+  .paths span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--soft); }
+  .paths input:checked + label { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .paths input:checked + label span { color: rgba(7, 16, 20, .72); }
+  .paths input:focus-visible + label { outline: 2px solid var(--lamp); outline-offset: 3px; }
+  .branch { display: grid; gap: 34px; padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px var(--line); animation: open .45s var(--ease); }
+  .branch[hidden] { display: none; }
+  @keyframes open { from { opacity: 0; transform: translateY(10px); } }
+  legend i { font: 500 13px/1 var(--font); color: var(--soft); margin-left: 8px; font-style: normal; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; }
+  .f { display: flex; flex-direction: column; gap: 8px; }
+  .f label { font-size: 14px; color: var(--soft); display: flex; justify-content: space-between; gap: 10px; }
+  .f label i { font-style: normal; opacity: .7; }
+  .f input, .f textarea, .f select { width: 100%; background: rgba(255, 255, 255, .05); border: 0; border-radius: 14px; padding: 15px 16px; font-size: 18px; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .3s, background .3s; }
+  .f select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--soft) 50%), linear-gradient(135deg, var(--soft) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+  .f select option { background: #0c1a1f; color: var(--ink); }
+  .f textarea { min-height: 180px; resize: vertical; line-height: 1.45; }
+  .f input:focus, .f textarea:focus, .f select:focus { outline: none; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 2px var(--lamp); }
+  .f input::placeholder, .f textarea::placeholder { color: rgba(236, 228, 208, .32); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .send { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .send .btn { height: 58px; padding: 0 34px; font-size: 18px; }
+  .send .btn[disabled] { opacity: .55; pointer-events: none; }
+  .status { font-size: 15px; color: var(--soft); max-width: 46ch; }
+  .status.bad { color: #ffb3a8; }
+  .status a { color: inherit; }
+
+  aside { position: sticky; top: 96px; display: grid; gap: 12px; }
+  .card { padding: 24px; border-radius: 22px; background: rgba(12, 26, 31, .88); box-shadow: inset 0 0 0 1px var(--line); }
+  .card b { display: block; font-size: 22px; font-weight: 800; font-stretch: 85%; letter-spacing: -.01em; }
+  .card p { color: var(--soft); margin-top: 6px; font-size: 15.5px; }
+  .card .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #5fd38a; margin-right: 8px; box-shadow: 0 0 0 3px rgba(95, 211, 138, .18); vertical-align: 1px; }
+  .direct { display: grid; gap: 8px; margin-top: 16px; }
+  .direct .btn { height: 46px; justify-content: space-between; padding: 0 18px; font-size: 15px; }
+  .direct .btn span { color: var(--soft); font-weight: 500; }
+
+  .done { display: none; padding: 48px; border-radius: 28px; background: rgba(12, 26, 31, .9); box-shadow: inset 0 0 0 1px var(--line); }
+  .done h2 { font-size: clamp(56px, 8vw, 128px); font-weight: 900; font-stretch: 75%; line-height: .85; letter-spacing: -.04em; color: var(--lamp); }
+  .done p { font-size: clamp(19px, 1.6vw, 24px); margin-top: 18px; max-width: 34ch; }
+  .done .btn { margin-top: 28px; margin-right: 8px; }
+  .sent form { display: none; } .sent .done { display: block; }
+
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 28px; font-size: 14px; color: var(--soft); }
+  .nav .me-link { gap: 0; }
+  @media (max-width: 430px) { .nav .me-link .sn { display: none; } .nav .bar { gap: 13px; } .nav a.l { font-size: 13.5px; } }
+  @media (max-width: 860px) {
+    :root { --gut: 16px; }
+    .nav .bar { height: 56px; gap: 16px; } .nav .btn { display: none; } .nav a.l { font-size: 14px; }
+    .top { padding-top: 96px; grid-template-columns: 1fr; gap: 20px; }
+    .grid { grid-template-columns: 1fr; margin-top: 44px; padding-bottom: 72px; }
+    .row { grid-template-columns: 1fr; }
+    .paths { grid-template-columns: 1fr; }
+    .branch { padding: 20px; }
+    aside { position: static; }
+    .done { padding: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+</style>
+<script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
+<style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #241a6e; }</style>
+<link rel="stylesheet" href="mobile.css" />
+<link href="fonts/portfolios.css" rel="stylesheet" />
+<link rel="stylesheet" href="inventory.css?v=4" />
+</head>
+<body>
+<div id="abyss" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to the 3D work</a>
+
+<header class="nav">
+  <div class="bar">
+    <a class="me-link" href="index.html">Anish<span class="sn">&nbsp;Goel</span></a>
+    <a class="l" href="index.html#work">Work</a>
+    <a class="l" href="index.html#about">About</a>
+    <a class="l" href="contact.html">Contact</a>
+    <a class="l" href="portfolios.html">Portfolios</a>
+    <a class="btn" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+  </div>
+</header>
+
+<main id="main">
+  <section id="inventory" class="q3d" aria-labelledby="invTitle">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html#work">Work</a><span aria-hidden="true">/</span><span>3D modelling</span></p>
+      <div class="inv-head">
+        <div><span class="quest">3D modelling</span><h3 id="invTitle">Ten weeks in Rhino.</h3></div>
+        <div><p>A full semester of 3D modelling for industrial design. Ten builds in Rhino and KeyShot, one a week, each one teaching the next, from exact letterforms to a finished executive desk. Open any of them to turn it over and see the renders.</p>
+        <p class="facts"><span>IDUS 231 at SCAD</span><span>10 weeks</span><span>Rhino 8, Grasshopper, KeyShot</span></p></div>
+      </div>
+      <div class="drop3d" id="drop3d" style="--rc:#ffb52e">
+        <div class="ped"><model-viewer id="dropMV" src="models/idus/a10.glb" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="0" exposure="1.1" camera-orbit="30deg 70deg auto" disable-zoom alt="The stepped pyramid, turning"></model-viewer><span class="sparks" aria-hidden="true"><i style="left:38%;animation-delay:0s"></i><i style="left:52%;animation-delay:0.7s"></i><i style="left:61%;animation-delay:1.5s"></i><i style="left:45%;animation-delay:2.1s"></i><i style="left:57%;animation-delay:2.8s"></i></span></div>
+        <div><span class="rar">Legendary drop · week 10</span><h2>Executive desk</h2><p>The final project: a wooden desk and chair, rendered in an office and on their own. Drag it to turn it.</p>
+          <div class="acts"><button type="button" id="dropInspect">Inspect it</button><button type="button" class="ghost" id="dropNext">Next legendary</button></div></div>
+      </div>
+      <div class="xp"><div class="row"><span>Semester XP</span><span><b>10 / 10</b> quests complete</span></div><div class="bar"><i id="xpBar"></i></div></div>
+      <div class="rfil" id="rfil" role="group" aria-label="Show by rarity"><button type="button" aria-pressed="true" data-r="">All</button><button type="button" aria-pressed="false" data-r="legendary" style="--c:#ffb52e">Legendary</button><button type="button" aria-pressed="false" data-r="epic" style="--c:#b56bff">Epic</button><button type="button" aria-pressed="false" data-r="rare" style="--c:#4aa3ff">Rare</button><button type="button" aria-pressed="false" data-r="common" style="--c:#9aa6b2">Common</button></div>
+      <div class="bag">
+        <div class="bag-top"><span>Inventory</span><span>Items <b id="bagCount"></b></span></div>
+        <div class="slots" id="slots"></div>
+      </div>
+      <h2 class="qlog-h">Quest log</h2>
+      <ol class="qlog" id="questLog"></ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Anish Goel</span>
+    <a class="u" href="index.html#work">Back to the main work</a>
+  </div>
+</footer>
+
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script src="cut.js"></script>
+<script src="inventory.js?v=3" defer></script>
+<script src="mobile.js"></script>
+</body>
+</html>
