@@ -139,3 +139,17 @@
     li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
   });
 })();
+
+/* bigger touch zones on phones: small text links and pills get an invisible area around them a thumb can hit easily.
+   Nothing moves and nothing changes on a computer. */
+(() => {
+  if (!matchMedia('(pointer: coarse)').matches) return;
+  const st = document.createElement('style');
+  st.textContent = '.tapx { position: relative; } .tapx::after { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; min-height: 100%; transform: translateY(-50%); }'
+    + '.rfil button, #mudit .tabs button { min-height: 38px; }';
+  document.head.appendChild(st);
+  const SEL = 'a.u, button.u, .me-link, .mail, a.chip';
+  const mark = () => document.querySelectorAll(SEL).forEach(el => { if (el.classList.contains('tapx')) return; if (getComputedStyle(el).position === 'static') el.classList.add('tapx'); });
+  mark(); addEventListener('load', mark); setTimeout(mark, 1500);
+  let q = 0; new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; mark(); }); }).observe(document.body, { childList: true, subtree: true });
+})();
