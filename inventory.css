@@ -134,3 +134,12 @@
 .slots .slot, .qlog li { transition: opacity .3s, filter .3s; }
 @media (max-width: 860px) { .drop3d { grid-template-columns: 1fr; } .drop3d .ped { height: 320px; } }
 @media (prefers-reduced-motion: reduce) { .drop3d .ped::after, .drop3d .sparks i { animation: none; } }
+
+/* on a phone, while a piece is open: the tab bar steps aside so Previous, Next and Back can be tapped,
+   the hint sits under the label instead of on top of it, and the mode buttons are big enough for a thumb */
+.insp-open .mtab, .insp-open .thsw-float { display: none !important; }
+@media (max-width: 760px) {
+  .insp .inv-hint { top: 46px; right: auto; left: 28px; }
+  .insp .inv-modes button { min-height: 38px; padding-left: 18px; padding-right: 18px; }
+  .insp .inv-card { padding-bottom: calc(26px + env(safe-area-inset-bottom)); }
+}
