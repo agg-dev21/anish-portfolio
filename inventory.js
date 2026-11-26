@@ -59,15 +59,15 @@ ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}
     $('inspRar').textContent = rn.toLowerCase() + ' item'; $('inspRar2').textContent = rn + ' item';
     $('inspName').textContent = o.name; $('inspLine').textContent = o.desc || o.line; $('inspLearn').textContent = o.learned; $('inspWk').textContent = o.w;
     $('m3d').hidden = !o.model; $('m3d').setAttribute('aria-pressed', mode === '3d'); $('mPics').setAttribute('aria-pressed', mode === 'pics');
-    $('inspHint').textContent = mode === '3d' ? 'Drag to turn it' : 'Arrow keys flip through';
+    $('inspHint').textContent = mode === '3d' ? 'Drag to turn it' : (matchMedia('(pointer: coarse)').matches ? 'Swipe to flip through' : 'Arrow keys flip through');
     $('inspThumbs').hidden = mode === '3d';
     $('inspThumbs').innerHTML = o.pics.map((p, k) => `<button data-k="${k}" aria-current="${k === pic}" aria-label="Render ${k + 1}"><img src="${p}" alt="" loading="lazy" /></button>`).join('');
     $('inspView').innerHTML = mode === '3d'
       ? `<model-viewer src="${o.model}" poster="${I}icon-${o.w}.jpg" camera-controls ${o.w === 8 ? 'autoplay camera-orbit="18deg 58deg auto"' : ''} ${o.w === 6 ? 'camera-orbit="200deg 68deg auto"' : o.w === 3 ? 'camera-orbit="180deg 78deg auto"' : ''} auto-rotate auto-rotate-delay="0" rotation-per-second="28deg" shadow-intensity="1.1" shadow-softness=".9" exposure="1.1" environment-image="neutral" interaction-prompt="none" alt="${esc(o.name)}, a 3D model you can turn"></model-viewer>`
       : `<img class="inv-still" src="${o.pics[pic]}" alt="${esc(o.name)}, render ${pic + 1} of ${o.pics.length}" />`;
   }
-  const open = (i, from) => { cur = i; pic = 0; mode = 'pics'; if (ITEMS[i].model && !ITEMS[i].scene) { mode = '3d'; loadMV(); } opener = from || null; render(); box.classList.add('on'); document.documentElement.style.overflow = 'hidden'; tip.classList.remove('on'); $('iClose').focus(); };
-  const close = () => { box.classList.remove('on'); $('inspView').innerHTML = ''; document.documentElement.style.overflow = ''; if (opener) opener.focus(); };
+  const open = (i, from) => { cur = i; pic = 0; mode = 'pics'; if (ITEMS[i].model && !ITEMS[i].scene) { mode = '3d'; loadMV(); } opener = from || null; render(); box.classList.add('on'); document.documentElement.style.overflow = 'hidden'; document.documentElement.classList.add('insp-open'); tip.classList.remove('on'); $('iClose').focus(); };
+  const close = () => { box.classList.remove('on'); $('inspView').innerHTML = ''; document.documentElement.style.overflow = ''; document.documentElement.classList.remove('insp-open'); if (opener) opener.focus(); };
   const step = d => { cur = (cur + d + ITEMS.length) % ITEMS.length; pic = 0; mode = ITEMS[cur].model && !ITEMS[cur].scene ? '3d' : 'pics'; if (mode === '3d') loadMV(); render(); };
   host.addEventListener('click', e => { const s = e.target.closest('.slot'); if (s) open(+s.dataset.i, s); });
   // the featured drop: the legendary pieces take turns on the pedestal
@@ -102,6 +102,14 @@ ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}
     else if (e.key === 'ArrowRight') { if (mode === 'pics' && pic < ITEMS[cur].pics.length - 1) { pic++; render(); } else step(1); }
     else if (e.key === 'ArrowLeft') { if (mode === 'pics' && pic > 0) { pic--; render(); } else step(-1); }
   });
+  // on a phone: swipe across the pictures to flip through them, the way the arrow keys do
+  let sx = null, sy = 0;
+  $('inspView').addEventListener('touchstart', e => { if (mode !== 'pics') return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  $('inspView').addEventListener('touchend', e => {
+    if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) < 45 || Math.abs(dy) > Math.abs(dx)) return;
+    if (dx < 0) { if (pic < ITEMS[cur].pics.length - 1) { pic++; render(); } else step(1); } else { if (pic > 0) { pic--; render(); } else step(-1); }
+  }, { passive: true });
   // the count in the bag's top bar
   const c = document.getElementById('bagCount'); if (c) c.textContent = `${ITEMS.length} / ${ITEMS.length}`;
 })();
