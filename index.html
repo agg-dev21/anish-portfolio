@@ -724,8 +724,6 @@
   .zoom.fade .scene .portal { opacity: 0; pointer-events: none; }
 
   /* the command palette landing */
-  .nav a.l, .nav .btn { transition: opacity .35s var(--ease); }
-  html.at-code .nav a.l, html.at-code .nav .btn { opacity: 0; pointer-events: none; }
   /* a command palette: search the work, arrow to pick, Enter to open */
   .v-cmdk .term { top: max(80px, 10cqh); z-index: 1; }
   .v-cmdk .who { font-size: min(13cqw, 17cqh); color: transparent; -webkit-text-stroke: 2px #ddd7ff; letter-spacing: -.05em; }
@@ -1177,7 +1175,6 @@ const zoom = (() => {
     if (now === N - 1 && !seen()) { try { sessionStorage.setItem('seenIntro', '1'); } catch (e) {} seenMem = true; }
     if (now !== active) {
       active = now;
-      root.classList.toggle('at-code', now === 0);   // the palette already lists the pages, so the nav steps back
       rail.forEach((b, i) => b.setAttribute('aria-current', i === now ? 'step' : 'false'));
       scenes.forEach((el, i) => { el.toggleAttribute('inert', i !== now); el.setAttribute('aria-hidden', i !== now); });
     }
@@ -1728,11 +1725,6 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
   const icon = id => { const a = dock.querySelector(`.app[href="work-${id}.html"] .ic`); return a ? { bg: a.style.getPropertyValue('--bg'), svg: a.innerHTML } : null; };
   const ITEMS = WORK.filter(w => !w.hidden).map(w => ({ name: w.name, kind: ({ ux: 'UX case', games: 'Game', '3d': '3D work', brand: 'Brand', film: 'Film' })[w.type] || 'Project', line: w.line || '', year: w.year, go: () => cut('work-' + w.id + '.html'), ic: icon(w.id) }))
     .concat([
-      { name: 'All the work', kind: 'Page', line: 'Every project, filterable.', go: () => jump('work'), txt: 'W' },
-      { name: 'About me', kind: 'Page', line: 'Where I come from and what I do.', go: () => jump('about'), txt: 'A' },
-      { name: 'Contact', kind: 'Page', line: 'Write me a proper message.', go: () => cut('contact.html'), txt: '@' },
-      { name: 'Portfolios I build', kind: 'Page', line: 'Sites I make for other people.', go: () => cut('portfolios.html'), txt: 'P' },
-      { name: 'Pricing', kind: 'Page', line: 'Portfolio sites from $65, negotiable on scope.', go: () => cut('pricing.html'), txt: '$' },
       { name: 'Play my playlist', kind: 'Music', line: 'What I listen to while I work, on shuffle.', go: () => spot.start(), ic: (() => { const a = dock.querySelector('.app.music .ic'); return a ? { bg: '#120b3a', svg: a.innerHTML } : null; })() },
       { name: 'Résumé', kind: 'PDF', line: 'One page, ranked by what matters.', go: () => open('resume/Anish_Goel_Resume.pdf', '_blank', 'noopener'), txt: 'CV' },
     ]);
