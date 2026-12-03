@@ -212,6 +212,37 @@
   /* ── the plain part ── */
   .after { padding-top: 96px; }
   .divider { padding-top: 104px; padding-bottom: 80px; }
+  /* pricing */
+  .price { padding-top: 110px; scroll-margin-top: 40px; }
+  .price .kick { font: 700 12px/1 "Silkscreen", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); margin-bottom: 18px; }
+  .price .say { font-size: clamp(36px, 5vw, 80px); line-height: .98; letter-spacing: -.03em; font-weight: 700; font-stretch: 85%; max-width: 18ch; }
+  .price .nego { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 10px 16px; border-radius: 999px; font-size: 16px; font-weight: 600; color: var(--ink); background: rgba(233, 180, 76, .12); box-shadow: inset 0 0 0 1px rgba(233, 180, 76, .45); }
+  .price .nego::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+  .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 46px; }
+  .tier { display: flex; flex-direction: column; gap: 16px; padding: clamp(26px, 3vw, 40px); border-radius: 28px; background: rgba(12, 26, 31, .88); box-shadow: inset 0 0 0 1px var(--line), 0 40px 90px -40px rgba(0, 0, 0, .8); }
+  .tier.sig { background: radial-gradient(120% 90% at 100% 0%, rgba(233, 180, 76, .2), transparent 60%), rgba(12, 26, 31, .92); box-shadow: inset 0 0 0 1.5px var(--acc), 0 40px 90px -40px rgba(0, 0, 0, .8); }
+  .tier .tn { font: 700 13px/1 "Silkscreen", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+  .tier.sig .tn { color: var(--acc); }
+  .tier .amt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .tier .amt b { font-size: clamp(48px, 5vw, 76px); font-weight: 800; font-stretch: 80%; letter-spacing: -.035em; line-height: .9; }
+  .tier .amt span { font-size: 15px; color: var(--soft); }
+  .tier .what { font-size: 18px; line-height: 1.45; max-width: 40ch; }
+  .tier ul { list-style: none; padding: 0; display: grid; gap: 9px; font-size: 15.5px; color: var(--soft); }
+  .tier li { position: relative; padding-left: 26px; }
+  .tier li::before { content: ""; position: absolute; left: 0; top: .5em; width: 14px; height: 8px; border-left: 2px solid var(--acc); border-bottom: 2px solid var(--acc); transform: translateY(-50%) rotate(-45deg); }
+  .tier .pick { margin-top: auto; align-self: flex-start; }
+  .price .fine { margin-top: 22px; font-size: 15px; color: var(--soft); max-width: 60ch; }
+  /* the pill that keeps pricing one tap away while you look around */
+  .price-pill { position: fixed; z-index: 60; left: 50%; bottom: 22px; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: #071014; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .7); transform: translate(-50%, 90px); opacity: 0; transition: transform .45s var(--ease), opacity .3s, background .2s; }
+  .price-pill b { font-weight: 800; color: #071014; opacity: .7; }
+  .price-pill.on { transform: translate(-50%, 0); opacity: 1; }
+  .price-pill:hover { background: var(--acc); }
+  #fPkg { width: 100%; height: 50px; padding: 0 14px; border-radius: 14px; border: 0; font: inherit; color: var(--ink); background: rgba(7, 16, 20, .7); box-shadow: inset 0 0 0 1px var(--line); }
+  #fPkg:focus { outline: none; box-shadow: inset 0 0 0 2px var(--acc); }
+  #fPkg option { color: #071014; }
+  @media (max-width: 1000px) { .tiers { grid-template-columns: 1fr; max-width: 620px; } }
+  @media (max-width: 760px) { .price .nego { border-radius: 16px; align-items: flex-start; } .price .nego::before { margin-top: 7px; flex: none; } .price { padding-top: 80px; } .price-pill { bottom: 86px; } }
+  @media (prefers-reduced-motion: reduce) { .price-pill { transition: opacity .2s; } }
   .divider .say { max-width: 24ch; }
   .names { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 30px; }
   .names a { display: inline-flex; align-items: center; height: clamp(54px, 5vw, 74px); padding: 0 .6em; border-radius: 14px; text-decoration: none; font-size: clamp(28px, 3.2vw, 46px); line-height: 1; transition: transform .35s var(--ease); }
@@ -318,6 +349,7 @@
     <a class="l" href="index.html#about">About</a>
     <a class="l" href="contact.html">Contact</a>
     <a class="l" href="portfolios.html" aria-current="page">Portfolios</a>
+    <a class="l" href="#pricing">Pricing</a>
     <a class="btn" href="#write">Start yours</a>
   </div>
 </header>
@@ -329,7 +361,7 @@
       <p class="lede">I design and build portfolio sites one person at a time, starting from the work they make.</p>
       <div>
         <p class="soft">First, two real ones: Ishan Iyer's site, where you drive a car around his world, and Mudit Manocha's, where you take his products apart. Then four made-up people, a sample of the openings I can build. There are many more where those came from.</p>
-        <div class="cta"><a class="btn solid" href="#write">Tell me what you make</a><a class="btn" href="#ishan">See Ishan's site</a></div>
+        <div class="cta"><a class="btn solid" href="#write">Tell me what you make</a><a class="btn" href="#pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -379,6 +411,38 @@
       <p class="keys"><a class="btn solid visit" href="https://mudit-manocha.vercel.app/" target="_blank" rel="noopener">Explore all of Mudit's products</a></p>
     </div>
   </section>
+
+  <!-- pricing, right after the proof and before the made-up rooms -->
+  <section class="wrap price" id="pricing" aria-labelledby="price-h">
+    <p class="kick">Pricing</p>
+    <h2 class="say" id="price-h">Start clean. Go as far as your work wants.</h2>
+    <p class="nego">Every price is negotiable, based on the scope of your project.</p>
+    <div class="tiers">
+      <article class="tier">
+        <p class="tn">Clean build</p>
+        <p class="amt"><b>$65&ndash;95</b></p>
+        <p class="what">A well-made site around your work, with smooth, everyday interactions and animations.</p>
+        <ul><li>Designed around what you make</li><li>Animations and hover effects that feel finished</li><li>Works on phones and computers</li></ul>
+        <button type="button" class="btn solid pick" data-pkg="Clean build ($65-95)">Start with this</button>
+      </article>
+      <article class="tier sig">
+        <p class="tn">Custom build</p>
+        <p class="amt"><b>$150&ndash;250</b></p>
+        <p class="what">A site designed from scratch around your work, with one interaction made only for you, like the rooms on this page: a wheel to throw, strings to strum.</p>
+        <ul><li>A custom interaction built from your work</li><li>A look and layout made from scratch, no template</li><li>Animations through the whole site, not just on hover</li><li>Pages for your work, about and contact</li><li>Put live on the web for you</li><li>Everything in the clean build</li></ul>
+        <button type="button" class="btn solid pick" data-pkg="Custom build ($150-250)">Choose this</button>
+      </article>
+      <article class="tier">
+        <p class="tn">Signature world</p>
+        <p class="amt"><b>$300+</b><span>quoted on what you want</span></p>
+        <p class="what">The whole site is the experience, like Ishan&rsquo;s island you drive around or Mudit&rsquo;s products you take apart.</p>
+        <ul><li>A world built from your work</li><li>Priced by how far it goes</li><li>Everything in the custom build</li></ul>
+        <button type="button" class="btn solid pick" data-pkg="Signature world ($300+)">Ask for a quote</button>
+      </article>
+    </div>
+    <p class="fine">Prices in US dollars, and all of them can move with the scope of the project. Not sure which one? Tell me what you make and I&rsquo;ll tell you what I&rsquo;d build and what it would cost.</p>
+  </section>
+  <a class="price-pill" id="pricePill" href="#pricing" aria-label="See pricing, from 65 US dollars">Pricing <b>from $65</b></a>
 
   <!-- the turn from the real ones to the made-up three -->
   <div class="wrap divider" id="four">
@@ -492,6 +556,7 @@
       <form id="form" novalidate>
         <div class="f"><label for="fName">Your name</label><input id="fName" name="name" type="text" required maxlength="80" autocomplete="name" placeholder="Mira Okafor" /></div>
         <div class="f"><label for="fEmail">Your email</label><input id="fEmail" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com" /></div>
+        <div class="f full"><label for="fPkg">Package</label><select id="fPkg" name="package"><option value="">Not sure yet</option><option value="Clean build ($65-95)">Clean build, $65&ndash;95</option><option value="Custom build ($150-250)">Custom build, $150&ndash;250</option><option value="Signature world ($300+)">Signature world, $300+</option></select></div>
         <div class="f full"><label for="fMsg"><span>What you make, and what you want the site to do</span><span id="count">0 / 600</span></label><textarea id="fMsg" name="message" required maxlength="600" placeholder="I'm an illustrator. I need a site that gets me picture-book work."></textarea></div>
         <div class="hp" aria-hidden="true"><label for="fHp">Leave this empty</label><input id="fHp" name="_honey" type="text" tabindex="-1" autocomplete="off" /></div>
         <div class="send"><button class="btn" type="submit" id="sendBtn">Send to Anish</button><p class="status" id="status" role="status" aria-live="polite"></p></div>
@@ -1073,6 +1138,18 @@ if ($('#rig')) {
 
 /* ── the form: it posts straight to my inbox ── */
 {
+  // a package button picks it in the form and takes you there
+  document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
+    $('#fPkg').value = b.dataset.pkg;
+    $('#write').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(() => $('#fName').focus({ preventScroll: true }), 650);
+  }));
+  // the pricing pill: on while you look around, off at the top, at the prices and at the form
+  {
+    const pill = $('#pricePill'), seen = new Set();
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); pill.classList.toggle('on', !seen.size); }, { threshold: .05 });
+    ['.top', '#pricing', '#write'].forEach(q => { const el = document.querySelector(q); if (el) io.observe(el); });
+  }
   const form = $('#form'), btn = $('#sendBtn'), status = $('#status'), msg = $('#fMsg'), count = $('#count');
   const TO = 'anishgoel.design@gmail.com';
   msg.addEventListener('input', () => { count.textContent = `${msg.value.length} / 600`; });
@@ -1088,11 +1165,11 @@ if ($('#rig')) {
     if (message.length < 10) { msg.focus(); return say('Tell me a little more about what you make, even one sentence.', 'bad'); }
     if ($('#fHp').value) return say('Sent. I\'ll write back within a day.', 'ok');
     btn.disabled = true; btn.textContent = 'Sending…'; say('');
-    const mailto = `mailto:${TO}?subject=${encodeURIComponent('Portfolio build for ' + name)}&body=${encodeURIComponent(message + '\n\n' + name + '\n' + email)}`;
+    const mailto = `mailto:${TO}?subject=${encodeURIComponent('Portfolio build for ' + name)}&body=${encodeURIComponent(($('#fPkg').value ? 'Package: ' + $('#fPkg').value + '\n\n' : '') + message + '\n\n' + name + '\n' + email)}`;
     try {
       const r = await fetch(`https://formsubmit.co/ajax/${TO}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, email, message, _subject: `Portfolio build for ${name}`, _template: 'table', _captcha: 'false' })
+        body: JSON.stringify({ name, email, package: $('#fPkg').value || 'Not sure yet', message, _subject: `Portfolio build for ${name}` + ($('#fPkg').value ? `: ${$('#fPkg').value}` : ''), _template: 'table', _captcha: 'false' })
       });
       const d = await r.json().catch(() => ({}));
       if (r.ok && String(d.success) === 'true') { form.reset(); count.textContent = '0 / 600'; btn.textContent = 'Sent'; say(`Sent. I'll write back to ${email} within a day.`, 'ok'); return; }
