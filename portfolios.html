@@ -260,6 +260,15 @@
   .terms div { padding: 20px 0 22px; border-top: 1px solid var(--line); }
   .terms dt { font-weight: 700; font-stretch: 88%; font-size: clamp(21px, 1.8vw, 26px); letter-spacing: -.012em; margin-bottom: 6px; }
   .terms dd { color: var(--soft); max-width: 42ch; }
+  .howgo { margin-top: 70px; padding-top: 40px; border-top: 1px solid var(--line); }
+  .howgo h2 { font-size: clamp(26px, 2.4vw, 36px); font-weight: 700; font-stretch: 85%; letter-spacing: -.02em; }
+  .steps4 { list-style: none; padding: 0; margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+  .steps4 li { counter-increment: s; display: grid; gap: 6px; align-content: start; padding: 20px; border-radius: 20px; background: rgba(12, 26, 31, .7); box-shadow: inset 0 0 0 1px var(--line); }
+  .steps4 li::before { content: counter(s); font-weight: 800; font-stretch: 78%; font-size: 30px; line-height: 1; color: var(--acc); margin-bottom: 4px; }
+  .steps4 b { font-weight: 700; font-stretch: 88%; font-size: 19px; letter-spacing: -.01em; }
+  .steps4 span { color: var(--soft); font-size: 15px; line-height: 1.4; }
+  @media (max-width: 900px) { .steps4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .steps4 { grid-template-columns: 1fr; } }
   .steps { list-style: none; padding: 0; counter-reset: s; }
   .steps li { counter-increment: s; display: grid; grid-template-columns: 64px minmax(0, 4fr) minmax(0, 6fr); gap: 0 28px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line); }
   .steps li::before { content: counter(s); font-weight: 800; font-stretch: 78%; font-size: 34px; line-height: 1; color: var(--acc); }
@@ -412,38 +421,6 @@
     </div>
   </section>
 
-  <!-- pricing, right after the proof and before the made-up rooms -->
-  <section class="wrap price" id="pricing" aria-labelledby="price-h">
-    <p class="kick">Pricing</p>
-    <h2 class="say" id="price-h">Start clean. Go as far as your work wants.</h2>
-    <p class="nego">Every price is negotiable, based on the scope of your project.</p>
-    <div class="tiers">
-      <article class="tier">
-        <p class="tn">Clean build</p>
-        <p class="amt"><b>$65&ndash;95</b></p>
-        <p class="what">A well-made site around your work, with smooth, everyday interactions and animations.</p>
-        <ul><li>Designed around what you make</li><li>Animations and hover effects that feel finished</li><li>Works on phones and computers</li></ul>
-        <button type="button" class="btn solid pick" data-pkg="Clean build ($65-95)">Start with this</button>
-      </article>
-      <article class="tier sig">
-        <p class="tn">Custom build</p>
-        <p class="amt"><b>$150&ndash;250</b></p>
-        <p class="what">A site designed from scratch around your work, with one interaction made only for you, like the rooms on this page: a wheel to throw, strings to strum.</p>
-        <ul><li>A custom interaction built from your work</li><li>A look and layout made from scratch, no template</li><li>Animations through the whole site, not just on hover</li><li>Pages for your work, about and contact</li><li>Put live on the web for you</li><li>Everything in the clean build</li></ul>
-        <button type="button" class="btn solid pick" data-pkg="Custom build ($150-250)">Choose this</button>
-      </article>
-      <article class="tier">
-        <p class="tn">Signature world</p>
-        <p class="amt"><b>$300+</b><span>quoted on what you want</span></p>
-        <p class="what">The whole site is the experience, like Ishan&rsquo;s island you drive around or Mudit&rsquo;s products you take apart.</p>
-        <ul><li>A world built from your work</li><li>Priced by how far it goes</li><li>Everything in the custom build</li></ul>
-        <button type="button" class="btn solid pick" data-pkg="Signature world ($300+)">Ask for a quote</button>
-      </article>
-    </div>
-    <p class="fine">Prices in US dollars, and all of them can move with the scope of the project. Not sure which one? Tell me what you make and I&rsquo;ll tell you what I&rsquo;d build and what it would cost.</p>
-  </section>
-  <a class="price-pill" id="pricePill" href="#pricing" aria-label="See pricing, from 65 US dollars">Pricing <b>from $65</b></a>
-
   <!-- the turn from the real ones to the made-up three -->
   <div class="wrap divider" id="four">
     <p class="say">And four made-up people, each with an opening that could only be theirs.</p>
@@ -518,36 +495,51 @@
 
   <div class="wrap after" id="yours">
     <p class="say">Yours won't look like any of these. It starts from your work.</p>
-    <p class="lede" style="margin-top:22px;max-width:40ch;color:var(--soft)">Mira, Theo, Priya and Noor aren't real clients. The wheel, the string, the vines and the cloth are effects I can build, and they're four out of many.</p>
+    <p class="lede" style="margin-top:22px;max-width:44ch;color:var(--soft)">Mira, Theo, Priya and Noor aren't real clients. Their openings are effects I can build, four out of many.</p>
+  </div>
 
-    <section class="sec">
-      <h2>What you get</h2>
-      <dl class="terms">
-        <div><dt>A site built around your work</dt><dd>I start from what you make and who needs to see it. The layout follows the work. There is no template underneath.</dd></div>
-        <div><dt>One thing people remember</dt><dd>An opening that does something only you would do. Light enough to load fast, good enough that someone shows a friend.</dd></div>
-        <div><dt>A page for every project</dt><dd>Each project gets room to explain itself: the problem, what you did, the pictures, and who you made it with.</dd></div>
-        <div><dt>Files that are yours</dt><dd>Plain HTML, CSS and JavaScript. No site builder and no subscription. When it's done, you have everything.</dd></div>
-      </dl>
-    </section>
+  <!-- the business end, in one line: prices, how it goes, then the form -->
+  <section class="wrap price" id="pricing" aria-labelledby="price-h">
+    <p class="kick">Pricing</p>
+    <h2 class="say" id="price-h">Start clean. Go as far as your work wants.</h2>
+    <p class="nego">Every price is negotiable, based on the scope of your project.</p>
+    <div class="tiers">
+      <article class="tier">
+        <p class="tn">Clean build</p>
+        <p class="amt"><b>$65&ndash;95</b></p>
+        <p class="what">A well-made site around your work, with smooth, everyday interactions and animations.</p>
+        <ul><li>Designed around what you make</li><li>Animations and hover effects that feel finished</li><li>Works on phones and computers</li></ul>
+        <button type="button" class="btn solid pick" data-pkg="Clean build ($65-95)">Start with this</button>
+      </article>
+      <article class="tier sig">
+        <p class="tn">Custom build</p>
+        <p class="amt"><b>$150&ndash;250</b></p>
+        <p class="what">A site designed from scratch around your work, with one interaction made only for you, like the rooms above: a wheel to throw, strings to strum.</p>
+        <ul><li>A custom interaction built from your work</li><li>A look and layout made from scratch, no template</li><li>Animations through the whole site</li><li>Everything in the clean build</li></ul>
+        <button type="button" class="btn solid pick" data-pkg="Custom build ($150-250)">Choose this</button>
+      </article>
+      <article class="tier">
+        <p class="tn">Signature world</p>
+        <p class="amt"><b>$300+</b><span>quoted on what you want</span></p>
+        <p class="what">The whole site is the experience, like Ishan&rsquo;s island you drive around or Mudit&rsquo;s products you take apart.</p>
+        <ul><li>A world built from your work</li><li>Priced by how far it goes</li><li>Everything in the custom build</li></ul>
+        <button type="button" class="btn solid pick" data-pkg="Signature world ($300+)">Ask for a quote</button>
+      </article>
+    </div>
+    <p class="fine">Prices in US dollars, and all of them can move with the scope of the project. Not sure which one? Tell me what you make and I&rsquo;ll tell you what I&rsquo;d build and what it would cost.</p>
+  </section>
+  <a class="price-pill" id="pricePill" href="#pricing" aria-label="See pricing, from 65 US dollars">Pricing <b>from $65</b></a>
 
-    <section class="sec">
-      <h2>How it goes</h2>
-      <ol class="steps">
-        <li><b>You tell me what you make</b><p>The projects, a few lines on each, and who you want to hire you.</p></li>
-        <li><b>I send back a direction</b><p>One page: the idea for your opening, the type and the colors. We change it until it's right.</p></li>
-        <li><b>I build it</b><p>You get a link and watch it come together, on your phone as well as your laptop.</p></li>
-        <li><b>It goes live</b><p>On your own address, with all the files handed over.</p></li>
+  <div class="wrap">
+    <section class="howgo" aria-labelledby="how-h">
+      <h2 id="how-h">How it goes</h2>
+      <ol class="steps4">
+        <li><b>You tell me what you make</b><span>A few lines on the work, and who should see it.</span></li>
+        <li><b>I send a direction</b><span>The idea for your opening, the type and the colours.</span></li>
+        <li><b>I build it</b><span>You watch it come together on a live link.</span></li>
+        <li><b>It goes live</b><span>On your own address, with every file handed over.</span></li>
       </ol>
     </section>
-
-    <section class="sec">
-      <h2>The proof</h2>
-      <div>
-        <p class="lede" style="max-width:34ch">My own site opens on a night sea where the stars form my name. I designed and built it the same way.</p>
-        <div class="cta" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn solid" href="index.html">See my home page</a><a class="btn" href="project.html?p=hooker">See a project page</a></div>
-      </div>
-    </section>
-
     <section class="ask" id="write" aria-labelledby="write-h">
       <div>
         <h2 id="write-h">Tell me what you make.</h2>
@@ -616,7 +608,7 @@ document.querySelectorAll('.stage').forEach(st => {
 });
 
 /* ── opening: each letter in a different hand, and touching one changes it ── */
-{
+if (document.getElementById('alike')) {   // only where this piece is on the page
   const HANDS = [
     { f: '"Fraunces", serif', s: 'italic', w: 400, v: '"SOFT" 100, "WONK" 1' },
     { f: '"Unbounded", sans-serif', w: 900, ls: '-.06em' },
@@ -660,7 +652,7 @@ document.querySelectorAll('.stage').forEach(st => {
 }
 
 /* ── Ishan: a small Mossreach you can drive around. Each place sends you to his real site. ── */
-{
+if (document.getElementById('driveCv')) {   // only where this piece is on the page
   const box = document.getElementById('drive'), cv = document.getElementById('driveCv'), ctx = cv.getContext('2d');
   const stop = document.getElementById('driveStop'), sName = document.getElementById('stopName'), sWhat = document.getElementById('stopWhat');
   const MW = 1090, MH = 720;   // the map's own size; everything below is in map pixels
@@ -737,7 +729,7 @@ document.querySelectorAll('.stage').forEach(st => {
 window.PX = window.PX || {};   /* hooks the phone version (portfolios-phone.js) uses; desktop never calls them */
 
 /* ── Mira: a pot on a wheel you shape by dragging ── */
-{
+if (document.getElementById('clayCv')) {   // only where this piece is on the page
   const cv = $('#clayCv'), stage = cv.parentElement;
   const N = 64; let r = [], tgt = [], g, spin = 0, drag = null;
   const shape = () => { for (let i = 0; i < N; i++) { const t = i / (N - 1); const v = .34 + .12 * Math.sin(t * Math.PI * 1.1) - .05 * t; r[i] = tgt[i] = v; } };
@@ -803,7 +795,7 @@ window.PX = window.PX || {};   /* hooks the phone version (portfolios-phone.js) 
 }
 
 /* ── Theo: a string that rings when you pluck it ── */
-{
+if (document.getElementById('soundCv')) {   // only where this piece is on the page
   const cv = $('#soundCv'), stage = cv.parentElement, nm = $('#soundNm');
   'THEO MARSH'.split('').forEach(ch => { const s = document.createElement('span'); s.textContent = ch === ' ' ? ' ' : ch; nm.appendChild(s); });
   const ls = [...nm.children];
@@ -868,7 +860,7 @@ window.PX = window.PX || {};   /* hooks the phone version (portfolios-phone.js) 
 }
 
 /* ── Priya: vines follow you across the sheet ── */
-{
+if (document.getElementById('plantCv')) {   // only where this piece is on the page
   const cv = $('#plantCv'), stage = cv.parentElement;
   let g, tips = [], last = null, seeded = false;
   const INK = ['#1f3a26', '#2f5a36', '#3f6e3c'], BLOOM = ['#e0567a', '#f08a4b', '#f2c14e', '#b06ab3', '#ffffff'];
@@ -923,7 +915,7 @@ window.PX = window.PX || {};   /* hooks the phone version (portfolios-phone.js) 
 }
 
 /* ── Noor: a woven cloth on a rod. Verlet cloth, textured triangle by triangle, shaded by its folds ── */
-{
+if (document.getElementById('clothCv')) {   // only where this piece is on the page
   const cv = $('#clothCv'), stage = cv.parentElement, COLS = 30, ROWS = 22;
   let g, tex = document.createElement('canvas'), P = [], C = [], rest = 0, grab = null, gustT = -1e9, ox = 0, oy = 0, cw = 0, ch = 0;
   const coarse = matchMedia('(pointer: coarse)').matches;
@@ -1137,7 +1129,7 @@ if ($('#rig')) {
 })();
 
 /* ── the form: it posts straight to my inbox ── */
-{
+if (document.getElementById('form')) {   // only where this piece is on the page
   // a package button picks it in the form and takes you there
   document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
     $('#fPkg').value = b.dataset.pkg;
