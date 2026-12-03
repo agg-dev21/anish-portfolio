@@ -536,27 +536,6 @@
   .sp-win button:hover, .sp-win button:focus-visible { background: rgba(255, 212, 71, .16); color: var(--y); outline: none; }
   .sp-min .p, .sp.mini .sp-min .m { display: none; }
   .sp.mini .sp-min .p { display: inline; }
-  /* the lyrics panel: Lyric Wave's word-by-word fill */
-  .sp-lyr { --hi: #ffcf6b; margin: 0 12px 10px; padding: 9px 12px 10px; border-radius: 14px; background: linear-gradient(160deg, rgba(74, 43, 214, .35), rgba(194, 57, 122, .18)), #120b3a; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
-  .sp-lyr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px !important; }
-  .lw-mark { display: inline-flex; align-items: center; gap: 6px; font: 700 9px/1 "Silkscreen", monospace; letter-spacing: .06em; color: #a99fe6; text-decoration: none; text-transform: uppercase; }
-  .lw-mark i { width: 12px; height: 9px; background: linear-gradient(90deg, var(--hi) 0 2px, transparent 2px 3.3px, var(--hi) 3.3px 5.3px, transparent 5.3px 6.6px, var(--hi) 6.6px 8.6px, transparent 8.6px 9.9px, var(--hi) 9.9px); -webkit-mask: linear-gradient(transparent 30%, #000 30%) 0 0 / 3.3px 100%, linear-gradient(#000, #000); }
-  .lw-mark:hover { color: var(--hi); }
-  .sp-scr { padding: 4px 8px !important; border-radius: 99px; font: 700 9px/1 "Silkscreen", monospace; letter-spacing: .05em; color: #120b3a !important; background: var(--hi) !important; }
-  .sp-lines { position: relative; height: 92px; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
-  .sp-list { transition: transform .45s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
-  .sp-ln { --d: 3; margin: 0 !important; padding: 3px 0; font: 800 17px/1.22 "Archivo", sans-serif; letter-spacing: -.01em; color: rgba(255, 255, 255, .9); opacity: calc(1 - var(--d) * .26); filter: blur(calc(var(--d) * .7px)); transform-origin: 0 50%; transform: scale(calc(1 - var(--d) * .05)); transition: opacity .35s, filter .35s, transform .35s; }
-  .sp-ln.on { opacity: 1; filter: none; transform: none; }
-  .sp-ln .w { display: inline; }
-  .sp-ln.on .w { --f: 0; color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(90deg, var(--hi) calc(var(--f) * 112% - 12%), #fff calc(var(--f) * 112%)); }
-  .sp-ln.on .w[style*="--f: 1"] { text-shadow: none; }
-  .sp-ln.gap { display: flex; gap: 6px; padding: 9px 0; }
-  .sp-ln.gap i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .5); }
-  .sp-ln.gap.on i { animation: breathe 2.2s ease-in-out infinite; } .sp-ln.gap.on i:nth-child(2) { animation-delay: .25s; } .sp-ln.gap.on i:nth-child(3) { animation-delay: .5s; }
-  @keyframes breathe { 50% { transform: scale(1.5); background: var(--hi); } }
-  .sp-lmsg { display: none; margin: 0 !important; padding: 6px 0 4px; font-size: 12.5px; line-height: 1.4; color: #bdb5ff; }
-  .sp-lyr.msg .sp-lmsg { display: block; } .sp-lyr.msg .sp-lines { display: none; }
-  .sp.mini .sp-lyr { display: none; }
   .sp-slot { margin: 0 12px 12px; padding: 7px; border-radius: 14px; background: #0f0a30; box-shadow: inset 0 2px 6px rgba(0, 0, 0, .6); }
   .sp-slot span { display: block; padding: 1px 6px 7px; font: 700 9px/1 "Silkscreen", monospace; letter-spacing: .05em; color: #6f66c4; }
   .sp-frame { height: 80px; border-radius: 10px; overflow: hidden; background: #160f4a; }
@@ -1289,11 +1268,6 @@ const spot = (() => {
       </div>
       <div class="sp-win"><button type="button" class="sp-min" aria-label="Fold the player" aria-expanded="true"><svg viewBox="0 0 16 16"><path class="m" d="M3 7h10v2H3z"/><path class="p" d="M7 3h2v4h4v2H9v4H7V9H3V7h4z"/></svg></button><button type="button" class="sp-x" aria-label="Close the player"><svg viewBox="0 0 16 16"><path d="M4 3l4 4 4-4 1 1-4 4 4 4-1 1-4-4-4 4-1-1 4-4-4-4z"/></svg></button></div>
     </div>
-    <div class="sp-lyr">
-      <p class="sp-lyr-top"><a class="lw-mark" href="project.html?p=lyricwave" title="Lyric Wave, the lyrics app I built"><i aria-hidden="true"></i>Lyric Wave</a><button type="button" class="sp-scr" hidden>Hinglish</button></p>
-      <div class="sp-lines" aria-hidden="true"><div class="sp-list"></div></div>
-      <p class="sp-lmsg"></p>
-    </div>
     <div class="sp-slot"><span>playing through spotify</span><div class="sp-frame"><div id="spEmbed"></div></div></div>`;
   document.body.appendChild(box);
   const $s = q => box.querySelector(q);
@@ -1304,76 +1278,7 @@ const spot = (() => {
     nEl.textContent = 'track ' + String(at + 1).padStart(2, '0') + ' / ' + String(L.length).padStart(2, '0');
     bar.style.transform = 'scaleX(0)';
     tEl.classList.remove('in'); void tEl.offsetWidth; tEl.classList.add('in');
-    lyr.load(s);
   }
-  // ── lyrics, by the Lyric Wave engine: synced lines from LRCLIB, a word-by-word fill, Hinglish for Hindi songs ──
-  const lyr = (() => {
-    const list = $s('.sp-list'), msg = $s('.sp-lmsg'), scr = $s('.sp-scr'), panel = $s('.sp-lyr');
-    let lines = [], els = [], words = [], act = -2, raf = 0, mode = 'roman', hasRoman = false, rate = .014, token = 0;
-    let last = { pos: 0, at: 0, dur: 0 };
-    const MODES = ['roman', 'orig'];
-    const say = t => { msg.textContent = t; panel.classList.toggle('msg', !!t); };
-    const engine = () => window.LyricWave ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'lyricwave.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
-    function build() {
-      list.innerHTML = ''; els = []; words = []; act = -2;
-      lines.forEach(L => {
-        const d = document.createElement('p'); d.className = 'sp-ln' + (L.interlude ? ' gap' : '');
-        const ws = [];
-        if (L.interlude) { d.innerHTML = '<i></i><i></i><i></i>'; }
-        else {
-          const text = (mode === 'roman' && L.roman) ? L.roman : (L.orig || L.roman || '');
-          text.split(/\s+/).filter(Boolean).forEach(w => { const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w + ' '; d.appendChild(sp); ws.push({ el: sp, n: w.length + 1, f: -1 }); });
-        }
-        list.appendChild(d); els.push(d); words.push(ws);
-      });
-      // the song's own singing speed, so a line fills as fast as it is sung
-      const r = []; lines.forEach((L, i) => { const n = lines[i + 1]; if (!L.interlude && n && n.t > L.t) r.push(((L.roman || L.orig || '').length + 1) / (n.t - L.t)); });
-      r.sort((a, b) => a - b); rate = r.length ? Math.max(.008, r[r.length >> 1]) : .014;
-    }
-    function load(s) {
-      const my = ++token; lines = []; list.innerHTML = ''; scr.hidden = true; say('Finding the lyrics\u2026');
-      engine().then(() => window.LyricWave.getLyrics({ id: s.id, name: s.t, artists: s.a.split(', '), album: '', durationMs: s.d || 0 })).then(r => {
-        if (my !== token) return;
-        if (r && r.kind === 'error') { say('The lyrics could not load right now.'); return; }
-        if (!r || r.kind !== 'synced' || !r.lines.length) { say('No verified lyrics for this one. Just vibe.'); return; }
-        lines = r.lines; hasRoman = r.romanSource && r.romanSource !== 'none';
-        scr.hidden = !hasRoman; mode = hasRoman ? 'roman' : 'orig'; scr.textContent = 'Hinglish';
-        say(''); build(); tick();
-      }).catch(() => { if (my === token) say('The lyrics could not load right now.'); });
-    }
-    scr.addEventListener('click', () => { mode = mode === 'roman' ? 'orig' : 'roman'; scr.textContent = mode === 'roman' ? 'Hinglish' : 'Original'; build(); act = -2; tick(true); });
-    // Spotify reports the position now and then; between reports the clock runs on
-    function update(d, isPlaying) { last = { pos: d.position || 0, at: performance.now(), dur: d.duration || 0, playing: isPlaying }; go(); }
-    const preview = () => { const s = cur(); return last.dur && s && s.d && s.d - last.dur > 15000; };
-    function tick(force) {
-      raf = 0;
-      if (!lines.length || box.classList.contains('mini') || box.hidden || document.hidden) return;
-      if (preview()) { if (!panel.classList.contains('prev')) { panel.classList.add('prev'); say('Spotify is playing a 30-second preview, so the lyrics can\u2019t follow along. Log into Spotify in this browser for full songs.'); } return; }
-      if (panel.classList.contains('prev')) { panel.classList.remove('prev'); say(''); }
-      const pos = last.pos + (last.playing ? performance.now() - last.at : 0) + 120;
-      let i = -1; for (let k = 0; k < lines.length; k++) { if (lines[k].t <= pos) i = k; else break; }
-      if (i !== act || force) {
-        if (els[act]) els[act].classList.remove('on');
-        act = i;
-        els.forEach((el, k) => { const dist = Math.abs(k - Math.max(0, i)); el.style.setProperty('--d', Math.min(3, dist)); el.classList.toggle('past', k < i); });
-        if (els[i]) { els[i].classList.add('on'); list.style.transform = `translateY(${(-els[i].offsetTop + (list.parentElement.clientHeight - els[i].offsetHeight) / 2).toFixed(1)}px)`; }
-        else list.style.transform = 'translateY(0)';
-      }
-      // the word fill on the line being sung
-      const L = lines[i], ws = words[i];
-      if (L && ws && ws.length) {
-        const nx = lines[i + 1], chars = ws.reduce((a, w) => a + w.n, 0);
-        const end = Math.min(nx ? nx.t - 120 : L.t + 5000, L.t + Math.max(700, chars / rate), L.t + 9000);
-        const p = Math.min(1, Math.max(0, (pos - L.t) / Math.max(300, end - L.t)) * 1.06);
-        let acc = 0;
-        for (const w of ws) { const f = Math.min(1, Math.max(0, (p * chars - acc) / w.n)); const v = f.toFixed(2); if (v !== w.f) { w.f = v; w.el.style.setProperty('--f', v); } acc += w.n; }
-      }
-      if (last.playing) raf = requestAnimationFrame(() => tick());
-    }
-    const go = () => { if (!raf) raf = requestAnimationFrame(() => tick()); };
-    return { load, update, go };
-  })();
-
   // the equaliser: pixel columns that bounce while the music plays (Spotify keeps the real audio to itself)
   const COLS = 20, ROWS = 6, h = new Array(COLS).fill(.6), v = new Array(COLS).fill(0);
   function eqStep() {
@@ -1405,7 +1310,6 @@ const spot = (() => {
             const d = e.data; if (!d) return;
             if (!d.isPaused) wantPlay = false;
             setPlaying(!d.isPaused);
-            lyr.update(d, !d.isPaused);
             if (d.duration) {
               bar.style.transform = `scaleX(${Math.min(1, d.position / d.duration).toFixed(3)})`;
               if (!ended && d.position > 0 && d.position >= d.duration - 700) { ended = true; setTimeout(() => step(1), 400); }
@@ -1433,11 +1337,11 @@ const spot = (() => {
   $s('.sp-next').addEventListener('click', () => step(1));
   $s('.sp-play').addEventListener('click', () => { if (ctl) ctl.togglePlay(); });
   const min = $s('.sp-min');
-  const fold = m => { box.classList.toggle('mini', m); min.setAttribute('aria-expanded', !m); min.setAttribute('aria-label', m ? 'Open the player' : 'Fold the player'); if (!m) { eqGo(); lyr.go(); } };
+  const fold = m => { box.classList.toggle('mini', m); min.setAttribute('aria-expanded', !m); min.setAttribute('aria-label', m ? 'Open the player' : 'Fold the player'); if (!m) eqGo(); };
   min.addEventListener('click', () => fold(!box.classList.contains('mini')));
   $s('.sp-turn').addEventListener('click', () => { if (box.classList.contains('mini')) fold(false); });
   $s('.sp-x').addEventListener('click', () => close());
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { eqGo(); lyr.go(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) eqGo(); });
   function open() { box.hidden = false; fold(false); requestAnimationFrame(() => box.classList.add('on')); }
   async function start() {
     if (!L) return false;
@@ -1449,9 +1353,6 @@ const spot = (() => {
   function close() { pause(); box.classList.remove('on'); setTimeout(() => { if (!box.classList.contains('on')) box.hidden = true; }, 450); }
   return { start, pause, on: () => playing };
 })();
-
-// arriving from the Lyric Wave page: open the player so the lyrics can be seen working
-if (location.hash === '#music') addEventListener('load', () => setTimeout(() => spot.start(), 600));
 
 const music = (() => {
   let ac = null, master = null, an = null, timer = 0, playing = false, next = 0, step = 0, raf = 0;
@@ -1534,6 +1435,10 @@ const music = (() => {
       heard: ['linear-gradient(160deg,#16a394,#0b5d56)', '<g fill="#fff"><rect x="12" y="17" width="5" height="30" rx="2.5"/><rect x="21" y="21" width="5" height="22" rx="2.5"/><rect x="30" y="25" width="5" height="14" rx="2.5"/><rect x="39" y="28.5" width="5" height="7" rx="2.5" opacity=".8"/><rect x="48" y="30.5" width="5" height="3" rx="1.5" opacity=".6"/></g>'],
       dishcover: ['linear-gradient(160deg,#fff1d6,#ffd9a0)', '<path d="M14 18c3-2 4 1 7-1M24 15c3-2 4 1 7-1" stroke="#e4452f" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/><circle cx="32" cy="22" r="3" fill="#7a2a18"/><path d="M12 42a20 18 0 0 1 40 0z" fill="#e4452f"/><path d="M18 36a14 12 0 0 1 8-9" stroke="#ff9a7a" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="8" y="43" width="48" height="5" rx="2.5" fill="#7a2a18"/>'],
       cogniva: ['linear-gradient(160deg,#dcebff,#8fb6ff)', '<path d="M32 9v6" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="8" r="3.5" fill="#ff6b9a"/><rect x="13" y="17" width="38" height="30" rx="11" fill="#fff"/><circle cx="25" cy="30" r="3.6" fill="#1e3a8a"/><circle cx="39" cy="30" r="3.6" fill="#1e3a8a"/><path d="M26 38q6 5 12 0" stroke="#1e3a8a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="37" r="2.6" fill="#ffb3c9"/><circle cx="44" cy="37" r="2.6" fill="#ffb3c9"/>'],
+      marlowe: ['linear-gradient(170deg,#1d1838,#0b0a0d 70%)', '<circle cx="47" cy="15" r="6" fill="#efe4c8"/><circle cx="50" cy="13" r="5.4" fill="#1a1633"/><path d="M10 52V31l8-6v-6h4v3l10-8 22 17v21z" fill="#05040a"/><path d="M10 52V31l8-6v-6h4v3l10-8 22 17v21" fill="none" stroke="#efe4c8" stroke-width="1.6" stroke-linejoin="round" opacity=".55"/><rect x="28" y="33" width="8" height="10" rx="1" fill="#ffcf7a"/><rect x="16" y="36" width="5" height="7" fill="#2a2540"/><rect x="43" y="36" width="5" height="7" fill="#2a2540"/><path d="M24 52h16" stroke="#ffcf7a" stroke-width="2" opacity=".35"/>'],
+      buko: ['#e9c277', '<circle cx="32" cy="33" r="20" fill="#0038a7"/><circle cx="32" cy="33" r="9.5" fill="#fff"/><text x="32" y="37.4" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="900" font-size="12" fill="#a81124">B</text><path d="M19 24a16 16 0 0 1 9-7" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".45"/><ellipse cx="32" cy="55" rx="14" ry="2.5" fill="#723c0e" opacity=".25"/>'],
+      forsyth: ['#fdf6ec', '<g transform="translate(32 32)"><g fill="#c8423a"><ellipse cx="0" cy="-11" rx="7" ry="10"/><ellipse cx="0" cy="11" rx="7" ry="10"/></g><g fill="#3f8a5a"><ellipse cx="-11" cy="0" rx="10" ry="7"/><ellipse cx="11" cy="0" rx="10" ry="7"/></g><circle r="6" fill="#e0a83a"/><circle r="2.4" fill="#fdf6ec"/></g><path d="M6 6h8M50 58h8M6 58l5-5M58 6l-5 5" stroke="#e0a83a" stroke-width="2" stroke-linecap="round" opacity=".7"/>'],
+      lyricwave: ['linear-gradient(135deg,#5b34ff,#4a2bd6 55%,#c2397a)', '<defs><linearGradient id="lwf" gradientUnits="userSpaceOnUse" x1="10.7" x2="53.3"><stop offset=".7" stop-color="#ffcf6b"/><stop offset=".7" stop-color="#fff"/></linearGradient></defs><g fill="url(#lwf)"><rect x="10.7" y="22.6" width="5.5" height="18.8" rx="2.75"/><rect x="20" y="15.1" width="5.5" height="33.8" rx="2.75"/><rect x="29.2" y="19.5" width="5.5" height="25" rx="2.75"/><rect x="38.5" y="11.4" width="5.5" height="41.2" rx="2.75"/><rect x="47.8" y="21.4" width="5.5" height="21.2" rx="2.75"/></g>'],
     };
     const svg = b => `<svg viewBox="0 0 64 64" aria-hidden="true">${b}</svg>`;
     const app = (href, name, bg, body, extra = '') => `<a class="app${extra}" href="${href}" aria-label="${esc(name)}"${href === '#' ? ' data-cmd="play"' : ''}${href.endsWith('.pdf') ? ' target="_blank" rel="noopener"' : ''}><span class="ic" style="--bg:${bg}">${body}</span><span class="tip">${esc(name)}</span></a>`;

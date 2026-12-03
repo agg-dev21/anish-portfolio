@@ -1,0 +1,212 @@
+/* Lyric Wave's page, in Lyric Wave's own brand: night, indigo and plum light, amber fill, Plus Jakarta Sans.
+   And the app itself, working on the page: a beat with widget: 'lyric-wave' gets a live player that runs a real
+   song's synced lyrics (pulled by the Lyric Wave engine from LRCLIB) on the song's own timing. No audio here. */
+(() => {
+const isLW = () => window.PROJECT_ID === 'lyricwave' || new URLSearchParams(location.search).get('p') === 'lyricwave';
+const AMBER = '#ffcf6b', NIGHT = '#0d0b14', INDIGO = '#4a2bd6', PLUM = '#c2397a';
+const SONG = { id: 'lw-demo-ryb', name: 'Rock Your Body', artists: ['Justin Timberlake'], album: 'Justified', durationMs: 267267, cover: 'images/lyricwave/ryb.jpg' };
+// if LRCLIB can't be reached, the app's own invented demo lines stand in
+const FALLBACK = { name: 'Demo track', artist: 'Lyric Wave', durationMs: 60000, lines: [
+  { t: 0, interlude: true }, { t: 3000, orig: 'This is how a line looks while it is sung' }, { t: 8000, orig: 'Every word fills as the singer reaches it' },
+  { t: 13000, orig: 'Lines that are coming stay soft and blurred' }, { t: 18000, orig: 'So your eye stays on the one in front of you' },
+  { t: 23000, orig: 'Click any line and the song jumps there' }, { t: 28000, interlude: true }, { t: 32000, orig: 'On a real song the timing comes from LRCLIB' },
+  { t: 37000, orig: 'Matched by title, artist and length' }, { t: 42000, orig: 'So it never shows another song’s words' } ] };
+
+const css = `
+@font-face { font-family: "Plus Jakarta Sans"; src: url(fonts/jakarta-latin.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@property --f { syntax: "<number>"; inherits: false; initial-value: 0; }
+html.lw-page { --bg: ${NIGHT}; --lamp: ${AMBER}; --raise: #16122a; --line: rgba(255, 255, 255, .12); }
+html.lw-page body { background: ${NIGHT}; }
+html.lw-page #abyss { background: radial-gradient(60vmax 60vmax at -10% -10%, rgba(74, 43, 214, .55), transparent 60%), radial-gradient(55vmax 55vmax at 110% 30%, rgba(194, 57, 122, .32), transparent 60%), radial-gradient(50vmax 50vmax at 20% 110%, rgba(74, 43, 214, .28), transparent 60%), ${NIGHT}; }
+html.lw-page .cs-top h1, html.lw-page .cs-hook, html.lw-page .cs-beat h2, html.lw-page .cs-out, html.lw-page .cs-out *, html.lw-page .lwd { font-family: "Plus Jakarta Sans", "Archivo", sans-serif; font-stretch: 100%; }
+html.lw-page .cs-top h1 { display: flex; align-items: center; gap: .22em; font-size: clamp(46px, 5.4vw, 92px); font-weight: 800; letter-spacing: -.045em; text-transform: lowercase; white-space: nowrap; }
+html.lw-page .cs-top h1 .lw-ic { width: .9em; height: .9em; flex: none; border-radius: 22%; box-shadow: 0 18px 50px -14px rgba(74, 43, 214, .9); }
+html.lw-page .cs-top h1 .lw-wm { --f: 0; padding-bottom: .12em; margin-bottom: -.12em; background: linear-gradient(90deg, ${AMBER} calc(var(--f) * 64%), #fff calc(var(--f) * 64%)); -webkit-background-clip: text; background-clip: text; color: transparent; transition: --f 1.6s cubic-bezier(.3, .7, .2, 1) .3s; }
+html.lw-page .cs-top h1.lit .lw-wm { --f: 1; }
+html.lw-page .cs-hook { font-weight: 800; letter-spacing: -.03em; }
+html.lw-page .cs-tag { color: ${AMBER}; }
+html.lw-page .btn.solid { background: ${AMBER}; color: ${NIGHT}; }
+html.lw-page .cs-reel, html.lw-page .cs-beat img { border-radius: 20px; }
+/* claims fill word by word as they come into view, like a line being sung */
+html.lw-page .cs-beat h2 .fw { --f: 0; padding-bottom: .1em; margin-bottom: -.1em; background: linear-gradient(90deg, ${AMBER} calc(var(--f) * 112% - 12%), currentColor calc(var(--f) * 112%)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; transition: --f .38s linear; }
+html.lw-page .cs-beat h2.sung .fw { --f: 1; }
+html.lw-page .cs-beat h2.sung.done .fw { -webkit-text-fill-color: currentColor; background: none; color: #fff; transition: none; }
+
+/* ── the player ── */
+.lwd { position: relative; display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: 34px; padding: clamp(22px, 3.4vw, 48px); border-radius: 28px; overflow: hidden; background: ${NIGHT}; color: #fff; isolation: isolate; outline: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 50px 100px -40px rgba(0, 0, 0, .9); }
+.lwd:focus-visible { box-shadow: 0 0 0 2px ${AMBER}, 0 50px 100px -40px rgba(0, 0, 0, .9); }
+.lwd-bg { position: absolute; inset: -20%; z-index: -1; background: var(--art) center / cover; filter: blur(60px) saturate(1.6) brightness(.5); opacity: .8; }
+.lwd-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 11, 20, .35), rgba(13, 11, 20, .75)); }
+.lwd-cover { width: 100%; aspect-ratio: 1; border-radius: 18px; object-fit: cover; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8); background: #1b1530; }
+.lwd-title { display: block; margin-top: 18px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.lwd-artist { display: block; margin-top: 2px; font-size: 15px; color: rgba(255, 255, 255, .62); }
+.lwd-seek { position: relative; height: 18px; margin-top: 14px; cursor: pointer; touch-action: none; }
+.lwd-seek::before, .lwd-seek i { content: ""; position: absolute; left: 0; top: 7px; height: 4px; border-radius: 2px; }
+.lwd-seek::before { right: 0; background: rgba(255, 255, 255, .18); }
+.lwd-seek i { width: 0; background: #fff; }
+.lwd-times { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255, 255, 255, .55); font-variant-numeric: tabular-nums; }
+.lwd-ctl { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.lwd-ctl button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; background: rgba(255, 255, 255, .1); transition: background .2s, transform .15s; }
+.lwd-ctl button:hover { background: rgba(255, 255, 255, .2); } .lwd-ctl button:active { transform: scale(.94); }
+.lwd-ctl .pp { width: 52px; height: 52px; background: #fff; color: ${NIGHT}; }
+.lwd-ctl .pp:hover { background: ${AMBER}; }
+.lwd-ctl svg { width: 18px; height: 18px; fill: currentColor; }
+.lwd .i-pause, .lwd.playing .i-play { display: none; } .lwd.playing .i-pause { display: block; }
+.lwd-note { margin: 16px 0 0; font-size: 13px; line-height: 1.45; color: rgba(255, 255, 255, .55); }
+.lwd-src { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; color: rgba(255, 255, 255, .45); }
+.lwd-lyrics { position: relative; height: clamp(300px, 46vh, 460px); overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 16%, #000 80%, transparent); mask: linear-gradient(transparent, #000 16%, #000 80%, transparent); }
+.lwd-track { transition: transform .55s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
+.lwd-ln { --d: 4; margin: 0; padding: 10px 0; font-size: clamp(24px, 2.8vw, 40px); font-weight: 800; line-height: 1.18; letter-spacing: -.015em; cursor: pointer; transform-origin: 0 50%;
+  opacity: calc(1 - var(--d) * .2); filter: blur(calc(var(--d) * .9px)); transform: scale(calc(1 - var(--d) * .035)); transition: opacity .4s, filter .4s, transform .4s; }
+.lwd-ln.far { visibility: hidden; }
+.lwd-ln:hover { opacity: .9; filter: none; }
+.lwd-ln.on { opacity: 1; filter: none; transform: none; }
+.lwd-ln .w { display: inline; }
+.lwd-ln.on .w { --f: 0; color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(90deg, ${AMBER} calc(var(--f) * 112% - 12%), #fff calc(var(--f) * 112%)); }
+.lwd-ln.on { text-shadow: none; filter: drop-shadow(0 0 22px rgba(255, 190, 80, .25)); }
+.lwd-ln.gap { display: flex; gap: 10px; padding: 18px 0; }
+.lwd-ln.gap i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .55); }
+.lwd-ln.gap.on i { animation: lwdB 2.2s ease-in-out infinite; } .lwd-ln.gap.on i:nth-child(2) { animation-delay: .25s; } .lwd-ln.gap.on i:nth-child(3) { animation-delay: .5s; }
+@keyframes lwdB { 50% { transform: scale(1.5); background: ${AMBER}; } }
+.lwd-status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: 18px; font-weight: 700; color: rgba(255, 255, 255, .6); text-align: center; }
+@media (max-width: 760px) {
+  .lwd { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
+  .lwd-meta { display: grid; grid-template-columns: 76px 1fr; column-gap: 14px; align-items: center; }
+  .lwd-cover { grid-row: 1 / 3; border-radius: 12px; }
+  .lwd-title { margin-top: 0; font-size: 17px; }
+  .lwd-seek, .lwd-times, .lwd-ctl, .lwd-note, .lwd-src { grid-column: 1 / -1; }
+  .lwd-lyrics { height: 300px; }
+  .lwd-ln { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .lwd-track, .lwd-ln { transition: none; } }
+`;
+const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+const fmt = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const engine = () => window.LyricWave ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'lyricwave.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+
+function player(host) {
+  host.innerHTML = `<div class="lwd" tabindex="0" role="region" aria-label="Lyric Wave, running on this page">
+    <div class="lwd-bg" aria-hidden="true"></div>
+    <div class="lwd-meta">
+      <img class="lwd-cover" alt="" />
+      <b class="lwd-title"></b><span class="lwd-artist"></span>
+      <div class="lwd-seek" role="slider" aria-label="Position in the song" tabindex="-1"><i></i></div>
+      <div class="lwd-times"><span class="n">0:00</span><span class="r">0:00</span></div>
+      <div class="lwd-ctl">
+        <button type="button" class="bk" aria-label="Back 10 seconds"><svg viewBox="0 0 16 16"><path d="M8 3V1L4 4l4 3V5a4 4 0 1 1-4 4H2a6 6 0 1 0 6-6z"/></svg></button>
+        <button type="button" class="pp" aria-label="Play"><svg class="i-play" viewBox="0 0 16 16"><path d="M4 2v12l10-6z"/></svg><svg class="i-pause" viewBox="0 0 16 16"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button>
+        <button type="button" class="fw" aria-label="Forward 10 seconds"><svg viewBox="0 0 16 16"><path d="M8 3V1l4 3-4 3V5a4 4 0 1 0 4 4h2a6 6 0 1 1-6-6z"/></svg></button>
+      </div>
+      <p class="lwd-note">No sound on this page: the words run on the song’s real timing, the way the app follows Spotify. Click any line to jump there.</p>
+      <span class="lwd-src"></span>
+    </div>
+    <div class="lwd-lyrics" aria-hidden="true"><div class="lwd-track"></div><p class="lwd-status">Finding the lyrics…</p></div>
+  </div>`;
+  const $ = q => host.querySelector(q);
+  const box = $('.lwd'), track = $('.lwd-track'), status = $('.lwd-status'), bar = $('.lwd-seek i'), tN = $('.lwd-times .n'), tR = $('.lwd-times .r'), pp = $('.pp');
+  let lines = [], els = [], words = [], dur = SONG.durationMs, t = 0, playing = false, last = 0, raf = 0, act = -2, rate = .014, inView = false, auto = true;
+
+  const setSong = (name, artist, cover, src) => {
+    $('.lwd-title').textContent = name; $('.lwd-artist').textContent = artist;
+    if (cover) { $('.lwd-cover').src = cover; $('.lwd-bg').style.setProperty('--art', `url('${cover}')`); }
+    else $('.lwd-bg').style.background = `radial-gradient(circle at 20% 20%, ${INDIGO}, transparent 60%), radial-gradient(circle at 90% 80%, ${PLUM}, transparent 60%)`;
+    $('.lwd-src').textContent = src;
+  };
+  function build() {
+    track.innerHTML = ''; els = []; words = []; act = -2;
+    lines.forEach(L => {
+      const d = document.createElement('p'); d.className = 'lwd-ln' + (L.interlude ? ' gap' : ''); const ws = [];
+      if (L.interlude) d.innerHTML = '<i></i><i></i><i></i>';
+      else (L.orig || L.roman || '').split(/\s+/).filter(Boolean).forEach(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w + ' '; d.appendChild(s); ws.push({ el: s, n: w.length + 1, f: '' }); });
+      d.addEventListener('click', () => { t = Math.max(0, L.t - 150); act = -2; play(true); });
+      track.appendChild(d); els.push(d); words.push(ws);
+    });
+    const r = []; lines.forEach((L, i) => { const n = lines[i + 1]; if (!L.interlude && n && n.t > L.t) r.push(((L.orig || '').length + 1) / (n.t - L.t)); });
+    r.sort((a, b) => a - b); rate = r.length ? Math.max(.008, r[r.length >> 1]) : .014;
+    status.textContent = ''; render(true);
+  }
+  function render(force) {
+    bar.style.width = (Math.min(1, t / dur) * 100).toFixed(2) + '%';
+    tN.textContent = fmt(t); tR.textContent = '-' + fmt(dur - t);
+    if (!lines.length) return;
+    let i = -1; for (let k = 0; k < lines.length; k++) { if (lines[k].t <= t + 100) i = k; else break; }
+    if (i !== act || force) {
+      act = i;
+      els.forEach((el, k) => { const d = Math.abs(k - Math.max(0, i)); el.style.setProperty('--d', Math.min(4, d)); el.classList.toggle('far', d > 5); el.classList.toggle('on', k === i); });
+      const el = els[Math.max(0, i)], H = track.parentElement.clientHeight;
+      if (el) track.style.transform = `translateY(${(-el.offsetTop + H * .42 - el.offsetHeight / 2).toFixed(1)}px)`;
+    }
+    const L = lines[i], ws = words[i];
+    if (L && ws && ws.length) {
+      const nx = lines[i + 1], chars = ws.reduce((a, w) => a + w.n, 0);
+      const end = Math.min(nx ? nx.t - 120 : L.t + 5000, L.t + Math.max(700, chars / rate), L.t + 9000);
+      const p = Math.min(1, Math.max(0, (t - L.t) / Math.max(300, end - L.t)) * 1.06);
+      let acc = 0; for (const w of ws) { const v = Math.min(1, Math.max(0, (p * chars - acc) / w.n)).toFixed(2); if (v !== w.f) { w.f = v; w.el.style.setProperty('--f', v); } acc += w.n; }
+    }
+  }
+  function loop(now) {
+    raf = 0; if (!playing) return;
+    t += now - last; last = now;
+    if (t >= dur) { t = dur; pause(); }
+    render(); if (playing) raf = requestAnimationFrame(loop);
+  }
+  function play(user) { if (user) auto = false; playing = true; box.classList.add('playing'); pp.setAttribute('aria-label', 'Pause'); last = performance.now(); if (t >= dur) t = 0; if (!raf) raf = requestAnimationFrame(loop); }
+  function pause(user) { if (user) auto = false; playing = false; box.classList.remove('playing'); pp.setAttribute('aria-label', 'Play'); render(); }
+  const seek = d => { t = Math.max(0, Math.min(dur, t + d)); act = -2; render(true); };
+  pp.addEventListener('click', () => (playing ? pause(true) : play(true)));
+  $('.bk').addEventListener('click', () => seek(-10000));
+  $('.fw').addEventListener('click', () => seek(10000));
+  const sk = $('.lwd-seek'); let drag = false;
+  const at = e => { const r = sk.getBoundingClientRect(); t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * dur; act = -2; render(true); };
+  sk.addEventListener('pointerdown', e => { drag = true; sk.setPointerCapture(e.pointerId); at(e); });
+  sk.addEventListener('pointermove', e => { if (drag) at(e); });
+  sk.addEventListener('pointerup', () => { drag = false; });
+  box.addEventListener('keydown', e => {
+    if (e.key === ' ' || e.key === 'k') { e.preventDefault(); playing ? pause(true) : play(true); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); seek(-5000); } else if (e.key === 'ArrowRight') { e.preventDefault(); seek(5000); }
+  });
+  // it starts by itself when it comes into view, and rests when you scroll away
+  new IntersectionObserver(es => es.forEach(en => { inView = en.isIntersecting; if (!lines.length) return; if (inView && auto && !playing) play(); else if (!inView && playing) { pause(); auto = true; } }), { threshold: .45 }).observe(box);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) { pause(); auto = true; } });
+
+  setSong(SONG.name, SONG.artists.join(', '), SONG.cover, '');
+  engine().then(() => window.LyricWave.getLyrics(SONG)).then(r => {
+    if (!r || r.kind !== 'synced' || !r.lines.length) throw new Error('none');
+    lines = r.lines; dur = SONG.durationMs; $('.lwd-src').textContent = 'Synced lyrics from LRCLIB, matched by the Lyric Wave engine';
+    const first = lines.find(l => !l.interlude); t = first ? Math.max(0, first.t - 1500) : 0;
+    build(); if (inView && auto) play();
+  }).catch(() => {
+    lines = FALLBACK.lines; dur = FALLBACK.durationMs; t = 1500;
+    setSong(FALLBACK.name, FALLBACK.artist, '', 'LRCLIB could not be reached, so these are the app’s own demo lines');
+    build(); if (inView && auto) play();
+  });
+}
+(window.WIDGETS = window.WIDGETS || {})['lyric-wave'] = player;
+
+/* ── the page wears the brand ── */
+if (isLW()) {
+  document.documentElement.classList.add('lw-page');
+  const dress = () => {
+    const h1 = document.querySelector('.cs-top h1'); if (!h1) return false;
+    if (!h1.querySelector('.lw-wm')) {
+      h1.innerHTML = `<img class="lw-ic" src="images/lyricwave/icon.svg" alt="" /><span class="lw-wm">${h1.textContent.trim()}</span>`;
+      requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add('lit')));
+    }
+    const w = document.querySelector('[data-widget="lyric-wave"]'); if (w) { const sec = w.closest('section'); if (sec) sec.id = 'try'; }
+    // claims are sung into view
+    const heads = [...document.querySelectorAll('.cs-beat h2')].filter(h => !h.dataset.fw);
+    heads.forEach(h => { h.dataset.fw = 1; h.innerHTML = h.textContent.split(/(\s+)/).map(x => /^\s+$/.test(x) ? x : `<span class="fw">${x}</span>`).join(''); });
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return; io.unobserve(en.target);
+      const ws = [...en.target.querySelectorAll('.fw')];
+      ws.forEach((s, k) => { s.style.transitionDelay = (k * .16) + 's'; });
+      en.target.classList.add('sung');
+      setTimeout(() => en.target.classList.add('done'), ws.length * 160 + 700);
+    }), { threshold: .6 });
+    heads.forEach(h => io.observe(h));
+    return true;
+  };
+  if (!dress()) { const mo = new MutationObserver(() => { if (dress()) mo.disconnect(); }); mo.observe(document.documentElement, { childList: true, subtree: true }); }
+}
+})();
