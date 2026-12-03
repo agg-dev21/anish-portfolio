@@ -4,6 +4,7 @@
 (() => {
 const isLW = () => window.PROJECT_ID === 'lyricwave' || new URLSearchParams(location.search).get('p') === 'lyricwave';
 const AMBER = '#ffcf6b', NIGHT = '#0d0b14', INDIGO = '#4a2bd6', PLUM = '#c2397a';
+const SPOTIFY_TRACK = '1AWQoqb9bSvzTjaLralEkT';   // Rock Your Body, the album version the lyrics are timed to
 const SONG = { id: 'lw-demo-ryb', name: 'Rock Your Body', artists: ['Justin Timberlake'], album: 'Justified', durationMs: 267267, cover: 'images/lyricwave/ryb.jpg' };
 // if LRCLIB can't be reached, the app's own invented demo lines stand in
 const FALLBACK = { name: 'Demo track', artist: 'Lyric Wave', durationMs: 60000, lines: [
@@ -69,7 +70,23 @@ html.lw-page .cs-beat h2.sung.done .fw { -webkit-text-fill-color: currentColor; 
 .lwd-ln.gap.on i { animation: lwdB 2.2s ease-in-out infinite; } .lwd-ln.gap.on i:nth-child(2) { animation-delay: .25s; } .lwd-ln.gap.on i:nth-child(3) { animation-delay: .5s; }
 @keyframes lwdB { 50% { transform: scale(1.5); background: ${AMBER}; } }
 .lwd-status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: 18px; font-weight: 700; color: rgba(255, 255, 255, .6); text-align: center; }
+/* the Android screenshot, in a phone */
+html.lw-page .lw-device { position: relative; display: inline-block; padding: 11px; border-radius: 50px; background: linear-gradient(150deg, #34303f, #121018 60%, #23202c); box-shadow: inset 0 0 0 1.5px #4a4558, inset 0 0 0 4px #0b0a0f, 0 50px 90px -34px rgba(0, 0, 0, .95), 0 0 0 1px rgba(255, 255, 255, .05); }
+html.lw-page .lw-device img { display: block; border-radius: 40px !important; box-shadow: none !important; max-height: 74svh; }
+html.lw-page .lw-device::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 24px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: #05050a; box-shadow: 0 0 0 2px #1e1b27, inset 0 0 0 3px #11101a; }
+html.lw-page .lw-device::after { content: ""; position: absolute; right: -4px; top: 22%; width: 4px; height: 12%; border-radius: 0 3px 3px 0; background: linear-gradient(#3b3647, #1a1822); box-shadow: 0 calc(12vh + 22px) 0 #2a2633; }
+html.lw-page .lw-device .lw-btnL { position: absolute; left: -4px; top: 30%; width: 4px; height: 7%; border-radius: 3px 0 0 3px; background: linear-gradient(#3b3647, #1a1822); }
+.lwd-sound { display: inline-flex; align-items: center; gap: 9px; margin-top: 14px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; font: 700 14px/1 "Plus Jakarta Sans", sans-serif; color: #fff; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); cursor: pointer; transition: background .2s; }
+.lwd-sound:hover { background: rgba(255, 255, 255, .18); }
+.lwd-sound svg { width: 18px; height: 18px; fill: #1ed760; }
+.lwd-sound[hidden] { display: none; }
+.lwd-spot { margin-top: 14px; border-radius: 12px; overflow: hidden; }
+.lwd-spot iframe { display: block; border: 0; }
+.lwd-snote { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: ${AMBER}; }
+.lwd-snote:empty { display: none; }
+.lwd.synced .lwd-note { display: none; }
 @media (max-width: 760px) {
+  .lwd-sound, .lwd-spot, .lwd-snote { grid-column: 1 / -1; }
   .lwd { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
   .lwd-meta { display: grid; grid-template-columns: 76px 1fr; column-gap: 14px; align-items: center; }
   .lwd-cover { grid-row: 1 / 3; border-radius: 12px; }
@@ -98,7 +115,10 @@ function player(host) {
         <button type="button" class="pp" aria-label="Play"><svg class="i-play" viewBox="0 0 16 16"><path d="M4 2v12l10-6z"/></svg><svg class="i-pause" viewBox="0 0 16 16"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button>
         <button type="button" class="fw" aria-label="Forward 10 seconds"><svg viewBox="0 0 16 16"><path d="M8 3V1l4 3-4 3V5a4 4 0 1 0 4 4h2a6 6 0 1 1-6-6z"/></svg></button>
       </div>
-      <p class="lwd-note">No sound on this page: the words run on the song’s real timing, the way the app follows Spotify. Click any line to jump there.</p>
+      <button type="button" class="lwd-sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.8 15.2a.65.65 0 0 1-.9.2c-2.5-1.5-5.6-1.9-9.3-1a.65.65 0 1 1-.3-1.3c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9zm1.3-2.9a.8.8 0 0 1-1.1.3c-2.8-1.7-7.1-2.2-10.4-1.2a.8.8 0 1 1-.5-1.6c3.8-1.1 8.5-.6 11.7 1.4.4.3.5.8.3 1.1zm.1-3c-3.4-2-9-2.2-12.2-1.2a1 1 0 1 1-.6-1.9c3.7-1.1 9.9-.9 13.8 1.4a1 1 0 0 1-1 1.7z"/></svg>Play with sound on Spotify</button>
+      <div class="lwd-spot"><div class="lwd-spot-in"></div></div>
+      <p class="lwd-snote" aria-live="polite"></p>
+      <p class="lwd-note">Without sound, the words run on the song’s real timing. Click any line to jump there.</p>
       <span class="lwd-src"></span>
     </div>
     <div class="lwd-lyrics" aria-hidden="true"><div class="lwd-track"></div><p class="lwd-status">Finding the lyrics…</p></div>
@@ -106,6 +126,7 @@ function player(host) {
   const $ = q => host.querySelector(q);
   const box = $('.lwd'), track = $('.lwd-track'), status = $('.lwd-status'), bar = $('.lwd-seek i'), tN = $('.lwd-times .n'), tR = $('.lwd-times .r'), pp = $('.pp');
   let lines = [], els = [], words = [], dur = SONG.durationMs, t = 0, playing = false, last = 0, raf = 0, act = -2, rate = .014, inView = false, auto = true;
+  let ctl = null, synced = false, sPos = 0, sAt = 0;   // Spotify, once it's playing the full song
 
   const setSong = (name, artist, cover, src) => {
     $('.lwd-title').textContent = name; $('.lwd-artist').textContent = artist;
@@ -119,7 +140,7 @@ function player(host) {
       const d = document.createElement('p'); d.className = 'lwd-ln' + (L.interlude ? ' gap' : ''); const ws = [];
       if (L.interlude) d.innerHTML = '<i></i><i></i><i></i>';
       else (L.orig || L.roman || '').split(/\s+/).filter(Boolean).forEach(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w + ' '; d.appendChild(s); ws.push({ el: s, n: w.length + 1, f: '' }); });
-      d.addEventListener('click', () => { t = Math.max(0, L.t - 150); act = -2; play(true); });
+      d.addEventListener('click', () => { t = Math.max(0, L.t - 150); act = -2; toSpot(); play(true); });
       track.appendChild(d); els.push(d); words.push(ws);
     });
     const r = []; lines.forEach((L, i) => { const n = lines[i + 1]; if (!L.interlude && n && n.t > L.t) r.push(((L.orig || '').length + 1) / (n.t - L.t)); });
@@ -147,13 +168,15 @@ function player(host) {
   }
   function loop(now) {
     raf = 0; if (!playing) return;
-    t += now - last; last = now;
+    if (synced) t = Math.min(dur, sPos + (now - sAt)); else t += now - last;
+    last = now;
     if (t >= dur) { t = dur; pause(); }
     render(); if (playing) raf = requestAnimationFrame(loop);
   }
-  function play(user) { if (user) auto = false; playing = true; box.classList.add('playing'); pp.setAttribute('aria-label', 'Pause'); last = performance.now(); if (t >= dur) t = 0; if (!raf) raf = requestAnimationFrame(loop); }
-  function pause(user) { if (user) auto = false; playing = false; box.classList.remove('playing'); pp.setAttribute('aria-label', 'Play'); render(); }
-  const seek = d => { t = Math.max(0, Math.min(dur, t + d)); act = -2; render(true); };
+  function play(user) { if (synced && ctl && user) ctl.resume(); if (user) auto = false; playing = true; box.classList.add('playing'); pp.setAttribute('aria-label', 'Pause'); last = performance.now(); if (t >= dur) t = 0; if (!raf) raf = requestAnimationFrame(loop); }
+  function pause(user) { if (synced && ctl && user) ctl.pause(); if (user) auto = false; playing = false; box.classList.remove('playing'); pp.setAttribute('aria-label', 'Play'); render(); }
+  const toSpot = () => { if (synced && ctl) { ctl.seek(t / 1000); sPos = t; sAt = performance.now(); } };
+  const seek = d => { t = Math.max(0, Math.min(dur, t + d)); act = -2; toSpot(); render(true); };
   pp.addEventListener('click', () => (playing ? pause(true) : play(true)));
   $('.bk').addEventListener('click', () => seek(-10000));
   $('.fw').addEventListener('click', () => seek(10000));
@@ -161,7 +184,7 @@ function player(host) {
   const at = e => { const r = sk.getBoundingClientRect(); t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * dur; act = -2; render(true); };
   sk.addEventListener('pointerdown', e => { drag = true; sk.setPointerCapture(e.pointerId); at(e); });
   sk.addEventListener('pointermove', e => { if (drag) at(e); });
-  sk.addEventListener('pointerup', () => { drag = false; });
+  sk.addEventListener('pointerup', () => { if (drag) toSpot(); drag = false; });
   box.addEventListener('keydown', e => {
     if (e.key === ' ' || e.key === 'k') { e.preventDefault(); playing ? pause(true) : play(true); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); seek(-5000); } else if (e.key === 'ArrowRight') { e.preventDefault(); seek(5000); }
@@ -169,6 +192,33 @@ function player(host) {
   // it starts by itself when it comes into view, and rests when you scroll away
   new IntersectionObserver(es => es.forEach(en => { inView = en.isIntersecting; if (!lines.length) return; if (inView && auto && !playing) play(); else if (!inView && playing) { pause(); auto = true; } }), { threshold: .45 }).observe(box);
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) { pause(); auto = true; } });
+
+  // sound: Spotify's own player. A full song (logged-in visitors) drives the lyrics clock; a 30-second preview can't
+  const snote = $('.lwd-snote'), sbtn = $('.lwd-sound');
+  sbtn.addEventListener('click', () => {
+    sbtn.hidden = true; snote.textContent = 'Opening Spotify\u2026'; auto = false;
+    const make = api => api.createController($('.lwd-spot-in'), { uri: 'spotify:track:' + SPOTIFY_TRACK, width: '100%', height: 80 }, c => {
+      ctl = c;
+      c.addListener('ready', () => { snote.textContent = ''; c.play(); });
+      c.addListener('playback_update', e => {
+        const d = e.data; if (!d || !d.duration) return;
+        if (d.duration < 60000) {   // the preview: the words keep their own time
+          if (synced) { synced = false; box.classList.remove('synced'); }
+          snote.textContent = 'Spotify is playing a 30-second preview, so it can\u2019t keep time with the words. Log into Spotify in this browser and press play again for the full song, in sync.';
+          return;
+        }
+        if (!synced) { synced = true; box.classList.add('synced'); snote.textContent = 'In sync with Spotify.'; }
+        dur = d.duration; sPos = d.position; sAt = performance.now();
+        if (d.isPaused) { if (playing) pause(); t = d.position; act = -2; render(true); }
+        else if (!playing) play();
+      });
+    });
+    if (window.SpotifyIframeApi) return make(window.SpotifyIframeApi);
+    window.onSpotifyIframeApiReady = api => { window.SpotifyIframeApi = api; make(api); };
+    const sc = document.createElement('script'); sc.src = 'https://open.spotify.com/embed/iframe-api/v1'; sc.async = true;
+    sc.onerror = () => { snote.textContent = 'Spotify could not load here, so the words keep their own time.'; };
+    document.head.appendChild(sc);
+  });
 
   setSong(SONG.name, SONG.artists.join(', '), SONG.cover, '');
   engine().then(() => window.LyricWave.getLyrics(SONG)).then(r => {
@@ -193,6 +243,7 @@ if (isLW()) {
       h1.innerHTML = `<img class="lw-ic" src="images/lyricwave/icon.svg" alt="" /><span class="lw-wm">${h1.textContent.trim()}</span>`;
       requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add('lit')));
     }
+    document.querySelectorAll('.cs-fig.phone img').forEach(im => { if (im.parentElement.classList.contains('lw-device')) return; const d = document.createElement('span'); d.className = 'lw-device'; d.innerHTML = '<i class="lw-btnL" aria-hidden="true"></i>'; im.replaceWith(d); d.appendChild(im); });
     const w = document.querySelector('[data-widget="lyric-wave"]'); if (w) { const sec = w.closest('section'); if (sec) sec.id = 'try'; }
     // claims are sung into view
     const heads = [...document.querySelectorAll('.cs-beat h2')].filter(h => !h.dataset.fw);
