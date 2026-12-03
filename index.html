@@ -798,7 +798,7 @@
     <a class="l" href="#about">About</a>
     <a class="l" href="contact.html">Contact</a>
     <a class="l" href="portfolios.html">Portfolios</a>
-    <a class="l" href="portfolios.html#pricing">Pricing</a>
+    <a class="l" href="pricing.html">Pricing</a>
     <a class="btn solid" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
   </div>
 </header>
@@ -1732,7 +1732,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
       { name: 'About me', kind: 'Page', line: 'Where I come from and what I do.', go: () => jump('about'), txt: 'A' },
       { name: 'Contact', kind: 'Page', line: 'Write me a proper message.', go: () => cut('contact.html'), txt: '@' },
       { name: 'Portfolios I build', kind: 'Page', line: 'Sites I make for other people.', go: () => cut('portfolios.html'), txt: 'P' },
-      { name: 'Pricing', kind: 'Page', line: 'Portfolio sites from $65, negotiable on scope.', go: () => cut('portfolios.html#pricing'), txt: '$' },
+      { name: 'Pricing', kind: 'Page', line: 'Portfolio sites from $65, negotiable on scope.', go: () => cut('pricing.html'), txt: '$' },
       { name: 'Play my playlist', kind: 'Music', line: 'What I listen to while I work, on shuffle.', go: () => spot.start(), ic: (() => { const a = dock.querySelector('.app.music .ic'); return a ? { bg: '#120b3a', svg: a.innerHTML } : null; })() },
       { name: 'Résumé', kind: 'PDF', line: 'One page, ranked by what matters.', go: () => open('resume/Anish_Goel_Resume.pdf', '_blank', 'noopener'), txt: 'CV' },
     ]);
