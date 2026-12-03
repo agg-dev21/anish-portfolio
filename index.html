@@ -724,6 +724,8 @@
   .zoom.fade .scene .portal { opacity: 0; pointer-events: none; }
 
   /* the command palette landing */
+  .nav a.l, .nav .btn { transition: opacity .35s var(--ease); }
+  html.at-code .nav a.l, html.at-code .nav .btn { opacity: 0; pointer-events: none; }
   /* a command palette: search the work, arrow to pick, Enter to open */
   .v-cmdk .term { top: max(80px, 10cqh); z-index: 1; }
   .v-cmdk .who { font-size: min(13cqw, 17cqh); color: transparent; -webkit-text-stroke: 2px #ddd7ff; letter-spacing: -.05em; }
@@ -1175,6 +1177,7 @@ const zoom = (() => {
     if (now === N - 1 && !seen()) { try { sessionStorage.setItem('seenIntro', '1'); } catch (e) {} seenMem = true; }
     if (now !== active) {
       active = now;
+      root.classList.toggle('at-code', now === 0);   // the palette already lists the pages, so the nav steps back
       rail.forEach((b, i) => b.setAttribute('aria-current', i === now ? 'step' : 'false'));
       scenes.forEach((el, i) => { el.toggleAttribute('inert', i !== now); el.setAttribute('aria-hidden', i !== now); });
     }
