@@ -5,9 +5,9 @@
 const isLW = () => window.PROJECT_ID === 'lyricwave' || new URLSearchParams(location.search).get('p') === 'lyricwave';
 const AMBER = '#ffcf6b', NIGHT = '#0d0b14', INDIGO = '#4a2bd6', PLUM = '#c2397a';
 // sound: the official video on YouTube plays the full song for everyone. Its intro shifts the song, so the lyrics need
-// YT_OFFSET_MS: how far into the video the album's 0:00 falls. Until it's measured (open the page with ?calibrate=1), the
+// YT_MAP: [video ms, album ms] pairs, tapped by ear through the song, since the video's cut runs at its own pace. Until it's set (open the page with ?calibrate=1), the
 // sound button stays hidden and the demo runs silent on the song's own timing.
-const YT_VIDEO = 'TSVHoHyErBQ', YT_OFFSET_MS = null;
+const YT_VIDEO = 'TSVHoHyErBQ', YT_MAP = null;
 const CAL = /[?&]calibrate=1/.test(location.search);
 const SONG = { id: 'lw-demo-ryb', name: 'Rock Your Body', artists: ['Justin Timberlake'], album: 'Justified', durationMs: 267267, cover: 'images/lyricwave/ryb.jpg' };
 // if LRCLIB can't be reached, the app's own invented demo lines stand in
@@ -85,15 +85,38 @@ html.lw-page .lw-device .lw-btnL { position: absolute; left: -4px; top: 30%; wid
 .lwd-sound svg { width: 18px; height: 18px; fill: ${AMBER}; }
 .lwd-sound[hidden] { display: none; }
 .lwd-spot { margin-top: 14px; border-radius: 12px; overflow: hidden; background: #000; }
-.lwd-spot:has(.lwd-spot-in:empty) { display: none; }
+.lwd-spot:has(> div.lwd-spot-in:empty) { display: none; }
 .lwd-spot iframe { display: block; width: 100%; height: 200px; border: 0; }
 .lwd-cal { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
 .lwd-cal[hidden] { display: none; }
+.lwd.cal .lwd-cover, .lwd.cal .lwd-note, .lwd.cal .lwd-src { display: none; }
+.lwd.cal .lwd-title { margin-top: 0; }
 .lwd-cal button { height: 36px; padding: 0 14px; border-radius: 999px; font: 700 13px/1 "Plus Jakarta Sans", sans-serif; color: ${NIGHT}; background: ${AMBER}; }
 .lwd-cal button.n { background: rgba(255, 255, 255, .14); color: #fff; }
-.lwd-cal output { width: 100%; font: 700 14px/1.4 "Plus Jakarta Sans", sans-serif; color: ${AMBER}; }
+.lwd-cal .cq { width: 100%; margin: 0; font: 700 15px/1.4 "Plus Jakarta Sans", sans-serif; color: #fff; }
+.lwd-cal .cq b { color: ${AMBER}; }
+.lwd-cal output { width: 100%; font: 600 12px/1.4 "Plus Jakarta Sans", sans-serif; color: rgba(255, 255, 255, .6); word-break: break-all; }
 .lwd-snote { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: ${AMBER}; }
 .lwd-snote:empty { display: none; }
+/* the same player, as the Android app: a phone you can use */
+.lwd-mode { display: inline-flex; gap: 4px; margin-top: 30px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.lwd-mode button { height: 38px; padding: 0 18px; border-radius: 999px; font: 700 14px/1 "Plus Jakarta Sans", sans-serif; color: rgba(255, 255, 255, .7); }
+.lwd-mode button[aria-pressed="true"] { background: ${AMBER}; color: ${NIGHT}; }
+.lwd.phone { width: 380px; max-width: 100%; height: 800px; margin: 22px auto 0; padding: 58px 20px 22px; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; border-radius: 54px;
+  box-shadow: inset 0 0 0 1.5px #4a4558, inset 0 0 0 11px #121018, inset 0 0 0 12.5px #2b2836, 0 50px 90px -34px rgba(0, 0, 0, .95); }
+.lwd.phone::before { content: ""; position: absolute; z-index: 3; left: 50%; top: 26px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: #05050a; box-shadow: 0 0 0 2px #1e1b27; }
+.lwd.phone .lwd-bg { inset: 12px; border-radius: 42px; overflow: hidden; }
+.lwd.phone .lwd-lyrics { grid-row: 1; height: 100%; min-height: 0; }
+.lwd.phone .lwd-ln { font-size: 25px; padding: 8px 0; }
+.lwd.phone .lwd-meta { grid-row: 2; display: grid; grid-template-columns: 48px 1fr; column-gap: 12px; align-items: center; }
+.lwd.phone .lwd-cover { grid-row: 1 / 3; width: 48px; border-radius: 10px; box-shadow: none; }
+.lwd.phone .lwd-title { margin: 0; font-size: 15px; } .lwd.phone .lwd-artist { font-size: 13px; }
+.lwd.phone .lwd-seek, .lwd.phone .lwd-times, .lwd.phone .lwd-ctl, .lwd.phone .lwd-sound, .lwd.phone .lwd-spot, .lwd.phone .lwd-snote, .lwd.phone .lwd-cal { grid-column: 1 / -1; }
+.lwd.phone .lwd-seek { margin-top: 10px; }
+.lwd.phone .lwd-ctl { justify-content: center; margin-top: 6px; }
+.lwd.phone .lwd-note, .lwd.phone .lwd-src { display: none; }
+.lwd.phone .lwd-spot iframe { height: 160px; }
+@media (max-width: 760px) { .lwd-mode { display: none; } }
 @media (max-width: 760px) {
   .lwd-sound, .lwd-spot, .lwd-snote { grid-column: 1 / -1; }
   .lwd { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
@@ -112,7 +135,8 @@ const fmt = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.fl
 const engine = () => window.LyricWave ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'lyricwave.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
 
 function player(host) {
-  host.innerHTML = `<div class="lwd" tabindex="0" role="region" aria-label="Lyric Wave, running on this page">
+  host.innerHTML = `<div class="lwd-mode" role="group" aria-label="Which app"><button type="button" data-m="desk" aria-pressed="true">Desktop app</button><button type="button" data-m="phone" aria-pressed="false">Android app</button></div>
+  <div class="lwd" tabindex="0" role="region" aria-label="Lyric Wave, running on this page">
     <div class="lwd-bg" aria-hidden="true"></div>
     <div class="lwd-meta">
       <img class="lwd-cover" alt="" />
@@ -124,10 +148,10 @@ function player(host) {
         <button type="button" class="pp" aria-label="Play"><svg class="i-play" viewBox="0 0 16 16"><path d="M4 2v12l10-6z"/></svg><svg class="i-pause" viewBox="0 0 16 16"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button>
         <button type="button" class="fw" aria-label="Forward 10 seconds"><svg viewBox="0 0 16 16"><path d="M8 3V1l4 3-4 3V5a4 4 0 1 0 4 4h2a6 6 0 1 1-6-6z"/></svg></button>
       </div>
-      <button type="button" class="lwd-sound"${YT_OFFSET_MS === null && !CAL ? ' hidden' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Play with sound</button>
+      <button type="button" class="lwd-sound"${YT_MAP === null && !CAL ? ' hidden' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Play with sound</button>
       <div class="lwd-spot"><div class="lwd-spot-in"></div></div>
       <p class="lwd-snote" aria-live="polite"></p>
-      <div class="lwd-cal" hidden><button type="button" class="tap">Tap on “Don’t be so quick”</button><button type="button" class="n" data-d="-100">− 0.1 s</button><button type="button" class="n" data-d="100">+ 0.1 s</button><output></output></div>
+      <div class="lwd-cal" hidden><p class="cq"></p><button type="button" class="ctap">Now</button><button type="button" class="n cskip">Skip</button><button type="button" class="n cundo">Undo</button><button type="button" class="n ccopy">Copy for Claude</button><output></output></div>
       <p class="lwd-note">Without sound, the words run on the song’s real timing. Click any line to jump there.</p>
       <span class="lwd-src"></span>
     </div>
@@ -136,7 +160,13 @@ function player(host) {
   const $ = q => host.querySelector(q);
   const box = $('.lwd'), track = $('.lwd-track'), status = $('.lwd-status'), bar = $('.lwd-seek i'), tN = $('.lwd-times .n'), tR = $('.lwd-times .r'), pp = $('.pp');
   let lines = [], els = [], words = [], dur = SONG.durationMs, t = 0, playing = false, last = 0, raf = 0, act = -2, rate = .014, inView = false, auto = true;
-  let yt = null, synced = false, offset = YT_OFFSET_MS || 0;   // YouTube, once it's playing
+  let yt = null, synced = false, map = YT_MAP ? YT_MAP.map(x => x.slice()) : [];   // YouTube, once it's playing
+  // video time <-> lyrics time: straight lines between the tapped points, carried on past the ends
+  const lerp = (x, pts, i, j) => { if (!pts.length) return x; if (pts.length === 1) return x - pts[0][i] + pts[0][j];
+    let k = 0; while (k < pts.length - 2 && x > pts[k + 1][i]) k++;
+    const p0 = pts[k], p1 = pts[k + 1], sl = (p1[j] - p0[j]) / ((p1[i] - p0[i]) || 1); return p0[j] + (x - p0[i]) * sl; };
+  const v2a = v => lerp(v, map.slice().sort((a, b) => a[0] - b[0]), 0, 1);
+  const a2v = a => lerp(a, map.slice().sort((x, y) => x[1] - y[1]), 1, 0);
 
   const setSong = (name, artist, cover, src) => {
     $('.lwd-title').textContent = name; $('.lwd-artist').textContent = artist;
@@ -178,15 +208,20 @@ function player(host) {
   }
   function loop(now) {
     raf = 0; if (!playing) return;
-    if (synced && yt && yt.getCurrentTime) t = Math.max(0, Math.min(dur, yt.getCurrentTime() * 1000 - offset)); else t += now - last;
+    if (synced && yt && yt.getCurrentTime) t = Math.max(0, Math.min(dur, v2a(yt.getCurrentTime() * 1000))); else t += now - last;
     last = now;
     if (t >= dur) { t = dur; pause(); }
     render(); if (playing) raf = requestAnimationFrame(loop);
   }
   function play(user) { if (synced && yt && user) yt.playVideo(); if (user) auto = false; playing = true; box.classList.add('playing'); pp.setAttribute('aria-label', 'Pause'); last = performance.now(); if (t >= dur) t = 0; if (!raf) raf = requestAnimationFrame(loop); }
   function pause(user) { if (synced && yt && user) yt.pauseVideo(); if (user) auto = false; playing = false; box.classList.remove('playing'); pp.setAttribute('aria-label', 'Play'); render(); }
-  const toYT = () => { if (synced && yt) yt.seekTo((t + offset) / 1000, true); };
+  const toYT = () => { if (synced && yt) yt.seekTo(Math.max(0, a2v(t)) / 1000, true); };
   const seek = d => { t = Math.max(0, Math.min(dur, t + d)); act = -2; toYT(); render(true); };
+  host.querySelectorAll('.lwd-mode button').forEach(bt => bt.addEventListener('click', () => {
+    const ph = bt.dataset.m === 'phone';
+    host.querySelectorAll('.lwd-mode button').forEach(x => x.setAttribute('aria-pressed', String(x === bt)));
+    box.classList.toggle('phone', ph); act = -2; requestAnimationFrame(() => render(true));
+  }));
   pp.addEventListener('click', () => (playing ? pause(true) : play(true)));
   $('.bk').addEventListener('click', () => seek(-10000));
   $('.fw').addEventListener('click', () => seek(10000));
@@ -204,15 +239,21 @@ function player(host) {
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) { pause(); auto = true; } });
 
   // sound: the official video, with the lyrics clock read straight from it
-  const snote = $('.lwd-snote'), sbtn = $('.lwd-sound'), cal = $('.lwd-cal'), out = cal.querySelector('output');
-  const showOffset = () => { out.textContent = `Offset ${(offset / 1000).toFixed(2)} s. Send this number to Claude.`; };
+  const snote = $('.lwd-snote'), sbtn = $('.lwd-sound'), cal = $('.lwd-cal'), out = cal.querySelector('output'), cq = cal.querySelector('.cq');
+  // calibration (only with ?calibrate=1): eight lines spread through the song; tap Now as each one starts
+  let targets = [], ti = 0;
+  const pickTargets = () => { const L = lines.filter(l => !l.interlude); targets = [0, .14, .28, .42, .56, .7, .84, .96].map(f => L[Math.min(L.length - 1, Math.round(f * (L.length - 1)))]); };
+  const showCal = () => {
+    cq.innerHTML = ti < targets.length ? `${ti + 1} of ${targets.length}. Tap Now when you hear: <b>\u201c${targets[ti].orig}\u201d</b>` : 'Done. Copy this and send it to Claude.';
+    out.textContent = JSON.stringify(map.map(([v, a]) => [Math.round(v), a]));
+  };
   sbtn.addEventListener('click', () => {
     sbtn.hidden = true; snote.textContent = 'Loading the song\u2026'; auto = false;
-    if (CAL) { cal.hidden = false; showOffset(); }
+    if (CAL) { map = []; pickTargets(); ti = 0; t = 0; act = -2; cal.hidden = false; box.classList.add('cal'); showCal(); }
     const make = () => {
       yt = new YT.Player($('.lwd-spot-in'), { videoId: YT_VIDEO, width: '100%', height: 200, playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
         events: {
-          onReady: e => { snote.textContent = ''; synced = true; e.target.seekTo(Math.max(0, (t + offset) / 1000), true); e.target.playVideo(); },
+          onReady: e => { snote.textContent = ''; synced = true; e.target.seekTo(CAL ? 0 : Math.max(0, a2v(t)) / 1000, true); e.target.playVideo(); },
           onStateChange: e => { if (e.data === 1) { if (!playing) play(); } else if (e.data === 2 || e.data === 0) { if (playing) pause(); } }
         } });
     };
@@ -222,12 +263,16 @@ function player(host) {
     sc.onerror = () => { snote.textContent = 'The song could not load here, so the words keep their own time.'; sbtn.hidden = false; };
     document.head.appendChild(sc);
   });
-  // calibration (only with ?calibrate=1): tap on the first sung word, nudge by ear, read off the number
-  cal.querySelector('.tap').addEventListener('click', () => {
-    const first = lines.find(l => !l.interlude); if (!yt || !first) return;
-    offset = Math.round(yt.getCurrentTime() * 1000 - first.t); act = -2; showOffset();
+  cal.querySelector('.ctap').addEventListener('click', () => {
+    if (!yt || ti >= targets.length) return;
+    map.push([yt.getCurrentTime() * 1000, targets[ti].t]); ti++; act = -2; showCal();
   });
-  cal.querySelectorAll('.n').forEach(b => b.addEventListener('click', () => { offset += +b.dataset.d; act = -2; showOffset(); }));
+  cal.querySelector('.cskip').addEventListener('click', () => { if (ti < targets.length) { ti++; showCal(); } });
+  cal.querySelector('.cundo').addEventListener('click', () => { if (map.length) { map.pop(); ti = Math.max(0, ti - 1); act = -2; showCal(); } });
+  cal.querySelector('.ccopy').addEventListener('click', e => {
+    const b = e.currentTarget, txt = out.textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy for Claude'; }, 1800); }, () => { b.textContent = 'Select the numbers below'; });
+  });
 
   setSong(SONG.name, SONG.artists.join(', '), SONG.cover, '');
   engine().then(() => window.LyricWave.getLyrics(SONG)).then(r => {

@@ -492,6 +492,9 @@
     box-shadow: inset 0 0 0 1.5px var(--y), 0 0 0 5px #120b3a, 0 0 0 6.5px rgba(255, 212, 71, .35), 0 30px 60px -20px rgba(0, 0, 0, .8);
     opacity: 0; transform: translateY(24px) rotate(2deg) scale(.94); transform-origin: 100% 100%; transition: opacity .4s, transform .5s cubic-bezier(.2, 1.4, .4, 1), width .45s var(--ease); }
   .sp.on { opacity: 1; transform: none; }
+  .sp { contain: layout style; will-change: transform; }
+  .sp-eq { contain: strict; }
+  html.scrolling .sp-disc, html.scrolling .sp-t.in { animation-play-state: paused; }
   .sp[hidden] { display: none; }
   .sp p { margin: 0; }
   .sp button { display: grid; place-items: center; color: inherit; cursor: pointer; border: 0; padding: 0; background: none; }
@@ -956,7 +959,7 @@
 
       <div class="side">
         <div><b>I also build portfolios</b><p>If your work is good and your site doesn't show it, I'll design and build one that does.</p></div>
-        <div class="cta" style="margin-top:0"><a class="btn solid" href="portfolios.html">See how I build them</a><a class="btn" href="portfolios.html#write">Ask about a portfolio</a></div>
+        <div class="cta" style="margin-top:0"><a class="btn solid" href="portfolios.html">See how I build them</a><a class="btn" href="pricing.html">See pricing</a></div>
       </div>
     </div>
   </section>
@@ -967,7 +970,7 @@
       <p class="lede">Hiring for games or UX, or want to make something together? I usually reply within a day.</p>
       <a class="mail" id="mail" href="mailto:anishgoel.design@gmail.com" aria-label="Email anishgoel.design@gmail.com">anishgoel.design@gmail.com</a>
       <div class="links">
-        <a class="btn solid" href="contact.html">Write me a proper message</a>
+        <a class="btn solid" href="contact.html">Send me a message</a>
         <button class="btn" id="copy">Copy email address</button>
         <a class="btn" href="https://linkedin.com/in/anishg-design" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://instagram.com/anishg_dsgn" target="_blank" rel="noopener">Instagram</a>
@@ -1283,7 +1286,9 @@ const spot = (() => {
   // the equaliser: pixel columns that bounce while the music plays (Spotify keeps the real audio to itself)
   const COLS = 20, ROWS = 6, h = new Array(COLS).fill(.6), v = new Array(COLS).fill(0);
   function eqStep() {
-    eqT = 0; g.clearRect(0, 0, eq.width, eq.height);
+    eqT = 0;
+    // while the page scrolls or flies to a section, the bars wait: the music keeps playing
+    if (root.classList.contains('scrolling')) { eqT = setTimeout(() => requestAnimationFrame(eqStep), 160); return; } g.clearRect(0, 0, eq.width, eq.height);
     const cw = eq.width / COLS, rh = eq.height / ROWS;
     for (let c = 0; c < COLS; c++) {
       if (playing) { v[c] += (Math.random() - .5) * 2.2 - (h[c] - 2.6) * .25; v[c] *= .7; h[c] = Math.max(.6, Math.min(ROWS, h[c] + v[c])); } else h[c] = Math.max(.6, h[c] * .8);
@@ -1354,6 +1359,9 @@ const spot = (() => {
   function close() { pause(); box.classList.remove('on'); setTimeout(() => { if (!box.classList.contains('on')) box.hidden = true; }, 450); }
   return { start, pause, on: () => playing };
 })();
+
+// a class while the page is moving, so decoration can step aside for the scroll
+{ let st = 0; addEventListener('scroll', () => { root.classList.add('scrolling'); clearTimeout(st); st = setTimeout(() => root.classList.remove('scrolling'), 180); }, { passive: true }); }
 
 const music = (() => {
   let ac = null, master = null, an = null, timer = 0, playing = false, next = 0, step = 0, raf = 0;
