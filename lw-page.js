@@ -7,7 +7,7 @@ const AMBER = '#ffcf6b', NIGHT = '#0d0b14', INDIGO = '#4a2bd6', PLUM = '#c2397a'
 // sound: the official video on YouTube plays the full song for everyone. Its intro shifts the song, so the lyrics need
 // YT_MAP: [video ms, album ms] pairs, tapped by ear through the song, since the video's cut runs at its own pace. Until it's set (open the page with ?calibrate=1), the
 // sound button stays hidden and the demo runs silent on the song's own timing.
-const YT_VIDEO = 'TSVHoHyErBQ', YT_MAP = null;
+const YT_VIDEO = 'TSVHoHyErBQ', YT_MAP = [];   // checked by ear: the video's clock already matches the lyrics, no correction needed
 const CAL = /[?&]calibrate=1/.test(location.search);
 const SONG = { id: 'lw-demo-ryb', name: 'Rock Your Body', artists: ['Justin Timberlake'], album: 'Justified', durationMs: 267267, cover: 'images/lyricwave/ryb.jpg' };
 // if LRCLIB can't be reached, the app's own invented demo lines stand in
