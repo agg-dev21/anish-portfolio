@@ -100,9 +100,10 @@ const CASES = {
       { tag: 'When there are none', claim: 'Just vibe.', desc: 'No verified lyrics means a spinning record, not a guess. You can paste lyrics in yourself, and the app spreads them over the song so they still scroll in time.', cards: [['Strict matching', 'Title, artist and length all have to agree.'], ['Clean lines', 'Translations and credit lines are stripped out.'], ['Your own lyrics', 'Paste them in and they get estimated timing.'], ['Punjabi too', 'Gurmukhi becomes Hinglish through the same converter.']] },
       { tag: 'Android', claim: 'A player built around your listening.', desc: 'On the phone it becomes a whole player. A home that changes with the time of day, songs picked from what you actually play, search that leans toward artists you love and hides what you skipped, and a like or not-for-me on every song.', img: 'lyricwave/app-phone.jpg', phone: true },
       { tag: 'Sleep and morning', claim: 'It knows when you’re going to sleep.', desc: 'Play your sleep playlist and the screen turns true black: a clock, the lyric barely there. A timer slowly lowers Spotify’s volume, pauses, and puts the volume back for the morning. Then it reads your alarm, says good morning, tells you how long you slept, and offers a wake-up mix that starts quiet.', phones: ['lyricwave/app-sleep-ask.jpg', 'lyricwave/app-sleep.jpg', 'lyricwave/app-wake.jpg'] },
+      { tag: 'Night', claim: 'Lights down for late listening.', desc: 'Press N and the whole screen dims for the dark. Brightness keeps a day setting and a night setting, so it is right both times.', img: 'lyricwave/app-night.jpg' },
     ],
     outcome: 'Hindi lyrics I can sing along to, on my laptop and my phone.',
-    more: ['lyricwave/app-night.jpg'],
+    more: [],
   },
 
   myon: {

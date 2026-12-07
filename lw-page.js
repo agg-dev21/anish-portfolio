@@ -32,6 +32,26 @@ html.lw-page .cs-hook { font-weight: 800; letter-spacing: -.03em; }
 html.lw-page .cs-tag { color: ${AMBER}; }
 html.lw-page .btn.solid { background: ${AMBER}; color: ${NIGHT}; }
 html.lw-page .cs-reel, html.lw-page .cs-beat img { border-radius: 20px; }
+/* every desktop screenshot sits in an app window, lit from behind in the brand colours */
+html.lw-page .lw-win { position: relative; display: block; border-radius: 16px; overflow: hidden; background: #15121f;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .09), 0 30px 80px -34px rgba(74, 43, 214, .75), 0 50px 110px -50px rgba(194, 57, 122, .55); }
+html.lw-page .lw-win .lw-bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 13px; background: #1c1828; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .06); }
+html.lw-page .lw-win .lw-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; } html.lw-page .lw-win .lw-bar i:nth-child(2) { background: #febc2e; } html.lw-page .lw-win .lw-bar i:nth-child(3) { background: #28c840; }
+html.lw-page .lw-win .lw-bar span { margin-left: 10px; font: 700 11px/1 "Plus Jakarta Sans", sans-serif; color: rgba(255, 255, 255, .45); }
+html.lw-page .lw-win img { display: block; width: 100%; height: auto; border-radius: 0 !important; max-height: none !important; }
+html.lw-page .cs-reel { background: transparent !important; overflow: visible; max-height: none; border-radius: 16px; }
+html.lw-page .cs-fig:not(.phone) { background: transparent; overflow: visible; border-radius: 16px; }
+/* the same rhythm all the way down */
+html.lw-page .cs-beat { margin-top: 150px; }
+html.lw-page .cs-tag { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 207, 107, .1); box-shadow: inset 0 0 0 1px rgba(255, 207, 107, .32); }
+html.lw-page .cs-cards > div, html.lw-page .cs-nums > div { background: linear-gradient(160deg, rgba(74, 43, 214, .2), rgba(194, 57, 122, .07)) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09) !important; }
+/* the Hinglish comparison: two big shots, side by side */
+html.lw-page .cs-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
+html.lw-page .cs-pairs figure { padding: 0; background: none; box-shadow: none; }
+html.lw-page .cs-pairs figcaption { padding: 0 2px 14px; font: 700 12px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: ${AMBER}; }
+/* the sleep phones: spread across, centred */
+html.lw-page .cs-phones { justify-content: center; gap: clamp(18px, 3vw, 40px); margin-top: 44px; overflow: visible; }
+@media (max-width: 760px) { html.lw-page .cs-pairs { grid-template-columns: 1fr; } html.lw-page .cs-phones { justify-content: flex-start; overflow-x: auto; } }
 /* claims fill word by word as they come into view, like a line being sung */
 html.lw-page .cs-beat h2 .fw { --f: 0; padding-bottom: .1em; margin-bottom: -.1em; background: linear-gradient(90deg, ${AMBER} calc(var(--f) * 112% - 12%), currentColor calc(var(--f) * 112%)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; transition: --f .38s linear; }
 html.lw-page .cs-beat h2.sung .fw { --f: 1; }
@@ -305,6 +325,7 @@ if (isLW()) {
       h1.innerHTML = `<img class="lw-ic" src="images/lyricwave/icon.svg" alt="" /><span class="lw-wm">${h1.textContent.trim()}</span>`;
       requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add('lit')));
     }
+    document.querySelectorAll('.cs-reel img, .cs-fig:not(.phone) img, .cs-pairs img').forEach(im => { if (im.closest('.lw-win') || im.closest('.lwd')) return; const w = document.createElement('span'); w.className = 'lw-win'; w.innerHTML = '<span class="lw-bar" aria-hidden="true"><i></i><i></i><i></i><span>Lyric Wave</span></span>'; im.replaceWith(w); w.appendChild(im); });
     document.querySelectorAll('.cs-fig.phone img, .cs-phones img').forEach(im => { if (im.parentElement.classList.contains('lw-device')) return; const d = document.createElement('span'); d.className = 'lw-device'; d.innerHTML = '<i class="lw-btnL" aria-hidden="true"></i>'; im.replaceWith(d); d.appendChild(im); });
     const w = document.querySelector('[data-widget="lyric-wave"]'); if (w) { const sec = w.closest('section'); if (sec) sec.id = 'try'; }
     // claims are sung into view

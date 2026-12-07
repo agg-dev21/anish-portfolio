@@ -234,4 +234,7 @@ const PAGES = {
     sections: [],
     after: [{ h: 'Made with', tools: ['Photoshop', 'Collage', 'Concept development', 'Visual communication'] }],
   },
+  lyricwave: {
+    after: [{ h: 'Made with', tools: ['Electron', 'Capacitor', 'JavaScript', 'Spotify Web API', 'LRCLIB', 'Web Audio'] }],
+  },
 };
