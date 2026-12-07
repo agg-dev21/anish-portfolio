@@ -31,7 +31,7 @@ const WORK = [
     cover:I+'covers/lyricwave-wide.jpg', cover45:I+'covers/lyricwave-tall.jpg',
     line:'Synced lyrics for whatever is playing on Spotify, filled word by word, with Hindi songs in Hinglish.',
     problem:'Spotify shows Hindi lyrics in Devanagari, which most people who sing along can’t read, and sometimes shows the wrong song’s words.',
-    did:'Designed and built it: a desktop app in Electron and an Android app in Capacitor, a lyrics engine on LRCLIB, and my own Devanagari to Hinglish converter.',
+    did:'Designed and built it: a desktop app in Electron and an Android app in Capacitor, a lyrics engine on LRCLIB, my own Devanagari to Hinglish converter, and on the phone a sleep mode and a morning wake-up.',
     result:'It runs on my laptop and my phone, and the same engine runs a live demo on this page.',
     href:'#try', hrefLabel:'Try it on this page',
     shots:['lyricwave/app-desk.jpg','lyricwave/ryb-fill.jpg','lyricwave/app-phone.jpg','lyricwave/app-chorus.jpg'] },

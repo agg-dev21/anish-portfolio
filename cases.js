@@ -90,7 +90,7 @@ const CASES = {
     sub: 'A desktop and Android app that follows your Spotify, shows the words in time, fills them word by word, and writes Hindi songs in Hinglish.',
     reel: { img: 'lyricwave/app-desk.jpg', bg: '#0d0b14' },
     part: [['Role', 'Design and code'], ['Platforms', 'Windows, Mac, Linux, Android'], ['Built with', 'Electron, Capacitor, JavaScript'], ['Data', 'Spotify Web API, LRCLIB']],
-    did: ['Designed the screen and the word fill.', 'Built the lyrics engine on LRCLIB.', 'Wrote a Devanagari to Hinglish converter.', 'Shipped it on desktop and Android.'],
+    did: ['Designed the screen and the word fill.', 'Built the lyrics engine on LRCLIB.', 'Wrote a Devanagari to Hinglish converter.', 'Added sleep mode and a morning wake-up on Android.'],
     beats: [
       { tag: 'Try it', claim: 'It’s running right here.', desc: 'This is the app’s screen with Rock Your Body loaded. The engine found the synced lyrics on LRCLIB and checked they really belong to this song. Press play, scrub, or click a line to jump.', widget: 'lyric-wave' },
       { tag: 'Problem', claim: 'The words were in a script I sing in, not one I read.', desc: 'Most people who sing Hindi songs read them in Roman letters, the way lyrics are typed online. Spotify shows them in Devanagari, or not at all, and sometimes shows another song’s words.', img: 'lyricwave/app-chorus.jpg' },
@@ -98,10 +98,11 @@ const CASES = {
       { tag: 'Feel', claim: 'Filled at the singer’s speed.', desc: 'Each word fills as it is sung. The pace comes from the song’s own timing, so a fast verse races and a held note waits. Lines further away blur, so your eye stays on the one being sung.', img: 'lyricwave/ryb-fill.jpg' },
       { tag: 'Trust', claim: 'Never another song’s words.', nums: [['4 s', 'how far the lyrics’ length can be from the song’s before they are rejected'], ['14 days', 'how long brand-new songs wait, since guessed lyrics cluster on new releases']] },
       { tag: 'When there are none', claim: 'Just vibe.', desc: 'No verified lyrics means a spinning record, not a guess. You can paste lyrics in yourself, and the app spreads them over the song so they still scroll in time.', cards: [['Strict matching', 'Title, artist and length all have to agree.'], ['Clean lines', 'Translations and credit lines are stripped out.'], ['Your own lyrics', 'Paste them in and they get estimated timing.'], ['Punjabi too', 'Gurmukhi becomes Hinglish through the same converter.']] },
-      { tag: 'Android', claim: 'The same app, in your pocket.', desc: 'The Android version wraps the same screen and engine in Capacitor, so both apps get every fix at once.', img: 'lyricwave/app-phone.jpg', phone: true },
+      { tag: 'Android', claim: 'A player built around your listening.', desc: 'On the phone it becomes a whole player. A home that changes with the time of day, songs picked from what you actually play, search that leans toward artists you love and hides what you skipped, and a like or not-for-me on every song.', img: 'lyricwave/app-phone.jpg', phone: true },
+      { tag: 'Sleep and morning', claim: 'It knows when you’re going to sleep.', desc: 'Play your sleep playlist and the screen turns true black: a clock, the lyric barely there. A timer slowly lowers Spotify’s volume, pauses, and puts the volume back for the morning. Then it reads your alarm, says good morning, tells you how long you slept, and offers a wake-up mix that starts quiet.', phones: ['lyricwave/app-sleep-ask.jpg', 'lyricwave/app-sleep.jpg', 'lyricwave/app-wake.jpg'] },
     ],
     outcome: 'Hindi lyrics I can sing along to, on my laptop and my phone.',
-    more: [],
+    more: ['lyricwave/app-night.jpg'],
   },
 
   myon: {

@@ -78,6 +78,9 @@ html.lw-page .cs-beat h2.sung.done .fw { -webkit-text-fill-color: currentColor; 
 /* the Android screenshot, in a phone */
 html.lw-page .lw-device { position: relative; display: inline-block; padding: 11px; border-radius: 50px; background: linear-gradient(150deg, #34303f, #121018 60%, #23202c); box-shadow: inset 0 0 0 1.5px #4a4558, inset 0 0 0 4px #0b0a0f, 0 50px 90px -34px rgba(0, 0, 0, .95), 0 0 0 1px rgba(255, 255, 255, .05); }
 html.lw-page .lw-device img { display: block; border-radius: 40px !important; box-shadow: none !important; max-height: 74svh; }
+html.lw-page .cs-phones .lw-device { padding: 8px; border-radius: 40px; }
+html.lw-page .cs-phones .lw-device img { border-radius: 32px !important; height: min(58svh, 560px) !important; }
+html.lw-page .cs-phones .lw-device::before { top: 18px; width: 10px; height: 10px; margin-left: -5px; }
 html.lw-page .lw-device::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 24px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: #05050a; box-shadow: 0 0 0 2px #1e1b27, inset 0 0 0 3px #11101a; }
 html.lw-page .lw-device::after { content: ""; position: absolute; right: -4px; top: 22%; width: 4px; height: 12%; border-radius: 0 3px 3px 0; background: linear-gradient(#3b3647, #1a1822); box-shadow: 0 calc(12vh + 22px) 0 #2a2633; }
 html.lw-page .lw-device .lw-btnL { position: absolute; left: -4px; top: 30%; width: 4px; height: 7%; border-radius: 3px 0 0 3px; background: linear-gradient(#3b3647, #1a1822); }
@@ -302,7 +305,7 @@ if (isLW()) {
       h1.innerHTML = `<img class="lw-ic" src="images/lyricwave/icon.svg" alt="" /><span class="lw-wm">${h1.textContent.trim()}</span>`;
       requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add('lit')));
     }
-    document.querySelectorAll('.cs-fig.phone img').forEach(im => { if (im.parentElement.classList.contains('lw-device')) return; const d = document.createElement('span'); d.className = 'lw-device'; d.innerHTML = '<i class="lw-btnL" aria-hidden="true"></i>'; im.replaceWith(d); d.appendChild(im); });
+    document.querySelectorAll('.cs-fig.phone img, .cs-phones img').forEach(im => { if (im.parentElement.classList.contains('lw-device')) return; const d = document.createElement('span'); d.className = 'lw-device'; d.innerHTML = '<i class="lw-btnL" aria-hidden="true"></i>'; im.replaceWith(d); d.appendChild(im); });
     const w = document.querySelector('[data-widget="lyric-wave"]'); if (w) { const sec = w.closest('section'); if (sec) sec.id = 'try'; }
     // claims are sung into view
     const heads = [...document.querySelectorAll('.cs-beat h2')].filter(h => !h.dataset.fw);
