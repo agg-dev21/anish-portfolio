@@ -32,6 +32,8 @@ html.lw-page .cs-hook { font-weight: 800; letter-spacing: -.03em; }
 html.lw-page .cs-tag { color: ${AMBER}; }
 html.lw-page .btn.solid { background: ${AMBER}; color: ${NIGHT}; }
 html.lw-page .cs-reel, html.lw-page .cs-beat img { border-radius: 20px; }
+/* the lyrics fade out at the top and bottom edges, as in the app, so no line is ever sliced */
+.lwd-lyrics { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 24%, #000 78%, transparent 100%); }
 /* every desktop screenshot sits in an app window, lit from behind in the brand colours */
 html.lw-page .lw-win { position: relative; display: block; border-radius: 16px; overflow: hidden; background: #15121f;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .09), 0 30px 80px -34px rgba(74, 43, 214, .75), 0 50px 110px -50px rgba(194, 57, 122, .55); }
