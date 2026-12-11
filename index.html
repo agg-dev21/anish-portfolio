@@ -2,562 +2,562 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Anish Goel, UX and game designer</title>
-<meta name="description" content="Anish Goel is a UX and game designer at SCAD. This portfolio is also a level: press P and play through the work." />
+<meta name="description" content="Anish Goel is a UX and game designer at SCAD. Swing across paper islands to see his work, or skip straight to the grid." />
 <meta property="og:title" content="Anish Goel, UX and game designer" />
-<meta property="og:description" content="Award-winning UX and finished games. Press P and grapple your way through the work." />
+<meta property="og:description" content="A portfolio you can play. Grapple across islands, one project each." />
 <meta property="og:image" content="https://anishg-portfolio.vercel.app/images/share/home.jpg?v=2" />
 <meta property="og:url" content="https://anishg-portfolio.vercel.app/" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#eef0f2" />
+<meta name="theme-color" content="#f3e6c8" />
 <link rel="icon" href="favicon-ag.svg" type="image/svg+xml" />
 <style>
   @font-face { font-family: "Bricolage"; src: url(fonts/bricolage-grotesque-latin-fbdbf8.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
-  @font-face { font-family: "Pixel"; src: url(fonts/silkscreen-latin-4c9408.woff2) format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Pixel"; src: url(fonts/silkscreen-latin-5788ca.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-  :root {
-    --paper: #eef0f2;
-    --card: #ffffff;
-    --ink: #16181d;
-    --soft: #5b616c;
-    --line: rgba(22, 24, 29, .12);
-    --rope: #ff4a2e;
-    --ux: #2f5bff;
-    --game: #e8336b;
-    --brand: #11906a;
-    --gut: clamp(18px, 4vw, 56px);
-    --eo: cubic-bezier(.23, 1, .32, 1);
-  }
+  :root { --ink: #2a2135; --paper: #fbf3e1; --soft: #6e6276; --rope: #e8553a; --ux: #3f6fd8; --game: #e0457b; --brand: #2a9d72; --eo: cubic-bezier(.23, 1, .32, 1); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--paper); color: var(--ink); font: 400 17px/1.55 "Bricolage", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  body.playing { overscroll-behavior: none; }
+  html, body { height: 100%; }
+  body { background: #f3e6c8; color: var(--ink); font: 400 16px/1.5 "Bricolage", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+  body.list { overflow: auto; }
   a { color: inherit; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-  img { display: block; max-width: 100%; }
-  :focus-visible { outline: 2px solid var(--rope); outline-offset: 3px; border-radius: 6px; }
-  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--gut); }
+  :focus-visible { outline: 3px solid var(--rope); outline-offset: 3px; border-radius: 8px; }
+  #world { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* paper grain over everything, like printed card stock */
+  body::after { content: ""; position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 14px; font-weight: 700; font-size: 16px; text-decoration: none; border: 3px solid var(--ink); transition: transform .16s var(--eo), box-shadow .16s var(--eo), background .2s; box-shadow: 0 5px 0 var(--ink); }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 0 var(--ink); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+  .btn.solid { background: var(--rope); color: #fff; }
+  .btn.ghost { background: var(--paper); }
+  .px { font-family: "Pixel", monospace; letter-spacing: .03em; }
 
-  /* nav */
-  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .3s, box-shadow .3s; }
-  .nav.solid { background: rgba(238, 240, 242, .86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
-  .nav .wrap { display: flex; align-items: center; gap: 26px; height: 64px; }
-  .nav .me { margin-right: auto; font-weight: 700; text-decoration: none; font-size: 17px; }
-  .nav a.l { text-decoration: none; color: var(--soft); font-size: 15px; transition: color .2s; }
-  .nav a.l:hover { color: var(--ink); }
-  .btn { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 18px; border-radius: 99px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .16s var(--eo), background .2s, color .2s, box-shadow .2s; }
-  .btn:active { transform: scale(.97); }
-  .btn.ink { background: var(--ink); color: #fff; }
-  .btn.ink:hover { background: #2a2d35; }
-  .btn.line { box-shadow: inset 0 0 0 1.5px var(--ink); }
-  .btn.line:hover { background: var(--ink); color: #fff; }
-  .btn svg { width: 18px; height: 18px; }
-  .playbtn[aria-pressed="true"] { background: var(--rope); }
-  .skip { position: absolute; left: -9999px; top: 12px; z-index: 99; }
-  .skip:focus { left: 12px; }
+  #load { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: #f3e6c8; transition: opacity .6s var(--eo), visibility .6s; }
+  #load.done { opacity: 0; visibility: hidden; }
+  #load .bar { width: 200px; height: 14px; border: 3px solid var(--ink); background: var(--paper); }
+  #load .bar i { display: block; height: 100%; width: 0; background: var(--rope); transition: width .2s; }
+  #load p { margin-top: 14px; font-size: 11px; text-align: center; }
 
-  /* hero: the first level */
-  .hero { position: relative; min-height: 100svh; display: grid; align-items: end; padding: 120px 0 56px; overflow: hidden; }
-  .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 32px 32px; mask-image: linear-gradient(180deg, transparent, #000 25%, #000 70%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 70%, transparent); opacity: .7; }
-  .hero .wrap { position: relative; width: 100%; }
-  .hero h1 { font-weight: 800; font-stretch: 78%; font-size: clamp(96px, 19vw, 300px); line-height: .8; letter-spacing: -.035em; }
-  .hero h1 span { display: block; width: max-content; }
-  .hero .row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 30px 60px; align-items: end; margin-top: 38px; }
-  .hero .sub { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.3; max-width: 30ch; }
-  .hero .sub b { font-weight: 700; }
-  .hint { justify-self: end; display: grid; gap: 12px; padding: 18px 20px; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -26px rgba(22, 24, 29, .5); max-width: 380px; }
-  .hint p { font-size: 15px; color: var(--soft); }
-  .hint p b { color: var(--ink); }
-  .keys { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: var(--soft); }
-  .keys span { display: inline-flex; align-items: center; gap: 6px; }
-  kbd { font: 700 11px/1 "Pixel", monospace; min-width: 26px; height: 24px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: 6px; background: var(--paper); color: var(--ink); box-shadow: inset 0 -2px 0 rgba(22, 24, 29, .18), 0 0 0 1px var(--line); }
+  #title { position: fixed; inset: 0; z-index: 30; display: grid; align-content: end; padding: 0 clamp(20px, 5vw, 72px) clamp(28px, 7vh, 72px); pointer-events: none; transition: opacity .6s var(--eo), transform .6s var(--eo); }
+  #title.gone { opacity: 0; transform: translateY(24px); }
+  #title > * { pointer-events: auto; }
+  #title.gone > * { pointer-events: none; }
+  #title h1 { font-weight: 800; font-stretch: 76%; font-size: clamp(76px, 14vw, 220px); line-height: .8; letter-spacing: -.03em; color: var(--paper); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 0 var(--ink); }
+  #title .row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 22px 40px; margin-top: 28px; }
+  #title .card { max-width: 440px; padding: 18px 20px; background: var(--paper); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 6px 0 var(--ink); }
+  #title p.sub { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.38; }
+  #title p.sub b { font-weight: 800; }
+  #title .keys { margin-top: 12px; font-size: 10px; color: var(--soft); }
+  #title .acts { display: flex; flex-wrap: wrap; gap: 12px; }
 
-  /* sections */
-  section { position: relative; padding-top: clamp(90px, 11vw, 150px); }
-  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-bottom: 36px; }
-  h2 { font-weight: 800; font-stretch: 78%; font-size: clamp(60px, 9vw, 140px); line-height: .85; letter-spacing: -.03em; }
-  .filters { display: flex; gap: 6px; padding: 5px; border-radius: 99px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
-  .filters button { min-height: 38px; padding: 0 16px; border-radius: 99px; font-weight: 600; font-size: 15px; color: var(--soft); transition: background .2s, color .2s, transform .16s var(--eo); }
-  .filters button:hover { color: var(--ink); }
-  .filters button:active { transform: scale(.97); }
-  .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-  .filters small { font-size: 12px; opacity: .6; margin-left: 4px; font-variant-numeric: tabular-nums; }
+  .top { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 16px clamp(16px, 3vw, 32px); pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .top .me { margin-right: auto; font-weight: 800; font-size: 19px; text-decoration: none; padding: 6px 12px; background: var(--paper); border: 3px solid var(--ink); border-radius: 12px; }
+  .top .btn { min-height: 40px; padding: 0 14px; font-size: 14px; background: var(--paper); box-shadow: 0 4px 0 var(--ink); }
+  .dots { position: fixed; left: 50%; bottom: 20px; z-index: 20; transform: translateX(-50%); display: flex; gap: 6px; padding: 7px 9px; background: var(--paper); border: 3px solid var(--ink); border-radius: 12px; opacity: 0; transition: opacity .5s; }
+  body.playing .dots { opacity: 1; }
+  .dots i { width: 10px; height: 10px; border-radius: 3px; border: 2px solid var(--ink); }
+  .dots i.seen { background: var(--ink); }
+  .dots i.here { background: var(--rope); }
+  .ctl { position: fixed; right: clamp(16px, 3vw, 32px); bottom: 20px; z-index: 20; font-size: 10px; text-align: right; line-height: 2.1; padding: 8px 12px; background: var(--paper); border: 3px solid var(--ink); border-radius: 12px; opacity: 0; transition: opacity .5s; }
+  body.playing .ctl { opacity: 1; }
+  .ctl kbd { font: 700 10px/1 "Pixel", monospace; padding: 3px 5px; border: 2px solid var(--ink); border-radius: 4px; }
 
-  /* the work: every card is also a platform */
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 28px; }
-  .card { position: relative; display: block; text-decoration: none; color: var(--ink); transition: transform .3s var(--eo); }
-  .card[hidden] { display: none; }
-  .card .im { position: relative; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #dfe2e6; box-shadow: 0 0 0 1px var(--line); transition: box-shadow .25s; }
-  .card .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--eo); }
-  .card .im.contain img { object-fit: contain; padding: 10%; }
-  @media (hover: hover) and (pointer: fine) {
-    .card:hover { transform: translateY(-2px); }
-    .card:hover .im img { transform: scale(1.03); }
-  }
-  .card.on .im { box-shadow: 0 0 0 3px var(--rope); }
-  .card .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 16px; }
-  .card h3 { font-weight: 700; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.05; letter-spacing: -.01em; }
-  .card .yr { color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; }
-  .card .lb { color: var(--soft); margin-top: 4px; }
-  .card .tags { position: absolute; left: 14px; top: 14px; display: flex; gap: 6px; z-index: 2; }
-  .tag { font: 700 11px/1 "Pixel", monospace; padding: 6px 8px 5px; border-radius: 6px; color: #fff; }
-  .tag.ux { background: var(--ux); } .tag.games { background: var(--game); } .tag.brand { background: var(--brand); }
-  .tag.aw { background: #fff; color: var(--ink); }
-  .coin { position: absolute; right: 16px; top: -30px; width: 20px; height: 20px; z-index: 3; opacity: 0; transform: scale(.4); transition: opacity .25s, transform .3s var(--eo); pointer-events: none;
-    background: #ffc21a; border-radius: 50%; box-shadow: inset 0 0 0 3px #c97c00, 0 0 0 2px var(--ink); }
-  .coin::after { content: ""; position: absolute; left: 7px; top: 4px; width: 4px; height: 10px; background: #fff3b0; }
-  body.playing .coin { opacity: 1; transform: none; animation: bob 1.6s ease-in-out infinite; }
-  body.playing .coin.got { opacity: 0; transform: translateY(-30px) scale(1.4); animation: none; }
-  @keyframes bob { 50% { translate: 0 -4px; } }
-  .mention { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px; margin-top: 64px; padding: 22px 26px; border-radius: 18px; background: var(--card); box-shadow: 0 0 0 1px var(--line); text-decoration: none; transition: transform .3s var(--eo); }
-  .mention:hover { transform: translateY(-2px); }
-  .mention b { font-size: 20px; }
-  .mention span { color: var(--soft); }
+  #panel { position: fixed; left: clamp(16px, 3vw, 32px); bottom: clamp(64px, 9vh, 88px); z-index: 25; width: min(440px, calc(100vw - 32px)); padding: 20px 20px 18px; border-radius: 20px; background: var(--paper); border: 3px solid var(--ink); box-shadow: 0 7px 0 var(--ink);
+    transform: translateY(24px) rotate(-1deg); opacity: 0; visibility: hidden; transition: transform .45s var(--eo), opacity .3s, visibility .45s; }
+  #panel.show { transform: rotate(-1deg); opacity: 1; visibility: visible; }
+  #panel .tg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font: 700 10px/1 "Pixel", monospace; padding: 6px 8px 5px; border-radius: 6px; color: #fff; border: 2px solid var(--ink); }
+  .tag.ux { background: var(--ux); } .tag.games { background: var(--game); } .tag.brand { background: var(--brand); } .tag.me { background: var(--ink); }
+  .tag.aw { background: #ffd36b; color: var(--ink); }
+  #panel h2 { font-weight: 800; font-stretch: 80%; font-size: clamp(34px, 3.4vw, 48px); line-height: .9; letter-spacing: -.02em; margin-top: 12px; }
+  #panel .meta { color: var(--soft); margin-top: 8px; font-size: 15px; }
+  #panel p.ln { margin-top: 10px; font-size: 16px; line-height: 1.45; }
+  #panel .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+  #panel .btn { min-height: 44px; }
+  #panel .nx { font-size: 10px; color: var(--soft); }
+  #panel dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin-top: 12px; font-size: 14px; }
+  #panel dt { color: var(--soft); }
 
-  /* about */
-  .about { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 90px); align-items: start; }
-  .me-pic { position: relative; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: #d9dde2; box-shadow: 0 0 0 1px var(--line); }
-  .me-pic img { position: absolute; left: 50%; bottom: 0; width: 96%; transform: translateX(-50%); }
-  .me-pic::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 32px 32px; }
-  .bio { font-size: clamp(22px, 2.1vw, 30px); line-height: 1.3; max-width: 32ch; }
-  .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 28px; margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
-  .facts dt { color: var(--soft); }
-  .side { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-
-  /* contact */
-  .contact { padding-bottom: 100px; }
-  .contact h2 { font-size: clamp(64px, 11vw, 170px); }
-  .contact .mail { display: inline-block; margin-top: 26px; font-size: clamp(22px, 3vw, 40px); font-weight: 600; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--rope); }
-  .contact .side { margin-top: 28px; }
-  footer { padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
-
-  /* the game layer */
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; image-rendering: pixelated; }
-  .bubble { position: fixed; left: 0; top: 0; z-index: 46; pointer-events: none; font: 700 12px/1.35 "Pixel", monospace; color: var(--ink); background: #fff; padding: 9px 11px; max-width: 230px;
-    box-shadow: 0 0 0 3px var(--ink), 6px 6px 0 0 rgba(22, 24, 29, .25); opacity: 0; transition: opacity .2s; }
-  .bubble::after { content: ""; position: absolute; left: 18px; bottom: -11px; width: 10px; height: 8px; background: #fff; box-shadow: 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 3px 0 var(--ink); }
-  .bubble.show { opacity: 1; }
-  .hud { position: fixed; left: 50%; top: 76px; z-index: 47; transform: translate(-50%, -20px); opacity: 0; pointer-events: none; display: flex; gap: 16px; align-items: center; padding: 10px 14px; background: var(--ink); color: #fff; font: 700 12px/1 "Pixel", monospace; box-shadow: 4px 4px 0 rgba(22, 24, 29, .25); transition: opacity .25s, transform .3s var(--eo); white-space: nowrap; }
-  body.playing .hud { opacity: 1; transform: translate(-50%, 0); }
-  .hud i { font-style: normal; color: #ffc21a; }
-  .pad { position: fixed; left: 0; right: 0; bottom: 0; z-index: 48; display: none; justify-content: space-between; align-items: end; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); pointer-events: none; }
-  body.playing.touch .pad { display: flex; }
+  .pad { position: fixed; left: 0; right: 0; bottom: 0; z-index: 22; display: none; justify-content: space-between; align-items: end; padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); pointer-events: none; }
+  body.touch.playing .pad { display: flex; }
+  body.touch.playing .ctl { display: none; }
+  body.touch.playing .dots { bottom: auto; top: 74px; }
+  body.touch.playing #panel { bottom: auto; top: 112px; padding: 14px 16px; }
+  body.touch.playing #panel p.ln, body.touch.playing #panel dl, body.touch.playing #panel .meta { display: none; }
+  body.touch.playing #panel h2 { font-size: 30px; margin-top: 8px; }
+  body.touch.playing #panel .acts { margin-top: 10px; }
   .pad .g { display: flex; gap: 10px; pointer-events: auto; }
-  .pad button { width: 64px; height: 64px; border-radius: 16px; background: rgba(22, 24, 29, .86); color: #fff; font: 700 12px/1 "Pixel", monospace; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: 0 6px 0 rgba(0, 0, 0, .25); }
-  .pad button.on { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0, 0, 0, .25); background: var(--rope); }
-  .pad .jump { width: 76px; height: 76px; }
+  .pad button { width: 62px; height: 62px; border-radius: 16px; background: var(--paper); border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink); font: 700 11px/1 "Pixel", monospace; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .pad button.on { background: var(--rope); color: #fff; transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+  .pad .big { width: 74px; height: 74px; }
 
-  @media (max-width: 900px) {
-    .hero .row { grid-template-columns: 1fr; }
-    .hint { justify-self: start; }
-    .about { grid-template-columns: 1fr; }
-    .me-pic { max-width: 420px; }
+  #list { position: fixed; inset: 0; z-index: 40; overflow-y: auto; background: var(--paper); visibility: hidden; opacity: 0; transition: opacity .4s var(--eo), visibility .4s; }
+  body.list #list { visibility: visible; opacity: 1; }
+  #list .wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 56px); }
+  #list header { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 3px solid var(--ink); }
+  #list header .wrap { display: flex; align-items: center; gap: 10px; height: 72px; }
+  #list header b { margin-right: auto; font-weight: 800; font-size: 19px; }
+  #list header .btn { min-height: 40px; font-size: 14px; }
+  #list h2 { font-weight: 800; font-stretch: 76%; font-size: clamp(64px, 10vw, 150px); line-height: .82; letter-spacing: -.03em; margin: 60px 0 18px; }
+  #list .intro { max-width: 46ch; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; }
+  .filters { display: flex; gap: 8px; margin: 28px 0 34px; }
+  .filters button { min-height: 40px; padding: 0 16px; border-radius: 12px; font-weight: 700; font-size: 14px; border: 3px solid var(--ink); background: var(--paper); }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 28px; }
+  .item { display: block; text-decoration: none; transition: transform .3s var(--eo); }
+  .item[hidden] { display: none; }
+  .item .im { position: relative; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #e9dcc0; border: 3px solid var(--ink); box-shadow: 0 6px 0 var(--ink); }
+  .item .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--eo); }
+  .item .im.contain img { object-fit: contain; padding: 10%; }
+  .item .im .tg { position: absolute; left: 12px; top: 12px; display: flex; gap: 6px; }
+  .item h3 { font-weight: 800; font-size: 26px; line-height: 1.1; margin-top: 16px; }
+  .item p { color: var(--soft); }
+  @media (hover: hover) { .item:hover { transform: translateY(-3px) rotate(-.5deg); } .item:hover .im img { transform: scale(1.03); } }
+  .foot { display: flex; flex-wrap: wrap; gap: 14px 40px; justify-content: space-between; align-items: end; margin-top: 90px; padding: 40px 0 60px; border-top: 3px solid var(--ink); }
+  .foot p { max-width: 44ch; font-size: 18px; }
+  .foot .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; gap: 44px; }
+    #title .keys { display: none; }
+    #title h1 { -webkit-text-stroke-width: 3px; text-shadow: 0 5px 0 var(--ink); font-size: 24vw; }
+    #title .card { padding: 14px 16px; }
+    #title p.sub { font-size: 16px; }
+    #title .acts .btn { flex: 1; }
+    #list header b { font-size: 16px; }
+    #list header .btn { padding: 0 12px; }
+    .long { display: none; }
+    .top .hide-m { display: none; }
   }
-  @media (max-width: 680px) {
-    body { font-size: 16px; }
-    .nav a.l, .nav .cv { display: none; }
-    .nav .wrap { gap: 10px; }
-    .hero { padding-bottom: 36px; }
-    .hero h1 { font-size: 30vw; }
-    .grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-    .facts { grid-template-columns: 1fr; gap: 2px; }
-    .facts dd { margin-bottom: 12px; }
-    .keys .kb { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
-  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
 </style>
 </head>
 <body>
-<a class="btn ink skip" href="#work">Skip to the work</a>
+<canvas id="world" aria-hidden="true"></canvas>
 
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="me" href="#top">Anish Goel</a>
-    <a class="l" href="#work">Work</a>
-    <a class="l" href="#about">About</a>
-    <a class="l" href="#contact">Contact</a>
-    <a class="btn line cv" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-    <button class="btn ink playbtn" id="playBtn" aria-pressed="false">
-      <svg viewBox="0 0 18 18" aria-hidden="true" fill="currentColor"><path d="M4 5h10v2h2v6h-2v1h-3v-2H7v2H4v-1H2V7h2zM5 8v1H4v1h1v1h1v-1h1V9H6V8zm7 0v1h1V8zm-1 2v1h1v-1zm2 0v1h1v-1z"/></svg>
-      <span id="playLabel">Play</span>
-    </button>
-  </div>
-</header>
+<div id="load" role="status"><div><div class="bar"><i id="loadBar"></i></div><p class="px">CUTTING OUT THE ISLANDS</p></div></div>
 
-<main id="top">
-  <section class="hero" style="padding-top:120px" aria-label="Anish Goel">
-    <div class="wrap">
-      <h1><span data-plat>Anish</span><span data-plat>Goel</span></h1>
-      <div class="row">
-        <p class="sub"><b>UX and game designer at SCAD.</b> My UX work won a European Product Design Award. My games are finished, and you can play them in a browser.</p>
-        <div class="hint" data-plat>
-          <p><b>This page is a level.</b> Every project card is a platform. Grapple up to one and open it.</p>
-          <div class="keys">
-            <span class="kb"><kbd>←</kbd><kbd>→</kbd> move</span>
-            <span class="kb"><kbd>Space</kbd> jump</span>
-            <span class="kb"><kbd>Shift</kbd> hook</span>
-            <span><kbd>P</kbd> play</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="work" aria-label="Work">
-    <div class="wrap">
-      <div class="head">
-        <h2 data-plat>Work</h2>
-        <div class="filters" role="group" aria-label="Filter the work">
-          <button data-f="all">All<small id="nAll"></small></button>
-          <button data-f="ux">UX<small id="nUx"></small></button>
-          <button data-f="games">Games<small id="nGames"></small></button>
-        </div>
-      </div>
-      <div class="grid" id="grid"></div>
-      <a class="mention" href="work-ecgc.html" data-plat>
-        <b>Extra Credit Ghost Club</b>
-        <span>Special mention. I voice Kavir Acharya, the lead in an animated show that's in production now.</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="about" aria-label="About">
-    <div class="wrap">
-      <div class="head"><h2 data-plat>About</h2></div>
-      <div class="about">
-        <div class="me-pic" data-plat><img src="images/me/anish-cut.webp" alt="Anish Goel, smiling, in a dark shirt" loading="lazy" /></div>
-        <div>
-          <p class="bio">I'm Anish, from Mumbai. I started out editing films, taught myself graphic design, then found UX. Games came last, and they use everything before them: film for the story, graphic design for the screens, UX for the controls.</p>
-          <dl class="facts">
-            <dt>Studying</dt><dd>BFA Interactive Design and Game Development, minor in UX Design, SCAD, 2029</dd>
-            <dt>Designs in</dt><dd>Figma, then HTML, CSS and JS when it needs to be real</dd>
-            <dt>Builds games in</dt><dd>Unity, Unreal Engine and Twine</dd>
-            <dt>Based in</dt><dd>Savannah, GA. Available for UX and game design roles</dd>
-          </dl>
-          <div class="side">
-            <a class="btn line" href="portfolios.html">I also build portfolio sites</a>
-            <a class="btn line" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact" aria-label="Contact">
-    <div class="wrap">
-      <h2 data-plat>Let's make something.</h2>
-      <a class="mail" href="mailto:anishgoel.design@gmail.com">anishgoel.design@gmail.com</a>
-      <div class="side">
-        <a class="btn ink" href="contact.html">Send a message</a>
-        <a class="btn line" href="https://linkedin.com/in/anishg-design" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn line" href="https://instagram.com/anishg_dsgn" target="_blank" rel="noopener">Instagram</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer data-plat>
-  <div class="wrap">
-    <span>© 2026 Anish Goel</span>
-    <a href="classic.html">The classic version of this site</a>
-  </div>
-</footer>
-
-<canvas id="game" aria-hidden="true"></canvas>
-<div class="bubble" id="bubble" aria-live="polite"></div>
-<div class="hud" id="hud" aria-hidden="true"><span>PROJECTS <i id="hudN">0</i>/<span id="hudT">0</span></span><span id="hudTip">SHIFT TO HOOK</span></div>
-<div class="pad" id="pad" aria-hidden="true">
-  <div class="g"><button data-k="left">◀</button><button data-k="right">▶</button></div>
-  <div class="g"><button data-k="hook">HOOK</button><button class="jump" data-k="jump">JUMP</button></div>
+<div class="top">
+  <a class="me" href="./">Anish Goel</a>
+  <button class="btn" id="toList">List view</button>
+  <a class="btn hide-m" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
 </div>
 
+<section id="title" aria-label="Anish Goel">
+  <h1>Anish<br />Goel</h1>
+  <div class="row">
+    <div class="card">
+      <p class="sub"><b>UX and game designer at SCAD.</b> Every island out there is one of my projects. Swing across with the grappling hook from my game Hooker, or skip the game and see the grid.</p>
+      <p class="keys px">← → RUN &nbsp; SPACE JUMP &nbsp; SHIFT OR CLICK TO HOOK</p>
+    </div>
+    <div class="acts">
+      <button class="btn solid" id="playBtn">Play the portfolio</button>
+      <button class="btn ghost" id="skipBtn">Just show me the work</button>
+    </div>
+  </div>
+</section>
+
+<div id="panel" role="region" aria-live="polite" aria-label="Project"></div>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<div class="ctl px" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> RUN &nbsp;<kbd>SPACE</kbd> JUMP<br /><kbd>SHIFT</kbd> OR CLICK NEAR A RING TO HOOK ACROSS</div>
+<div class="pad" aria-hidden="true">
+  <div class="g"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+  <div class="g"><button data-k="hook">HOOK</button><button class="big" data-k="jump">JUMP</button></div>
+</div>
+
+<section id="list" aria-label="All work">
+  <header><div class="wrap"><b>Anish Goel</b><button class="btn ghost" id="backPlay"><span class="long">Back to the&nbsp;</span>Islands</button><a class="btn solid" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a></div></header>
+  <div class="wrap">
+    <h2>Work</h2>
+    <p class="intro">UX and game designer at SCAD. My UX work won a European Product Design Award, and my games are finished and playable. I also build portfolio sites for other creatives.</p>
+    <div class="filters" role="group" aria-label="Filter the work">
+      <button data-f="all">All</button><button data-f="ux">UX</button><button data-f="games">Games</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="foot">
+      <p><b>Special mention:</b> I voice Kavir Acharya, the lead in Extra Credit Ghost Club, an animated show in production.</p>
+      <div class="acts"><a class="btn solid" href="mailto:anishgoel.design@gmail.com">anishgoel.design@gmail.com</a><a class="btn ghost" href="portfolios.html">Portfolio sites</a><a class="btn ghost" href="https://linkedin.com/in/anishg-design" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+  </div>
+</section>
+
 <script src="work.js"></script>
-<script>
-(() => {
+<script type="module">
+import * as THREE from './three.module.min.js';
+
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(pointer: coarse)').matches;
 if (touch) document.body.classList.add('touch');
 const byId = id => WORK.find(w => w.id === id);
 
-/* ── the work ── */
-const ORDER = ['myon', 'cogniva', 'dishcover', 'hooker', 'demortuis', 'strife', 'heard', 'marlowe', 'lyricwave', 'buko', 'forsyth'];
-const IMG = { myon: ['images/myon/myon-patch-mockup.png', '#0b0b0c'], demortuis: ['images/demortuis/gallery.jpg'] };
-const TAG = { ux: 'UX', games: 'Game', brand: 'Brand' };
-const list = ORDER.map(byId).filter(Boolean);
-$('#grid').innerHTML = list.map(c => {
-  const [src, bg] = IMG[c.id] || [c.cover, c.bg];
-  return `<a class="card" href="work-${c.id}.html" data-id="${c.id}" data-type="${c.type}">
-    <div class="im${bg ? ' contain' : ''}"${bg ? ` style="background:${bg}"` : ''} data-plat><img src="${esc(src)}" alt="" loading="lazy" />
-      <span class="tags"><span class="tag ${c.type}">${TAG[c.type] || c.type}</span>${c.award ? `<span class="tag aw">${esc(c.award)}</span>` : ''}</span></div>
-    <span class="coin"></span>
-    <div class="meta"><h3>${esc(c.name)}</h3><span class="yr">${esc(c.year)}</span></div>
-    <p class="lb">${esc(c.label)}</p></a>`;
-}).join('');
-const cards = [...document.querySelectorAll('.card')];
-$('#nAll').textContent = cards.length;
-$('#nUx').textContent = cards.filter(c => c.dataset.type === 'ux').length;
-$('#nGames').textContent = cards.filter(c => c.dataset.type === 'games').length;
-
-let filter = new URLSearchParams(location.search).get('for');
-if (!['ux', 'games'].includes(filter)) filter = 'all';
-function setFilter(f) {
-  filter = f;
-  document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
-  cards.forEach(c => c.hidden = f !== 'all' && c.dataset.type !== f);
-  const u = new URL(location.href); if (f === 'all') u.searchParams.delete('for'); else u.searchParams.set('for', f); history.replaceState(null, '', u);
-  plats(); countCoins();
-}
-document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.f)));
-
-/* ── the pixel sprite of me: 16 wide, mirrored when facing left ── */
-const PAL = { h: '#1c1714', s: '#b47a52', S: '#8d5a3a', g: '#0e0e10', w: '#e8eef5', t: '#3d3b2e', T: '#2b2a21', p: '#3d5887', P: '#2c4167', k: '#f3f3f3', r: '#ff4a2e' };
-const HEAD = [
-  '....hhhhhhh.....',
-  '...hhhhhhhhh....',
-  '...hhhhhhhhhh...',
-  '...hhsssssshh...',
-  '...hsgggsggg....',
-  '...hsgwgsgwg....',
-  '....ssssssss....',
-  '....sssSSsss....',
-  '.....ssssss.....',
+/* ═══ content ═══ */
+const ORDER = ['myon', 'cogniva', 'dishcover', 'hooker', 'demortuis', 'strife', 'heard', 'marlowe', 'lyricwave'];
+const ART = { myon: 'images/myon/myon-patch-mockup.png', demortuis: 'images/demortuis/gallery.jpg', hooker: 'images/hooker/itch-bg.png' };
+const DARK = { myon: '#17141c' };
+const TAG = { ux: 'UX', games: 'GAME', brand: 'BRAND' };
+let filter = new URLSearchParams(location.search).get('for'); if (!['ux', 'games'].includes(filter)) filter = 'all';
+const projects = ORDER.map(byId).filter(Boolean);
+const stops = [
+  ...projects.filter(p => filter === 'all' || p.type === filter).map(p => ({ kind: 'work', p, art: ART[p.id] || p.cover.split('?')[0] })),
+  { kind: 'about', art: 'images/me/anish-cut.webp' },
+  { kind: 'contact' },
 ];
-const BODY = {
-  idle: ['......SSSS......', '...ttttttttt....', '..tttttttttttt..', '..sttttttttts...', '..sTttttttTts...', '...tttttttt.....', '...pppppppp.....', '...ppp..ppp.....', '...ppp..ppp.....', '...PPP..PPP.....', '..kkkk..kkkk....'],
-  run1: ['......SSSS......', '...ttttttttts...', '..ttttttttttt...', '.sTtttttttT.....', '...tttttttt.....', '...tttttttt.....', '...pppppppp.....', '..ppp....ppp....', '.ppp......ppp...', '.PP........PP...', 'kkk........kkk..'],
-  run2: ['......SSSS......', '...ttttttttt....', '..tttttttttt....', '..sttttttttts...', '...Tttttttt.....', '...tttttttt.....', '...pppppppp.....', '....pppppp......', '....ppp.ppp.....', '....PPP..PP.....', '...kkkk..kkk....'],
-  jump: ['..s...SSSS..s...', '..stttttttts....', '...tttttttt.....', '...tttttttt.....', '...TttttttT.....', '...tttttttt.....', '...pppppppp.....', '...pppppppp.....', '..kkpp..ppkk....', '................', '................'],
-  hook: ['......SSSS..s...', '...ttttttttts...', '..tttttttttt....', '..sttttttttt....', '..sTttttttT.....', '...tttttttt.....', '...pppppppp.....', '...ppp..ppp.....', '..ppp....ppp....', '..PP......PP....', '.kkk......kkk...'],
+
+/* list view */
+$('#grid').innerHTML = [...projects, byId('buko'), byId('forsyth')].filter(Boolean).map(p => `<a class="item" href="work-${p.id}.html" data-type="${p.type}">
+  <div class="im${DARK[p.id] ? ' contain' : ''}"${DARK[p.id] ? ` style="background:${DARK[p.id]}"` : ''}><img src="${esc(ART[p.id] || p.cover)}" alt="" loading="lazy" /><span class="tg"><span class="tag ${p.type}">${TAG[p.type]}</span>${p.award ? `<span class="tag aw">${esc(p.award)}</span>` : ''}</span></div>
+  <h3>${esc(p.name)}</h3><p>${esc(p.label)}, ${esc(p.year)}</p></a>`).join('');
+const setF = f => { document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); document.querySelectorAll('.item').forEach(c => c.hidden = f !== 'all' && c.dataset.type !== f); };
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => setF(b.dataset.f)));
+setF(filter);
+const openList = () => { document.body.classList.add('list'); $('#list').scrollTop = 0; $('#backPlay').focus({ preventScroll: true }); };
+const closeList = () => document.body.classList.remove('list');
+$('#toList').addEventListener('click', openList); $('#skipBtn').addEventListener('click', openList); $('#backPlay').addEventListener('click', closeList);
+
+/* ═══ renderer: flat colour, ink outlines, paper ═══ */
+const canvas = $('#world');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 1.75));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog('#f3e6c8', 80, 240);
+const camera = new THREE.PerspectiveCamera(32, 1, .1, 700);
+
+/* the sky: flat bands like a painted backdrop */
+const sky = new THREE.Mesh(new THREE.SphereGeometry(450, 32, 16), new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false, fog: false,
+  uniforms: { a: { value: new THREE.Color('#f7d9a6') }, b: { value: new THREE.Color('#f3e6c8') }, c: { value: new THREE.Color('#9fd3c7') } },
+  vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+  fragmentShader: `uniform vec3 a, b, c; varying vec3 vP;
+    void main(){ float h = vP.y; vec3 col = mix(a, b, step(.08, h)); col = mix(col, c, step(.32, h)); gl_FragColor = vec4(col, 1.);
+      #include <colorspace_fragment>
+    }`,
+}));
+scene.add(sky);
+/* a big paper sun */
+const sunDisc = new THREE.Mesh(new THREE.CircleGeometry(26, 40), new THREE.MeshBasicMaterial({ color: '#ffb84d', fog: false }));
+sunDisc.position.set(140, 70, -380); scene.add(sunDisc);
+
+const hemi = new THREE.HemisphereLight('#fff6e6', '#b9a7c9', 1.6); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#ffffff', 1.6);
+sun.position.set(40, 60, 30); sun.castShadow = true;
+sun.shadow.mapSize.set(touch ? 1024 : 2048, touch ? 1024 : 2048);
+Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 30, bottom: -30, near: 1, far: 200 });
+sun.shadow.bias = -.0008; sun.shadow.normalBias = .04;
+scene.add(sun, sun.target);
+
+/* toon shading: two hard bands, like flat cut paper */
+const ramp = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 255, 255, 255, 255]), 2, 1);
+ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
+const toon = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: ramp, ...extra });
+const INK = new THREE.MeshBasicMaterial({ color: '#2a2135', side: THREE.BackSide });
+/* ink outline: an inflated back-face copy of the mesh */
+function ink(mesh, w = .06) {
+  if (!mesh.geometry.boundingSphere) mesh.geometry.computeBoundingSphere();
+  const o = new THREE.Mesh(mesh.geometry, INK);
+  const r = mesh.geometry.boundingSphere.radius || 1;
+  o.scale.setScalar(1 + w / r * 2); o.position.copy(mesh.geometry.boundingSphere.center).multiplyScalar(-(1 + w / r * 2) + 1);
+  o.raycast = () => {}; mesh.add(o); return mesh;
+}
+
+/* the sea: flat teal with paper waves */
+const seaGeo = new THREE.PlaneGeometry(900, 420, 90, 42); seaGeo.rotateX(-Math.PI / 2);
+const seaBase = seaGeo.attributes.position.array.slice();
+const sea = new THREE.Mesh(seaGeo, toon('#4fa3b8', { flatShading: true }));
+sea.position.y = -34; sea.receiveShadow = true; scene.add(sea);
+
+/* ═══ building blocks ═══ */
+const rand = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+const MAT = {
+  grass: toon('#9ccf6b'), grass2: toon('#7fc27a'),
+  rock: toon('#e09a62', { flatShading: true }), rock2: toon('#c4785a', { flatShading: true }),
+  trunk: toon('#7a4f3a'), leaf: toon('#f2766b', { flatShading: true }), leaf2: toon('#f2b134', { flatShading: true }),
+  frame: toon('#fbf3e1'), post: toon('#2a2135'),
+  ring: new THREE.MeshBasicMaterial({ color: '#e8553a' }),
+  rope: new THREE.MeshBasicMaterial({ color: '#2a2135' }),
+  cloud: toon('#fffaf0', { flatShading: true }),
 };
-const blinkHead = HEAD.map((r, i) => i === 5 ? '...hsgggsggg....' : r);
-const SPR = {};
-function bake(name, head) {
-  const rows = [...head, ...BODY[name]];
-  const c = document.createElement('canvas'); c.width = 16; c.height = rows.length;
-  const x = c.getContext('2d');
-  rows.forEach((r, y) => [...r.padEnd(16, '.')].forEach((ch, i) => { if (PAL[ch]) { x.fillStyle = PAL[ch]; x.fillRect(i, y, 1, 1); } }));
-  return c;
+function jitter(geo, amt, keepTop) {
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { if (keepTop !== undefined && p.getY(i) > keepTop) continue; p.setXYZ(i, p.getX(i) + (rand() - .5) * amt, p.getY(i) + (rand() - .5) * amt, p.getZ(i) + (rand() - .5) * amt); }
+  geo.computeVertexNormals(); return geo;
 }
-for (const n of Object.keys(BODY)) SPR[n] = bake(n, HEAD);
-SPR.blink = bake('idle', blinkHead);
+const mesh = (geo, mat, shadow = true) => { const m = new THREE.Mesh(geo, mat); m.castShadow = shadow; m.receiveShadow = true; return m; };
+function tree(s = 1) {
+  const g = new THREE.Group();
+  const t = ink(mesh(new THREE.CylinderGeometry(.18 * s, .26 * s, 1.6 * s, 6), MAT.trunk), .05); t.position.y = .8 * s; g.add(t);
+  const m = rand() > .5 ? MAT.leaf : MAT.leaf2;
+  [[0, 2.1, 0, 1.15], [.55, 1.7, .25, .8], [-.5, 1.8, -.1, .85]].forEach(([x, y, z, r]) => { const b = ink(mesh(jitter(new THREE.IcosahedronGeometry(r * s, 0), .18 * s), m), .07); b.position.set(x * s, y * s, z * s); g.add(b); });
+  return g;
+}
+const manager = new THREE.LoadingManager(() => done(), (u, a, b) => { $('#loadBar').style.width = (a / b * 100) + '%'; });
+const loader = new THREE.TextureLoader(manager);
+function tex(src, cb) { const t = loader.load(src, cb); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 
-/* ── the level: platforms are the tops of real elements on the page ── */
-const cv = $('#game'), ctx = cv.getContext('2d');
-let S = 3, W = 0, H = 0, P = [];
-function size() {
-  const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
-  cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); ctx.imageSmoothingEnabled = false;
-  S = W < 680 ? 2.5 : 3;
+/* ═══ the islands ═══ */
+const GAP = 25, R = 6.2;
+const islands = stops.map((s, i) => {
+  const x = i * GAP, y = [0, 3, -1.5, 4, .5, 5, 1, 3.5, -1, 4.5, 2, 3][i % 12];
+  const g = new THREE.Group(); g.position.set(x, y, 0);
+  const top = ink(mesh(new THREE.CylinderGeometry(R, R * .95, 1.1, 18, 1), i % 2 ? MAT.grass2 : MAT.grass), .08);
+  top.position.y = -.55; g.add(top);
+  const hgt = 9 + rand() * 4;
+  const under = ink(mesh(jitter(new THREE.ConeGeometry(R * .93, hgt, 9, 3), .9), i % 2 ? MAT.rock2 : MAT.rock), .1);
+  under.rotation.x = Math.PI; under.position.y = -1.1 - hgt / 2; g.add(under);
+  for (let k = 0; k < 3; k++) { const r = ink(mesh(jitter(new THREE.DodecahedronGeometry(.35 + rand() * .4, 0), .12), MAT.rock), .05); r.position.set((rand() - .5) * R * 1.4, 0, 1.6 + rand() * 3); g.add(r); }
+  const t1 = tree(.9 + rand() * .5); t1.position.set(-R * .64, 0, -2.4 - rand()); g.add(t1);
+  if (rand() > .35) { const t2 = tree(.7 + rand() * .4); t2.position.set(R * .72, 0, -1.6); g.add(t2); }
+
+  /* the billboard: the project's own art pasted on a card */
+  if (s.art) {
+    const w = s.kind === 'about' ? 4.2 : 6.4, h = s.kind === 'about' ? 5.2 : 4.8, cy = 1.6 + h / 2;
+    const b = new THREE.Group(); b.position.set(.4, 0, -3.2); b.rotation.z = (rand() - .5) * .05;
+    [-w * .38, w * .38].forEach(px => { const p = mesh(new THREE.BoxGeometry(.18, 1.7, .18), MAT.post); p.position.set(px, .85, 0); b.add(p); });
+    const f = ink(mesh(new THREE.BoxGeometry(w + .5, h + .5, .24), MAT.frame), .08); f.position.y = cy; b.add(f);
+    const bgc = DARK[s.p?.id] || (s.kind === 'about' ? '#f2b134' : null);
+    if (bgc) { const bg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: bgc })); bg.position.set(0, cy, .125); b.add(bg); }
+    const m = new THREE.MeshBasicMaterial({ transparent: true });
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); pic.position.set(0, cy, .13); b.add(pic);
+    m.map = tex(s.art, t => { const ar = t.image.width / t.image.height, target = w / h;
+      if (bgc) { const sc = ar > target ? [1, target / ar] : [ar / target, 1]; pic.scale.set(sc[0] * .9, sc[1] * .9, 1); if (s.kind === 'about') pic.position.y = cy - (h - h * sc[1] * .9) / 2; }
+      else { t.repeat.set(ar > target ? target / ar : 1, ar > target ? 1 : ar / target); t.offset.set((1 - t.repeat.x) / 2, (1 - t.repeat.y) / 2); } });
+    g.add(b);
+  }
+  if (s.kind === 'contact') { /* a mailbox with its flag up */
+    const bx = new THREE.Group(); bx.position.set(.8, 0, -1.8);
+    const post = mesh(new THREE.BoxGeometry(.28, 2.2, .28), MAT.post); post.position.y = 1.1; bx.add(post);
+    const bod = ink(mesh(new THREE.BoxGeometry(1.9, 1.15, 1.15), toon('#e8553a')), .07); bod.position.y = 2.6; bx.add(bod);
+    const flag = ink(mesh(new THREE.BoxGeometry(.12, .95, .55), MAT.frame), .04); flag.position.set(1.02, 3.15, .3); bx.add(flag);
+    g.add(bx);
+  }
+  scene.add(g);
+  return { x, y, s, g };
+});
+
+/* grapple rings hang above each gap */
+const rings = islands.slice(0, -1).map((a, i) => {
+  const b = islands[i + 1];
+  const r = ink(new THREE.Mesh(new THREE.TorusGeometry(.6, .17, 8, 22), MAT.ring), .05);
+  r.position.set((a.x + b.x) / 2, Math.max(a.y, b.y) + 9.5, 0); scene.add(r);
+  return r;
+});
+
+/* scenery: cut-out islands in layers behind, clouds */
+for (let i = 0; i < 24; i++) {
+  const rr = 3 + rand() * 6, hh = 8 + rand() * 10;
+  const m = mesh(jitter(new THREE.ConeGeometry(rr, hh, 7, 2), 1.2), rand() > .5 ? MAT.rock : MAT.rock2, false);
+  m.rotation.x = Math.PI; m.position.set(-60 + rand() * (islands.length * GAP + 120), -6 + rand() * 30, -70 - rand() * 90); scene.add(m);
+  const cap = mesh(new THREE.CylinderGeometry(rr * 1.02, rr, .9, 9), MAT.grass2, false); cap.position.copy(m.position); cap.position.y += hh / 2; scene.add(cap);
 }
-function plats() {
-  P = [...document.querySelectorAll('[data-plat]')].filter(e => e.getClientRects().length).map(e => {
-    const r = e.getBoundingClientRect(); return { el: e, x1: r.left, x2: r.right, y: r.top + scrollY };
-  });
-  P.push({ el: null, x1: -9999, x2: 99999, y: document.documentElement.scrollHeight - 2 });
+const clouds = [];
+for (let i = 0; i < 16; i++) {
+  const c = new THREE.Group();
+  for (let k = 0; k < 4; k++) { const b = ink(mesh(new THREE.SphereGeometry(1.4 + rand() * 1.4, 10, 6), MAT.cloud, false), .1); b.position.set(k * 1.8 - 2.7, rand() * .8, rand()); b.scale.y = .62; c.add(b); }
+  c.position.set(-40 + rand() * (islands.length * GAP + 80), 14 + rand() * 16, -16 - rand() * 46); c.userData.v = .25 + rand() * .4; scene.add(c); clouds.push(c);
 }
 
-/* ── the player ── */
-const me = { x: 0, y: 0, vx: 0, vy: 0, w: 10, h: 20, face: 1, on: null, jumps: 0, rope: null, state: 'idle', t: 0 };
-const keys = { left: false, right: false };
-let playing = false, introDone = false;
-const dims = () => ({ w: me.w * S, h: me.h * S });
-function spawn() {
-  const r = document.querySelector('.hero h1 span').getBoundingClientRect();
-  me.x = r.left + r.width * .18; me.y = still ? r.top + scrollY - me.h * S : r.top + scrollY - 380; me.vx = 0; me.vy = 0; me.on = null;
+/* ═══ the voxel me, inked ═══ */
+const SKIN = toon('#b47a52'), HAIR = toon('#2a1f1a'), SHIRT = toon('#4a4a36'), JEANS = toon('#3f62a3'), SHOE = toon('#fbf3e1'), GLASS = new THREE.MeshBasicMaterial({ color: '#2a2135' });
+const box = (w, h, d, m, x = 0, y = 0, z = 0, line = .04) => { const b = mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); if (line) ink(b, line); return b; };
+const hero = new THREE.Group(), body = new THREE.Group(); hero.add(body);
+body.add(box(.9, 1, .52, SHIRT, 0, 1.55));
+const head = new THREE.Group(); head.position.y = 2.42; body.add(head);
+head.add(box(.78, .78, .74, SKIN));
+head.add(box(.84, .26, .8, HAIR, 0, .37, 0), box(.84, .5, .2, HAIR, 0, .1, -.32, 0), box(.16, .3, .5, HAIR, -.38, .15, -.1, 0), box(.16, .3, .5, HAIR, .38, .15, -.1, 0), box(.3, .14, .22, HAIR, .18, .52, .2, 0));
+head.add(box(.28, .2, .04, GLASS, -.19, .05, .39, 0), box(.28, .2, .04, GLASS, .19, .05, .39, 0), box(.12, .04, .04, GLASS, 0, .08, .39, 0));
+const legL = new THREE.Group(), legR = new THREE.Group(); legL.position.set(-.22, 1.05, 0); legR.position.set(.22, 1.05, 0);
+legL.add(box(.36, .9, .4, JEANS, 0, -.45), box(.4, .18, .54, SHOE, 0, -.95, .06)); legR.add(box(.36, .9, .4, JEANS, 0, -.45), box(.4, .18, .54, SHOE, 0, -.95, .06));
+const armL = new THREE.Group(), armR = new THREE.Group(); armL.position.set(-.6, 1.95, 0); armR.position.set(.6, 1.95, 0);
+armL.add(box(.28, .4, .3, SHIRT, 0, -.18), box(.24, .55, .26, SKIN, 0, -.62)); armR.add(box(.28, .4, .3, SHIRT, 0, -.18), box(.24, .55, .26, SKIN, 0, -.62));
+body.add(legL, legR, armL, armR);
+hero.scale.setScalar(1.05); scene.add(hero);
+
+/* rope */
+const rope = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 1, 6), MAT.rope); rope.visible = false; scene.add(rope);
+
+/* ═══ physics, in the x-y plane ═══ */
+const P = { x: 0, y: 0, vx: 0, vy: 0, on: 0, face: 1, jumps: 0, hook: null, last: 0, t: 0, flight: 0 };
+const G = -38, RUN = 10, JUMP = 15.5;
+const keys = { left: false, right: false, hook: false };
+let playing = false, here = -1; const seen = new Set();
+function placeOn(i) { const isl = islands[i]; P.x = isl.x - 2; P.y = isl.y; P.vx = P.vy = 0; P.on = i + 1; P.jumps = 0; P.hook = null; P.last = i; }
+placeOn(0);
+function ground(px, py, prevY) {
+  for (let i = 0; i < islands.length; i++) { const isl = islands[i]; if (Math.abs(px - isl.x) < R - .3 && prevY >= isl.y - .05 && py <= isl.y) return i; }
+  return -1;
 }
+function tryHook() {
+  if (P.hook) return;
+  let best = -1, bd = 1e9;
+  rings.forEach((r, i) => { const dx = r.position.x - P.x, dy = r.position.y - (P.y + 1.8), d = Math.hypot(dx, dy); if (d < 17 && dy > -2 && d < bd) { bd = d; best = i; } });
+  if (best < 0) { flash('Get closer to a ring, then hook.'); return; }
+  const r = rings[best];
+  P.hook = { r, len: Math.hypot(r.position.x - P.x, r.position.y - (P.y + 1.8)) }; P.on = 0; P.jumps = 1; P.vx = P.vy = 0;
+}
+function release() { if (!P.hook) return; P.hook = null; P.vy += 3; }
 function jump() {
-  if (me.rope) { me.rope = null; me.vy = -13; return; }
-  if (me.on || me.jumps < 2) { me.vy = me.on ? -15 : -13; me.on = null; me.jumps++; dust(me.x + dims().w / 2, me.y + dims().h); }
+  if (P.hook) { release(); P.vy = Math.max(P.vy, 9); return; }
+  if (P.on || P.jumps < 2) { P.vy = P.on ? JUMP : JUMP * .85; P.on = 0; P.jumps++; }
 }
-function hook() {
-  if (me.rope) return;
-  const { w } = dims(), cx = me.x + w / 2, cy = me.y;
-  let best = null, bd = 1e9;
-  for (const p of P) {
-    if (!p.el || p.y > cy - 30 || p.y < cy - 580) continue;
-    const ax = clamp(cx + me.face * 140, p.x1 + 12, p.x2 - 12);
-    const dx = ax - cx, dy = p.y - cy; if (Math.sign(dx) !== me.face && Math.abs(dx) > 60) continue;
-    const d = Math.hypot(dx, dy); if (d < bd) { bd = d; best = { x: ax, y: p.y, p }; }
-  }
-  if (!best) { bubble('Nothing to hook up there. Move closer or turn around.', 1800); return; }
-  me.rope = { x: best.x, y: best.y, t: 0, p: best.p }; me.on = null; me.jumps = 1; $('#hudTip').style.display = 'none';
-}
-
-function step() {
-  const { w, h } = dims();
-  me.t++;
-  if (me.rope) {
-    const r = me.rope; r.t++;
-    if (r.p.el) r.y = r.p.el.getBoundingClientRect().top + scrollY;
-    const gx = r.x - w / 2, gy = r.y - h - 6, dx = gx - me.x, dy = gy - me.y, d = Math.hypot(dx, dy);
-    if (r.t < 8) { /* the hook flies out first */ }
-    else if (d < 22) { me.x = gx; me.y = r.y - h; me.vx = 0; me.vy = 0; me.on = r.p; me.jumps = 0; me.rope = null; land(); }
-    else { const sp = Math.min(24, d); me.x += dx / d * sp; me.y += dy / d * sp; me.vx = dx / d * 4; me.vy = dy / d * 4; }
+let touchHook = false, mouseHook = false;
+function step(dt) {
+  P.t += dt;
+  const want = playing ? (keys.right ? 1 : 0) - (keys.left ? 1 : 0) : 0;
+  if (want) P.face = want;
+  if (P.hook) {
+    /* the hook zips you up to the ring, then flings you onto the next island */
+    const ax = P.hook.r.position.x, ay = P.hook.r.position.y - 2.6;
+    const dx = ax - P.x, dy = ay - P.y, d = Math.hypot(dx, dy), sp = 30;
+    if (d > sp * dt) { P.x += dx / d * sp * dt; P.y += dy / d * sp * dt; }
+    else {
+      const dir = want || P.face;
+      let tgt = null; for (const isl of islands) if ((isl.x - ax) * dir > 0 && (!tgt || Math.abs(isl.x - ax) < Math.abs(tgt.x - ax))) tgt = isl;
+      P.hook = null;
+      if (tgt) { const T = .85, tx = tgt.x - dir * 1.5, ty = tgt.y + .2; P.vx = (tx - P.x) / T; P.vy = (ty - P.y - .5 * G * T * T) / T; P.flight = T; }
+      else { P.vx = dir * 6; P.vy = 8; }
+      P.face = dir;
+    }
+  } else if (P.on) {
+    const isl = islands[P.on - 1];
+    P.vx = lerp(P.vx, want * RUN, 1 - Math.exp(-dt * 14));
+    P.x += P.vx * dt; P.y = isl.y;
+    if (Math.abs(P.x - isl.x) > R - .3) { P.on = 0; P.jumps = 1; }
   } else {
-    const acc = me.on ? 1.2 : .7, max = 6.5;
-    if (playing && keys.left) { me.vx = Math.max(-max, me.vx - acc); me.face = -1; }
-    else if (playing && keys.right) { me.vx = Math.min(max, me.vx + acc); me.face = 1; }
-    else me.vx *= me.on ? .7 : .94;
-    if (Math.abs(me.vx) < .05) me.vx = 0;
-    if (me.on) {
-      const p = me.on;
-      if (p.el) { const r = p.el.getBoundingClientRect(); p.x1 = r.left; p.x2 = r.right; p.y = r.top + scrollY; }
-      me.y = p.y - h; me.x += me.vx;
-      if (me.x + w * .7 < p.x1 || me.x + w * .3 > p.x2 || (p.el && !p.el.getClientRects().length)) { me.on = null; me.jumps = 1; }
-    } else {
-      const prevBottom = me.y + h;
-      me.vy = Math.min(me.vy + .9, 22); me.x += me.vx; me.y += me.vy;
-      if (me.vy > 0) for (const p of P) {
-        if (me.x + w * .7 < p.x1 || me.x + w * .3 > p.x2) continue;
-        if (prevBottom <= p.y + 1 && me.y + h >= p.y) { me.y = p.y - h; me.vy = 0; me.on = p; me.jumps = 0; land(); break; }
-      }
-    }
-    me.x = clamp(me.x, 0, W - w);
+    if (P.flight > 0) P.flight -= dt; else P.vx = lerp(P.vx, want ? want * RUN : P.vx, 1 - Math.exp(-dt * 3));
+    const prevY = P.y; P.vy = Math.max(P.vy + G * dt, -40); P.x += P.vx * dt; P.y += P.vy * dt;
+    if (P.vy <= 0) { const g = ground(P.x, P.y, prevY); if (g >= 0) { P.y = islands[g].y; P.vy = 0; P.vx *= .3; P.flight = 0; P.on = g + 1; P.jumps = 0; land(g); } }
+    if (P.y < -30) { splash(); placeOn(P.last); }
   }
-  me.state = me.rope ? 'hook' : !me.on ? 'jump' : Math.abs(me.vx) > .5 ? 'run' : 'idle';
 }
+function land(i) { P.last = i; if (i !== here) arrive(i); }
 
-/* landing: dust, and the card under your feet lights up */
-function land() {
-  dust(me.x + dims().w / 2, me.y + dims().h);
-  const card = me.on && me.on.el && me.on.el.closest('.card');
-  cards.forEach(c => c.classList.toggle('on', !!playing && c === card));
-  if (!introDone) { introDone = true; bubble(touch ? "Hi, I'm Anish. Tap Play to play this page." : "Hi, I'm Anish. Press P to play this page.", 6000); return; }
-  if (card && playing) bubble(`${card.querySelector('h3').textContent}. ${touch ? 'Tap the card to open it.' : 'Press ↓ to open it.'}`, 3000);
-}
-const parts = [];
-function dust(x, y) { if (still) return; for (let i = 0; i < 7; i++) parts.push({ x, y, vx: (Math.random() - .5) * 3.4, vy: -Math.random() * 2, life: 22 }); }
-
-/* coins: one per visible project */
-function countCoins() {
-  const vis = cards.filter(c => !c.hidden);
-  $('#hudT').textContent = vis.length;
-  $('#hudN').textContent = vis.filter(c => c.querySelector('.coin').classList.contains('got')).length;
-}
-function coins() {
+/* ═══ the UX layer: what you see when you land ═══ */
+const panel = $('#panel');
+const dots = $('#dots'); dots.innerHTML = stops.map(() => '<i></i>').join('');
+function arrive(i) {
+  here = i; seen.add(i);
+  [...dots.children].forEach((d, k) => { d.classList.toggle('seen', seen.has(k)); d.classList.toggle('here', k === i); });
   if (!playing) return;
-  const { w, h } = dims(), mx1 = me.x, mx2 = me.x + w, my1 = me.y - scrollY, my2 = my1 + h;
-  for (const c of cards) {
-    if (c.hidden) continue; const co = c.querySelector('.coin'); if (co.classList.contains('got')) continue;
-    const r = co.getBoundingClientRect();
-    if (r.right > mx1 && r.left < mx2 && r.bottom > my1 - 20 && r.top < my2) {
-      co.classList.add('got'); countCoins();
-      if ($('#hudN').textContent === $('#hudT').textContent) bubble("That's every project. Want to talk? My email is at the bottom.", 5000);
-    }
+  const s = stops[i], n = stops[i + 1];
+  const next = n ? `<span class="nx px">NEXT: ${n.kind === 'work' ? esc(n.p.name.toUpperCase()) : n.kind === 'about' ? 'ABOUT ME' : 'SAY HI'} →</span>` : '';
+  if (s.kind === 'work') {
+    const p = s.p;
+    panel.innerHTML = `<div class="tg"><span class="tag ${p.type}">${TAG[p.type]}</span>${p.award ? `<span class="tag aw">${esc(p.award)}</span>` : ''}</div>
+      <h2>${esc(p.name)}</h2><p class="meta">${esc(p.label)}, ${esc(p.year)}</p><p class="ln">${esc(p.line)}</p>
+      <div class="acts"><a class="btn solid" href="work-${p.id}.html">Open the case study</a>${next}</div>`;
+  } else if (s.kind === 'about') {
+    panel.innerHTML = `<div class="tg"><span class="tag me">ABOUT</span></div><h2>Hi, I'm Anish.</h2>
+      <p class="ln">From Mumbai, studying Interactive Design and Game Development at SCAD with a minor in UX. I started out editing films, taught myself graphic design, then found UX. Games came last, and they use everything before them.</p>
+      <dl><dt>Builds games in</dt><dd>Unity, Unreal Engine, Twine</dd><dt>Designs in</dt><dd>Figma, then HTML, CSS and JS</dd><dt>Also</dt><dd>Lead voice in Extra Credit Ghost Club. I build portfolio sites too.</dd></dl>
+      <div class="acts"><a class="btn solid" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="btn ghost" href="portfolios.html">Portfolio sites</a>${next}</div>`;
+  } else {
+    panel.innerHTML = `<div class="tg"><span class="tag me">CONTACT</span></div><h2>You made it. Let's make something.</h2>
+      <p class="ln">I'm looking for UX and game design roles. Email is the fastest way to reach me.</p>
+      <div class="acts"><a class="btn solid" href="mailto:anishgoel.design@gmail.com">anishgoel.design@gmail.com</a><a class="btn ghost" href="https://linkedin.com/in/anishg-design" target="_blank" rel="noopener">LinkedIn</a></div>`;
   }
+  panel.classList.add('show');
+}
+let flashT = 0;
+function flash(msg) { panel.innerHTML = `<p class="px" style="font-size:12px">${esc(msg)}</p>`; panel.classList.add('show'); clearTimeout(flashT); flashT = setTimeout(() => here >= 0 && arrive(here), 1400); }
+
+/* ═══ paper confetti on landing, a splash in the sea ═══ */
+const sparks = [], sparkGeo = new THREE.PlaneGeometry(.22, .22);
+const COLS = ['#e8553a', '#f2b134', '#fbf3e1', '#3f6fd8'].map(c => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
+function burst(x, y, n, mats = COLS) { if (still) return; for (let i = 0; i < n; i++) { const m = new THREE.Mesh(sparkGeo, mats[i % mats.length]); m.position.set(x, y, (Math.random() - .5)); scene.add(m); sparks.push({ m, vx: (Math.random() - .5) * 7, vy: 2 + Math.random() * 6, r: Math.random() * 10, life: .9 }); } }
+function splash() { burst(P.x, -33, 26, [new THREE.MeshBasicMaterial({ color: '#fbf3e1', side: THREE.DoubleSide })]); flash('Splash. Back to the last island.'); }
+
+/* ═══ animating the voxel me ═══ */
+let wasOn = true;
+function animate(dt) {
+  hero.position.set(P.x, P.y, 0);
+  hero.rotation.y = lerp(hero.rotation.y, P.face > 0 ? Math.PI * .5 - .4 : -Math.PI * .5 + .4, 1 - Math.exp(-dt * 10));
+  const sp = Math.abs(P.vx), t = P.t;
+  if (P.hook) { armR.rotation.x = lerp(armR.rotation.x, -Math.PI * .95, .3); armL.rotation.x = lerp(armL.rotation.x, -.4, .2); legL.rotation.x = lerp(legL.rotation.x, .5, .2); legR.rotation.x = lerp(legR.rotation.x, -.3, .2); }
+  else if (!P.on) { armR.rotation.x = lerp(armR.rotation.x, -2.4, .2); armL.rotation.x = lerp(armL.rotation.x, -2.4, .2); legL.rotation.x = lerp(legL.rotation.x, .6, .2); legR.rotation.x = lerp(legR.rotation.x, -.2, .2); }
+  else if (sp > .6) { const a = Math.sin(t * 15) * .9; legL.rotation.x = a; legR.rotation.x = -a; armL.rotation.x = -a * .8; armR.rotation.x = a * .8; body.position.y = Math.abs(Math.cos(t * 15)) * .12; }
+  else { [legL, legR, armL, armR].forEach(l => l.rotation.x = lerp(l.rotation.x, 0, .2)); body.position.y = Math.sin(t * 2.4) * .03; head.rotation.z = Math.sin(t * 1.2) * .04; }
+  if (P.on && !wasOn) burst(P.x, P.y + .2, 12);
+  wasOn = !!P.on;
+  if (P.hook) {
+    const hand = new THREE.Vector3(); armR.children[1].getWorldPosition(hand);
+    const a = P.hook.r.position, mid = hand.clone().add(a).multiplyScalar(.5), len = hand.distanceTo(a);
+    rope.visible = true; rope.position.copy(mid); rope.scale.set(1, len, 1); rope.lookAt(a); rope.rotateX(Math.PI / 2);
+  } else rope.visible = false;
 }
 
-/* ── speech bubble ── */
-const bub = $('#bubble'); let bubT = 0;
-function bubble(text, ms) { bub.textContent = text; bub.classList.add('show'); clearTimeout(bubT); bubT = setTimeout(() => bub.classList.remove('show'), ms); }
-
-/* ── drawing ── */
-function draw() {
-  ctx.clearRect(0, 0, W, H);
-  const { w, h } = dims(), sx = me.x, sy = me.y - scrollY;
-  if (me.rope) {
-    const r = me.rope, hx = sx + w / 2 + me.face * 4, hy = sy + 6 * S;
-    const k = Math.min(1, r.t / 8), ex = hx + (r.x - hx) * k, ey = hy + (r.y - scrollY - hy) * k;
-    ctx.fillStyle = PAL.r;
-    const n = Math.max(1, Math.floor(Math.hypot(ex - hx, ey - hy) / S));
-    for (let i = 0; i <= n; i++) ctx.fillRect(Math.round((hx + (ex - hx) * i / n) / S) * S, Math.round((hy + (ey - hy) * i / n) / S) * S, S, S);
-    ctx.fillStyle = PAL.g; ctx.fillRect(ex - S * 1.5, ey - S, S * 3, S * 2);
-  }
-  let spr = SPR.idle;
-  if (me.state === 'run') spr = Math.floor(me.t / 5) % 2 ? SPR.run1 : SPR.run2;
-  else if (me.state === 'jump') spr = SPR.jump;
-  else if (me.state === 'hook') spr = SPR.hook;
-  else if (me.t % 180 < 6) spr = SPR.blink;
-  const bob = me.state === 'idle' && Math.floor(me.t / 30) % 2 ? S : 0;
-  ctx.save();
-  ctx.translate(Math.round(sx + (w - 16 * S) / 2 + (me.face < 0 ? 16 * S : 0)), Math.round(sy + h - spr.height * S + bob));
-  ctx.scale(me.face < 0 ? -S : S, S);
-  ctx.drawImage(spr, 0, 0);
-  ctx.restore();
-  for (let i = parts.length - 1; i >= 0; i--) {
-    const p = parts[i]; p.x += p.vx; p.y += p.vy; p.vy += .12; if (--p.life <= 0) { parts.splice(i, 1); continue; }
-    ctx.fillStyle = `rgba(22,24,29,${p.life / 40})`; ctx.fillRect(Math.round(p.x), Math.round(p.y - scrollY), S, S);
-  }
-  const off = sy + h < 64 || sy > H;
-  bub.style.visibility = off ? 'hidden' : '';
-  if (bub.classList.contains('show') && !off) {
-    const bx = clamp(sx + w / 2 - 22, 8, W - bub.offsetWidth - 8), by = sy - bub.offsetHeight - 18;
-    bub.style.transform = `translate(${bx}px, ${Math.max(playing ? 124 : 72, by)}px)`;
-  }
+/* ═══ camera ═══ */
+const cam = { x: 0, y: 6, z: 34 };
+function frameCam(dt, intro) {
+  const mobile = innerWidth < 720;
+  const tx = intro ? P.x + (mobile ? 1 : 9) : P.x + P.face * 3 + (mobile ? 0 : 3), ty = mobile ? (intro ? P.y + 3.5 : P.y + 1.5) : (intro ? P.y + 4.5 : P.y + 4), tz = mobile ? (intro ? 40 : 46) : intro ? 31 : 35;
+  const k = 1 - Math.exp(-dt * (intro ? 1.6 : 4));
+  cam.x = lerp(cam.x, tx, k); cam.y = lerp(cam.y, ty, k); cam.z = lerp(cam.z, tz, k);
+  camera.position.set(cam.x, cam.y + 2.5, cam.z); camera.lookAt(cam.x, cam.y, 0);
+  sun.position.set(cam.x + 30, 60, 40); sun.target.position.set(cam.x, 0, 0);
 }
 
-/* the camera follows you while you play */
-function camera() {
-  if (!playing) return;
-  const sy = me.y - scrollY, top = H * .28, bot = H * .62;
-  let d = 0; if (sy < top) d = sy - top; else if (sy > bot) d = sy - bot;
-  if (Math.abs(d) > 1) window.scrollTo(0, scrollY + d * .18);
+/* ═══ loop ═══ */
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+const clock = new THREE.Clock();
+function frame() {
+  const dt = Math.min(clock.getDelta(), 1 / 30);
+  let acc = dt; while (acc > 0) { const s = Math.min(acc, 1 / 120); step(s); acc -= s; }
+  if (P.on && P.on - 1 !== here) arrive(P.on - 1);
+  animate(dt); frameCam(dt, !playing);
+  const t = clock.elapsedTime;
+  rings.forEach((r, i) => { r.rotation.y = t * 1.3 + i; });
+  clouds.forEach(c => { c.position.x += c.userData.v * dt; });
+  if (!still) { const p = seaGeo.attributes.position; for (let i = 0; i < p.count; i++) { const x = seaBase[i * 3], z = seaBase[i * 3 + 2]; p.setY(i, Math.sin(x * .05 + t * .8) * .9 + Math.cos(z * .08 + t * .6) * .7); } p.needsUpdate = true; seaGeo.computeVertexNormals(); }
+  for (let i = sparks.length - 1; i >= 0; i--) { const s = sparks[i]; s.life -= dt; s.vy += G * .3 * dt; s.m.position.x += s.vx * dt; s.m.position.y += s.vy * dt; s.m.rotation.set(s.r += dt * 8, s.r * .7, 0); if (s.life <= 0) { scene.remove(s.m); sparks.splice(i, 1); } }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
 }
 
-let last = 0, acc = 0;
-function loop(t) {
-  const dt = Math.min(50, t - (last || t)); last = t; acc += dt;
-  while (acc >= 16.67) { step(); coins(); acc -= 16.67; }
-  camera(); draw();
-  requestAnimationFrame(loop);
-}
+/* ═══ start ═══ */
+let started = false;
+function done() { if (started) return; started = true; $('#load').classList.add('done'); }
+setTimeout(done, 6000);
+function play() { playing = true; document.body.classList.add('playing'); $('#title').classList.add('gone'); closeList(); here = -1; arrive(P.on ? P.on - 1 : P.last); }
+$('#playBtn').addEventListener('click', play);
 
-/* ── controls ── */
-function setPlay(on) {
-  playing = on; document.body.classList.toggle('playing', on);
-  $('#playBtn').setAttribute('aria-pressed', on); $('#playLabel').textContent = on ? 'Stop' : 'Play';
-  keys.left = keys.right = false;
-  if (on) {
-    plats(); countCoins(); $('#hudTip').style.display = '';
-    const sy = me.y - scrollY; if (sy < -40 || sy > H) { me.x = W * .3; me.y = scrollY + 100; me.vy = 0; me.on = null; }
-    bubble(touch ? 'Hold ◀ ▶ to run. JUMP twice for a double jump. HOOK grapples up to the card above.' : '← → to run. Space to jump, twice for a double jump. Shift grapples up to the card above.', 4500);
-  } else { cards.forEach(c => c.classList.remove('on')); bub.classList.remove('show'); }
-}
-$('#playBtn').addEventListener('click', () => setPlay(!playing));
+/* ═══ input ═══ */
 addEventListener('keydown', e => {
-  if (e.target.closest && e.target.closest('input, textarea')) return;
+  if (document.body.classList.contains('list')) { if (e.key === 'Escape') closeList(); return; }
   const k = e.key;
-  if (k === 'p' || k === 'P') { setPlay(!playing); return; }
-  if (!playing) return;
-  if (k === 'Escape') { setPlay(false); return; }
+  if (!playing) { if (k === 'Enter' && document.activeElement === document.body) play(); return; }
   if (k === 'ArrowLeft' || k === 'a' || k === 'A') { keys.left = true; e.preventDefault(); }
   else if (k === 'ArrowRight' || k === 'd' || k === 'D') { keys.right = true; e.preventDefault(); }
   else if (k === ' ' || k === 'ArrowUp' || k === 'w' || k === 'W') { if (!e.repeat) jump(); e.preventDefault(); }
-  else if (k === 'Shift' || k === 'x' || k === 'X') { if (!e.repeat) hook(); e.preventDefault(); }
-  else if (k === 'ArrowDown' || k === 's' || k === 'S') { const c = me.on && me.on.el && me.on.el.closest('.card'); if (c) location.href = c.href; e.preventDefault(); }
+  else if (k === 'Shift' || k === 'x' || k === 'X' || k === 'k' || k === 'K') { if (!e.repeat) { keys.hook = true; tryHook(); } e.preventDefault(); }
 });
 addEventListener('keyup', e => {
   const k = e.key;
   if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.left = false;
   if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.right = false;
+  if (k === 'Shift' || k === 'x' || k === 'X' || k === 'k' || k === 'K') keys.hook = false;
 });
+canvas.addEventListener('pointerdown', e => { if (!playing || e.pointerType === 'touch') return; mouseHook = true; tryHook(); });
+addEventListener('pointerup', e => { if (e.pointerType !== 'touch') mouseHook = false; });
 document.querySelectorAll('.pad button').forEach(b => {
   const k = b.dataset.k;
-  const down = e => { e.preventDefault(); b.classList.add('on'); if (k === 'left' || k === 'right') keys[k] = true; else if (k === 'jump') jump(); else hook(); };
-  const up = e => { e.preventDefault(); b.classList.remove('on'); if (k === 'left' || k === 'right') keys[k] = false; };
+  const down = e => { e.preventDefault(); b.classList.add('on'); if (k === 'left' || k === 'right') keys[k] = true; else if (k === 'jump') jump(); else { touchHook = true; tryHook(); } };
+  const up = e => { e.preventDefault(); b.classList.remove('on'); if (k === 'left' || k === 'right') keys[k] = false; if (k === 'hook') touchHook = false; };
   b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
 });
 
-/* ── page chrome ── */
-const nav = $('#nav');
-addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 30), { passive: true });
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); plats(); }, 120); });
-addEventListener('load', plats);
-document.querySelectorAll('img').forEach(i => i.addEventListener('load', () => { clearTimeout(rt); rt = setTimeout(plats, 80); }));
-setInterval(() => { if (playing) plats(); }, 1200);
-
-size(); setFilter(filter);
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { plats(); spawn(); requestAnimationFrame(loop); });
-})();
+requestAnimationFrame(frame);
+window.__game = { P, islands, rings, keys, play };
 </script>
 </body>
 </html>
