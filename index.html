@@ -60,8 +60,7 @@
     box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .95), 0 0 0 1px rgba(0, 0, 0, .6); transition: transform .3s var(--ease); }
   .gcard .in { position: absolute; inset: 1px; border-radius: 15px; overflow: hidden; background: radial-gradient(120% 80% at 50% 0%, #22201b, #0b0a08 70%); }
   .gcard .in::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity .3s;
-    background: radial-gradient(60% 45% at var(--mx, 50%) var(--my, 30%), rgba(255, 244, 214, .38), transparent 60%),
-      linear-gradient(115deg, transparent 30%, rgba(160, 220, 255, .12) 45%, rgba(255, 170, 230, .12) 55%, transparent 70%); }
+    background: radial-gradient(60% 45% at var(--mx, 50%) var(--my, 30%), rgba(255, 244, 214, .38), transparent 60%); }
   .gcard:hover .in::after, .slot.on .gcard .in::after { opacity: 1; }
   .gcard .rk { position: absolute; top: 5.5%; left: 7%; display: grid; justify-items: center; line-height: .9; font-family: "Instrument Serif", serif; font-size: clamp(22px, 2.2vw, 34px); color: var(--gold-hi); z-index: 2; }
   .gcard .rk i { font-style: normal; font-size: .7em; }
@@ -272,7 +271,7 @@
       <div class="col">
         <p class="kk serif">Khel Kar, by playing</p>
         <h1 class="big"><span>Anish</span><span>Goel</span></h1>
-        <p class="sub"><b>UX and game designer at SCAD.</b> Award-winning apps, finished games, and one way of working behind both.</p>
+        <p class="sub"><b>UX and game designer at SCAD.</b> My UX work won a European Product Design Award. My games are finished, and you can play them in a browser.</p>
         <div class="choose">
           <p id="ask" aria-live="polite">Pick a hand. It decides what you see first.</p>
           <div class="picks" role="group" aria-label="Choose what to see">
@@ -305,7 +304,6 @@
     </div>
     <div class="wall" id="wall" tabindex="0" aria-roledescription="carousel" aria-label="Projects. Use the arrow keys to spin through them.">
       <div class="ring" id="ring"></div>
-      <div class="floor"></div>
     </div>
     <div class="wrap">
       <div class="info" id="info" aria-live="polite"></div>
@@ -315,7 +313,7 @@
 
   <section aria-label="What I believe">
     <div class="wrap">
-      <p class="say fill">A good <span class="g">game</span> teaches you without explaining, rewards you without bribing, and makes you want one more round. I design <span class="u">apps</span> the same way, and I build <span class="g">games</span> like a <span class="u">UX</span> designer.</p>
+      <p class="say fill">Nobody reads a manual for <span class="g">Hooker</span>. Seven rooms teach the hook, the dash and the punch, one at a time. I design <span class="u">apps</span> that way, and I playtest <span class="g">games</span> the way a <span class="u">UX</span> designer runs usability tests.</p>
     </div>
   </section>
 
@@ -331,10 +329,10 @@
     <div class="wrap">
       <h2 class="big">The rules</h2>
       <ol class="rules">
-        <li><div class="gcard tilt"><div class="in"><span class="rk">1</span><div class="nm"><b>Understand</b><p>Who's playing, and what do they actually want?</p></div></div></div></li>
-        <li><div class="gcard tilt"><div class="in"><span class="rk r">2</span><div class="nm"><b>Prototype</b><p>Paper, Figma, Unity. Whatever gets it into someone's hands fastest.</p></div></div></div></li>
-        <li><div class="gcard tilt"><div class="in"><span class="rk">3</span><div class="nm"><b>Test</b><p>A playtest and a usability test are the same thing. Playtesting reshaped De Mortuis. Friends' phones reshaped Heard.</p></div></div></div></li>
-        <li><div class="gcard tilt"><div class="in"><span class="rk r">4</span><div class="nm"><b>Iterate</b><p>Cut what confuses. Keep what clicks. Then deal again.</p></div></div></div></li>
+        <li><div class="gcard tilt"><div class="in"><span class="rk">1</span><div class="nm"><b>Understand</b><p>Find out who it's for. For DishCover, 84% of students wanted to try new food and 75% didn't know where to start.</p></div></div></div></li>
+        <li><div class="gcard tilt"><div class="in"><span class="rk r">2</span><div class="nm"><b>Prototype</b><p>Build the cheapest version someone can test. MYON went from a Figma flow to a working app in 48 hours.</p></div></div></div></li>
+        <li><div class="gcard tilt"><div class="in"><span class="rk">3</span><div class="nm"><b>Test</b><p>Watch people use it. Playtesting added a daily recovery cap and a shorter second run to De Mortuis.</p></div></div></div></li>
+        <li><div class="gcard tilt"><div class="in"><span class="rk r">4</span><div class="nm"><b>Iterate</b><p>Fix what people stumbled on, then test again. Heard lost a music feature and 80% of its map layers this way.</p></div></div></div></li>
       </ol>
     </div>
   </section>
