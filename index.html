@@ -81,30 +81,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cap .soon{display:inline-block;font-size:17px;color:var(--pencil);border:1.5px solid currentColor;border-radius:14px 10px 12px 9px;padding:0 10px;margin-left:6px;line-height:28px}
 .hint{position:absolute;left:0;right:0;bottom:-6px;text-align:center;color:var(--pencil);font-size:19px;opacity:0;animation:up .6s var(--out) 2.8s forwards;pointer-events:none}
 
-/* ---------- UX world ---------- */
-.uxw{position:relative;z-index:1;height:620svh;margin-top:-100svh}
+/* ---------- UX world: Figma, dark theme, in 3D ---------- */
+.uxw{position:relative;z-index:1;height:620svh;margin-top:-100svh;background:#1e1e1e}
 .ux-stick{position:sticky;top:0;height:100svh;overflow:hidden}
 #uxgl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.figbar{position:absolute;top:76px;left:var(--gut);display:flex;align-items:center;gap:10px;font:500 14px var(--ui);color:#3a3a3a;background:#fff;border-radius:10px;padding:8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.08);pointer-events:none}
-.figbar b{font-weight:600}.figbar i{font-style:normal;color:#999}
-.insp{position:absolute;right:var(--gut);top:76px;width:300px;background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.12);font:13px/1.4 var(--ui);color:#222;overflow:hidden}
-.insp .tabs{display:flex;gap:16px;padding:12px 16px;border-bottom:1px solid #eee;font-weight:600}
-.insp .tabs span:last-child{color:#aaa}
-.insp .row{padding:12px 16px;border-bottom:1px solid #f0f0f0}
-.insp .k{color:#999;font-size:11px;text-transform:none;margin-bottom:2px}
-.insp .nm2{font:400 34px/1.05 var(--hand);color:var(--ink)}
-.insp .line{font:400 20px/1.4 var(--hand);color:var(--ink-soft);margin:0}
-.insp .aw{display:inline-block;background:#fff1ed;color:var(--red);border-radius:6px;padding:2px 8px;font-weight:600}
-.insp .open{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 16px 16px;min-height:44px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px;transition:transform .15s,background .2s}
-.insp .open:hover{background:#0b85dc;transform:translateY(-1px)}.insp .open:active{transform:scale(.98)}
-.insp .fade{transition:opacity .25s}
-.chips{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:6px;background:#2c2c2c;border-radius:14px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.chips button{font:600 13px var(--ui);color:#ddd;min-height:40px;padding:0 14px;border-radius:9px;transition:background .2s,color .2s}
-.chips button.on{background:var(--blue);color:#fff}
-.chips button:hover:not(.on){background:#3d3d3d}
-.orbit-hint{position:absolute;left:var(--gut);bottom:28px;color:var(--pencil);font-size:19px;pointer-events:none}
-.ux-noscript{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:40px}
-
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.card{display:none}
 /* ---------- games (coming) ---------- */
 .games{position:relative;background:#0c0e0b;color:#d9d6cc;min-height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,100px);align-items:center;padding-top:100px;padding-bottom:80px}
 .games img{display:block;width:100%;max-width:440px;aspect-ratio:4/5;object-fit:cover;filter:contrast(1.05)}
@@ -140,7 +122,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .contact .links{display:flex;gap:30px;flex-wrap:wrap;margin-top:18px}
 .foot{padding-top:26px;padding-bottom:26px;color:var(--pencil);font-size:18px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
-@media (max-width:1100px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.insp{width:260px}}
+@media (max-width:1100px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
   body{font-size:20px}
   .nav{height:58px}.nav .me{font-size:23px}.nav ul{gap:12px;font-size:18px}.nav .ln2,.nav li.opt{display:none}
@@ -151,14 +133,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .ph{height:auto;width:100%;max-height:none}
   .cap .big{font-size:20px}.cap .list{display:none}.cap .go{font-size:20px}.cap .soon{font-size:14px;margin:4px 0 0}
   .hint{font-size:16px}
-  .figbar{top:68px;font-size:12px;padding:6px 10px}
-  .insp{left:12px;right:12px;top:auto;bottom:74px;width:auto;border-radius:14px}
-  .insp .tabs,.insp .row.meta{display:none}
-  .insp .row{padding:10px 14px}.insp .nm2{font-size:28px}.insp .line{font-size:17px}
-  .insp .open{margin:6px 14px 12px}
-  .chips{bottom:14px;max-width:calc(100% - 24px);overflow-x:auto}
-  .chips button{padding:0 10px;font-size:12px}
-  .orbit-hint{display:none}
+  .card{display:block;position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));background:#2c2c2c;color:#e6e6e6;border:1px solid #3a3a3a;border-radius:16px;padding:14px 16px 14px;font:13px/1.4 var(--ui);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .crow{display:flex;justify-content:space-between;color:#9a9a9a;font-size:12px}
+  .cname{font:400 32px/1.1 var(--hand);color:#fff;margin:2px 0 4px}
+  .cline{font:400 17px/1.4 var(--hand);color:#cfcfcf;margin:0 0 12px;min-height:3em}
+  .cbtns{display:flex;gap:8px;align-items:stretch}
+  .cbtns .open{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+  .nav2{width:46px;min-height:46px;border-radius:10px;background:#383838;color:#fff;font-size:24px;line-height:1}
+  .nav2:active,.cbtns .open:active{transform:scale(.97)}
   .games{grid-template-columns:1fr;padding-top:80px}
   .games img{max-width:300px}
   .xgrid{gap:28px 16px}.x h3{font-size:24px}
@@ -213,17 +195,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <section class="uxw" id="ux" aria-label="UX work, as a 3D Figma world">
   <div class="ux-stick">
     <canvas id="uxgl" aria-hidden="true"></canvas>
-    <div class="figbar"><i>Anish's files /</i> <b>UX</b> <i>· 5 frames</i></div>
-    <aside class="insp" aria-live="polite">
-      <div class="tabs"><span>Design</span><span>Prototype</span></div>
-      <div class="row fade"><div class="k">Frame</div><div class="nm2" id="iName">MYON</div></div>
-      <div class="row meta fade"><div class="k">Type</div><div id="iType">UX and front end, 2026</div></div>
-      <div class="row meta fade" id="iAwRow"><div class="k">Award</div><span class="aw" id="iAw">Shipped in 48 hours</span></div>
-      <div class="row fade"><p class="line" id="iLine"></p></div>
-      <a class="open" id="iOpen" href="work-myon.html">Open case study</a>
+    <aside class="card" aria-live="polite">
+      <div class="crow"><span class="k">Frame</span><span class="cnt" id="cCnt">1 / 5</span></div>
+      <div class="cname" id="cName">MYON</div>
+      <p class="cline" id="cLine"></p>
+      <div class="cbtns"><button class="nav2" id="cPrev" aria-label="Previous project">&#8249;</button><a class="open" id="cOpen" href="work-myon.html">Open case study</a><button class="nav2" id="cNext" aria-label="Next project">&#8250;</button></div>
     </aside>
-    <div class="chips" id="chips" role="tablist" aria-label="UX projects"></div>
-    <div class="orbit-hint">scroll or drag to orbit · click a frame</div>
+    <nav class="sr" aria-label="UX projects" id="srlist"></nav>
+
   </div>
 </section>
 
@@ -302,33 +281,27 @@ function landStep(){ const r = wrap.getBoundingClientRect(), p = clamp(-r.top / 
   if (p > .05 && !world) bootWorld(); }
 
 /* UX world */
+const ux = $('#ux');
 const UXP = ['myon','cogniva','dishcover','heard','lyricwave'];
 const COVER = { myon:'images/hc/myon.jpg', dishcover:'images/hc/dishcover.jpg' };
 const NOTE = { myon:'shipped a real front end in 48 hrs', cogniva:'designing for people who never asked for tech', dishcover:'won the EPDA with my team', heard:'a delivery tracker, but for being heard', lyricwave:'Hindi songs, in Hinglish, word by word' };
 const SIZE = { myon:'390 × 844', cogniva:'1280 × 800', dishcover:'390 × 844', heard:'1440 × 900', lyricwave:'1920 × 1080' };
 const projects = UXP.map(id => { const w = WORK.find(x => x.id === id); return { ...w, cover: COVER[id] || w.cover, note: NOTE[id], size: SIZE[id] }; });
-const chips = $('#chips');
-chips.innerHTML = projects.map((p,i) => `<button role="tab" data-i="${i}">${p.name}</button>`).join('');
+$('#srlist').innerHTML = projects.map(p => `<a href="work-${p.id}.html">${p.name}: ${p.label}</a>`).join('');
 let world = null, booting = false, activeI = 0;
 function showActive(p, i){ activeI = i;
-  document.querySelectorAll('.insp .fade').forEach(el => el.style.opacity = 0);
-  setTimeout(() => { $('#iName').textContent = p.name; $('#iType').textContent = `${p.label}, ${p.year}`;
-    $('#iAwRow').style.display = p.award ? '' : 'none'; $('#iAw').textContent = p.award || ''; $('#iLine').textContent = p.line;
-    $('#iOpen').href = `work-${p.id}.html`; document.querySelectorAll('.insp .fade').forEach(el => el.style.opacity = 1); }, 140);
-  chips.querySelectorAll('button').forEach((b,k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); }); }
+  $('#cName').textContent = p.name; $('#cLine').textContent = p.line; $('#cOpen').href = `work-${p.id}.html`; $('#cCnt').textContent = `${i + 1} / ${projects.length}`; }
 showActive(projects[0], 0);
+function jump(i){ i = clamp(i, 0, projects.length - 1); const r = ux.getBoundingClientRect(), span = r.height - innerHeight;
+  scrollTo({ top: r.top + scrollY + span * (i / (projects.length - 1)), behavior: RM ? 'auto' : 'smooth' }); }
+$('#cPrev').addEventListener('click', () => jump(activeI - 1)); $('#cNext').addEventListener('click', () => jump(activeI + 1));
 async function bootWorld(){ if (booting) return; booting = true;
   try { await document.fonts.load('40px "Anish Hand"');
     const { startUX } = await import('./ux-world.js');
     world = startUX({ canvas: $('#uxgl'), projects, onActive: showActive, onOpen: p => location.href = `work-${p.id}.html` });
     uxStep();
   } catch (err) { console.error(err); } }
-const ux = $('#ux');
 function uxStep(){ if (!world) return; const r = ux.getBoundingClientRect(); world.setProgress(clamp(-r.top / (r.height - innerHeight), 0, 1)); }
-chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i;
-  const r = ux.getBoundingClientRect(), span = r.height - innerHeight, top = r.top + scrollY + span * (i / (projects.length - 1));
-  scrollTo({ top, behavior: RM ? 'auto' : 'smooth' }); });
-
 function onScroll(){ navState(); landStep(); uxStep(); }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', () => { setOrigin(); onScroll(); });
