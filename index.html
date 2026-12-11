@@ -701,7 +701,7 @@
   .rail svg { width: 15px; height: 15px; fill: currentColor; }
   .rail button:hover, .rail button:focus-visible { transform: scale(1.12); box-shadow: inset 0 0 0 1.5px #fff; }
   .rail button[aria-current="step"] { background: #fff; color: #000; box-shadow: none; transform: scale(1.18); }
-  .rail button span { position: absolute; right: calc(100% + 12px); top: 50%; transform: translate(6px, -50%); white-space: nowrap; font: 700 12px/1 "Silkscreen", monospace; color: #fff; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s var(--ease); }
+  .rail button span { position: absolute; right: calc(100% + 12px); top: 50%; transform: translate(6px, -50%); white-space: nowrap; font: 500 13px/1 "Archivo", sans-serif; color: #fff; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s var(--ease); }
   .rail button:hover span, .rail button:focus-visible span { opacity: 1; transform: translate(0, -50%); }
   @media (max-width: 860px) {
     .rail { right: auto; left: 50%; top: auto; bottom: 18px; transform: translateX(-50%); flex-direction: row; gap: 16px; }
@@ -737,16 +737,15 @@
   .v-cmdk .bar svg { width: 18px; height: 18px; fill: #ffd447; flex: none; }
   .v-cmdk .q { flex: 1; margin: 0; font: 500 max(15px, 2cqmin)/1 "JetBrains Mono", monospace; color: #fff; white-space: nowrap; overflow: hidden; }
   .v-cmdk .q .ghost { color: #6f66c4; }
-  .v-cmdk .bar kbd { font: 700 10px/1 "Silkscreen", monospace; letter-spacing: .06em; padding: 6px 8px; border-radius: 6px; background: #ffd447; color: #241a6e; animation: kb 2.4s ease-in-out infinite; }
-  @keyframes kb { 50% { box-shadow: 0 0 0 5px rgba(255, 212, 71, .2); } }
+  .v-cmdk .bar kbd { font: 700 10px/1 "Silkscreen", monospace; letter-spacing: .06em; padding: 6px 8px; border-radius: 6px; background: #ffd447; color: #241a6e; }
   .v-cmdk .res { list-style: none; margin: 0; padding: 8px; max-height: min(40cqh, 330px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
   .v-cmdk .res::-webkit-scrollbar { display: none; }
   .v-cmdk .res li { display: flex; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 10px; color: #ddd7ff; cursor: pointer; font-size: max(13px, 1.6cqmin); }
   .v-cmdk .res li .ico { flex: none; width: 30px; height: 30px; border-radius: 8px; overflow: hidden; background: var(--bg, #2a2070); display: grid; place-items: center; font: 700 9px/1 "Silkscreen", monospace; color: #fff; }
   .v-cmdk .res li .ico svg { width: 100%; height: 100%; display: block; }
-  .v-cmdk .res li b { font-weight: 700; color: #fff; }
+  .v-cmdk .res li b { font-weight: 500; color: #fff; }
   .v-cmdk .res li b mark { background: none; color: #ffd447; }
-  .v-cmdk .res li small { margin-left: auto; font: 700 9px/1 "Silkscreen", monospace; letter-spacing: .06em; color: #6f66c4; text-transform: uppercase; }
+  .v-cmdk .res li small { margin-left: auto; font: 400 max(12px, 1.4cqmin)/1 "JetBrains Mono", monospace; color: #8f86e0; }
   .v-cmdk .res li.on { background: rgba(255, 212, 71, .14); box-shadow: inset 2px 0 0 #ffd447; }
   .v-cmdk .res li.on small { color: #ffd447; }
   .v-cmdk .res li.none { color: #6f66c4; cursor: default; }
@@ -755,12 +754,13 @@
   .v-cmdk .cli #out .aw, .v-cmdk .cli #out .np-hint { display: none; }
   /* preview of whatever is highlighted */
   .v-cmdk .prev { position: absolute; z-index: 2; right: 9cqw; bottom: 8cqh; width: min(26cqw, 380px); }
-  .v-cmdk .prev .art { width: 46%; aspect-ratio: 1; border-radius: 22%; overflow: hidden; background: var(--bg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15), 0 24px 40px -14px rgba(0, 0, 0, .8); animation: pop .4s cubic-bezier(.2, 1.6, .4, 1); }
+  .v-cmdk .prev .art { width: 46%; aspect-ratio: 1; border-radius: 22%; overflow: hidden; background: var(--bg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15), 0 24px 40px -14px rgba(0, 0, 0, .8); animation: pop .3s cubic-bezier(.22, 1, .36, 1); }
   .v-cmdk .prev .art svg { width: 100%; height: 100%; display: block; }
-  @keyframes pop { from { transform: scale(.7) rotate(-6deg); opacity: 0; } }
-  .v-cmdk .prev h3 { margin: 1.6cqh 0 .6cqh; font: 900 max(22px, 3.4cqmin)/1 "Archivo", sans-serif; font-stretch: 80%; color: #fff; }
+  @keyframes pop { from { transform: translateY(6px); opacity: 0; } }
+  .v-cmdk .prev h3 { margin: 1.6cqh 0 .6cqh; font: 600 max(22px, 3.4cqmin)/1 "Archivo", sans-serif; font-stretch: 82%; color: #fff; }
   .v-cmdk .prev p { margin: 0; font-size: max(13px, 1.6cqmin); line-height: 1.45; color: #bdb5ff; }
-  .v-cmdk .prev .k { display: inline-block; margin-top: 1.2cqh; font: 700 10px/1 "Silkscreen", monospace; letter-spacing: .06em; color: #ffd447; }
+  .v-cmdk .prev .k { display: inline-block; margin-top: 1.2cqh; font: 400 max(12px, 1.4cqmin)/1 "JetBrains Mono", monospace; color: #8f86e0; }
+  .v-cmdk .prev .k kbd { margin-left: 12px; padding: 4px 6px; border-radius: 4px; font: inherit; color: #ddd7ff; box-shadow: inset 0 0 0 1px rgba(221, 215, 255, .3); }
   .v-cmdk .dock { display: none; }
   @media (max-width: 860px) {
     .v-cmdk .prev { display: none; }
@@ -813,7 +813,7 @@
       <div class="scene s-code v-cmdk" data-k="0">
         <div class="term">
           <h1 class="who" aria-label="Anish Goel"><span id="typed"></span><i class="caret" aria-hidden="true"></i></h1>
-          <p class="ln">Game developer and designer, now in Savannah, GA.</p>
+          <p class="ln">Game developer and designer, now in Savannah, GA</p>
         </div>
         <div class="pal">
           <div class="bar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2a5 5 0 1 1 0 10A5 5 0 0 1 7 2zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm4.3 6.9 3 3-1.4 1.4-3-3z"/></svg><p class="q" aria-hidden="true"><span id="cmd"></span><i class="caret"></i><span class="ghost" id="ghost"></span></p><kbd><span id="liveTxt">type</span></kbd></div>
@@ -834,7 +834,7 @@
           <p class="exp">ISO 800&nbsp;&nbsp; 1/50&nbsp;&nbsp; f2.8&nbsp;&nbsp; 4K 24p</p>
           <i class="af" id="af"></i>
         </div>
-        <h2 class="say">Then cameras.</h2>
+        <h2 class="say">Then cameras</h2>
         <p class="sub">Video editing first, because static things weren't enough. Five years of school films and a short of the Ramayana.</p>
         <div class="portal"><span>AF</span></div>
         <div class="flash" id="flash"></div>
@@ -844,7 +844,7 @@
         <p class="big" data-d="1.4">design</p>
         <i class="sun" data-d="-2.2"></i>
         <i class="bar b1" data-d=".8"></i><i class="bar b2" data-d="-1"></i>
-        <h2 class="say">Then graphic design.</h2>
+        <h2 class="say">Then graphic design</h2>
         <p class="sub">Taught myself at 17 on YouTube and whatever Canva would let me do for free. Ended up running design for ZEAL: the identity, the campaigns, two junior designers.</p>
         <div class="portal"></div>
         <div class="wall" data-d=".5">
@@ -855,7 +855,7 @@
       </div>
 
       <div class="scene s-ux" data-k="3" aria-hidden="true">
-        <header class="bar"><b>Then UX.</b><button type="button" class="tog" id="tog" tabindex="-1" aria-pressed="false"><i></i><span>Dark</span></button></header>
+        <header class="bar"><b>Then UX</b><button type="button" class="tog" id="tog" tabindex="-1" aria-pressed="false"><i></i><span>Dark</span></button></header>
         <a class="card c1" href="work-dishcover.html"><b>DishCover</b><span>Won the European Product Design Awards 2026</span></a>
         <a class="card c2" href="work-cogniva.html"><b>Cogniva</b><span>$2,000 SCAD StartUp scholarship</span></a>
         <a class="card c3" href="work-myon.html"><b>MYON</b><span>Designed and shipped in 48 hours</span></a>
@@ -1755,7 +1755,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
   function keepInView() { const li = res.children[sel]; if (!li) return; const r = res.getBoundingClientRect(), l = li.getBoundingClientRect(); if (l.top < r.top) res.scrollTop -= r.top - l.top + 8; else if (l.bottom > r.bottom) res.scrollTop += l.bottom - r.bottom + 8; }
   function preview() {
     const it = list[sel]; if (!it) { prev.innerHTML = ''; return; }
-    prev.innerHTML = `<div class="art" style="--bg:${it.ic ? it.ic.bg : '#2a2070'}">${it.ic ? it.ic.svg : ''}</div><h3>${esc(it.name)}</h3><p>${esc(it.line)}</p><span class="k">${esc(it.kind)}${it.year ? ' · ' + esc(it.year) : ''} · Enter to open</span>`;
+    prev.innerHTML = `<div class="art" style="--bg:${it.ic ? it.ic.bg : '#2a2070'}">${it.ic ? it.ic.svg : ''}</div><h3>${esc(it.name)}</h3><p>${esc(it.line)}</p><span class="k">${esc(it.kind)}${it.year ? ', ' + esc(it.year) : ''}<kbd>Enter</kbd></span>`;
   }
   new MutationObserver(() => { sel = 0; render(); }).observe(cmd, { childList: true, characterData: true, subtree: true });
   res.addEventListener('pointermove', e => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== sel) { sel = +li.dataset.i; [...res.children].forEach((x, i) => x.classList.toggle('on', i === sel)); preview(); } });

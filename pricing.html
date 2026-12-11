@@ -159,6 +159,7 @@
   @media (max-width: 1000px) { .tiers { grid-template-columns: 1fr; max-width: 620px; } .steps4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .steps4 { grid-template-columns: 1fr; } .nego { border-radius: 16px; align-items: flex-start; } .nego::before { margin-top: 7px; } }
 </style>
+<link rel="stylesheet" href="craft.css?v=1" />
 <script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
 <style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #241a6e; }</style>
 <link rel="stylesheet" href="mobile.css" />
@@ -181,12 +182,12 @@
 
 <main id="main">
   <div class="wrap top">
-    <h1>Start yours.</h1>
+    <h1>Start yours</h1>
     <p class="lede">Portfolio sites built around your work. Pick a level, tell me what you make, and <b>I usually reply within a day.</b></p>
   </div>
 
   <div class="wrap">
-    <p class="nego">Every price is negotiable, based on the scope of your project.</p>
+    <p class="nego">Every price is negotiable, based on the scope of your project</p>
     <div class="tiers">
       <article class="tier" data-pkg="Clean build ($65-95)">
         <p class="tn">Clean build</p>
@@ -226,7 +227,7 @@
   <div class="wrap grid" id="box">
     <div>
       <form id="form" novalidate>
-        <h2 class="fh" id="start">Tell me about your site.</h2>
+        <h2 class="fh" id="start">Tell me about your site</h2>
         <fieldset>
           <legend>Package</legend>
           <div class="chips">
@@ -263,7 +264,7 @@
         <div class="send"><button class="btn solid" type="submit" id="sendBtn">Send to Anish</button><p class="status" id="status" role="status" aria-live="polite"></p></div>
       </form>
       <div class="done" id="done" tabindex="-1">
-        <h2>Sent.</h2>
+        <h2>Sent</h2>
         <p id="doneText">Thanks. I'll write back within a day.</p>
         <a class="btn solid" href="portfolios.html">See the portfolios I build</a><a class="btn" href="index.html#work">See my own work</a>
       </div>

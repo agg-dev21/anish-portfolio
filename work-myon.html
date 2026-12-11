@@ -334,6 +334,7 @@
     .cs-out { margin-top: 96px; }
   }
 </style>
+<link rel="stylesheet" href="craft.css?v=1" />
 <script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
 <style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #241a6e; }</style>
 <link rel="stylesheet" href="mobile.css" />
@@ -384,6 +385,8 @@
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// headlines, labels and captions end without a period; a line of several sentences keeps its own
+const bare = s => { s = String(s ?? '').trim(); return s.endsWith('.') && !/[.!?]\s/.test(s) && !/\b[a-z]\.[a-z]\.$/i.test(s) ? s.slice(0, -1) : s; };
 const src = s => I + (s.includes('%') ? s : encodeURI(s));
 const TYPE = { games: 'Games', ux: 'UX', brand: 'Brand', film: 'Film and voice' };
 const id = window.PROJECT_ID || new URLSearchParams(location.search).get('p');
@@ -429,17 +432,17 @@ if (!p) {
 
   // the case, one beat at a time; on a UX case the tags read as the steps of the process
   const beat = (b, k) => {
-    if (b.widget) return `<section class="cs-beat wide cs-widget"><div class="t"><p class="cs-tag">${esc(b.tag)}</p><h2>${esc(b.claim)}</h2>${b.desc ? `<p class="cs-desc">${esc(b.desc)}</p>` : ''}</div><div data-widget="${b.widget}"></div></section>`;
+    if (b.widget) return `<section class="cs-beat wide cs-widget"><div class="t"><p class="cs-tag">${esc(b.tag)}</p><h2>${esc(bare(b.claim))}</h2>${b.desc ? `<p class="cs-desc">${esc(b.desc)}</p>` : ''}</div><div data-widget="${b.widget}"></div></section>`;
     let fig = '', extra = '';
     if (b.img) fig = `<figure class="cs-fig${b.phone ? ' phone' : ''}" data-zoom="${src(b.img)}">${img(b.img, b.cap || '')}</figure>`;
-    if (b.list) extra += `<ul class="cs-list">${b.list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
-    if (b.nums) extra += `<div class="cs-nums">${b.nums.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
+    if (b.list) extra += `<ul class="cs-list">${b.list.map(t => `<li>${esc(bare(t))}</li>`).join('')}</ul>`;
+    if (b.nums) extra += `<div class="cs-nums">${b.nums.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(bare(l))}</span></div>`).join('')}</div>`;
     const wide = !fig;
     let below = '';
-    if (b.cards) below += `<div class="cs-cards${b.tall ? ' tall' : ''}">${b.cards.map(([t, d, im]) => `<div><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}${im ? `<img src="${src(im)}" alt="${esc(t)}" data-zoom="${src(im)}" loading="lazy" />` : ''}</div>`).join('')}</div>`;
-    if (b.pairs) below += `<div class="cs-pairs">${b.pairs.map(([l, im]) => `<figure data-zoom="${src(im)}">${l ? `<figcaption>${esc(l)}</figcaption>` : ''}${img(im, l)}</figure>`).join('')}</div>`;
+    if (b.cards) below += `<div class="cs-cards${b.tall ? ' tall' : ''}">${b.cards.map(([t, d, im]) => `<div><b>${esc(bare(t))}</b>${d ? `<span>${esc(bare(d))}</span>` : ''}${im ? `<img src="${src(im)}" alt="${esc(t)}" data-zoom="${src(im)}" loading="lazy" />` : ''}</div>`).join('')}</div>`;
+    if (b.pairs) below += `<div class="cs-pairs">${b.pairs.map(([l, im]) => `<figure data-zoom="${src(im)}">${l ? `<figcaption>${esc(bare(l))}</figcaption>` : ''}${img(im, l)}</figure>`).join('')}</div>`;
     if (b.phones) below += `<div class="cs-phones">${b.phones.map(x => zb(x)).join('')}</div>`;
-    const t = `<div class="t"><p class="cs-tag">${esc(b.tag)}</p><h2>${esc(b.claim)}</h2>${b.desc ? `<p class="cs-desc">${esc(b.desc)}</p>` : ''}${wide ? '' : extra}</div>`;
+    const t = `<div class="t"><p class="cs-tag">${esc(b.tag)}</p><h2>${esc(bare(b.claim))}</h2>${b.desc ? `<p class="cs-desc">${esc(b.desc)}</p>` : ''}${wide ? '' : extra}</div>`;
     return `<section class="cs-beat${wide ? ' wide' : ''}${!wide && k % 2 ? ' flip' : ''}">${t}${fig}${wide ? `<div>${extra}${below}</div>` : ''}</section>${!wide && below ? `<div>${below}</div>` : ''}`;
   };
 
@@ -458,7 +461,7 @@ if (!p) {
       ${p.award ? `<p class="cs-award">${esc(g.award || p.award)}</p>` : ''}
     </div>
     <div class="side">
-      <p class="cs-hook">${esc(c.hook || p.line)}</p>
+      <p class="cs-hook">${esc(bare(c.hook || p.line))}</p>
       ${c.sub ? `<p class="cs-sub">${esc(c.sub)}</p>` : ''}
       ${cta}
     </div>
@@ -467,7 +470,7 @@ if (!p) {
       <p class="cs-crumb"><a class="u" href="index.html#work">Work</a> / ${esc(p.label)}, ${esc(p.year)}</p>
       <h1 class="${p.name.length > 14 ? 'long' : ''}">${esc(p.name)}</h1>
       ${p.award ? `<p class="cs-award">${esc(g.award || p.award)}</p>` : ''}
-      <p class="cs-hook">${esc(c.hook || p.line)}</p>
+      <p class="cs-hook">${esc(bare(c.hook || p.line))}</p>
       ${c.sub ? `<p class="cs-sub">${esc(c.sub)}</p>` : ''}
       ${cta}
     </div>
@@ -479,11 +482,11 @@ if (!p) {
   <div class="wrap">
     <div class="cs-part">
       <dl class="cs-facts">${partFacts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
-      ${c.did ? `<div class="cs-did"><h2>My part</h2><ul>${c.did.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : `<div class="cs-did"><h2>My part</h2><ul><li>${esc(p.did || '')}</li></ul></div>`}
+      ${c.did ? `<div class="cs-did"><h2>My part</h2><ul>${c.did.map(t => `<li>${esc(bare(t))}</li>`).join('')}</ul></div>` : `<div class="cs-did"><h2>My part</h2><ul><li>${esc(bare(p.did || ''))}</li></ul></div>`}
     </div>
-    ${g.stats ? `<ul class="cs-stats">${g.stats.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>` : ''}
+    ${g.stats ? `<ul class="cs-stats">${g.stats.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(bare(b))}</span></li>`).join('')}</ul>` : ''}
     ${(c.beats || []).map(beat).join('')}
-    <div class="cs-out"><p>${esc(c.outcome || p.result || '')}</p>${cta}</div>
+    <div class="cs-out"><p>${esc(bare(c.outcome || p.result || ''))}</p>${cta}</div>
     ${more.length ? `<section class="cs-more"><h2>More from the project</h2><div class="cs-wall">${more.map(x => zb(x)).join('')}</div></section>` : ''}
     ${g.after ? `<div class="cs-end">${g.after.filter(sec => sec.people || sec.tools).map(sec => `<section><h2>${esc(sec.h)}</h2>${sec.people ? people(sec.people) : ''}${sec.tools ? `<ul class="cs-tools">${sec.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>` : ''}
     <a class="cs-next" href="work-${next.id}.html"><div><span>Next project</span><b>${esc(next.name)}</b></div>${nextImg ? `<div class="pv" style="--rb:${nr.bg || next.bg || '#0c1a1f'}"><img src="${nextImg}" alt="" loading="lazy" /></div>` : ''}</a>

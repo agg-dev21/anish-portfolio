@@ -1,0 +1,78 @@
+/* Craft pass for the inner pages (project, pricing, contact).
+   The work carries the colour. Labels are plain sentence case, headings get their size
+   from scale instead of weight, controls share one radius, and nothing glows or loops
+   behind the content. Loaded after each page's own <style>, so it only overrides. */
+
+:root { --r-c: 10px; --r-card: 16px; --r-panel: 20px; }
+
+/* no texture behind the content */
+#abyss { background-image: none !important; }
+#board { display: none !important; }
+
+/* one control radius, one quiet press */
+.btn, .chips label, .cs-reel .playb span, .cs-reel .fsb, .cs-tools li, .f input, .f textarea, .f select { border-radius: var(--r-c) !important; }
+.btn { transition: background-color .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease), transform .12s var(--ease); }
+.btn:hover, .chips label:hover, .paths label:hover { transform: none; }
+.btn:active, .chips label:active, .paths label:active { transform: scale(.98); }
+.cs-reel .playb:hover span { transform: none; }
+.cs-next:hover .pv img { transform: none; }
+
+/* labels: sentence case, secondary text, the same face as everything else */
+legend, .lab, .cs-tag, .cs-facts dt, .cs-did h2, .cs-next span, .tier .tn, .cs-full .cue {
+  font: 500 15px/1.2 var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--soft) !important;
+}
+.cs-tag i { opacity: .6; margin-right: 8px; }
+.tier.sig .tn, .tier.on .tn { color: var(--ink) !important; }
+.cs-full .cue::after { animation: none; transform: none; opacity: .5; }
+
+/* headings: one display weight, the rest at 500, hierarchy from size */
+h1, .cs-top h1, .cs-next b, .done h2 { font-weight: 600 !important; font-stretch: 82% !important; letter-spacing: -.035em !important; }
+.cs-beat h2, .cs-out p, .cs-more h2, .cs-end h2, .howgo h2, .fh { font-weight: 500 !important; font-stretch: 88% !important; letter-spacing: -.025em !important; }
+.cs-hook { font-weight: 500 !important; font-stretch: 92% !important; letter-spacing: -.015em !important; margin-top: 24px !important; }
+.cs-did li, .cs-cards b, .cs-pairs figcaption, .paths b, .card b, .steps4 b, .ach b, .cs-list li { font-weight: 500 !important; font-stretch: 100% !important; letter-spacing: -.005em !important; }
+.cs-stats b, .cs-nums b, .tier .amt b { font-weight: 500 !important; font-stretch: 85% !important; font-variant-numeric: tabular-nums; }
+.lede b { font-weight: 400 !important; color: inherit !important; }
+
+/* the award: a quiet line in the accent, not a badge */
+.cs-award { background: none !important; color: var(--lamp) !important; padding: 0 !important; border-radius: 0 !important; margin-top: 16px !important; font: 500 16px/1.3 var(--font) !important; }
+.award::before { box-shadow: none !important; }
+
+/* numbers read in the text colour; the accent stays for the award, links and the chosen plan */
+.cs-stats b, .cs-nums b { color: var(--ink) !important; }
+.cs-nums div { background: rgba(236, 228, 208, .04) !important; box-shadow: inset 0 0 0 1px var(--line) !important; padding: 24px !important; }
+.cs-nums { margin-top: 24px !important; }
+
+/* my part: a ruled list instead of yellow squares */
+.cs-did li::before { display: none !important; }
+.cs-did ul { gap: 0 !important; }
+.cs-did li { padding: 12px 0 !important; border-top: 1px solid var(--line); }
+
+/* radii by size, nested where one sits in another */
+.cs-reel, .cs-fig, .cs-next .pv, .cs-cards > div, .cs-nums div, .cs-pairs figure, .paths label, .steps4 li, .cs-wall button { border-radius: var(--r-card) !important; }
+.cs-cards img, .cs-pairs img { border-radius: 4px !important; }
+.tier, .branch, .card, .done { border-radius: var(--r-panel) !important; }
+
+/* spacing back on the 4px grid */
+.cs-sub { margin-top: 16px !important; }
+.cs-top .cta { margin-top: 24px !important; }
+.cs-beat h2 { margin-top: 16px !important; }
+.cs-out { margin-top: 144px !important; }
+.cs-more, .cs-end { margin-top: 112px !important; }
+.cs-next { margin-top: 128px !important; }
+
+/* pricing: a plain note, plans set apart by a hairline, not a glow */
+.nego { display: block !important; margin-top: 56px !important; padding: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; font-weight: 400 !important; color: var(--soft); }
+.nego::before { display: none !important; }
+.tier { background: #0c1a1f !important; box-shadow: inset 0 0 0 1px var(--line) !important; }
+.tier.sig { box-shadow: inset 0 0 0 1px rgba(233, 180, 76, .45) !important; }
+.tier.on { box-shadow: inset 0 0 0 2px var(--lamp) !important; transform: none !important; }
+.tier ul { gap: 8px !important; }
+.tier li { padding-left: 24px !important; }
+.tier li::before { border-color: var(--soft) !important; }
+.tier .amt { gap: 8px 16px !important; }
+.steps4 li { background: #0c1a1f !important; gap: 8px !important; }
+.steps4 li::before { color: var(--soft) !important; font-weight: 500 !important; }
+.howgo { margin-top: 72px !important; }
+
+/* contact: the available dot without a halo */
+.card .dot { box-shadow: none !important; }

@@ -9,13 +9,13 @@
 const CASES = {
   demortuis: {
     kind: 'game',
-    hook: 'You died at 2:07 a.m. A voice sends you back one week.',
+    hook: 'You died at 2:07 a.m., and a voice sends you back one week',
     sub: 'Keep Iris and Naomi alive. A visual novel I wrote and built in Twine, with six endings.',
     reel: { video: 'demortuis/play-session.mp4', poster: 'demortuis/room-iris.jpg', label: 'Watch a play session' },
     part: [['Role', 'Writer, designer and developer'], ['Built in', 'Twine'], ['Team', 'Me, with character art by Ishan Iyer'], ['Year', '2026']],
     did: ['Wrote the story.', 'Designed the systems: two meters and timed texts.', 'Built it in Twine.', 'Shot all 31 backgrounds on my own campus.'],
     beats: [
-      { tag: 'The design problem', claim: 'Worried every day. Never unfair.', desc: 'Two meters drain mid-week, so every day asks who you spend it on.', img: 'demortuis/bench-night.jpg' },
+      { tag: 'The design problem', claim: 'Worried every day, never unfair', desc: 'Two meters drain mid-week, so every day asks who you spend it on.', img: 'demortuis/bench-night.jpg' },
       { tag: 'Playtesting', claim: 'Playtesting changed three things.', cards: [
         ['A daily cap on recovery', 'So one good day can\'t undo a bad week.'],
         ['A shorter second run', 'It keeps what you already learned.'],
@@ -24,13 +24,13 @@ const CASES = {
       { tag: 'Characters', claim: 'Drawn by Ishan Iyer.', desc: 'Iris, Naomi and Maeve.', cards: [['Iris', '', 'demortuis/iris-normal.png'], ['Naomi', '', 'demortuis/naomi-normal.png'], ['Maeve', '', 'demortuis/maeve-normal.png']], tall: true },
       { tag: 'Places', claim: 'Every background is my campus.', desc: 'All 31 of them, shot by me.', pairs: [['', 'demortuis/room-iris.jpg'], ['', 'demortuis/room-iris-bw.jpg'], ['', 'demortuis/gallery.jpg'], ['', 'demortuis/library.jpg']] },
     ],
-    outcome: 'Finished, with six endings. Free to play in the browser.',
+    outcome: 'Finished with six endings, free to play in the browser',
     more: ['demortuis/naomi-sheet.jpg', 'demortuis/title.webp'],
   },
 
   hooker: {
     kind: 'game',
-    hook: 'Four pirates. One of them is your father.',
+    hook: 'Four pirates, and one of them is your father',
     sub: 'Hook your way across the seven seas to find out which. A 2D action platformer in Unity, by a team of four.',
     reel: { youtube: 'no_r6m2u-24', poster: 'hooker/itch-bg.png', label: 'Watch the trailer' },
     part: [['Role', 'Game developer and designer'], ['Engine', 'Unity, C#'], ['Team', '4 people'], ['Play', 'Free on itch.io']],
@@ -39,32 +39,32 @@ const CASES = {
       { tag: 'Level design', claim: 'One move per room.', desc: 'Seven tutorial rooms teach one move each, and only let you out once you have used it. So the first boss tests what you already know.',
         pairs: [['1. Move', 'hooker/room-move.png'], ['2. Jump', 'hooker/room-jump.png'], ['3. Dash', 'hooker/room-dash.png'], ['4. Punch', 'hooker/room-punch.png'], ['5. Hook', 'hooker/room-hook.png'], ['6. Dash through bullets', 'hooker/room-bullets.png'], ['7. Dock, and set sail', 'hooker/room-dock.png']] },
       { tag: 'Tools', claim: 'Rooms built from code.', desc: 'Those plans are drawn by Unity editor tools I wrote. A layout changes in one line and rebuilds, instead of being redrawn by hand.', img: 'hooker/itch-shot-1.jpg' },
-      { tag: 'Story', claim: 'Hook first. Ask about Dad later.', desc: 'Raphael\'s mother left when he was a boy. Four men are left who might be his father.', img: 'hooker/itch-shot-2.jpg' },
-      { tag: 'Levels', claim: 'Four levels. Four bosses.', desc: 'I built the ship level.', img: 'hooker/shipyard-2.png' },
+      { tag: 'Story', claim: 'Hook first, ask about Dad later', desc: 'Raphael\'s mother left when he was a boy. Four men are left who might be his father.', img: 'hooker/itch-shot-2.jpg' },
+      { tag: 'Levels', claim: 'Four levels, four bosses', desc: 'I built the ship level.', img: 'hooker/shipyard-2.png' },
     ],
-    outcome: 'Finished: a tutorial, four levels, four bosses and an ending. Free to play on itch.io.',
+    outcome: 'A tutorial, four levels, four bosses and an ending, free to play on itch.io',
     more: ['hooker/itch-shot-3.jpg', 'hooker/itch-banner.png', 'hooker/shipyard-1.png', 'hooker/shipyard-3.png', 'hooker/ocean.png'],
   },
 
   marlowe: {
     kind: 'game',
-    hook: 'Lord Marlowe has been poisoned. Then the lights go out.',
+    hook: 'Lord Marlowe has been poisoned, then the lights go out',
     sub: 'A point-and-click horror mystery I designed and programmed in Processing. Everything you see is drawn with code. Play it right here.',
     reel: { game: 'play/marlowe/index.html', poster: 'marlowe/art-cover.jpg', label: 'Play it here' },
     part: [['Role', 'Designer and programmer'], ['Built in', 'Processing (Java)'], ['Course', 'GAME 220, SCAD'], ['Year', '2026']],
     did: ['Wrote the mystery and its four endings.', 'Programmed every screen and system.', 'Drew all six rooms and four suspects in code, no image files.', 'Built a lantern that lights the dark rooms from the mouse.'],
     beats: [
-      { tag: 'The case', claim: 'Six rooms. Four suspects. Fourteen clues.', desc: 'You play Inspector Vale in 1926. Search the rooms, question everyone, confront them with evidence and accuse the killer.', img: 'marlowe/art-suspects.jpg' },
+      { tag: 'The case', claim: 'Six rooms, four suspects, fourteen clues', desc: 'You play Inspector Vale in 1926. Search the rooms, question everyone, confront them with evidence and accuse the killer.', img: 'marlowe/art-suspects.jpg' },
       { tag: 'The turn', claim: 'Halfway through, it becomes a horror game.', desc: 'After five clues the lights die. Your lantern follows the mouse, two new rooms open, and someone starts moving through the dark.', img: 'marlowe/art-dark.jpg' },
       { tag: 'Confronting', claim: 'Evidence wears them down.', desc: 'Put clues in front of a suspect. Strong evidence breaks their composure until they confess.', img: 'marlowe/confront.jpg' },
-      { tag: 'Code', claim: 'No images. No sound files.', nums: [['14', 'clues, each a class that unlocks new dialogue'], ['4', 'endings, from case closed to lost your nerve'], ['0', 'image or sound files: every room is drawn with shapes']] },
+      { tag: 'Code', claim: 'No images and no sound files', nums: [['14', 'clues, each a class that unlocks new dialogue'], ['4', 'endings, from case closed to lost your nerve'], ['0', 'image or sound files: every room is drawn with shapes']] },
     ],
     outcome: 'Finished: two acts, four endings, and it runs in the browser.',
     more: ['marlowe/study.jpg', 'marlowe/study-inspect.jpg', 'marlowe/cellar.jpg', 'marlowe/cellar-dark.jpg'],
   },
   strife: {
     kind: 'game',
-    hook: 'Four kingdoms. One crown.',
+    hook: 'Four kingdoms, one crown',
     sub: 'A board game of crowns, gold and ruin for 2 to 4 players. Designed, printed and boxed by a team of four.',
     reel: { img: 'strife/box-top.jpg', bg: '#111111', full: true },
     part: [['Role', 'Game design, rulebook, cards and box'], ['Team', '4 people'], ['Context', 'GAME 121 at SCAD'], ['Year', '2026']],
@@ -74,7 +74,7 @@ const CASES = {
       { tag: 'The world', claim: 'Who wears the crown?', desc: 'Four kingdoms, four sovereigns, one throne. The diamond on the box is also the map. Drag the crown onto a sovereign to meet their kingdom.', widget: 'strife-crown' },
       { tag: 'The board', claim: 'A diamond that comes apart.', desc: 'Four kingdom boards lock together around a crater. When you conquer a kingdom, you take its board.', widget: 'strife-board' },
       { tag: 'Play it', claim: 'Can you survive eight turns?', desc: 'One kingdom, the real cards and the real numbers from the rulebook. Hit zero on any token and you have one turn to recover. Two crises at once and you fall.', widget: 'strife-reign' },
-      { tag: 'Cards', claim: '73 cards. Every one a small story.', desc: 'Actions you hold, events that hit at once, and situations with two paths. Each type has its own back, so you know what you are drawing.', widget: 'strife-hand' },
+      { tag: 'Cards', claim: '73 cards, every one a small story', desc: 'Actions you hold, events that hit at once, and situations with two paths. Each type has its own back, so you know what you are drawing.', widget: 'strife-hand' },
       { tag: 'Process', claim: 'Sketched, playtested, rewritten.', desc: 'The sovereigns started in my sketchbook, the card frames were drawn before a single rule was final, and every playtest sent us back to the numbers.',
         pairs: [['The four sovereigns, first sketches', 'strife/sketch-sovereigns.jpg'], ['Coloured in', 'strife/sketch-colour.jpg'], ['Card frames', 'strife/card-frames.jpg'], ['Planning the board', 'strife/sketch-board.jpg'], ['Playtesting with the team', 'strife/playtest.jpg'], ['Every token, counted out', 'strife/tokens.jpg']] },
       { tag: 'Print', claim: 'Printed, cut and boxed.', desc: 'A 16-page illustrated rulebook, a token tray and a box with art on every side.', img: 'strife/rulebook.jpg' },
@@ -116,7 +116,7 @@ const CASES = {
     beats: [
       { tag: 'Problem', claim: 'My forearm was doing the work.', desc: 'For months I thought I was training my biceps. Your nervous system picks the strongest muscle, not the one you mean to train.', img: 'myon/upmockup-apple-iphone17air-myon.png' },
       { tag: 'Insight', claim: 'You can\'t focus on what you can\'t feel.', desc: 'Conscious focus raises activation by up to 40%. Fitness trackers only see the whole body.', nums: [['60%+', 'of experienced lifters train the wrong muscle without knowing'], ['40%', 'more activation from conscious focus']] },
-      { tag: 'Solution', claim: 'Patches read it. The app shows it.', desc: 'EMG sensor patches pair with a live dashboard: which muscle is firing, which is compensating, and what to fix between sets.', img: 'myon/myon-patch-mockup.png' },
+      { tag: 'Solution', claim: 'Patches read it, the app shows it', desc: 'EMG sensor patches pair with a live dashboard: which muscle is firing, which is compensating, and what to fix between sets.', img: 'myon/myon-patch-mockup.png' },
       { tag: 'Solution', claim: 'Live, during the set.', desc: 'Train shows activation as it happens.', img: 'myon/screenshot-2026-04-25-194746.jpg', phone: true },
       { tag: 'Solution', claim: 'A score after every set.', desc: 'Each session scores your mind-muscle connection, until you don\'t need the patches.', img: 'myon/screenshot-2026-04-25-194738.jpg', phone: true },
       { tag: 'Process', claim: 'Figma to a live app in 48 hours.', cards: [
@@ -160,7 +160,7 @@ const CASES = {
     did: ['Designed UI across all four sections.', 'Cleaned up screens and fixed inconsistencies.', 'Refined the visual design with the team for the award version.'],
     beats: [
       { tag: 'Research', claim: '72% of students eat alone.', desc: 'Surveys and shadowing across five SCAD dining halls. No single place held recipes, communities and events.',
-        nums: [['84%', 'wanted to try food from other cultures'], ['75%', 'didn\'t know where to start'], ['36+', 'surveys, plus 10+ contextual inquiries']] },
+        nums: [['84%', 'wanted to try food from other cultures'], ['75%', 'didn\'t know where to start']] },
       { tag: 'Structure', claim: 'Students sorted it into four.', desc: '10+ participants card-sorted the features. Home, Community, Recipe and Profile became the navigation.', img: 'dishcover/redesign/categories.jpg', phone: true },
       { tag: 'Process', claim: 'Sketch, greyscale, color, test.', cards: [
         ['Lo-fi', 'Paper sketches of browsing, booking and the recipe globe.'],
@@ -203,7 +203,7 @@ const CASES = {
     did: ['Sketched ten plant studies in Forsyth Park.', 'Turned them into five motifs and chose one.', 'Built the repeat on a double grid.', 'Coloured it in four harmonies, on light and dark.'],
     beats: [
       { tag: 'Research', claim: 'Ten sketches from one park.', desc: 'I walked Forsyth Park and drew what grows there: hydrangea clusters, bark rings, Spanish moss, magnolia veins, agapanthus pods. Each one reduced to simple geometry.', img: 'forsyth/sketches.jpg' },
-      { tag: 'Motifs', claim: 'Five motifs. One made it.', desc: 'The studies became five candidate motifs. The final one brings the hydrangea, magnolia and agapanthus together into a single balanced mark.', img: 'forsyth/mocks.jpg' },
+      { tag: 'Motifs', claim: 'Five motifs, one made it', desc: 'The studies became five candidate motifs. The final one brings the hydrangea, magnolia and agapanthus together into a single balanced mark.', img: 'forsyth/mocks.jpg' },
       { tag: 'Colour', claim: 'The same repeat, a different mood.', desc: 'The motif sits on a double grid so it repeats without seams. Then the colour does the work: warm and festive on cream, sharp and electric on black.', pairs: [['Triadic, on light and dark', 'forsyth/grid-light.jpg'], ['The final, on black and on orange', 'forsyth/final-grid.jpg']] },
       { tag: 'Final', claim: 'Triadic, in full.', desc: 'Red, green and gold from the triadic scheme, at full size. The scale changes how the motif reads: up close it is a flower, from across the room it is a rhythm.', img: 'forsyth/triadic.jpg' },
     ],
@@ -278,7 +278,7 @@ const CASES = {
     did: ['Picked the theme and the imagery.', 'Built every layer and mask by hand.', 'Set the type to carry the idea.'],
     beats: [
       { tag: 'Idea', claim: 'Control hides in plain sight.', desc: 'Found imagery is stacked and torn so the system covers the picture, then a tear lets you see through it. That tear is the revelation.' },
-      { tag: 'Craft', claim: 'No templates. No presets.', desc: 'Every layer, mask, blend mode and type treatment was made from scratch in Photoshop. Each piece is there to carry meaning, not just to fill space.' },
+      { tag: 'Craft', claim: 'No templates, no presets', desc: 'Every layer, mask, blend mode and type treatment was made from scratch in Photoshop. Each piece is there to carry meaning, not just to fill space.' },
     ],
     outcome: 'Revelation: becoming aware of something long hidden.',
     more: [],
