@@ -161,6 +161,13 @@
     .prizes li:nth-child(3) { padding-left: 0; border-left: 0; }
     .prizes li:nth-child(n+3) { border-top: 1px solid var(--line); }
   }
+  /* the "hiring for" switch under the name */
+  .s-code .hirefor { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; margin-top: 1em; font-size: max(12px, 1.6cqmin); }
+  .s-code .hirefor span { color: rgba(255, 255, 255, .6); margin-right: .2em; }
+  .s-code .hirefor button { font: inherit; color: #fff; background: rgba(255, 255, 255, .06); border: 0; border-radius: 7px; padding: .35em .85em; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); transition: background .25s, color .25s; }
+  .s-code .hirefor button:hover { background: rgba(255, 255, 255, .14); }
+  .s-code .hirefor button[aria-pressed="true"] { background: #ffd447; color: #241a6e; font-weight: 700; box-shadow: none; }
+  .prizes .cross b { color: var(--lamp, inherit); }
   /* how I work */
   .process .lede { font-size: clamp(22px, 2vw, 30px); max-width: 30ch; line-height: 1.25; margin-top: 28px; }
   .steps { list-style: none; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
@@ -835,7 +842,8 @@
       <div class="scene s-code v-cmdk" data-k="0">
         <div class="term">
           <h1 class="who" aria-label="Anish Goel"><span id="typed"></span><i class="caret" aria-hidden="true"></i></h1>
-          <p class="ln">I design through play. Award-winning UX, built with a game designer's brain. Savannah, GA.</p>
+          <p class="ln"><span id="lensLine">I design through play. Award-winning UX, built with a game designer's brain.</span> Savannah, GA.</p>
+          <p class="hirefor" role="group" aria-label="Show my work for"><span>hiring for:</span><button type="button" data-lens="all">everything</button><button type="button" data-lens="ux">ux</button><button type="button" data-lens="games">games</button></p>
         </div>
         <div class="pal">
           <div class="bar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2a5 5 0 1 1 0 10A5 5 0 0 1 7 2zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm4.3 6.9 3 3-1.4 1.4-3-3z"/></svg><p class="q" aria-hidden="true"><span id="cmd"></span><i class="caret"></i><span class="ghost" id="ghost"></span></p><kbd><span id="liveTxt">type</span></kbd></div>
@@ -912,10 +920,14 @@
 
   <div class="wrap">
     <ul class="prizes">
-      <li><b>Designed and shipped in 48 hours</b><p>MYON, built at Figbuild 2026 and live on Vercel.</p><button class="u" data-open="myon">View MYON</button></li>
-      <li><b>$2,000 SCAD StartUp scholarship</b><p>For the Cogniva companion robot interface.</p><button class="u" data-open="cogniva">View Cogniva</button></li>
-      <li><b>Winner, European Product Design Awards 2026</b><p>For the DishCover redesign, with a team of five.</p><button class="u" data-open="dishcover">View DishCover</button></li>
-      <li><b>A finished Unity game, free on itch.io</b><p>Hooker. A seven-room tutorial teaches the hook, dash and punch one at a time, so the first boss tests what you already know.</p><button class="u" data-open="hooker">View Hooker</button></li>
+      <li class="f-all f-ux"><b>Designed and shipped in 48 hours</b><p>MYON, built at Figbuild 2026 and live on Vercel.</p><button class="u" data-open="myon">View MYON</button></li>
+      <li class="f-all f-ux"><b>$2,000 SCAD StartUp scholarship</b><p>For the Cogniva companion robot interface.</p><button class="u" data-open="cogniva">View Cogniva</button></li>
+      <li class="f-all f-ux"><b>Winner, European Product Design Awards 2026</b><p>For the DishCover redesign, with a team of five.</p><button class="u" data-open="dishcover">View DishCover</button></li>
+      <li class="f-all f-games"><b>A finished Unity game, free on itch.io</b><p>Hooker. A seven-room tutorial teaches the hook, dash and punch one at a time, so the first boss tests what you already know.</p><button class="u" data-open="hooker">View Hooker</button></li>
+      <li class="f-games"><b>Six endings, reshaped by playtesting</b><p>De Mortuis, a visual novel made in Twine. Playable in the browser.</p><button class="u" data-open="demortuis">View De Mortuis</button></li>
+      <li class="f-games"><b>A printed board game, 73 cards</b><p>Strife of the Sovereigns. Rules with a team of four, then the rulebook, every card and the box.</p><button class="u" data-open="strife">View Strife</button></li>
+      <li class="f-ux cross"><b>I also make games</b><p>The same process, pointed at play: a finished Unity platformer, a visual novel and a board game.</p><button class="u" data-show="games">See the games</button></li>
+      <li class="f-games cross"><b>I also do award-winning UX</b><p>DishCover won the European Product Design Awards 2026. MYON shipped in 48 hours.</p><button class="u" data-show="ux">See the UX work</button></li>
     </ul>
   </div>
 
@@ -1056,7 +1068,20 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const lerp = (a, b, k) => a + (b - a) * k;
 const byId = id => WORK.find(p => p.id === id);
-let show = TYPES.some(t => t[0] === params.get('show')) ? params.get('show') : 'all';
+let show = TYPES.some(t => t[0] === params.get('show')) ? params.get('show') : TYPES.some(t => t[0] === LENS) ? LENS : 'all';
+
+/* the lens: the line under the name, the switch, the featured row and the role on the card follow who is looking */
+$('#lensLine').textContent = LENS_LINE[LENS];
+document.querySelectorAll('.hirefor button').forEach(b => {
+  b.setAttribute('aria-pressed', b.dataset.lens === LENS);
+  b.addEventListener('click', () => { if (b.dataset.lens !== LENS) setLens(b.dataset.lens); });
+});
+document.querySelectorAll('.prizes li').forEach(li => { if (!li.classList.contains('f-' + LENS)) li.remove(); });
+document.querySelectorAll('.idcard .id .soft').forEach(el => el.textContent = LENS_ROLE[LENS]);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-show]'); if (!b) return;
+  setShow(b.dataset.show); document.getElementById('work').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+});
 
 function picHTML(p, cls, tall) {
   if (!p.cover) return `<div class="pic type ${cls || ''}"><span>${esc(p.name)}</span></div>`;
@@ -1751,7 +1776,7 @@ if (root.classList.contains('hashjump')) {
 }
 if (window.pxArrived && location.hash.length < 2 && !still && !zoom.reel) scrollTo({ top: zoom.pos(4), behavior: 'instant' });
 if (location.hash.length > 1 && byId(location.hash.slice(1))) location.replace('work-' + location.hash.slice(1) + '.html');
-else if (show !== 'all') document.getElementById('work').scrollIntoView();
+else if (params.get('show')) document.getElementById('work').scrollIntoView();
 // let the first frame paint, then run the entrance
 requestAnimationFrame(() => requestAnimationFrame(() => {
   root.classList.remove('enter');

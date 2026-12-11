@@ -26,12 +26,14 @@
   if (home && typeof WORK !== 'undefined') {
     const zoom = document.getElementById('zoom');
     const ph = document.createElement('section'); ph.id = 'phome'; ph.setAttribute('aria-label', 'Anish Goel');
-    const list = WORK.filter(w => !w.hidden);
+    const list = WORK.filter(w => !w.hidden && (LENS === 'all' || w.type === LENS));
+    const SUB = { all: 'UX and game designer. Award-winning apps, finished games. <b>I design through play.</b>', ux: 'UX designer. Award-winning apps, built to keep people coming back. <b>I also make games.</b>', games: 'Game designer and developer. Finished, playable games. <b>I also do award-winning UX.</b>' };
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     ph.innerHTML = `
       <div class="pl-top"><span class="pl-mono">AG</span><span class="pl-live"><i></i>Available for work</span></div>
       <h1 class="pl-name"><span>Anish</span><span>Goel</span></h1>
-      <p class="pl-sub">UX and game designer. Award-winning apps, finished games. <b>I design through play.</b></p>
+      <p class="pl-sub">${SUB[LENS]}</p>
+      <div class="pl-for" role="group" aria-label="Show my work for"><span>Hiring for</span>${[['all','Everything'],['ux','UX'],['games','Games']].map(([k, l]) => `<button type="button" data-lens="${k}" aria-pressed="${k === LENS}">${l}</button>`).join('')}</div>
       <div class="pl-deck" aria-roledescription="carousel" aria-label="Projects">
         ${list.map((w, i) => `<a class="pl-card" href="work-${w.id}.html" data-i="${i}" style="--bg:${w.bg || '#0c1a1f'}" aria-label="${esc(w.name)}, ${esc(w.label)}">
           <span class="pl-pic${w.contain ? ' contain' : ''}"><img src="${w.cover}" alt="" draggable="false" ${i > 2 ? 'loading="lazy"' : ''} /></span>
@@ -41,6 +43,7 @@
       <p class="pl-hint">Swipe the cards. Tap one to open it.</p>
       <a class="pl-down" href="#work">Everything else <span aria-hidden="true">↓</span></a>`;
     zoom.parentNode.insertBefore(ph, zoom);
+    ph.querySelectorAll('.pl-for button').forEach(b => b.addEventListener('click', () => { if (b.dataset.lens !== LENS) setLens(b.dataset.lens); }));
 
     const deck = ph.querySelector('.pl-deck'), cards = [...deck.children], count = ph.querySelector('.pl-count b');
     let order = cards.map((_, i) => i);

@@ -107,3 +107,26 @@ const WORK = [
     line:'A collage on government oppression, made for Design Thinking at SCAD.',
     did:'Built every layer, mask and type treatment in Photoshop, from found imagery, with no templates.' },
 ];
+
+/* who is looking. ?for=ux or ?for=games tailors the site to that kind of employer for the visit; everyone else sees both */
+const LENS = (() => {
+  const ok = ['all', 'ux', 'games']; let k = null;
+  try {
+    const q = new URLSearchParams(location.search).get('for');
+    if (ok.includes(q)) { k = q; sessionStorage.setItem('lens', q); } else k = sessionStorage.getItem('lens');
+  } catch (e) {}
+  return ok.includes(k) ? k : 'all';
+})();
+if (LENS !== 'all') WORK.sort((a, b) => (b.type === LENS) - (a.type === LENS));
+const LENS_LINE = {
+  all: 'I design through play. Award-winning UX, built with a game designer\'s brain.',
+  ux: 'UX designer. Award-winning product work, with a game designer\'s sense for what keeps people coming back.',
+  games: 'Game designer and developer. Finished, playable games, built with a UX designer\'s eye for clarity.',
+};
+const LENS_ROLE = { all: 'UX and game designer', ux: 'UX designer', games: 'Game designer and developer' };
+function setLens(k) {
+  try { sessionStorage.setItem('lens', k); } catch (e) {}
+  const u = new URL(location.href); u.searchParams.set('for', k); u.searchParams.delete('show'); u.hash = '';
+  location.replace(u.href);
+}
+
