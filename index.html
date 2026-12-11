@@ -346,7 +346,7 @@
           <div class="core"><img src="images/me/anish-cut.webp" alt="Anish Goel, smiling, in a black shirt" loading="lazy" /></div>
         </div>
         <div>
-          <p class="say fill">I'm Anish. I started out editing films, taught myself graphic design, then found UX. Games came last, and that's where it all came together.</p>
+          <p class="say fill">I'm Anish. I started out editing films, taught myself graphic design, then found UX. Games came last, and they use everything before them. Film gives me the story, graphic design gives me the screens, and UX gives me the controls.</p>
           <dl class="facts">
             <dt>Studying</dt><dd>BFA Interactive Design and Game Development, minor in UX Design, SCAD, 2029</dd>
             <dt>Designs in</dt><dd>Figma, then HTML, CSS and JS when it needs to be real</dd>
@@ -355,7 +355,7 @@
           </dl>
           <div class="extra">
             <a href="portfolios.html"><b>I also build portfolio sites</b><span>If your work is good and your site doesn't show it, I'll design and build one that does.</span></a>
-            <a class="jk" href="work-ecgc.html"><b>The Joker: Extra Credit Ghost Club</b><span>I voice Kavir Acharya, the lead of an animated show now in production.</span></a>
+            <a class="jk" href="work-ecgc.html"><b>Extra Credit Ghost Club</b><span>The joker in my deck. I voice Kavir Acharya, the lead in an animated show that's in production now.</span></a>
           </div>
         </div>
       </div>
@@ -431,7 +431,7 @@ const JOKER = { ...byId('ecgc'), rank: 'J', suit: '★', joker: true };
 const WILD = { id: 'wild', wild: true, rank: 'W', suit: '✦', name: 'Your portfolio', label: 'Wild card', year: 'Open for work', line: 'I also build portfolio sites. If your work is good and your site doesn\'t show it, I\'ll design and build one that does.', href: 'portfolios.html' };
 const sp = DECK.filter(c => c.suit === '♠'), ht = DECK.filter(c => c.suit === '♥'), cl = DECK.filter(c => c.suit === '♣');
 const HANDS = {
-  ux: { title: 'UX hand', cards: [...sp, { flip: 'games', name: 'Flip for the games', label: 'Face down', line: 'The same process, pointed at play: a finished Unity platformer, a visual novel and a printed board game.' }] },
+  ux: { title: 'UX hand', cards: [...sp, { flip: 'games', name: 'Flip for the games', label: 'Face down', line: 'I run games through the same process. Hooker is a finished Unity platformer, De Mortuis is a visual novel, and Strife of the Sovereigns is a printed board game.' }] },
   games: { title: 'Games hand', cards: [...ht, { flip: 'ux', name: 'Flip for the UX', label: 'Face down', line: 'DishCover won the European Product Design Awards 2026, and MYON shipped in 48 hours.' }] },
   all: { title: 'Full deck', cards: [...sp.slice(0, 3), ...ht, ...sp.slice(3), ...cl, JOKER, WILD] },
 };
