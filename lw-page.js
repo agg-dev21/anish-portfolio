@@ -274,7 +274,7 @@ function player(host) {
   let targets = [], ti = 0;
   const pickTargets = () => { const L = lines.filter(l => !l.interlude); targets = [0, .14, .28, .42, .56, .7, .84, .96].map(f => L[Math.min(L.length - 1, Math.round(f * (L.length - 1)))]); };
   const showCal = () => {
-    cq.innerHTML = ti < targets.length ? `${ti + 1} of ${targets.length}. Tap Now when you hear: <b>\u201c${targets[ti].orig}\u201d</b>` : 'Done. Copy this and send it to Claude.';
+    cq.innerHTML = ti < targets.length ? `${ti + 1} of ${targets.length}. Tap Now when you hear: <b>\u201c${String(targets[ti].orig).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}\u201d</b>` : 'Done. Copy this and send it to Claude.';
     out.textContent = JSON.stringify(map.map(([v, a]) => [Math.round(v), a]));
   };
   sbtn.addEventListener('click', () => {

@@ -361,37 +361,6 @@ form.addEventListener('submit', async e => {
     status.append(a, '.');
   }
 });
-// the same board as the rest of the site, spelling yours
-if (!still) {
-  const cv = document.createElement('canvas'); cv.id = 'board'; cv.setAttribute('aria-hidden', 'true'); $('#abyss').after(cv);
-  const ctx = cv.getContext('2d'), C = 14, off = document.createElement('canvas'), oc = off.getContext('2d', { willReadFrequently: true });
-  let W, H, cols, rows, lit, tgt, show, dl, t0 = performance.now(), px = -1e4, py = -1e4, raf = 0;
-  const go = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); };
-  function size() {
-    W = innerWidth; H = innerHeight; cv.width = W; cv.height = H; cols = Math.ceil(W / C); rows = Math.ceil(H / C); const n = cols * rows;
-    lit = new Float32Array(n); show = new Float32Array(n); tgt = new Uint8Array(n); dl = new Float32Array(n).map(() => Math.random());
-    off.width = cols; off.height = rows; let fs = rows * .5; oc.font = `700 ${fs}px Silkscreen, monospace`; const mw = oc.measureText('yours').width; if (mw > cols * .9) { fs *= cols * .9 / mw; oc.font = `700 ${fs}px Silkscreen, monospace`; }
-    oc.fillStyle = '#fff'; oc.textAlign = 'center'; oc.textBaseline = 'middle'; oc.fillText('yours', cols / 2, rows * .62);
-    const d = oc.getImageData(0, 0, cols, rows).data; for (let i = 0; i < n; i++) tgt[i] = d[i * 4 + 3] > 110 ? 1 : 0;
-    t0 = performance.now(); go();
-  }
-  (document.fonts ? document.fonts.load('700 20px Silkscreen') : Promise.resolve()).then(size); size(); addEventListener('resize', size);
-  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; go(); }, { passive: true });
-  const GOLD = Array.from({ length: 65 }, (_, k) => `rgba(233,180,76,${(k / 64).toFixed(3)})`), TEAL = Array.from({ length: 65 }, (_, k) => `rgba(168,236,217,${(k / 64).toFixed(3)})`);
-  function frame(now) {
-    raf = 0; ctx.clearRect(0, 0, W, H); const tt = (now - t0) / 900; let busy = tt < 1.4;
-    if (px > -1e3) { const R = 120; for (let r = Math.max(0, Math.floor((py - R) / C)); r <= Math.min(rows - 1, Math.ceil((py + R) / C)); r++) for (let c = Math.max(0, Math.floor((px - R) / C)); c <= Math.min(cols - 1, Math.ceil((px + R) / C)); c++) { const d = Math.hypot(c * C + 7 - px, r * C + 7 - py); if (d < R) { const i = r * cols + c; lit[i] = Math.max(lit[i], (1 - d / R) ** 1.6); } } }
-    for (let i = 0; i < cols * rows; i++) {
-      if (tt > dl[i] && show[i] !== tgt[i]) { show[i] += (tgt[i] - show[i]) * .2; if (Math.abs(tgt[i] - show[i]) < .01) show[i] = tgt[i]; busy = true; }
-      if (lit[i] > .005) { lit[i] *= .93; busy = true; } else lit[i] = 0;
-      const s = show[i], l = lit[i]; if (s < .01 && l < .01) continue;
-      const x = (i % cols) * C + 2, y = Math.floor(i / cols) * C + 2;
-      if (s > .01) { ctx.fillStyle = GOLD[Math.min(64, (s * .07 + l * .4) * 64 + .5 | 0)]; ctx.fillRect(x, y, C - 3, C - 3); }
-      else { ctx.fillStyle = TEAL[Math.min(64, (l * .35) * 64 + .5 | 0)]; ctx.fillRect(x + 1, y + 1, C - 5, C - 5); }
-    }
-    if (busy) raf = requestAnimationFrame(frame);
-  }
-}
 })();
 </script>
 <script src="mobile.js"></script>
