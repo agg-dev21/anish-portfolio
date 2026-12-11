@@ -7,231 +7,227 @@
 <meta name="description" content="Anish Goel designs apps and makes games. UX, product UI and game design from SCAD, Savannah.">
 <meta property="og:title" content="Anish Goel · UX and game design">
 <meta property="og:description" content="I design apps and make games. Same hand, different numbers.">
-<meta property="og:image" content="images/hc/share.jpg">
-<meta name="theme-color" content="#f3ecdc">
+<meta name="theme-color" content="#f4efe4">
 <link rel="icon" href="favicon-ag.svg">
 <link rel="preload" href="fonts/hand/anish-hand.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Anish Hand";src:url(fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Kalam";src:url(fonts/hand/kalam-latin-400-normal.woff2) format("woff2");font-display:swap}
 :root{
-  --paper:#f4eddd; --card:#fbf7ee; --ink:#1d2a6b; --ink-soft:#3b4782; --red:#c23a2b;
-  --pencil:#6f6a62; --rule:rgba(64,104,186,.16); --margin:rgba(205,72,64,.55);
-  --lh:40px; --fs:24px; --gut:clamp(20px,5vw,72px); --mx:96px;
-  --hand:"Anish Hand","Kalam","Comic Sans MS",cursive;
+  --paper:#f4efe4; --card:#fbf8f1; --ink:#1d2a6b; --ink-soft:#46518a; --red:#c23a2b; --pencil:#77716a;
+  --fs:23px; --lh:1.55; --gut:clamp(22px,6vw,96px);
+  --hand:"Anish Hand","Comic Sans MS",cursive;
+  --spring:cubic-bezier(.3,1.45,.5,1); --out:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  margin:0;color:var(--ink);font:400 var(--fs)/var(--lh) var(--hand);
-  background-color:var(--paper);
-  background-image:linear-gradient(rgba(246,240,227,.62),rgba(246,240,227,.62)),url(images/hc/paper.jpg);
-  background-size:auto,1600px auto;background-attachment:scroll,fixed;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
-.sheet{position:relative;min-height:100vh;
-  background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px) var(--lh));
-  background-position:0 12px}
-.sheet::before{content:"";position:absolute;top:0;bottom:0;left:var(--mx);width:2px;background:var(--margin);box-shadow:5px 0 0 rgba(205,72,64,.25);pointer-events:none}
+body{margin:0;color:var(--ink);font:400 var(--fs)/var(--lh) var(--hand);background:var(--paper) url(images/hc/grain.jpg) 0 0/320px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
 a{color:inherit}
-p{margin:0 0 var(--lh)}
+p{margin:0 0 1em}
 h1,h2,h3{font-weight:400;margin:0}
-.wrap{padding-left:calc(var(--mx) + var(--gut));padding-right:var(--gut);max-width:1500px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.wrap{padding-left:var(--gut);padding-right:var(--gut);max-width:1560px;margin:0 auto}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--card);padding:6px 14px;z-index:99;border-radius:6px}
 .skip:focus{left:12px}
-:focus-visible{outline:3px dashed var(--red);outline-offset:4px;border-radius:4px}
+:focus-visible{outline:3px dashed var(--red);outline-offset:5px;border-radius:4px}
 .pencil{color:var(--pencil)}
-.red{color:var(--red)}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+section,.ball,#work{scroll-margin-top:80px}
 
+/* pen underline */
 .pen{position:relative;text-decoration:none;display:inline-block;min-height:44px;line-height:44px}
-.pen svg{position:absolute;left:0;bottom:4px;width:100%;height:12px;overflow:visible;pointer-events:none}
-.pen svg path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset .45s ease}
-.pen:hover svg path,.pen:focus-visible svg path{stroke-dashoffset:0}
-.pen.solid svg path{stroke-dashoffset:0}
+.pen svg{position:absolute;left:0;bottom:5px;width:100%;height:10px;overflow:visible;pointer-events:none}
+.pen svg path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s var(--out)}
+.pen:hover svg path,.pen:focus-visible svg path,.pen.solid svg path{stroke-dashoffset:0}
 
-.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;
-  background:linear-gradient(rgba(244,237,221,.94),rgba(244,237,221,.82));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.nav .me{font-size:34px;white-space:nowrap}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;height:72px;display:flex;align-items:center;justify-content:space-between;transition:transform .4s var(--out),background .3s}
+.nav.solid{background:rgba(244,239,228,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nav.hide{transform:translateY(-100%)}
+.nav .me{font-size:30px;white-space:nowrap}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,36px);list-style:none;margin:0;padding:0}
 .nav ul a{white-space:nowrap}
-section,.ball,#work{scroll-margin-top:84px}
-.nav ul{display:flex;gap:clamp(14px,2.4vw,34px);list-style:none;margin:0;padding:0;font-size:24px}
 
+/* hand */
 .hand{display:block;overflow:visible}
 .hand .g{filter:url(#boil)}
 .hand .skin{fill:var(--card);stroke:var(--ink);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
 .hand .line{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
 .hand .hatch{fill:none;stroke:var(--ink);stroke-width:1.4;opacity:.45;stroke-linecap:round}
-.hand .f{transform-box:view-box;transition:transform .42s cubic-bezier(.3,1.5,.5,1)}
+.hand .f,.hand .th{transform-box:view-box}
+.hand .f{transition:transform .42s var(--spring)}
 .hand .f.c{transform:scaleY(.26)}
 .hand .f .skin,.hand .f .line{vector-effect:non-scaling-stroke}
-.hand .th{transform-box:view-box;transform-origin:56px 228px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.hand .th{transform-origin:56px 228px;transition:transform .45s var(--spring)}
 .hand[data-t="in"] .th{transform:rotate(64deg)}
 .hand[data-t="out"] .th{transform:rotate(-40deg)}
 .hand[data-t="up"] .th{transform:translate(-2px,-58px) rotate(-4deg)}
 .mirror{transform:scaleX(-1)}
+/* hand draws itself */
+.draw .skin,.draw .line,.draw .hatch{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0;animation:hd 1.1s var(--out) var(--hd,0s) forwards,hf .5s ease calc(var(--hd,0s) + .8s) forwards}
+@keyframes hd{to{stroke-dashoffset:0}}
+@keyframes hf{to{fill-opacity:1}}
 
-.loader{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background-color:var(--paper);
-  background-image:linear-gradient(rgba(246,240,227,.62),rgba(246,240,227,.62)),url(images/hc/paper.jpg);background-size:auto,1600px auto;
-  transition:opacity .5s ease,visibility .5s}
-.loader.done{opacity:0;visibility:hidden}
-.loader .in{display:flex;align-items:center;gap:28px}
-.loader .hand{width:150px}
-.loader .n{font-size:150px;line-height:1;color:var(--red);min-width:1ch}
-.loader .say{position:absolute;bottom:18vh;width:100%;text-align:center;color:var(--pencil)}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:32px;padding-top:96px;padding-bottom:48px}
+.wname{display:block;width:min(100%,780px);height:auto;overflow:visible}
+.wname .ink{fill:var(--ink)}
+.wo path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:wr var(--t) linear calc(var(--d) + .3s) forwards,sh 0s linear calc(var(--d) + .3s) forwards}
+@keyframes wr{to{stroke-dashoffset:0}}
+@keyframes sh{to{opacity:1}}
+.lede{font-size:clamp(28px,2.6vw,40px);line-height:1.35;max-width:24ch;margin:28px 0 0;opacity:0;transform:translateY(10px);animation:up .7s var(--out) 3.5s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.toss{margin-top:40px;opacity:0;animation:up .7s var(--out) 3.8s forwards}
+.toss .q{color:var(--pencil)}
+.call{display:flex;gap:26px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.btn-h{position:relative;font-size:38px;line-height:1;padding:14px 30px;min-height:60px;transition:transform .18s var(--out)}
+.btn-h svg{position:absolute;inset:-4px -8px;width:calc(100% + 16px);height:calc(100% + 8px);overflow:visible;pointer-events:none}
+.btn-h svg path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.btn-h:hover{transform:translateY(-2px) rotate(-2deg)}
+.btn-h:active{transform:translateY(1px) scale(.96)}
+.or{color:var(--pencil);font-size:21px}
+.hero-hand{justify-self:end;align-self:end;margin-bottom:6vh;width:min(300px,80%);transform:rotate(-6deg)}
+.hero-hand .hand{--hd:.2s}
 
-.hero{min-height:calc(100svh - 72px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:'intro stage' 'toss stage' 'result stage';column-gap:24px;align-content:center;align-items:end;padding-top:30px;padding-bottom:var(--lh)}
-.intro{grid-area:intro}.toss{grid-area:toss}.result{grid-area:result}.stage{grid-area:stage;align-self:center}
-.hero h1{font-size:clamp(76px,min(10vw,17vh),180px);line-height:.95;margin-left:-.04em}
-.hero h1 span{display:block}
-.hero h1 span:last-child{padding-left:.55em}
-.hero .lede{font-size:clamp(28px,2.5vw,38px);line-height:1.45;margin:18px 0 8px;max-width:22ch}
-.hero .who{color:var(--pencil);max-width:40ch;margin-bottom:24px;font-size:22px}
-.toss .q{font-size:30px}
-.call{display:flex;gap:28px;margin-top:6px;flex-wrap:wrap}
-.btn-h{position:relative;font-size:38px;padding:6px 26px;min-height:56px;transition:transform .15s ease}
-.btn-h svg{position:absolute;inset:-6px -10px;width:calc(100% + 20px);height:calc(100% + 12px);overflow:visible;pointer-events:none}
-.btn-h svg path{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
-.btn-h:hover{transform:translateY(-2px) rotate(-1.5deg)}
-.btn-h:active{transform:translateY(1px) scale(.97)}
-.btn-h.red{color:var(--red)}
-.btn-h.red svg path{stroke:var(--red)}
-.stage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;justify-items:center;max-width:460px;margin-left:auto;width:100%}
-.stage .who-h{text-align:center;color:var(--pencil);font-size:22px}
-.stage [data-hand]{width:min(190px,100%)}
-.stage .num{font-size:64px;line-height:1;height:64px;color:var(--red);text-align:center;opacity:0;transform:translateY(8px);transition:.3s}
-.stage.shown .num{opacity:1;transform:none}
-.pump{animation:pump .32s ease-in-out 3}
-@keyframes pump{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(-6deg)}}
-.result{min-height:calc(var(--lh)*3);margin-top:20px;font-size:28px;line-height:40px}
-.result .sum{color:var(--red);font-size:36px;line-height:44px}
-.result .pick{display:flex;gap:24px;margin-top:10px;flex-wrap:wrap}
-.skipto{color:var(--pencil);font-size:22px}
+/* toss arena */
+.arena{position:fixed;inset:0;overflow:hidden;z-index:60;background:var(--paper) url(images/hc/grain.jpg) 0 0/320px;display:grid;grid-template-rows:auto 1fr auto;visibility:hidden;opacity:0;transition:opacity .35s ease,visibility .35s}
+.arena.on{visibility:visible;opacity:1}
+.arena.leave{transform:translateY(-100%);transition:transform .7s var(--out),opacity .7s .2s,visibility .7s}
+.arena .top{display:flex;justify-content:space-between;align-items:center;padding:20px var(--gut)}
+.arena .call-was{font-size:28px}
+.arena .x{font-size:22px;color:var(--pencil)}
+.pit{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;overflow:hidden}
+.side{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.side .lab{font-size:28px;color:var(--pencil)}
+.side .big{position:relative;height:min(54vh,540px);aspect-ratio:220/304}
+.side .big > div{height:100%}
+.side .big .hand{height:100%;width:auto}
+.side.l .big{transform:translateX(-120vw) rotate(25deg)}
+.side.r .big{transform:translateX(120vw) rotate(-25deg)}
+.arena.in .side .big{transform:none;transition:transform .8s var(--spring)}
+.arena.in .side.r .big{transition-delay:.08s}
+.pumping .big > div{animation:pump2 .34s ease-in-out 3}
+@keyframes pump2{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12%) rotate(-7deg)}}
+.slam .pit{animation:shake .32s linear}
+@keyframes shake{20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
+.num{position:absolute;top:-8%;font-size:clamp(90px,14vh,150px);line-height:1;color:var(--red);clip-path:inset(0 100% 0 0);transition:clip-path .45s steps(6)}
+.side.l .num{right:-18%}.side.r .num{left:-18%}
+.shown .num{clip-path:inset(0 0 0 0)}
+.splat{position:absolute;inset:0;margin:auto;width:min(46vh,420px);height:min(46vh,420px);opacity:0;transform:scale(.4);pointer-events:none}
+.splat path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
+.slam .splat{animation:spl .6s var(--out) forwards}
+@keyframes spl{to{opacity:1;transform:scale(1)}}
+.mid{font-size:clamp(40px,6vh,64px);color:var(--pencil);text-align:center;width:90px}
+.verdict{min-height:170px;text-align:center;padding:0 var(--gut) 34px}
+.verdict .sum{font-size:clamp(40px,5vh,60px);color:var(--red);line-height:1.1}
+.verdict .msg{font-size:28px;margin-top:6px}
+.verdict .pick{display:flex;justify-content:center;gap:28px;margin-top:14px;flex-wrap:wrap}
+.verdict > *{opacity:0;transform:translateY(10px);transition:.5s var(--out)}
+.verdict.on > *{opacity:1;transform:none}
+.verdict.on > *:nth-child(2){transition-delay:.25s}.verdict.on > *:nth-child(3){transition-delay:.45s}
 
-.game{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,5vw,80px);padding-top:calc(var(--lh)*2)}
-.aside{position:sticky;top:96px;align-self:start;height:calc(100vh - 120px);display:flex;flex-direction:column}
-.aside .row{display:flex;align-items:flex-end;gap:14px}
-.aside [data-hand]{width:170px}
-.aside .run{font-size:120px;line-height:.8;color:var(--red);min-width:1ch}
-.board{margin-top:var(--lh);border:2.5px solid var(--ink);border-radius:6px 14px 8px 12px;padding:6px 14px;transform:rotate(-1deg);background:rgba(251,247,238,.55)}
-.board div{display:flex;justify-content:space-between;gap:16px;font-size:24px}
-.board .now{color:var(--red)}
-.balls{display:flex;gap:4px;margin-top:var(--lh);flex-wrap:wrap}
-.balls button{position:relative;width:44px;height:44px;font-size:28px;line-height:44px;text-align:center}
-.balls button svg{position:absolute;inset:-2px;width:48px;height:48px;overflow:visible;pointer-events:none}
-.balls button svg path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:170;stroke-dashoffset:170;transition:stroke-dashoffset .4s}
-.balls button.on svg path,.balls button:hover svg path{stroke-dashoffset:0}
-.note{margin-top:auto;color:var(--pencil);font-size:21px;line-height:30px;transform:rotate(-2deg);max-width:240px}
-.note b{font-weight:400;color:var(--red)}
-
-.inn-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:12px}
-.inn-h h2{font-size:clamp(46px,5.5vw,84px);line-height:1}
-.inn-h h2 small{display:block;font-size:26px;line-height:var(--lh);color:var(--pencil);margin-bottom:6px}
+/* innings */
+.game{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(28px,5vw,90px);padding-top:80px}
+.aside{position:sticky;top:110px;align-self:start;display:flex;flex-direction:column;align-items:flex-start}
+.aside [data-hand]{width:150px}
+.aside .run{font-size:96px;line-height:1;color:var(--red);margin-top:-6px}
+.aside .of{color:var(--pencil);font-size:22px}
+.inn-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;min-height:40vh;align-content:flex-end;padding-bottom:20px}
+.inn-h small{display:block;font-size:24px;color:var(--pencil)}
+.inn-h h2{font-size:clamp(80px,11vw,170px);line-height:.9}
 .swap{color:var(--pencil);font-size:22px}
-.innings{padding-bottom:calc(var(--lh)*3)}
-.innings + .innings{border-top:2px dashed rgba(29,42,107,.25);padding-top:calc(var(--lh)*2)}
-.ball{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);align-items:center;min-height:min(78vh,720px);padding:var(--lh) 0}
-.ball.alt .shot{order:2}
-.shot{position:relative;display:block;background:#fff;padding:12px 12px 14px;box-shadow:0 10px 24px rgba(50,38,14,.16),0 1px 2px rgba(50,38,14,.2);transform:rotate(var(--r,-1.2deg));transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .35s}
-.ball.alt .shot{--r:1.1deg}
-.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--b,#ddd)}
-.shot::before,.shot::after{content:"";position:absolute;top:-14px;width:96px;height:30px;background:rgba(236,226,190,.82);box-shadow:0 1px 2px rgba(0,0,0,.08);mix-blend-mode:multiply;z-index:1}
-.shot::before{left:18px;transform:rotate(-7deg)}
-.shot::after{right:18px;transform:rotate(6deg)}
-.ball:hover .shot{transform:rotate(0deg) translateY(-3px);box-shadow:0 18px 34px rgba(50,38,14,.2),0 1px 2px rgba(50,38,14,.2)}
-.shot img{transition:transform .5s ease}
-.ball:hover .shot img{transform:scale(1.02)}
-.shot{overflow:visible}
-.shot .clip{overflow:hidden}
-.txt .no{font-size:28px;color:var(--red)}
-.txt h3{font-size:clamp(46px,4.6vw,72px);line-height:1;margin:2px 0 10px}
+.innings + .innings{margin-top:20vh}
+.ball{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center;min-height:100vh;padding:60px 0}
+.frame{position:relative;display:block;padding:14px}
+.frame .clip{overflow:hidden;clip-path:inset(0 100% 0 0);transition:clip-path 1.1s var(--out)}
+.frame img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--b,#e7e0d0);transition:transform .7s var(--out)}
+.frame svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.frame svg path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:var(--len,4000);stroke-dashoffset:var(--len,4000);transition:stroke-dashoffset 1.2s var(--out)}
+.seen .frame .clip{clip-path:inset(0 0 0 0)}
+.seen .frame svg path{stroke-dashoffset:0}
+.ball:hover .frame img{transform:scale(1.03)}
+.txt{opacity:0;transform:translateY(16px);transition:opacity .7s .3s,transform .7s .3s var(--out)}
+.seen .txt{opacity:1;transform:none}
+.txt .no{color:var(--red);font-size:24px}
+.txt h3{font-size:clamp(52px,5.4vw,88px);line-height:.95;margin:4px 0 14px}
 .txt h3 a{text-decoration:none}
 .txt .meta{color:var(--pencil)}
-.txt .award{display:inline-block;color:var(--red);position:relative;margin:4px 0 0}
-.txt .award svg{position:absolute;left:-8px;bottom:0;width:calc(100% + 16px);height:10px;overflow:visible}
-.txt .award path{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round}
-.txt .line{max-width:34ch;margin-top:var(--lh)}
+.txt .award{color:var(--red)}
+.txt .line{max-width:30ch;margin:22px 0 10px}
 .collapsed .ball{display:none}
-.bat{display:none;font-size:30px;margin-top:var(--lh)}
+.bat{display:none;font-size:32px}
 .collapsed .bat{display:inline-block}
 
-.extras{padding-top:calc(var(--lh)*2);padding-bottom:calc(var(--lh)*3)}
-.sec-h{font-size:clamp(56px,7vw,110px);line-height:1}
-.sec-h + .pencil{margin-top:12px}
-.xgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:calc(var(--lh)*1.5);align-items:start}
-.x{text-decoration:none;display:block;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
-.x:hover{transform:translateY(-3px)}
-.x .shot{padding:9px 9px 10px}
-.x .shot img{aspect-ratio:4/3}
-.x:nth-child(2) .shot{--r:1.6deg}.x:nth-child(3) .shot{--r:-.8deg}.x:nth-child(4) .shot{--r:1.2deg}
-.x h3{font-size:34px;line-height:40px;margin-top:22px}
-.x p{font-size:21px;line-height:30px;color:var(--ink-soft);margin:4px 0 0}
-.x .tag{color:var(--red);font-size:21px}
-.scrap{background:var(--card);padding:26px 22px 22px;box-shadow:0 8px 20px rgba(50,38,14,.14);transform:rotate(-1.4deg);position:relative;aspect-ratio:4/3.3;
-  background-image:repeating-linear-gradient(to bottom,transparent 0 29px,var(--rule) 29px 30px)}
-.scrap .big{font-size:44px;line-height:48px}
-.scrap::before{content:"";position:absolute;top:-13px;left:50%;width:90px;height:28px;margin-left:-45px;background:rgba(236,226,190,.82);transform:rotate(-3deg);mix-blend-mode:multiply}
+/* extras */
+.extras{padding-top:22vh;padding-bottom:12vh}
+.sec-h{font-size:clamp(70px,9vw,140px);line-height:.95}
+.xgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,48px);margin-top:56px}
+.x{text-decoration:none;display:block}
+.x .frame{padding:10px}
+.x .frame .clip{clip-path:none}
+.x .frame svg path{stroke-dashoffset:0!important;stroke-width:2}
+.x .frame img{aspect-ratio:4/3}
+.x:hover .frame img{transform:scale(1.04)}
+.x h3{font-size:32px;line-height:1.15;margin-top:16px}
+.x p{font-size:20px;line-height:1.45;color:var(--ink-soft);margin:6px 0 0}
+.x .tag{color:var(--red);font-size:20px}
+.sites{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;font-size:40px;line-height:1.1;padding:20px}
 
-.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center;padding-top:calc(var(--lh)*2);padding-bottom:calc(var(--lh)*3);min-height:90vh}
-.polaroid{background:#fff;padding:14px 14px 70px;box-shadow:0 14px 30px rgba(50,38,14,.2);transform:rotate(-3deg);position:relative;max-width:440px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,7vw,120px);align-items:center;min-height:100vh;padding-top:80px;padding-bottom:80px}
+.polaroid{background:#fff;padding:14px 14px 64px;box-shadow:0 18px 40px rgba(50,38,14,.16);transform:rotate(-3deg);position:relative;max-width:420px;transition:transform .5s var(--spring)}
+.polaroid:hover{transform:rotate(-1deg) translateY(-4px)}
 .polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
-.polaroid .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:30px}
-.polaroid::before{content:"";position:absolute;top:-16px;left:50%;width:110px;height:32px;margin-left:-55px;background:rgba(236,226,190,.85);transform:rotate(2deg);mix-blend-mode:multiply}
-.about .txt2 p{max-width:36ch}
-.about .links{display:flex;gap:28px;flex-wrap:wrap}
+.polaroid .cap{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:28px}
+.about p{max-width:34ch}
+.about .links{display:flex;gap:28px;flex-wrap:wrap;margin-top:8px}
 
-.contact{min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--lh)*2);padding-bottom:calc(var(--lh)*2)}
-.contact h2{font-size:clamp(70px,11vw,190px);line-height:.95}
-.contact .mail{font-size:clamp(26px,3.6vw,56px);margin-top:var(--lh);align-self:flex-start;color:var(--red);word-break:break-all;line-height:1.3}
-.contact .links{display:flex;gap:32px;flex-wrap:wrap;margin-top:var(--lh)}
-.foot{padding-top:var(--lh);padding-bottom:var(--lh);color:var(--pencil);font-size:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* contact */
+.contact{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.contact h2{font-size:clamp(80px,12vw,210px);line-height:.92}
+.contact .mail{font-size:clamp(24px,3.4vw,52px);margin-top:36px;align-self:flex-start;color:var(--red);line-height:1.3}
+.contact .links{display:flex;gap:32px;flex-wrap:wrap;margin-top:20px}
+.foot{padding-top:28px;padding-bottom:28px;color:var(--pencil);font-size:19px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 .badge{display:none}
 
-@media (max-width:1100px){
-  .xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+@media (max-width:1100px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
-  :root{--lh:34px;--fs:21px;--mx:26px;--gut:20px}
-  .sheet::before{box-shadow:4px 0 0 rgba(205,72,64,.2)}
-  .nav{height:64px}
-  .nav ul{font-size:19px;gap:10px}
-  .contact .mail{max-width:100%}
-  .nav .me{font-size:24px}
-  .hero{grid-template-columns:1fr;grid-template-areas:'intro' 'toss' 'stage' 'result';min-height:auto;padding-top:8px}
-  .contact .mail{font-size:clamp(18px,5.4vw,30px);word-break:normal}
-  .hero h1 span:last-child{padding-left:.35em}
-  .stage{max-width:300px;margin:16px auto 0}
-  .stage [data-hand]{width:120px}
-  .stage .num{font-size:48px;height:48px}
-  .game{grid-template-columns:1fr;padding-top:var(--lh)}
-  .aside{display:none}
-  .ball,.ball.alt{grid-template-columns:1fr;min-height:0;gap:22px;padding:calc(var(--lh)*1.25) 0}
-  .ball.alt .shot{order:0}
-  .xgrid{gap:28px 18px}
-  .x h3{font-size:28px;line-height:34px}
-  .scrap .big{font-size:34px;line-height:38px}
-  .about{grid-template-columns:1fr;min-height:0}
-  .polaroid{max-width:300px;margin:0 auto}
-  .badge{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;
-    background:var(--card);border:2px solid var(--ink);border-radius:18px 12px 16px 14px;padding:4px 12px 4px 6px;box-shadow:0 8px 18px rgba(50,38,14,.18);
-    opacity:0;transform:translateY(16px);transition:.3s;pointer-events:none}
-  .badge.show{opacity:1;transform:none}
-  .badge [data-hand]{width:44px}
-  .badge .bn{font-size:34px;color:var(--red);line-height:1}
-  .badge .bs{font-size:18px;line-height:20px;color:var(--pencil)}
-}
-@media (max-width:560px){
-  .nav ul li.opt,.nav .ln{display:none}
-  .xgrid{grid-template-columns:1fr}
+  :root{--fs:21px;--gut:22px}
+  .nav{height:62px}.nav .me{font-size:24px}.nav ul{gap:12px;font-size:19px}
+  .nav .ln,.nav li.opt{display:none}
+  .hero{grid-template-columns:1fr;min-height:100svh;padding-top:84px;align-content:center;gap:0}
+  .hero-hand{display:none}
+  .hero{position:relative}
   .btn-h{font-size:32px}
-  .scrap{aspect-ratio:auto}
+  .game{grid-template-columns:1fr}
+  .aside{display:none}
+  .inn-h{min-height:30vh}
+  .ball{grid-template-columns:1fr;min-height:0;padding:56px 0;gap:18px}
+  .xgrid{gap:30px 18px}
+  .x h3{font-size:26px}
+  .sites{font-size:30px}
+  .about{grid-template-columns:1fr;min-height:0}
+  .polaroid{max-width:280px;margin:0 auto}
+  .contact .mail{font-size:clamp(18px,5.4vw,30px)}
+  .side .big{height:min(30vh,250px)}
+  .splat{width:110px;height:110px}
+  .arena .top{padding:14px var(--gut)}.arena .call-was{font-size:22px}.arena .x{font-size:18px}
+  .pit{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .side.l .num{right:auto;left:0}.side.r .num{left:auto;right:0}
+  .verdict .msg{font-size:23px}
+  .num{font-size:64px;top:-26%}
+  .mid{width:40px;font-size:32px}
+  .badge{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--ink);border-radius:18px 12px 16px 14px;padding:4px 12px 4px 6px;box-shadow:0 8px 18px rgba(50,38,14,.15);opacity:0;transform:translateY(16px);transition:.3s;pointer-events:none}
+  .badge.show{opacity:1;transform:none}
+  .badge [data-hand]{width:40px}
+  .badge .bn{font-size:32px;color:var(--red);line-height:1}
+  .badge .bs{font-size:17px;line-height:1.1;color:var(--pencil)}
 }
+@media (max-width:560px){.xgrid{grid-template-columns:1fr}}
 @media (max-width:360px){.nav ul{gap:8px;font-size:17px}.nav .me{font-size:21px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
-  .loader{display:none}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}
 }
 </style>
 </head>
@@ -239,110 +235,92 @@ section,.ball,#work{scroll-margin-top:84px}
 <a class="skip" href="#work">Skip to the work</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="boil" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="1" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="1"/>
+    <feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
 </svg>
 
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="in"><div data-hand="l"></div><div class="n" id="ln">1</div></div>
-  <div class="say">loading, one finger at a time</div>
-</div>
-
-<div class="sheet">
-<header class="nav wrap">
-  <a class="me pen" href="#top">Anish<span class="ln"> Goel</span><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+<header class="nav wrap" id="nav">
+  <a class="me pen" href="#top">Anish<span class="ln"> Goel</span><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
   <nav aria-label="Main"><ul>
-    <li><a class="pen" href="#work">work<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
-    <li class="opt"><a class="pen" href="#extras">extras<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
-    <li><a class="pen" href="#about">about<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
-    <li><a class="pen" href="#contact">contact<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
+    <li><a class="pen" href="#work">work<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
+    <li class="opt"><a class="pen" href="#extras">extras<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
+    <li><a class="pen" href="#about">about<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
+    <li><a class="pen" href="#contact">contact<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
   </ul></nav>
 </header>
 
 <main id="top">
 <section class="hero wrap" aria-label="Intro">
-  <div class="intro">
-    <h1><span>Anish</span><span>Goel</span></h1>
+  <div>
+    <h1><svg class="wname" viewBox="-46 -126 2980 2163" role="img" aria-label="Anish Goel"><defs><mask id="wo" maskUnits="userSpaceOnUse" x="-46" y="-126" width="2980" height="2163"><g class="wo" stroke="#fff" stroke-width="144" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M260 390 L258 394 L258 398 L256 402 L254 406 L254 410 L252 414 L252 418 L250 422 L250 426 L248 430 L248 434 L246 438 L246 442 L244 446 L244 450 L242 454 L242 458 L240 462 L238 466 L238 470 L236 474 L234 478 L232 482 L232 486 L230 490 L228 494 L228 498 L226 502 L226 506 L224 510 L224 514 L222 518 L220 522 L220 526 L218 530 L218 534 L216 538 L214 542 L212 546 L210 550 L208 554 L206 558 L206 562 L204 566 L202 570 L200 574 L198 578 L196 582 L192 586 L190 590 L190 594 L188 598 L186 602 L186 606 L186 610 L186 614 L186 618 L184 622 L184 626 L182 630 L182 634 L180 638 L176 642 L172 646 L168 650 L164 654 L160 658 L156 662 L152 666 L148 670 L144 674 L140 678 L140 678" style="--d:0s;--t:0.1s"/><path pathLength="1" d="M340 918 L338 914 L338 910 L340 906 L342 902 L344 898 L344 894 L344 890 L346 886 L346 882 L346 878 L346 874 L346 870 L348 866 L348 862 L348 858 L348 854 L350 850 L350 846 L350 842 L350 838 L350 834 L350 830 L352 826 L352 822 L352 818 L352 814 L352 810 L352 806 L352 802 L352 798 L352 794 L352 790 L352 786 L352 782 L352 778 L352 774 L352 770 L352 766 L352 762 L352 758 L352 754 L352 750 L352 746 L352 742 L352 738 L350 734 L350 730 L348 726 L346 722 L346 718 L342 716 L338 716 L334 716 L330 714 L326 714 L322 714 L318 714 L314 714 L310 716 L306 716 L302 716 L298 716 L294 718 L290 718 L286 718 L282 718 L278 718 L274 718 L270 718 L266 718 L262 718 L258 718 L254 718 L250 718 L246 718 L242 718 L238 718 L234 718 L230 718 L226 718 L222 718 L218 718 L214 720 L210 720 L206 720 L202 720 L198 722 L194 722 L190 722 L186 724 L182 724 L178 724 L174 724 L170 724 L166 720 L162 720 L158 716 L154 712 L150 708 L146 706 L142 702 L138 698 L138 698" style="--d:0.15s;--t:0.1s"/><path pathLength="1" d="M358 694 L358 696 L356 700 L354 704 L350 708 L348 712 L346 716 L346 716" style="--d:0.3s;--t:0.1s"/><path pathLength="1" d="M362 306 L360 310 L358 314 L358 318 L356 322 L354 326 L352 330 L352 334 L350 338 L350 342 L348 346 L348 350 L346 354 L346 358 L344 362 L340 364 L336 366 L332 368 L328 368 L324 370 L320 370 L316 370 L312 370 L308 370 L304 370 L300 370 L296 370 L292 370 L288 370 L284 370 L280 370 L276 370 L272 370 L268 366 L264 362 L260 360 L256 358 L252 358 L248 356 L244 356 L240 356 L236 356 L232 358 L228 358 L224 360 L220 360 L216 362 L212 362 L208 364 L204 364 L200 366 L196 366 L192 366 L188 368 L184 368 L180 372 L176 376 L174 380 L170 384 L168 388 L166 392 L164 396 L160 400 L158 404 L156 408 L154 412 L150 416 L148 420 L146 424 L144 428 L140 432 L138 436 L136 440 L134 444 L132 448 L132 452 L128 456 L128 460 L126 464 L124 468 L122 472 L120 476 L118 480 L116 484 L116 488 L114 492 L112 496 L110 500 L110 504 L108 508 L108 512 L108 516 L108 520 L108 524 L106 528 L106 532 L106 536 L106 540 L106 544 L106 548 L106 552 L106 556 L106 560 L106 564 L106 568 L106 572 L106 576 L106 580 L104 584 L104 588 L104 592 L104 596 L104 600 L104 604 L102 608 L102 612 L102 616 L102 620 L102 624 L102 628 L102 632 L102 636 L104 640 L104 644 L106 648 L110 652 L114 656 L118 660 L122 664 L126 668 L130 672 L134 676 L138 680 L138 684 L138 688 L138 692 L136 696 L134 700 L130 704 L128 708 L126 712 L124 716 L124 720 L122 724 L122 728 L120 732 L120 736 L118 740 L116 744 L116 748 L114 752 L112 756 L112 760 L112 764 L110 768 L108 772 L108 776 L106 780 L106 784 L106 788 L104 792 L104 796 L104 800 L102 804 L102 808 L102 812 L102 816 L102 820 L102 824 L102 828 L100 832 L100 836 L100 840 L98 844 L98 848 L100 852 L98 856 L98 860 L98 864 L98 868 L100 872 L100 876 L100 880 L100 884 L100 888 L100 892 L102 896 L102 900 L102 904 L102 908 L102 912 L102 916 L104 920 L102 924 L102 928 L102 930" style="--d:0.45s;--t:0.162s"/><path pathLength="1" d="M438 686 L434 686 L430 686 L426 686 L422 686 L418 686 L414 686 L410 686 L406 688 L402 688 L398 688 L394 690 L390 690 L386 690 L382 692 L378 692 L374 692 L370 694 L366 694 L362 694 L360 690 L360 686 L360 682 L360 678 L360 674 L358 670 L358 666 L358 662 L358 658 L358 654 L358 650 L356 646 L356 642 L356 638 L356 634 L356 630 L356 626 L356 622 L356 618 L356 614 L356 610 L356 606 L356 602 L356 598 L356 594 L356 590 L356 586 L356 582 L356 578 L356 574 L356 570 L356 566 L356 562 L356 558 L356 554 L356 550 L356 546 L356 542 L356 538 L356 534 L356 530 L356 526 L356 522 L356 518 L356 514 L356 510 L356 506 L356 502 L356 498 L356 494 L358 490 L358 486 L358 482 L358 478 L358 474 L358 470 L360 466 L360 462 L360 458 L360 454 L360 450 L360 446 L360 442 L360 438 L360 434 L360 430 L362 426 L362 422 L362 418 L362 414 L364 410 L364 406 L364 402 L364 398 L364 394 L364 390 L364 386 L364 382 L362 378 L358 374 L354 370 L350 366 L346 362 L346 362" style="--d:0.662s;--t:0.1s"/><path pathLength="1" d="M588 558 L586 562 L586 566 L584 570 L584 574 L584 578 L582 582 L582 586 L582 590 L580 594 L580 598 L580 602 L580 606 L580 610 L578 614 L578 618 L578 622 L578 626 L578 630 L578 634 L578 638 L578 642 L578 646 L578 650 L578 654 L578 658 L578 662 L578 666 L578 670 L578 674 L578 678 L578 682 L580 686 L582 690 L582 694 L586 698 L588 702 L592 706 L596 708 L600 710 L604 710 L608 708 L612 706 L616 706 L620 704 L624 702 L628 702 L632 700 L636 698 L640 698 L644 696 L648 694 L652 694 L656 692 L660 690 L664 690 L668 688 L672 686 L676 684 L680 680 L684 678 L688 674 L692 670 L694 666 L698 662 L702 658 L704 654 L708 650 L710 646 L714 642 L718 638 L720 634 L724 630 L728 626 L732 622 L736 620 L740 616 L744 612 L746 608 L750 604 L754 600 L758 598 L762 594 L766 590 L770 586 L774 584 L778 580 L782 578 L786 576 L790 572 L794 570 L798 566 L802 564 L806 560 L810 558 L814 554 L818 552 L822 552 L826 550 L830 550 L834 548 L838 548 L842 546 L846 546 L850 546 L854 544 L858 544 L862 544 L866 544 L870 544 L874 544 L878 546 L882 548 L886 548 L890 550 L894 552 L898 556 L902 560 L906 564 L910 568 L914 572 L918 576 L920 580 L924 584 L928 588 L930 592 L932 596 L934 600 L936 604 L938 608 L940 612 L942 616 L944 620 L946 624 L946 628 L948 632 L950 636 L952 640 L954 644 L958 648 L960 652 L962 656 L964 660 L966 664 L968 668 L972 672 L974 676 L978 680 L980 684 L984 688 L988 690 L992 694 L996 696 L1000 700 L1004 704 L1004 704" style="--d:0.812s;--t:0.137s"/><path pathLength="1" d="M592 752 L594 748 L594 744 L594 740 L596 736 L596 732 L598 728 L598 724 L598 720 L600 716 L600 712 L600 712" style="--d:1.0s;--t:0.1s"/><path pathLength="1" d="M1187 466 L1185 470 L1185 474 L1183 478 L1181 482 L1179 486 L1179 490 L1177 494 L1175 498 L1175 502 L1173 506 L1173 510 L1173 514 L1173 518 L1173 522 L1171 526 L1171 530 L1171 534 L1169 538 L1169 542 L1169 546 L1169 550 L1169 554 L1169 558 L1169 562 L1169 566 L1169 570 L1169 574 L1169 578 L1169 582 L1169 586 L1169 590 L1169 594 L1169 598 L1169 602 L1169 606 L1169 610 L1169 614 L1167 618 L1167 622 L1167 626 L1167 630 L1167 634 L1167 638 L1167 642 L1167 646 L1167 650 L1167 654 L1167 658 L1167 662 L1167 666 L1167 670 L1167 674 L1167 678 L1167 682 L1167 686 L1167 690 L1167 694 L1169 698 L1169 702 L1169 706 L1169 710 L1169 714 L1169 718 L1169 722 L1171 726 L1171 730 L1171 734 L1171 738 L1173 742 L1173 746 L1175 750 L1175 754 L1175 758 L1177 762 L1177 766 L1179 770 L1179 774 L1181 778 L1181 782 L1183 786 L1183 790 L1185 794 L1185 798 L1187 802 L1187 806 L1189 810 L1191 814 L1193 818 L1195 822 L1195 826 L1197 830 L1199 834 L1201 838 L1205 842 L1209 844 L1213 846 L1217 848 L1221 850 L1225 852 L1229 854 L1233 856 L1237 856 L1241 856 L1245 858 L1249 858 L1253 858 L1257 860 L1261 860 L1265 858 L1269 858 L1273 858 L1277 858 L1281 858 L1285 858 L1289 858 L1293 856 L1297 856 L1301 856 L1305 854 L1309 852 L1313 850 L1317 848 L1321 846 L1325 844 L1329 842 L1333 840 L1337 838 L1341 836 L1345 834 L1349 830 L1351 826 L1351 822 L1355 818 L1357 814 L1359 810 L1361 806 L1363 802 L1365 798 L1367 794 L1369 790 L1369 786 L1369 782 L1369 778 L1369 774 L1369 774" style="--d:1.15s;--t:0.117s"/><path pathLength="1" d="M1267 18 L1267 18" style="--d:1.317s;--t:0.1s"/><path pathLength="1" d="M1485 900 L1489 898 L1493 898 L1497 898 L1501 898 L1505 896 L1509 896 L1513 896 L1517 896 L1521 894 L1525 894 L1529 894 L1533 896 L1537 896 L1541 898 L1545 898 L1549 898 L1553 900 L1557 900 L1561 900 L1565 902 L1569 902 L1573 902 L1577 902 L1581 904 L1585 904 L1589 906 L1593 906 L1597 906 L1601 908 L1605 908 L1609 908 L1613 908 L1617 908 L1621 908 L1625 910 L1629 910 L1633 910 L1637 910 L1641 910 L1645 910 L1649 910 L1653 910 L1657 910 L1661 910 L1665 910 L1669 910 L1673 910 L1677 910 L1681 910 L1685 910 L1689 908 L1693 908 L1697 908 L1701 908 L1705 906 L1709 904 L1713 904 L1717 904 L1721 904 L1725 904 L1729 904 L1733 904 L1737 904 L1741 902 L1745 902 L1749 902 L1753 902 L1757 900 L1761 898 L1765 898 L1769 896 L1773 894 L1777 890 L1781 888 L1785 884 L1787 880 L1789 876 L1791 872 L1791 868 L1793 864 L1795 860 L1797 856 L1797 852 L1799 848 L1799 844 L1799 840 L1799 836 L1799 832 L1797 828 L1797 824 L1795 820 L1795 816 L1795 812 L1793 808 L1793 804 L1791 800 L1791 796 L1789 792 L1789 788 L1787 784 L1787 780 L1785 776 L1783 772 L1781 768 L1779 764 L1775 760 L1773 756 L1769 752 L1767 748 L1763 744 L1759 742 L1755 738 L1751 734 L1747 730 L1743 728 L1739 724 L1735 720 L1733 716 L1729 712 L1725 708 L1721 704 L1717 700 L1715 696 L1711 692 L1707 688 L1705 684 L1701 680 L1697 676 L1695 672 L1691 668 L1687 664 L1683 660 L1679 656 L1677 652 L1673 648 L1671 644 L1667 640 L1667 636 L1665 632 L1661 628 L1659 624 L1657 620 L1653 616 L1649 612 L1647 608 L1643 604 L1641 600 L1637 596 L1635 592 L1631 588 L1629 584 L1627 580 L1625 576 L1623 572 L1621 568 L1619 564 L1617 560 L1617 556 L1615 552 L1615 548 L1613 544 L1613 540 L1611 536 L1611 532 L1611 528 L1609 524 L1609 520 L1607 516 L1607 512 L1609 508 L1611 504 L1611 500 L1613 496 L1613 492 L1615 488 L1615 484 L1617 480 L1621 476 L1623 472 L1627 470 L1631 468 L1635 466 L1639 464 L1643 464 L1647 462 L1651 462 L1655 460 L1659 458 L1663 456 L1667 454 L1671 454 L1675 452 L1679 452 L1683 450 L1687 450 L1691 450 L1695 450 L1699 450 L1703 450 L1707 452 L1711 452 L1715 452 L1719 454 L1723 454 L1727 456 L1731 456 L1735 458 L1739 458 L1743 458 L1747 460 L1751 460 L1753 460" style="--d:1.467s;--t:0.18s"/><path pathLength="1" d="M1947 116 L1949 120 L1949 124 L1949 128 L1949 132 L1949 136 L1949 140 L1949 144 L1949 148 L1949 152 L1949 156 L1947 160 L1949 164 L1949 168 L1949 172 L1949 176 L1949 180 L1951 184 L1951 188 L1951 192 L1949 196 L1949 200 L1949 204 L1947 208 L1947 212 L1947 216 L1945 220 L1945 224 L1945 228 L1943 232 L1943 236 L1943 240 L1943 244 L1941 248 L1941 252 L1941 256 L1941 260 L1941 264 L1941 268 L1941 272 L1941 276 L1941 280 L1941 284 L1941 288 L1941 292 L1941 296 L1941 300 L1941 304 L1941 308 L1941 312 L1941 316 L1941 320 L1941 324 L1941 328 L1943 332 L1943 336 L1943 340 L1943 344 L1943 348 L1943 352 L1943 356 L1943 360 L1943 364 L1941 368 L1941 372 L1941 376 L1941 380 L1941 384 L1941 388 L1941 392 L1941 396 L1941 400 L1941 404 L1941 408 L1941 412 L1941 416 L1941 420 L1941 424 L1941 428 L1941 432 L1941 436 L1941 440 L1941 444 L1941 448 L1941 452 L1941 456 L1941 460 L1941 464 L1941 468 L1941 472 L1941 476 L1943 480 L1943 484 L1943 488 L1943 492 L1943 496 L1945 500 L1945 504 L1947 508 L1947 512 L1949 516 L1949 520 L1949 524 L1949 528 L1949 532 L1949 536 L1949 540 L1949 544 L1949 548 L1949 552 L1949 556 L1949 560 L1949 564 L1949 568 L1949 572 L1949 576 L1951 580 L1951 584 L1951 588 L1951 592 L1951 596 L1951 600 L1951 604 L1951 608 L1951 612 L1951 616 L1951 620 L1951 624 L1951 628 L1953 632 L1953 636 L1955 640 L1957 644 L1957 648 L1957 652 L1959 656 L1959 660 L1959 664 L1959 668 L1959 672 L1959 676 L1959 680 L1961 684 L1961 688 L1961 692 L1963 696 L1965 700 L1967 704 L1969 708 L1973 712 L1977 716 L1981 720 L1985 722 L1989 720 L1993 718 L1997 716 L2001 714 L2005 714 L2009 712 L2013 710 L2017 708 L2021 708 L2025 706 L2029 704 L2033 702 L2037 702 L2041 700 L2045 698 L2049 696 L2053 696 L2057 694 L2061 692 L2065 690 L2069 686 L2073 684 L2077 680 L2081 676 L2085 672 L2089 668 L2093 664 L2097 662 L2101 658 L2105 656 L2109 656 L2113 654 L2117 654 L2121 652 L2125 652 L2129 652 L2133 650 L2137 650 L2141 650 L2145 648 L2149 648 L2153 648 L2157 648 L2161 650 L2165 650 L2169 650 L2173 652 L2177 652 L2181 654 L2185 654 L2189 656 L2193 658 L2197 658 L2201 662 L2205 666 L2209 670 L2213 674 L2215 678 L2219 682 L2223 686 L2225 690 L2229 694 L2231 698 L2235 702 L2237 706 L2239 710 L2243 714 L2245 718 L2249 722 L2251 726 L2255 730 L2257 734 L2261 738 L2263 742 L2265 746 L2267 750 L2269 754 L2273 758 L2275 762 L2277 766 L2279 770 L2281 774 L2283 778 L2287 782 L2289 786 L2291 790 L2293 794 L2297 798 L2299 802 L2303 806 L2305 810 L2307 814 L2309 818 L2313 822 L2315 826 L2317 830 L2319 834 L2323 838 L2325 842 L2329 846 L2333 850 L2337 852 L2341 856 L2345 858 L2349 860 L2353 862 L2357 866 L2361 868 L2365 872 L2369 874 L2373 878 L2377 880 L2381 884 L2385 886 L2389 888 L2393 892 L2397 894 L2401 898 L2405 902 L2407 906 L2407 906" style="--d:1.697s;--t:0.23s"/><path pathLength="1" d="M1963 826 L1965 822 L1965 818 L1967 814 L1967 810 L1967 806 L1969 802 L1971 798 L1971 794 L1971 790 L1973 786 L1973 782 L1975 778 L1975 774 L1975 770 L1975 766 L1977 762 L1977 758 L1977 754 L1977 750 L1979 746 L1979 742 L1979 738 L1981 734 L1981 730 L1983 726 L1983 724" style="--d:1.977s;--t:0.1s"/><path pathLength="1" d="M940 1078 L936 1082 L932 1084 L928 1086 L924 1088 L920 1090 L916 1092 L912 1094 L908 1094 L904 1096 L900 1098 L896 1098 L892 1100 L888 1100 L884 1100 L880 1102 L876 1102 L872 1104 L868 1104 L864 1106 L860 1108 L856 1108 L852 1110 L848 1114 L844 1118 L840 1122 L836 1126 L834 1130 L830 1134 L826 1138 L822 1142 L818 1146 L816 1150 L812 1154 L810 1158 L808 1162 L804 1166 L802 1170 L798 1174 L794 1178 L790 1182 L786 1186 L782 1188 L780 1192 L776 1194 L774 1198 L770 1202 L766 1206 L764 1210 L762 1214 L760 1218 L758 1222 L756 1226 L754 1230 L752 1234 L750 1238 L748 1242 L746 1246 L744 1250 L742 1254 L740 1258 L738 1262 L736 1266 L734 1270 L732 1274 L728 1278 L726 1282 L722 1286 L720 1290 L718 1294 L716 1298 L714 1302 L712 1306 L710 1310 L708 1314 L704 1318 L702 1322 L700 1326 L698 1330 L696 1334 L694 1338 L692 1342 L692 1346 L690 1350 L688 1354 L686 1358 L684 1362 L682 1366 L680 1370 L678 1374 L676 1378 L676 1382 L674 1386 L672 1390 L670 1394 L670 1398 L668 1402 L666 1406 L664 1410 L664 1414 L662 1418 L660 1422 L660 1426 L658 1430 L656 1434 L654 1438 L654 1442 L652 1446 L652 1450 L650 1454 L648 1458 L648 1462 L646 1466 L644 1470 L642 1474 L642 1478 L640 1482 L638 1486 L636 1490 L634 1494 L634 1498 L632 1502 L632 1506 L630 1510 L628 1514 L626 1518 L624 1522 L624 1526 L622 1530 L620 1534 L620 1538 L618 1542 L618 1546 L616 1550 L614 1554 L612 1558 L612 1562 L610 1566 L610 1570 L610 1574 L608 1578 L608 1582 L608 1586 L608 1590 L608 1594 L606 1598 L606 1602 L606 1606 L606 1610 L606 1614 L606 1618 L604 1622 L604 1626 L604 1630 L604 1634 L604 1638 L604 1642 L602 1646 L602 1650 L602 1654 L604 1658 L604 1662 L604 1666 L604 1670 L606 1674 L606 1678 L606 1682 L608 1686 L608 1690 L608 1694 L610 1698 L610 1702 L612 1706 L614 1710 L616 1714 L618 1718 L620 1722 L622 1726 L624 1730 L626 1734 L630 1738 L632 1742 L634 1746 L636 1750 L640 1754 L644 1758 L648 1762 L650 1766 L654 1770 L656 1774 L660 1778 L662 1782 L664 1786 L668 1790 L670 1794 L674 1798 L678 1802 L682 1806 L686 1810 L690 1812 L694 1816 L698 1818 L702 1820 L706 1822 L710 1824 L714 1824 L718 1826 L722 1826 L726 1828 L730 1826 L734 1826 L738 1826 L742 1824 L746 1824 L750 1824 L754 1824 L758 1824 L762 1824 L766 1824 L770 1822 L774 1822 L778 1822 L782 1820 L786 1818 L790 1816 L794 1812 L798 1810 L802 1806 L806 1804 L810 1802 L814 1800 L818 1798 L822 1794 L826 1792 L830 1788 L834 1786 L838 1782 L842 1780 L846 1776 L850 1774 L854 1770 L858 1766 L862 1762 L866 1760 L870 1756 L874 1754 L878 1752 L882 1748 L886 1746 L890 1744 L894 1740 L898 1738 L902 1734 L906 1730 L908 1726 L912 1722 L914 1718 L918 1716 L922 1712 L926 1708 L930 1704 L934 1700 L938 1696 L940 1692 L944 1688 L948 1684 L952 1680 L954 1676 L958 1672 L962 1668 L966 1664 L970 1660 L974 1656 L978 1652 L982 1650 L986 1646 L990 1642 L994 1640 L998 1636 L1002 1634 L1006 1632 L1010 1630 L1014 1630 L1018 1628 L1022 1626 L1026 1624 L1030 1624 L1034 1622 L1038 1620 L1042 1618 L1046 1616 L1050 1614 L1054 1614 L1058 1610 L1060 1606 L1060 1602 L1060 1598 L1062 1594 L1062 1590 L1062 1586 L1064 1582 L1064 1578 L1066 1574 L1066 1570 L1066 1566 L1066 1566" style="--d:2.127s;--t:0.27s"/><path pathLength="1" d="M1258 1810 L1254 1810 L1250 1808 L1246 1808 L1242 1808 L1238 1806 L1234 1806 L1230 1806 L1226 1804 L1222 1804 L1218 1804 L1214 1802 L1210 1802 L1206 1800 L1202 1800 L1198 1798 L1194 1796 L1190 1796 L1186 1794 L1182 1792 L1178 1790 L1174 1788 L1170 1786 L1166 1784 L1162 1782 L1158 1780 L1154 1776 L1150 1772 L1146 1768 L1142 1764 L1140 1760 L1136 1756 L1132 1752 L1130 1748 L1128 1744 L1124 1740 L1122 1736 L1118 1732 L1114 1728 L1112 1724 L1110 1720 L1108 1716 L1106 1712 L1104 1708 L1102 1704 L1100 1700 L1098 1696 L1096 1692 L1096 1688 L1096 1684 L1094 1680 L1092 1676 L1092 1672 L1090 1668 L1088 1664 L1086 1660 L1086 1656 L1084 1652 L1082 1648 L1082 1644 L1080 1640 L1078 1636 L1076 1632 L1076 1628 L1074 1624 L1070 1620 L1066 1618 L1062 1614 L1058 1612 L1058 1612" style="--d:2.447s;--t:0.1s"/><path pathLength="1" d="M1411 1560 L1415 1556 L1417 1552 L1421 1548 L1423 1544 L1427 1540 L1429 1536 L1433 1532 L1437 1528 L1441 1524 L1443 1520 L1447 1516 L1451 1512 L1455 1508 L1459 1504 L1463 1500 L1467 1496 L1471 1494 L1475 1490 L1479 1486 L1483 1482 L1487 1480 L1491 1478 L1495 1476 L1499 1474 L1503 1470 L1507 1468 L1511 1466 L1515 1464 L1519 1460 L1523 1458 L1527 1456 L1531 1454 L1535 1452 L1539 1450 L1543 1448 L1547 1446 L1551 1444 L1555 1442 L1559 1442 L1563 1442 L1567 1440 L1571 1440 L1575 1440 L1579 1438 L1583 1438 L1587 1438 L1591 1436 L1595 1436 L1599 1436 L1603 1436 L1607 1434 L1611 1434 L1615 1434 L1619 1434 L1623 1432 L1627 1432 L1631 1432 L1635 1432 L1639 1432 L1643 1430 L1647 1430 L1651 1430 L1655 1430 L1659 1430 L1663 1430 L1667 1430 L1671 1428 L1675 1426 L1679 1424 L1683 1424 L1687 1422 L1691 1420 L1695 1420 L1699 1418 L1703 1418 L1707 1418 L1711 1418 L1715 1418 L1719 1418 L1723 1418 L1727 1418 L1731 1418 L1735 1418 L1739 1420 L1743 1420 L1747 1420 L1751 1420 L1755 1420 L1759 1422 L1763 1422 L1767 1422 L1771 1422 L1775 1424 L1779 1424 L1783 1424 L1787 1426 L1791 1426 L1795 1428 L1799 1430 L1803 1432 L1807 1434 L1811 1436 L1815 1438 L1819 1442 L1823 1444 L1827 1448 L1831 1452 L1835 1456 L1839 1460 L1841 1464 L1845 1468 L1847 1472 L1849 1476 L1851 1480 L1853 1484 L1855 1488 L1857 1492 L1857 1496 L1859 1500 L1859 1504 L1859 1508 L1859 1512 L1861 1516 L1861 1520 L1861 1524 L1859 1528 L1859 1532 L1859 1536 L1857 1540 L1857 1544 L1857 1548 L1857 1552 L1855 1556 L1855 1560 L1853 1564 L1853 1568 L1851 1572 L1847 1576 L1845 1580 L1843 1584 L1839 1588 L1837 1592 L1833 1596 L1831 1600 L1827 1604 L1823 1606 L1819 1610 L1815 1612 L1811 1616 L1807 1618 L1803 1620 L1799 1624 L1795 1626 L1791 1630 L1787 1634 L1783 1636 L1779 1640 L1775 1642 L1771 1644 L1767 1646 L1763 1650 L1759 1652 L1755 1654 L1751 1656 L1747 1658 L1743 1660 L1739 1662 L1735 1666 L1731 1668 L1727 1670 L1723 1672 L1719 1674 L1715 1676 L1711 1678 L1707 1680 L1703 1682 L1699 1684 L1695 1686 L1691 1688 L1687 1690 L1683 1692 L1679 1694 L1675 1696 L1671 1698 L1667 1700 L1663 1702 L1659 1702 L1655 1704 L1651 1706 L1647 1706 L1643 1708 L1639 1710 L1635 1710 L1631 1712 L1627 1714 L1623 1716 L1619 1716 L1615 1716 L1611 1716 L1607 1718 L1603 1718 L1599 1718 L1595 1720 L1591 1720 L1587 1720 L1583 1720 L1579 1722 L1575 1722 L1571 1722 L1567 1722 L1563 1724 L1559 1724 L1555 1724 L1551 1724 L1547 1724 L1543 1724 L1539 1726 L1535 1726 L1531 1726 L1527 1726 L1523 1726 L1519 1726 L1515 1726 L1511 1728 L1507 1726 L1503 1726 L1499 1724 L1495 1722 L1491 1720 L1487 1720 L1483 1718 L1479 1718 L1475 1718 L1471 1716 L1467 1716 L1463 1714 L1459 1712 L1455 1712 L1451 1710 L1447 1708 L1443 1706 L1439 1704 L1435 1702 L1431 1700 L1427 1698 L1423 1696 L1419 1692 L1415 1688 L1411 1684 L1409 1680 L1407 1676 L1405 1672 L1403 1668 L1403 1664 L1401 1660 L1401 1656 L1401 1652 L1401 1648 L1399 1644 L1399 1640 L1399 1636 L1399 1632 L1397 1628 L1397 1624 L1397 1620 L1397 1616 L1397 1612 L1397 1608 L1399 1604 L1399 1600 L1399 1596 L1401 1592 L1401 1588 L1403 1584 L1403 1580 L1405 1576 L1407 1572 L1407 1568 L1409 1564 L1411 1562" style="--d:2.597s;--t:0.24s"/><path pathLength="1" d="M2333 1770 L2329 1772 L2325 1776 L2321 1780 L2317 1782 L2313 1786 L2309 1790 L2305 1794 L2301 1796 L2297 1800 L2293 1802 L2289 1804 L2285 1806 L2281 1808 L2277 1810 L2273 1812 L2269 1814 L2265 1816 L2261 1818 L2257 1820 L2253 1820 L2249 1822 L2245 1824 L2241 1826 L2237 1828 L2233 1828 L2229 1832 L2225 1832 L2221 1834 L2217 1834 L2213 1836 L2209 1836 L2205 1836 L2201 1838 L2197 1838 L2193 1838 L2189 1838 L2185 1840 L2181 1840 L2177 1840 L2173 1840 L2169 1840 L2165 1840 L2161 1840 L2157 1840 L2153 1840 L2149 1838 L2145 1838 L2141 1838 L2137 1838 L2133 1836 L2129 1836 L2125 1834 L2121 1834 L2117 1832 L2113 1830 L2109 1828 L2105 1828 L2101 1824 L2097 1822 L2093 1818 L2089 1816 L2085 1812 L2081 1808 L2077 1804 L2073 1800 L2069 1796 L2065 1792 L2061 1788 L2059 1784 L2057 1780 L2055 1776 L2053 1772 L2051 1768 L2051 1764 L2049 1760 L2049 1756 L2047 1752 L2047 1748 L2045 1744 L2045 1740 L2045 1736 L2043 1732 L2043 1728 L2043 1724 L2041 1720 L2041 1716 L2041 1712 L2039 1708 L2039 1704 L2039 1700 L2039 1696 L2037 1692 L2037 1688 L2037 1684 L2037 1680 L2037 1676 L2039 1672 L2041 1668 L2045 1666 L2049 1664 L2053 1664 L2057 1662 L2061 1662 L2065 1660 L2069 1660 L2073 1658 L2077 1658 L2081 1658 L2085 1656 L2089 1656 L2093 1656 L2097 1654 L2101 1654 L2105 1652 L2109 1650 L2113 1648 L2117 1648 L2121 1646 L2125 1644 L2127 1640 L2131 1636 L2133 1632 L2135 1628 L2135 1624 L2137 1620 L2137 1616 L2139 1612 L2139 1608 L2141 1604 L2141 1600 L2143 1596 L2143 1592 L2145 1588 L2145 1584 L2145 1580 L2145 1576 L2145 1572 L2145 1568 L2145 1564 L2145 1560 L2143 1556 L2141 1552 L2139 1548 L2135 1544 L2131 1540 L2127 1540 L2123 1538 L2119 1536 L2115 1534 L2111 1532 L2107 1532 L2103 1534 L2099 1534 L2095 1536 L2091 1536 L2087 1538 L2083 1540 L2079 1540 L2075 1542 L2071 1544 L2067 1546 L2063 1548 L2059 1550 L2057 1554 L2053 1558 L2051 1562 L2047 1566 L2045 1570 L2043 1574 L2043 1578 L2041 1582 L2041 1586 L2041 1590 L2039 1594 L2039 1598 L2037 1602 L2037 1606 L2037 1610 L2035 1614 L2035 1618 L2035 1622 L2035 1626 L2033 1630 L2033 1634 L2033 1638 L2033 1642 L2033 1646 L2033 1650 L2035 1654 L2037 1658 L2039 1662 L2041 1664" style="--d:2.886s;--t:0.162s"/><path pathLength="1" d="M2459 1140 L2457 1144 L2457 1148 L2457 1152 L2457 1156 L2457 1160 L2457 1164 L2457 1168 L2457 1172 L2459 1176 L2459 1180 L2459 1184 L2459 1188 L2459 1192 L2459 1196 L2459 1200 L2459 1204 L2459 1208 L2459 1212 L2459 1216 L2461 1220 L2461 1224 L2461 1228 L2461 1232 L2461 1236 L2461 1240 L2463 1244 L2465 1248 L2465 1252 L2467 1256 L2467 1260 L2467 1264 L2469 1268 L2469 1272 L2469 1276 L2469 1280 L2469 1284 L2469 1288 L2471 1292 L2471 1296 L2471 1300 L2471 1304 L2471 1308 L2471 1312 L2473 1316 L2473 1320 L2475 1324 L2475 1328 L2475 1332 L2477 1336 L2479 1340 L2479 1344 L2479 1348 L2479 1352 L2479 1356 L2479 1360 L2479 1364 L2479 1368 L2479 1372 L2479 1376 L2479 1380 L2479 1384 L2479 1388 L2479 1392 L2479 1396 L2479 1400 L2479 1404 L2479 1408 L2479 1412 L2479 1416 L2479 1420 L2479 1424 L2481 1428 L2481 1432 L2481 1436 L2481 1440 L2481 1444 L2481 1448 L2483 1452 L2483 1456 L2483 1460 L2483 1464 L2483 1468 L2485 1472 L2485 1476 L2485 1480 L2485 1484 L2485 1488 L2485 1492 L2485 1496 L2485 1500 L2485 1504 L2485 1508 L2485 1512 L2485 1516 L2485 1520 L2487 1524 L2487 1528 L2487 1532 L2489 1536 L2489 1540 L2489 1544 L2489 1548 L2491 1552 L2491 1556 L2493 1560 L2493 1564 L2493 1568 L2493 1572 L2493 1576 L2493 1580 L2493 1584 L2493 1588 L2493 1592 L2493 1596 L2493 1600 L2493 1604 L2495 1608 L2495 1612 L2495 1616 L2495 1620 L2495 1624 L2495 1628 L2497 1632 L2497 1636 L2499 1640 L2499 1644 L2499 1648 L2499 1652 L2501 1656 L2501 1660 L2501 1664 L2503 1668 L2503 1672 L2503 1676 L2503 1680 L2503 1684 L2505 1688 L2505 1692 L2507 1696 L2509 1700 L2511 1704 L2511 1708 L2513 1712 L2515 1716 L2515 1720 L2517 1724 L2519 1728 L2519 1732 L2519 1736 L2521 1740 L2521 1744 L2521 1748 L2523 1752 L2523 1756 L2525 1760 L2525 1764 L2527 1768 L2529 1772 L2531 1776 L2533 1780 L2535 1784 L2537 1788 L2539 1792 L2541 1796 L2543 1800 L2545 1804 L2547 1808 L2551 1812 L2553 1816 L2555 1820 L2557 1824 L2561 1828 L2563 1832 L2567 1836 L2569 1840 L2571 1844 L2573 1848 L2575 1852 L2575 1856 L2577 1860 L2581 1864 L2583 1868 L2587 1872 L2591 1876 L2595 1880 L2599 1882 L2603 1884 L2607 1886 L2611 1886 L2615 1888 L2619 1888 L2623 1890 L2627 1890 L2631 1892 L2635 1892 L2639 1892 L2643 1892 L2647 1890 L2651 1890 L2655 1888 L2659 1886 L2663 1886 L2667 1884 L2671 1882 L2675 1880 L2679 1878 L2683 1874 L2687 1872 L2691 1868 L2695 1864 L2699 1862 L2701 1858 L2705 1854 L2709 1850 L2713 1846 L2717 1842 L2719 1838 L2721 1834 L2725 1830 L2727 1826 L2729 1822 L2731 1818 L2735 1814 L2739 1810 L2743 1806 L2745 1802 L2749 1798 L2753 1794 L2755 1790 L2759 1786 L2763 1782 L2765 1778 L2769 1774 L2773 1770 L2775 1766 L2777 1762 L2779 1758 L2779 1754 L2781 1750 L2781 1746 L2781 1742 L2783 1738 L2783 1734 L2785 1730 L2787 1726 L2787 1722 L2789 1718 L2789 1714 L2789 1710 L2789 1706 L2789 1702 L2789 1698 L2789 1694 L2789 1690 L2789 1686 L2789 1686" style="--d:3.099s;--t:0.212s"/></g></mask></defs><path class="ink" mask="url(#wo)" d="M85 973Q69 968 64 934Q63 928 61.5 922.0Q60 916 58 914Q57 911 56.0 896.0Q55 881 54 849Q53 814 52.0 800.5Q51 787 49 783Q45 775 46.5 759.5Q48 744 55 729Q59 720 60.5 714.5Q62 709 63.0 700.5Q64 692 64 673Q64 652 65.5 641.5Q67 631 68 628Q70 626 71.0 616.5Q72 607 73 595Q74 583 75.5 573.5Q77 564 78 562Q80 557 82 520L84 484L99 452Q106 439 112.5 427.5Q119 416 121 413Q126 407 130 396Q131 392 135.5 384.0Q140 376 145 368Q154 354 159.0 349.5Q164 345 177 338Q185 333 193.0 328.5Q201 324 204 322Q218 312 236 319Q244 323 259 323Q273 323 279.5 318.5Q286 314 290 301Q293 290 301.0 281.5Q309 273 329 260Q341 252 346.0 250.5Q351 249 362 249Q376 249 390.5 255.5Q405 262 411 270Q414 274 415.0 287.5Q416 301 415.0 314.0Q414 327 411 332Q409 336 408.0 348.5Q407 361 407 393Q406 424 405.0 437.5Q404 451 402 454Q399 461 397 487Q396 499 395.0 509.0Q394 519 392 523Q389 529 388.0 549.0Q387 569 388.0 589.0Q389 609 391 616Q393 619 394.5 626.0Q396 633 396 639Q398 652 402.0 656.5Q406 661 418 661Q461 661 461 687Q461 696 455.0 702.0Q449 708 426 719Q409 729 404.0 733.0Q399 737 394 745Q389 755 388.0 773.0Q387 791 391 804Q395 814 392 820Q391 823 390.0 839.5Q389 856 388 882Q387 909 386.5 921.0Q386 933 384.5 938.0Q383 943 380 949Q374 961 362 968Q352 973 344.5 973.0Q337 973 323 968Q310 963 305.5 958.5Q301 954 296 941Q290 924 291.0 910.5Q292 897 299 875Q303 864 305.5 855.0Q308 846 308 845Q308 838 313 826Q317 814 317 793V773L306 762L294 750H275Q262 750 253.0 752.0Q244 754 224 761Q195 771 190 777Q189 778 185.5 782.5Q182 787 178 792Q168 804 165.5 809.5Q163 815 161 828Q161 834 159.5 841.0Q158 848 156 852Q153 859 153 867Q153 874 148 886Q146 893 144.5 901.0Q143 909 143 922Q143 946 140.5 954.0Q138 962 127 968Q117 972 105.0 974.0Q93 976 85 973ZM276 684Q281 682 287.0 681.0Q293 680 296 680Q309 680 320 658L327 645V537Q327 489 326.5 466.0Q326 443 325.5 435.0Q325 427 323 426Q315 416 299 428Q285 438 277.0 453.5Q269 469 255 509Q250 525 241.5 546.0Q233 567 226 581L209 616V648Q209 679 213.0 684.0Q217 689 240 689Q264 689 276 684ZM160 607Q165 602 168 588Q170 574 177 564Q186 551 186 548Q186 545 195 525Q200 515 202.0 505.5Q204 496 205 489Q206 483 208.5 472.0Q211 461 215 451Q230 405 218 397Q211 392 206.0 395.5Q201 399 193 412Q186 426 176 438Q166 448 160.5 460.5Q155 473 145 502L134 534V569Q134 592 135.0 599.5Q136 607 138 610Q147 620 160 607Z M576 798Q566 793 561.5 785.0Q557 777 549 755Q545 744 543.5 733.5Q542 723 541 697Q540 657 536 652Q533 646 533.0 630.5Q533 615 536 609Q538 607 539.0 598.5Q540 590 541 581Q544 552 556.0 533.5Q568 515 585.0 511.5Q602 508 617 524Q638 545 624 580Q621 587 621 618Q621 640 622.0 644.5Q623 649 628 654Q640 668 660 652Q669 645 682.0 632.0Q695 619 706.0 606.5Q717 594 721 588Q725 581 731.5 575.0Q738 569 754 559Q781 541 786 533Q792 523 809.5 515.0Q827 507 850.0 503.0Q873 499 893 502Q900 503 905.0 505.5Q910 508 921.0 519.0Q932 530 957 557Q964 564 971.0 577.0Q978 590 978 595Q978 599 985 608Q987 612 992.5 620.0Q998 628 1002 636Q1011 654 1031 674Q1047 691 1049.0 698.5Q1051 706 1042 717Q1036 723 1033 731Q1030 735 1020.5 738.0Q1011 741 1001 740Q989 738 972 728Q959 722 954.0 718.0Q949 714 943 706Q936 695 926.5 678.0Q917 661 917 657Q917 655 914.5 649.5Q912 644 909 637Q885 586 859.5 581.5Q834 577 792 618Q782 628 772.5 636.0Q763 644 759 646Q749 652 743.0 659.5Q737 667 729 682Q723 693 712.5 705.0Q702 717 674 745Q645 775 628.0 788.5Q611 802 600.0 803.5Q589 805 576 798Z M1240 904Q1219 898 1200.0 889.5Q1181 881 1176 877Q1173 873 1167.0 861.0Q1161 849 1156.5 837.0Q1152 825 1151 820Q1150 816 1147.5 806.0Q1145 796 1141 786Q1133 762 1131 740Q1130 731 1129.0 723.0Q1128 715 1126 713Q1124 708 1123.0 695.0Q1122 682 1123.0 669.0Q1124 656 1126 652Q1128 648 1129.0 633.0Q1130 618 1131 576Q1132 532 1133.0 518.0Q1134 504 1136 498Q1140 491 1140 484Q1140 482 1142.5 474.0Q1145 466 1148 456Q1153 441 1156.0 435.5Q1159 430 1169 420Q1183 406 1190.5 406.0Q1198 406 1212 422Q1223 432 1225.5 436.5Q1228 441 1229 450Q1231 465 1229.0 479.5Q1227 494 1219 514L1211 538V635Q1211 681 1211.0 702.5Q1211 724 1212.5 732.0Q1214 740 1216 746Q1218 752 1219.0 757.5Q1220 763 1220 765Q1220 768 1223.0 777.5Q1226 787 1230.0 796.5Q1234 806 1235 809Q1238 812 1252.0 818.5Q1266 825 1270 825Q1277 825 1287 817Q1300 810 1308 808Q1313 807 1317.0 806.5Q1321 806 1322 805Q1324 804 1330.0 796.5Q1336 789 1342.0 779.5Q1348 770 1349 766Q1352 752 1370 752Q1386 752 1392.0 760.5Q1398 769 1398 790Q1397 803 1395.5 809.5Q1394 816 1389 828Q1386 835 1383.0 843.0Q1380 851 1379 856Q1376 872 1364 876Q1358 878 1346 886Q1339 890 1333.0 892.0Q1327 894 1315 896Q1308 897 1300.5 898.0Q1293 899 1291 901Q1288 902 1277.0 903.5Q1266 905 1255.0 905.0Q1244 905 1240 904ZM1312 20Q1312 2 1299.5 -10.5Q1287 -23 1269 -23Q1251 -23 1238.5 -10.5Q1226 2 1226 20Q1226 38 1238.5 50.5Q1251 63 1269 63Q1287 63 1299.5 50.5Q1312 38 1312 20Z M1549 946Q1535 942 1518.5 935.5Q1502 929 1489.0 922.5Q1476 916 1473 913Q1470 910 1470 901Q1470 893 1481.0 881.0Q1492 869 1507.0 860.0Q1522 851 1532 851Q1539 851 1550 859Q1558 865 1563.5 866.0Q1569 867 1596 868Q1615 869 1625.5 870.0Q1636 871 1640 873Q1648 876 1665.0 877.0Q1682 878 1701.0 876.5Q1720 875 1731 871Q1751 864 1755.0 857.5Q1759 851 1759 828V803L1746 784Q1733 764 1724 760Q1706 749 1694 729Q1690 724 1681.5 713.5Q1673 703 1664 694Q1655 685 1646.5 675.0Q1638 665 1636 661Q1630 651 1617 637Q1612 632 1606.0 623.5Q1600 615 1596 608Q1592 601 1588.0 594.0Q1584 587 1582 585Q1574 574 1565.5 553.0Q1557 532 1553 515Q1550 495 1568 474Q1573 468 1577.5 462.5Q1582 457 1583 455Q1585 450 1599.0 442.5Q1613 435 1618 435Q1620 435 1624.5 432.5Q1629 430 1634 427L1647 418L1684 417Q1714 416 1727.5 417.0Q1741 418 1748.0 421.5Q1755 425 1764 435Q1775 446 1777.5 450.0Q1780 454 1780 461Q1780 475 1769.0 481.0Q1758 487 1728 487Q1704 487 1693 492Q1687 493 1681.0 494.5Q1675 496 1672 496Q1663 496 1657.0 503.0Q1651 510 1651 521Q1651 532 1661.0 553.0Q1671 574 1684 588Q1695 601 1698 612Q1699 622 1715 639Q1721 646 1727.5 653.5Q1734 661 1736 665Q1744 676 1751 680Q1760 685 1762 691Q1766 697 1774.0 705.5Q1782 714 1790 719Q1799 724 1799 727Q1799 728 1803.0 733.0Q1807 738 1812 744Q1823 757 1833.0 776.0Q1843 795 1850 815Q1855 831 1855.5 837.0Q1856 843 1852 852Q1849 861 1847 873Q1846 884 1836.0 898.0Q1826 912 1813.0 922.5Q1800 933 1788 936Q1778 938 1761 938Q1751 938 1745.0 939.0Q1739 940 1734 942Q1730 944 1722.5 945.0Q1715 946 1696.0 946.0Q1677 946 1639 947Q1604 947 1577.5 947.0Q1551 947 1549 946Z M2392 934Q2363 919 2340 899Q2335 894 2328.5 890.5Q2322 887 2317 885Q2306 882 2301.5 877.0Q2297 872 2284 849Q2278 836 2265.0 815.5Q2252 795 2239.5 776.0Q2227 757 2220 750Q2212 742 2207 732Q2205 728 2200.5 722.0Q2196 716 2191 711Q2187 706 2183.0 701.0Q2179 696 2177 694Q2174 691 2170.0 690.0Q2166 689 2153 689Q2138 689 2133.5 690.0Q2129 691 2121 698Q2096 719 2070.0 750.0Q2044 781 2027 812Q2018 828 2000.5 845.5Q1983 863 1974 865Q1959 869 1948.5 862.0Q1938 855 1936 840Q1935 835 1934.0 828.5Q1933 822 1931 818Q1926 807 1925 773Q1925 738 1921 732Q1915 722 1922 705Q1930 687 1921 669Q1919 663 1918.0 650.0Q1917 637 1916 600Q1915 565 1914.0 551.5Q1913 538 1911 534Q1910 531 1909.0 516.5Q1908 502 1908.0 459.0Q1908 416 1908 330V131L1915 112Q1921 94 1928 89Q1939 81 1959.5 86.5Q1980 92 1984 106Q1985 110 1986.0 113.0Q1987 116 1987 118Q1987 124 1994 138Q2009 172 2011.5 190.0Q2014 208 2006 220Q1999 230 1994.5 239.0Q1990 248 1984 265Q1978 281 1977.5 291.0Q1977 301 1981 310Q1986 325 1981 340Q1979 345 1978.0 363.5Q1977 382 1977.0 405.0Q1977 428 1978.0 446.5Q1979 465 1981 470Q1983 475 1984.0 489.0Q1985 503 1986 543Q1987 578 1988.5 594.5Q1990 611 1991 613Q1995 619 1995 636Q1998 666 2021 666Q2032 666 2038.5 662.0Q2045 658 2064 639Q2082 621 2090 620Q2093 619 2101.0 616.0Q2109 613 2116 610Q2137 600 2158.5 602.5Q2180 605 2209 619Q2227 629 2255.5 664.5Q2284 700 2306 744Q2311 754 2317.0 764.0Q2323 774 2327 778Q2331 782 2336.5 789.5Q2342 797 2346 803Q2356 819 2373.0 834.0Q2390 849 2406 858Q2420 866 2427.0 875.0Q2434 884 2436 900Q2441 925 2427.5 935.0Q2414 945 2392 934Z M688 1867Q680 1865 669.0 1852.5Q658 1840 630 1800Q626 1795 618.0 1786.0Q610 1777 604 1770Q596 1761 592.0 1756.5Q588 1752 585.0 1744.0Q582 1736 576 1720L565 1687V1650Q565 1628 566.0 1619.0Q567 1610 568 1606Q570 1604 571.0 1595.5Q572 1587 573 1578Q576 1555 583 1538Q591 1522 593 1510Q593 1505 597.0 1494.5Q601 1484 606 1474Q617 1450 626 1425Q629 1415 633.5 1403.5Q638 1392 641 1385Q643 1379 645.5 1372.5Q648 1366 649 1363Q650 1359 658.0 1343.0Q666 1327 676.0 1307.0Q686 1287 694.5 1270.5Q703 1254 706 1251Q712 1243 721.5 1223.5Q731 1204 734 1194Q737 1183 741.5 1179.0Q746 1175 762 1166Q786 1153 790 1124Q792 1113 796 1109Q811 1096 824.0 1086.5Q837 1077 847 1072Q854 1068 860.5 1063.5Q867 1059 870 1058Q885 1047 908.5 1038.5Q932 1030 948 1030Q970 1030 984.5 1043.5Q999 1057 999 1077Q999 1087 992.0 1101.5Q985 1116 977 1124Q969 1131 958.0 1133.5Q947 1136 917 1136Q888 1136 880.5 1139.5Q873 1143 868 1157Q865 1165 862.0 1168.5Q859 1172 846 1179Q827 1189 816.5 1201.5Q806 1214 793 1238Q787 1248 781.5 1258.5Q776 1269 774 1272Q769 1279 765 1290Q761 1301 751 1313Q746 1318 738.5 1331.0Q731 1344 725.0 1356.0Q719 1368 719 1371Q719 1372 716.5 1378.5Q714 1385 711 1393Q706 1404 699.0 1423.0Q692 1442 686.5 1459.0Q681 1476 680 1483Q679 1487 676.5 1495.0Q674 1503 671 1510Q668 1517 665.0 1525.0Q662 1533 662 1538Q661 1542 658.0 1550.5Q655 1559 652 1567L644 1585V1669L653 1690Q657 1699 659.5 1706.0Q662 1713 662 1715Q662 1716 665.0 1721.0Q668 1726 672 1731Q677 1736 682.0 1743.5Q687 1751 691 1756Q714 1790 750 1790Q764 1790 786.0 1779.5Q808 1769 824 1753Q831 1747 841.0 1740.0Q851 1733 858 1729Q883 1715 893 1698Q895 1694 901.5 1686.5Q908 1679 915 1672Q922 1664 929.5 1655.0Q937 1646 940 1641Q950 1628 960 1622Q964 1619 969.0 1614.5Q974 1610 977 1606Q979 1601 983.5 1595.0Q988 1589 992 1585Q996 1581 1001.0 1573.0Q1006 1565 1010 1558Q1015 1550 1019.0 1544.5Q1023 1539 1025 1538Q1027 1536 1031.0 1533.5Q1035 1531 1039 1528Q1053 1517 1069.5 1517.5Q1086 1518 1099 1530Q1107 1537 1110.0 1546.0Q1113 1555 1113 1572Q1114 1577 1115.0 1583.5Q1116 1590 1117 1594Q1120 1602 1122 1617Q1123 1623 1124.5 1631.0Q1126 1639 1128 1644Q1130 1650 1131.0 1656.0Q1132 1662 1132 1664Q1132 1670 1141.5 1688.5Q1151 1707 1163.0 1726.0Q1175 1745 1182 1752Q1194 1764 1234 1776Q1266 1786 1273.0 1792.0Q1280 1798 1280 1812Q1280 1825 1272.5 1828.0Q1265 1831 1230 1831Q1203 1831 1193.5 1830.0Q1184 1829 1172 1825Q1154 1819 1135.5 1806.5Q1117 1794 1109 1783Q1102 1770 1093 1765Q1086 1760 1077.0 1744.0Q1068 1728 1063 1712Q1062 1708 1059.0 1702.5Q1056 1697 1054 1694Q1047 1687 1045 1679Q1041 1665 1034.0 1663.0Q1027 1661 1010.5 1675.0Q994 1689 960 1724Q942 1741 926.0 1756.0Q910 1771 905 1775Q891 1783 879 1795Q874 1800 863.5 1807.5Q853 1815 845 1821Q824 1836 822 1842Q819 1851 813.5 1854.5Q808 1858 794 1860Q787 1861 779.5 1862.0Q772 1863 770 1865Q767 1867 749.5 1868.0Q732 1869 713.5 1868.5Q695 1868 688 1867Z M1473 1773Q1466 1771 1462 1765Q1459 1760 1448.0 1753.5Q1437 1747 1432 1747Q1426 1747 1412 1739Q1395 1731 1382.5 1717.5Q1370 1704 1368 1692Q1367 1687 1364.0 1676.5Q1361 1666 1358 1656Q1353 1641 1352.5 1635.5Q1352 1630 1353 1626Q1355 1616 1357 1597Q1360 1558 1377 1547Q1379 1545 1383.0 1539.5Q1387 1534 1391 1528Q1400 1512 1404 1510Q1408 1509 1416 1497Q1419 1493 1424.5 1488.0Q1430 1483 1434 1481Q1445 1474 1452 1462Q1460 1449 1468.0 1442.5Q1476 1436 1493 1428Q1503 1423 1524.0 1415.0Q1545 1407 1564.5 1401.0Q1584 1395 1589 1395Q1593 1395 1603 1391Q1607 1389 1617.0 1388.0Q1627 1387 1639 1386Q1665 1384 1672 1381Q1676 1378 1689.5 1377.5Q1703 1377 1716.0 1377.5Q1729 1378 1733 1380Q1739 1384 1762 1386Q1771 1387 1779.5 1388.0Q1788 1389 1789 1390Q1794 1393 1809 1395Q1850 1402 1882 1450Q1891 1463 1893.5 1469.0Q1896 1475 1897 1488Q1898 1495 1899.5 1502.5Q1901 1510 1902 1512Q1911 1527 1897 1557Q1893 1565 1890.5 1574.5Q1888 1584 1887 1589Q1886 1596 1883.5 1600.5Q1881 1605 1870 1616Q1858 1626 1847.0 1635.0Q1836 1644 1806 1665Q1799 1670 1781.0 1680.0Q1763 1690 1745 1699Q1727 1708 1712.5 1716.5Q1698 1725 1695 1727Q1685 1734 1664.0 1742.5Q1643 1751 1620.5 1757.5Q1598 1764 1581 1766Q1573 1767 1565.0 1768.0Q1557 1769 1554 1771Q1551 1773 1533.0 1774.0Q1515 1775 1497.0 1774.5Q1479 1774 1473 1773ZM1607 1681Q1612 1679 1617.5 1678.0Q1623 1677 1625 1677Q1634 1677 1652.0 1670.0Q1670 1663 1691.5 1652.0Q1713 1641 1733.0 1628.5Q1753 1616 1765 1606Q1769 1602 1775.5 1597.5Q1782 1593 1788 1589Q1802 1580 1808.5 1570.5Q1815 1561 1821 1545Q1827 1528 1827.0 1523.0Q1827 1518 1820 1505Q1804 1474 1771 1462Q1747 1454 1737.5 1456.5Q1728 1459 1707 1479Q1694 1491 1683.0 1492.0Q1672 1493 1649 1483Q1637 1477 1631.0 1476.0Q1625 1475 1608 1475H1584L1558 1492Q1542 1502 1534.5 1506.0Q1527 1510 1520 1511Q1492 1516 1466 1555Q1462 1560 1456.5 1567.5Q1451 1575 1447 1580L1437 1593V1617Q1437 1661 1457 1667Q1461 1668 1468.5 1671.5Q1476 1675 1483 1678L1499 1686H1546Q1578 1686 1588.0 1685.5Q1598 1685 1607 1681Z M2120 1881Q2095 1875 2069.0 1853.5Q2043 1832 2029 1808Q2025 1801 2020.5 1793.5Q2016 1786 2014 1783Q2011 1779 2004.0 1760.0Q1997 1741 1991.0 1722.0Q1985 1703 1985 1699Q1985 1691 1982 1684Q1978 1674 1982 1665Q1985 1656 1985 1649Q1985 1643 1990 1630Q1992 1625 1993.0 1619.5Q1994 1614 1994 1612Q1994 1605 1999.0 1590.0Q2004 1575 2011.5 1559.5Q2019 1544 2024 1537Q2026 1534 2029.0 1528.0Q2032 1522 2033 1518Q2037 1506 2046.5 1497.0Q2056 1488 2077 1478Q2099 1467 2113.0 1466.5Q2127 1466 2144 1474Q2154 1479 2158.5 1483.5Q2163 1488 2172 1502L2186 1523V1629L2179 1639Q2176 1643 2171.0 1651.0Q2166 1659 2162 1666Q2145 1698 2125 1704Q2117 1706 2104.5 1714.5Q2092 1723 2087 1728Q2084 1731 2084 1742Q2084 1754 2099.0 1770.5Q2114 1787 2135 1797Q2147 1804 2169.0 1804.0Q2191 1804 2207 1799Q2219 1794 2226 1794Q2233 1794 2257 1782Q2337 1743 2350 1764Q2353 1768 2349.0 1782.5Q2345 1797 2339.0 1811.0Q2333 1825 2328 1829Q2327 1830 2318.5 1834.5Q2310 1839 2299 1845Q2289 1850 2279.0 1856.0Q2269 1862 2265 1864Q2258 1869 2239 1876Q2226 1880 2216.5 1881.0Q2207 1882 2174 1883Q2155 1883 2139.0 1882.5Q2123 1882 2120 1881ZM2103 1612Q2110 1605 2106.5 1594.0Q2103 1583 2094 1583Q2089 1583 2081.5 1590.0Q2074 1597 2074 1602Q2074 1611 2085.0 1615.0Q2096 1619 2103 1612Z M2615 1943Q2612 1942 2601.5 1935.5Q2591 1929 2580.5 1921.5Q2570 1914 2566 1910Q2563 1908 2559.0 1901.5Q2555 1895 2552 1889Q2549 1884 2544.5 1877.5Q2540 1871 2537 1868Q2532 1863 2520.5 1843.5Q2509 1824 2499.5 1803.0Q2490 1782 2489 1774Q2487 1763 2480 1745Q2474 1733 2472.5 1725.5Q2471 1718 2470 1700Q2469 1689 2468.0 1679.5Q2467 1670 2465 1667Q2462 1662 2460 1630Q2458 1597 2456 1592Q2452 1587 2451 1540Q2450 1514 2449.0 1503.0Q2448 1492 2446 1489Q2444 1485 2443.0 1471.5Q2442 1458 2441 1423Q2441 1389 2440.0 1375.0Q2439 1361 2437 1357Q2436 1355 2434.5 1345.5Q2433 1336 2432 1324Q2430 1298 2427 1291Q2425 1288 2424.5 1274.0Q2424 1260 2424 1223V1161L2431 1142Q2437 1125 2443.0 1120.0Q2449 1115 2461 1115Q2479 1115 2482 1129Q2484 1135 2492 1147Q2498 1155 2499.5 1160.5Q2501 1166 2502 1182Q2503 1192 2504.5 1200.5Q2506 1209 2507 1211Q2511 1218 2512 1254Q2513 1291 2517 1296Q2519 1300 2519.5 1314.5Q2520 1329 2521 1367Q2522 1432 2525 1436Q2531 1446 2524 1466Q2521 1474 2521.0 1477.0Q2521 1480 2525 1489Q2528 1497 2529.0 1509.0Q2530 1521 2531 1556Q2532 1610 2535 1615Q2537 1617 2537.5 1623.0Q2538 1629 2539 1635Q2540 1641 2542.5 1652.5Q2545 1664 2549 1674Q2558 1701 2558 1718Q2559 1730 2561.0 1737.0Q2563 1744 2570 1758Q2575 1767 2581.0 1777.0Q2587 1787 2591 1792Q2606 1808 2606 1826Q2606 1833 2617.0 1844.0Q2628 1855 2635 1855Q2645 1855 2658.0 1846.5Q2671 1838 2678 1828Q2692 1808 2696.5 1801.5Q2701 1795 2707 1789Q2724 1772 2737.5 1751.0Q2751 1730 2752 1720Q2752 1713 2756.0 1701.0Q2760 1689 2765.0 1677.5Q2770 1666 2773 1664Q2779 1660 2791.0 1659.5Q2803 1659 2809 1664Q2815 1668 2817.5 1673.5Q2820 1679 2822 1695Q2823 1702 2824.5 1709.5Q2826 1717 2827 1720Q2829 1724 2827.5 1729.5Q2826 1735 2821 1750Q2818 1760 2815.5 1770.5Q2813 1781 2812 1786Q2809 1798 2802 1805Q2786 1818 2772.5 1835.0Q2759 1852 2755 1863Q2751 1874 2744 1878Q2736 1882 2712 1906Q2688 1929 2675.0 1936.0Q2662 1943 2641 1944Q2633 1944 2625.5 1944.0Q2618 1944 2615 1943Z"/></svg></h1>
     <p class="lede">I design apps and make games. Same hand, different numbers.</p>
-    <p class="who">Sophomore at SCAD, studying Interactive Design and Game Development with a minor in UX. From Mumbai, working in Savannah.</p>
-  </div>
-    <div class="toss" id="toss">
+    <div class="toss">
       <div class="q">Let's toss for who bats first. Call it:</div>
       <div class="call">
         <button class="btn-h" data-call="odd">odd<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M10 6 C40 -2 92 2 96 18 C100 34 60 40 30 37 C6 35 -2 24 4 14 C8 8 18 4 26 4"/></svg></button>
         <button class="btn-h" data-call="even">even<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M86 5 C56 -2 8 2 4 18 C0 34 40 40 70 37 C94 35 102 24 96 14 C92 8 82 4 74 5"/></svg></button>
+        <a class="or pen" href="#work">or just show me the work<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
       </div>
     </div>
-    <div class="result" id="result" aria-live="polite"><a class="skipto pen" href="#work">or skip the toss and see the work<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></div>
-  <div class="stage" id="stage" aria-hidden="true">
-    <div class="who-h">you</div><div class="who-h">me</div>
-    <div class="num" id="nYou"></div><div class="num" id="nMe"></div>
-    <div data-hand="you" class="mirror"></div><div data-hand="me"></div>
   </div>
+  <div class="hero-hand draw" data-hand="hero" aria-hidden="true"></div>
 </section>
 
 <div class="game wrap" id="work">
-  <aside class="aside" aria-label="Scoreboard">
-    <div class="row"><div data-hand="main"></div><div class="run" id="run">1</div></div>
-    <div class="board" id="board"></div>
-    <div class="balls" id="balls" aria-label="Jump to a project"></div>
-    <p class="note">one hand, many jobs: it loaded the page, threw the toss, keeps the score, and <b>gives a thumbs up</b> when you open a project.</p>
+  <aside class="aside" aria-hidden="true">
+    <div data-hand="main"></div>
+    <div class="run" id="run">1</div>
+    <div class="of" id="of">of 5, UX</div>
   </aside>
   <div id="innings"></div>
 </div>
 
 <section class="extras wrap" id="extras" aria-labelledby="xh">
   <h2 class="sec-h" id="xh">Extras</h2>
-  <p class="pencil">Runs that didn't come off the bat, but still count.</p>
+  <p class="pencil" style="margin-top:14px">Runs that didn't come off the bat, but still count.</p>
   <div class="xgrid">
-    <a class="x" href="portfolios.html">
-      <div class="scrap"><div class="big">Portfolio websites</div><p style="margin-top:12px;font-size:21px;line-height:30px">I design and build portfolio sites for artists and designers, like this one.</p></div>
-      <h3>See the sites</h3>
-    </a>
-    <a class="x" href="work-ecgc.html">
-      <div class="shot"><img src="images/hc/ecgc.jpg" alt="Poster for the animated show Extra Credit Ghost Club" loading="lazy" style="object-position:50% 30%"></div>
-      <h3>Extra Credit Ghost Club</h3>
-      <span class="tag">special mention</span>
-      <p>I voice Kavir Acharya, the lead of an animated show in production.</p>
-    </a>
-    <a class="x" href="work-forsyth.html">
-      <div class="shot"><img src="images/covers/forsyth-wide.jpg" alt="Plant pattern from Forsyth Park in four colour harmonies" loading="lazy"></div>
-      <h3>Forsyth Patterns</h3>
-      <p>One plant motif, coloured four ways.</p>
-    </a>
-    <a class="x" href="work-buko.html">
-      <div class="shot"><img src="images/covers/buko-wide.jpg" alt="Buko Break candy packaging render" loading="lazy"></div>
-      <h3>Buko Break</h3>
-      <p>Candy packaging, modelled and animated in Blender.</p>
-    </a>
+    <a class="x" href="portfolios.html"><div class="frame"><div class="sites">I build portfolio websites</div><svg aria-hidden="true"><path/></svg></div><h3>See the sites</h3><p>For artists and designers, like this one.</p></a>
+    <a class="x" href="work-ecgc.html"><div class="frame"><div class="clip"><img src="images/hc/ecgc.jpg" alt="Poster for the animated show Extra Credit Ghost Club" loading="lazy" style="object-position:50% 30%"></div><svg aria-hidden="true"><path/></svg></div><h3>Extra Credit Ghost Club</h3><span class="tag">special mention</span><p>I voice Kavir Acharya, the lead of an animated show.</p></a>
+    <a class="x" href="work-forsyth.html"><div class="frame"><div class="clip"><img src="images/covers/forsyth-wide.jpg" alt="Plant pattern from Forsyth Park in four colour harmonies" loading="lazy"></div><svg aria-hidden="true"><path/></svg></div><h3>Forsyth Patterns</h3><p>One plant motif, coloured four ways.</p></a>
+    <a class="x" href="work-buko.html"><div class="frame"><div class="clip"><img src="images/covers/buko-wide.jpg" alt="Buko Break candy packaging render" loading="lazy"></div><svg aria-hidden="true"><path/></svg></div><h3>Buko Break</h3><p>Candy packaging, modelled in Blender.</p></a>
   </div>
 </section>
 
 <section class="about wrap" id="about" aria-labelledby="ah">
   <div class="polaroid"><img src="images/hc/me.jpg" alt="Anish Goel by a fountain in Savannah" loading="lazy"><div class="cap">that's me</div></div>
-  <div class="txt2">
+  <div>
     <h2 class="sec-h" id="ah">The batter</h2>
-    <p style="margin-top:var(--lh)">I grew up in Mumbai playing hand cricket under the desk in school. Now I study game development at SCAD with a minor in UX, and I keep finding they are the same job: give someone a clear goal, make every input feel good, and get out of the way.</p>
-    <p>I've shipped an app in 48 hours, won a European Product Design Award with my DishCover team, and built games in Unity, Twine and Processing. I also voice the lead in an animated show.</p>
+    <p style="margin-top:32px">I grew up in Mumbai playing hand cricket under the desk in school. Now I study Interactive Design and Game Development at SCAD with a minor in UX, and I keep finding they're the same job: give someone a clear goal, make every input feel good, then get out of the way.</p>
+    <p>I've shipped an app in 48 hours, won a European Product Design Award with my DishCover team, and built games in Unity, Twine and Processing.</p>
     <div class="links">
-      <a class="pen" href="resume/Anish_Goel_Resume.pdf">Read my resume<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
-      <a class="pen" href="classic.html">Old version of this site<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+      <a class="pen" href="resume/Anish_Goel_Resume.pdf">Read my resume<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
+      <a class="pen" href="classic.html">Old version of this site<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
     </div>
   </div>
 </section>
 
 <section class="contact wrap" id="contact" aria-labelledby="ch">
   <h2 id="ch">Your turn<br>to bat.</h2>
-  <a class="mail pen solid" href="mailto:anishgoel.design@gmail.com">anishgoel.design@gmail.com<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+  <a class="mail pen solid" href="mailto:anishgoel.design@gmail.com">anishgoel.design@gmail.com<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
   <div class="links">
-    <a class="pen" href="https://linkedin.com/in/anishg-design">LinkedIn<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
-    <a class="pen" href="https://instagram.com/anishg_dsgn">Instagram<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
-    <a class="pen" href="contact.html">Contact form<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+    <a class="pen" href="https://linkedin.com/in/anishg-design">LinkedIn<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
+    <a class="pen" href="https://instagram.com/anishg_dsgn">Instagram<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
+    <a class="pen" href="contact.html">Contact form<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
   </div>
 </section>
 </main>
-<footer class="foot wrap"><span>Every letter on this page is my own handwriting, turned into a font.</span><span>© 2026 Anish Goel</span></footer>
+<footer class="foot wrap"><span>Every letter here is my own handwriting, turned into a font.</span><span>© 2026 Anish Goel</span></footer>
+
+<div class="arena" id="arena" role="dialog" aria-modal="true" aria-label="The toss">
+  <div class="top"><div class="call-was" id="callwas">you called odd</div><button class="x pen" id="ax">skip to the work<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></button></div>
+  <div class="pit">
+    <div class="side l"><div class="big"><div data-hand="you" class="mirror"></div><div class="num" id="nYou">1</div></div><div class="lab">you</div></div>
+    <div class="mid">+</div>
+    <div class="side r"><div class="big"><div data-hand="me"></div><div class="num" id="nMe">1</div></div><div class="lab">me</div></div>
+    <svg class="splat" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 30 L102 62 M150 44 L132 70 M172 98 L140 100 M152 152 L130 132 M100 172 L99 140 M48 154 L70 132 M28 100 L60 101 M50 46 L69 70"/></svg>
+  </div>
+  <div class="verdict" id="verdict" aria-live="polite"></div>
 </div>
 
 <div class="badge" id="badge" aria-hidden="true"><div data-hand="badge"></div><div class="bn" id="bn">1</div><div class="bs" id="bs">UX<br>1/5</div></div>
@@ -351,158 +329,119 @@ section,.ball,#work{scroll-margin-top:84px}
 <script>
 (() => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const UL = '<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg>';
+const UL = '<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg>', RING1='<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M10 6 C40 -2 92 2 96 18 C100 34 60 40 30 37 C6 35 -2 24 4 14 C8 8 18 4 26 4"/></svg>', RING2='<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M86 5 C56 -2 8 2 4 18 C0 34 40 40 70 37 C94 35 102 24 96 14 C92 8 82 4 74 5"/></svg>', FRAME='<svg aria-hidden="true"><path/></svg>';
+const $ = s => document.querySelector(s);
 
-/* the hand: one component, many roles */
-const FINGERS = [[48,28,30],[80,28,18],[112,28,28],[144,26,52]];
-const BASE = 136;
+/* one hand, many roles */
+const FINGERS=[[48,28,30],[80,28,18],[112,28,28],[144,26,52]], BASE=136;
 function handSVG(){
-  const f = FINGERS.map(([x,w,t])=>`<g class="f" style="transform-origin:${x+w/2}px ${BASE}px"><rect class="skin" x="${x}" y="${t}" width="${w}" height="${BASE+8-t}" rx="${w/2}"/><path class="line" d="M${x+7} ${t+16} q${w/2-7} -6 ${w-14} 0"/><path class="line" d="M${x+6} ${t+46} q${w/2-6} 4 ${w-12} 0" style="opacity:.6"/></g>`).join('');
+  const f=FINGERS.map(([x,w,t])=>`<g class="f" style="transform-origin:${x+w/2}px ${BASE}px"><rect class="skin" pathLength="1" x="${x}" y="${t}" width="${w}" height="${BASE+8-t}" rx="${w/2}"/><path class="line" pathLength="1" d="M${x+7} ${t+16} q${w/2-7} -6 ${w-14} 0"/><path class="line" pathLength="1" d="M${x+6} ${t+46} q${w/2-6} 4 ${w-12} 0" style="opacity:.6"/></g>`).join('');
   return `<svg class="hand" viewBox="0 0 220 304" aria-hidden="true"><g class="g">${f}
-  <path class="skin" d="M44 140 C44 128 52 124 62 124 L164 124 C174 124 180 130 180 142 L180 214 C180 248 156 268 126 270 L100 270 C66 268 44 246 44 214 Z"/>
-  <path class="line" d="M72 268 L70 302 M154 264 L157 302"/>
-  <path class="line" d="M74 196 C98 186 124 190 154 178" style="opacity:.55"/>
-  <path class="line" d="M70 232 C92 222 112 226 132 212" style="opacity:.55"/>
-  <path class="hatch" d="M164 200 l10 -10 M160 216 l16 -16 M156 232 l20 -20 M150 248 l22 -22"/>
-  <g class="th"><rect class="skin" x="40" y="148" width="32" height="90" rx="16"/><path class="line" d="M47 164 q9 -6 18 0"/></g>
-  </g></svg>`;
+  <path class="skin" pathLength="1" d="M44 140 C44 128 52 124 62 124 L164 124 C174 124 180 130 180 142 L180 214 C180 248 156 268 126 270 L100 270 C66 268 44 246 44 214 Z"/>
+  <path class="line" pathLength="1" d="M72 268 L70 302 M154 264 L157 302"/>
+  <path class="line" pathLength="1" d="M74 196 C98 186 124 190 154 178" style="opacity:.55"/>
+  <path class="line" pathLength="1" d="M70 232 C92 222 112 226 132 212" style="opacity:.55"/>
+  <path class="hatch" pathLength="1" d="M164 200 l10 -10 M160 216 l16 -16 M156 232 l20 -20 M150 248 l22 -22"/>
+  <g class="th"><rect class="skin" pathLength="1" x="40" y="148" width="32" height="90" rx="16"/><path class="line" pathLength="1" d="M47 164 q9 -6 18 0"/></g></g></svg>`;
 }
 function makeHand(el){
-  el.innerHTML = handSVG();
-  const svg = el.firstElementChild, fs = [...svg.querySelectorAll('.f')];
-  let cur = -1;
-  return {el, svg, set(n){
-    if(n===cur) return; cur=n;
-    const up = n>=1 && n<=5 ? Math.min(n,4) : 0;
-    fs.forEach((f,i)=>f.classList.toggle('c', i>=up));
-    svg.dataset.t = n===5 ? 'out' : n===6 ? 'up' : 'in';
-  }};
+  el.innerHTML=handSVG(); const svg=el.firstElementChild, fs=[...svg.querySelectorAll('.f')]; let cur=-1;
+  return {el,svg,set(n){ if(n===cur) return; cur=n; const up=n>=1&&n<=5?Math.min(n,4):0;
+    fs.forEach((f,i)=>f.classList.toggle('c',i>=up)); svg.dataset.t=n===5?'out':n===6?'up':'in'; }};
 }
-const hands = {};
-document.querySelectorAll('[data-hand]').forEach(el=>{hands[el.dataset.hand]=makeHand(el); hands[el.dataset.hand].set(0)});
+const H={}; document.querySelectorAll('[data-hand]').forEach(el=>{H[el.dataset.hand]=makeHand(el); H[el.dataset.hand].set(0)});
+if(!RM){ const tb=$('#boil feTurbulence'); let s=1; setInterval(()=>{ if(!document.hidden) tb.setAttribute('seed',s=s%6+1) },140); }
 
-if(!RM){
-  const turb = document.querySelector('#boil feTurbulence'); let s=1;
-  setInterval(()=>{ if(!document.hidden) turb.setAttribute('seed', (s = s%6+1)); }, 140);
+/* hero hand: draws itself, then counts along with the name, then idles through numbers */
+H.hero.set(5);
+if(!RM){ let k=0; const seq=[5,1,2,3,4,5,6,0]; setTimeout(function tick(){ H.hero.set(seq[k++%seq.length]); setTimeout(tick, 1400); }, 3600); }
+
+/* nav: hides on scroll down, shows on scroll up */
+const nav=$('#nav'); let ly=0;
+addEventListener('scroll',()=>{ const y=scrollY; nav.classList.toggle('solid',y>40); nav.classList.toggle('hide',y>ly&&y>300); ly=y; },{passive:true});
+
+/* work as two innings */
+const by=id=>WORK.find(w=>w.id===id);
+const COVERS={myon:'images/hc/myon.jpg',dishcover:'images/hc/dishcover.jpg',hooker:'images/hc/hooker.jpg',marlowe:'images/hc/marlowe.jpg',demortuis:'images/hc/demortuis.jpg'};
+const SIDES={ux:{name:'UX',ids:['myon','cogniva','dishcover','heard','lyricwave']},games:{name:'Games',ids:['hooker','demortuis','strife','marlowe']}};
+const lens=new URLSearchParams(location.search).get('for');
+let order=lens==='games'?['games','ux']:['ux','games'];
+let collapse=lens==='ux'||lens==='games';
+const box=$('#innings');
+function ball(p,n,side){
+  return `<article class="ball" id="${side}-${n}" data-side="${side}" data-n="${n}">
+  <a class="frame" href="work-${p.id}.html" tabindex="-1" aria-hidden="true" style="--b:${p.bg||'#e7e0d0'}"><div class="clip"><img src="${COVERS[p.id]||p.cover}" alt="" loading="lazy"></div>${FRAME}</a>
+  <div class="txt"><div class="no">ball ${n}</div><h3><a href="work-${p.id}.html">${p.name}</a></h3>
+  <div class="meta">${p.label}, ${p.year}</div>${p.award?`<div class="award">${p.award}</div>`:''}
+  <p class="line">${p.line}</p><a class="pen cs" href="work-${p.id}.html">Read the case study${UL}</a></div></article>`;
 }
-
-/* loader: the hand counts 1 to 6, once per visit */
-const loader = document.getElementById('loader');
-let seen = 1; try{ seen = sessionStorage.getItem('hc-seen'); }catch(e){}
-if(RM || seen){ loader.classList.add('done'); }
-else{
-  try{sessionStorage.setItem('hc-seen',1)}catch(e){}
-  const ln = document.getElementById('ln'); let i=1;
-  hands.l.set(1);
-  const t = setInterval(()=>{ i++; if(i>6){clearInterval(t); setTimeout(()=>loader.classList.add('done'),260); return;}
-    hands.l.set(i); ln.textContent=i; }, 230);
-}
-
-/* the work, as two innings */
-const by = id => WORK.find(w=>w.id===id);
-const COVERS = {myon:'images/hc/myon.jpg', dishcover:'images/hc/dishcover.jpg', hooker:'images/hc/hooker.jpg', marlowe:'images/hc/marlowe.jpg', demortuis:'images/hc/demortuis.jpg'};
-const SIDES = {
-  ux:{name:'UX', sub:'Apps and interfaces, from research to a shipped front end.', ids:['myon','cogniva','dishcover','heard','lyricwave']},
-  games:{name:'Games', sub:'Games I designed and built, on screen and on the table.', ids:['hooker','demortuis','strife','marlowe']}
-};
-const lens = new URLSearchParams(location.search).get('for');
-let order = lens==='games' ? ['games','ux'] : ['ux','games'];
-let collapseSecond = lens==='ux' || lens==='games';
-const box = document.getElementById('innings');
-
-function ballHTML(p,n,side){
-  const cover = COVERS[p.id] || p.cover;
-  const award = p.award ? `<div class="award">${p.award}<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M1 7 C25 3 50 9 99 4"/></svg></div>` : '';
-  return `<article class="ball ${n%2?'':'alt'}" id="${side}-${n}" data-side="${side}" data-n="${n}">
-    <a class="shot" href="work-${p.id}.html" tabindex="-1" aria-hidden="true" style="--b:${p.bg||'#e9e2d2'}"><div class="clip"><img src="${cover}" alt="" loading="lazy" ${p.pos?`style="object-position:${p.pos}"`:''}></div></a>
-    <div class="txt">
-      <div class="no">ball ${n}</div>
-      <h3><a href="work-${p.id}.html">${p.name}</a></h3>
-      <div class="meta">${p.label}, ${p.year}</div>
-      ${award}
-      <p class="line">${p.line}</p>
-      <a class="pen cs" href="work-${p.id}.html">Read the case study${UL}</a>
-    </div></article>`;
-}
-function render(){
-  box.innerHTML = order.map((side,k)=>{
-    const S = SIDES[side], collapsed = collapseSecond && k===1;
-    return `<section class="innings ${collapsed?'collapsed':''}" data-side="${side}" aria-labelledby="h-${side}">
-      <div class="inn-h"><h2 id="h-${side}"><small>${k===0?'First':'Second'} innings</small>${S.name}</h2>
-      ${k===0?`<button class="swap pen" data-swap>swap innings${UL}</button>`:''}</div>
-      <p class="pencil">${S.sub} ${S.ids.length} projects.</p>
-      <button class="bat pen" data-bat>Bat anyway?${UL}</button>
-      ${S.ids.map((id,i)=>ballHTML(by(id),i+1,side)).join('')}
-    </section>`;
-  }).join('');
+let render=function(){
+  box.innerHTML=order.map((s,k)=>{const S=SIDES[s];return `<section class="innings ${collapse&&k===1?'collapsed':''}" aria-labelledby="h-${s}">
+    <div class="inn-h"><h2 id="h-${s}"><small>${k?'second':'first'} innings, ${S.ids.length} projects</small>${S.name}</h2>${k?'':`<button class="swap pen" data-swap>swap innings${UL}</button>`}</div>
+    <button class="bat pen" data-bat>Bat anyway?${UL}</button>${S.ids.map((id,i)=>ball(by(id),i+1,s)).join('')}</section>`}).join('');
   bind(); score(order[0],1);
-}
-
-const board = document.getElementById('board'), balls = document.getElementById('balls'), run = document.getElementById('run');
-const bn = document.getElementById('bn'), bs = document.getElementById('bs');
-let state = {side:order[0], n:1};
-function score(side,n){
-  state={side,n};
-  const tot = SIDES[side].ids.length;
-  board.innerHTML = order.map(s=>{
-    const t=SIDES[s].ids.length, done = s===side ? n : (order.indexOf(s)<order.indexOf(side) ? t : 0);
-    return `<div class="${s===side?'now':''}"><span>${SIDES[s].name}</span><span>${done}/${t}</span></div>`;
-  }).join('');
-  balls.innerHTML = SIDES[side].ids.map((id,i)=>`<button data-go="${side}-${i+1}" class="${i+1===n?'on':''}" aria-label="Ball ${i+1}: ${by(id).name}">${i+1}<svg viewBox="0 0 44 44"><path d="M30 6 C44 12 44 34 26 40 C10 44 2 32 4 20 C6 10 16 4 26 5"/></svg></button>`).join('');
-  run.textContent = n; bn.textContent = n; bs.innerHTML = `${SIDES[side].name}<br>${n}/${tot}`;
-  hands.main.set(n); hands.badge.set(n);
-}
-balls.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b) document.getElementById(b.dataset.go).scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
-
-let io;
+};
+let st={side:order[0],n:1};
+function score(side,n){ st={side,n}; const t=SIDES[side].ids.length;
+  $('#run').textContent=n; $('#of').textContent=`of ${t}, ${SIDES[side].name}`; $('#bn').textContent=n; $('#bs').innerHTML=`${SIDES[side].name}<br>${n}/${t}`;
+  H.main.set(n); H.badge.set(n); }
+let io,ro;
 function bind(){
-  io && io.disconnect();
-  io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const d=e.target.dataset; score(d.side,+d.n);} }),{rootMargin:'-45% 0px -45% 0px'});
-  box.querySelectorAll('.ball').forEach(b=>{
-    io.observe(b);
-    const thumbs=()=>{hands.main.set(6);hands.badge.set(6);run.textContent='6';bn.textContent='6';};
-    const back=()=>score(state.side,state.n);
-    b.querySelectorAll('.cs,h3 a,.shot').forEach(a=>{a.addEventListener('mouseenter',thumbs);a.addEventListener('mouseleave',back);a.addEventListener('focus',thumbs);a.addEventListener('blur',back)});
-  });
-  box.querySelector('[data-swap]')?.addEventListener('click',()=>{order.reverse(); render(); document.getElementById('work').scrollIntoView({behavior:RM?'auto':'smooth'})});
-  box.querySelectorAll('[data-bat]').forEach(b=>b.addEventListener('click',()=>{collapseSecond=false; b.closest('.innings').classList.remove('collapsed'); b.remove();}));
+  io&&io.disconnect(); ro&&ro.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const d=e.target.dataset;score(d.side,+d.n)}}),{rootMargin:'-45% 0px -45% 0px'});
+  ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');ro.unobserve(e.target)}}),{threshold:.25});
+  box.querySelectorAll('.ball').forEach(b=>{io.observe(b); ro.observe(b);
+    const up=()=>{H.main.set(6);H.badge.set(6);$('#run').textContent='6'}, back=()=>score(st.side,st.n);
+    b.querySelectorAll('.cs,h3 a,.frame').forEach(a=>{a.addEventListener('mouseenter',up);a.addEventListener('mouseleave',back);a.addEventListener('focus',up);a.addEventListener('blur',back)});});
+  box.querySelector('[data-swap]')?.addEventListener('click',()=>{order.reverse();render();$('#work').scrollIntoView({behavior:RM?'auto':'smooth'})});
+  box.querySelectorAll('[data-bat]').forEach(b=>b.addEventListener('click',()=>{collapse=false;b.closest('.innings').classList.remove('collapsed');b.remove();bind();}));
 }
 render();
-if(lens){ requestAnimationFrame(()=>document.getElementById('work').scrollIntoView()); }
+if(lens) requestAnimationFrame(()=>$('#work').scrollIntoView());
+new IntersectionObserver(es=>es.forEach(e=>$('#badge').classList.toggle('show',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}).observe(box);
 
-const badge = document.getElementById('badge');
-new IntersectionObserver(es=>es.forEach(e=>badge.classList.toggle('show',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}).observe(box);
+/* hand-drawn frames sized to each box, so the line weight stays even */
+function wob(n,a){return (Math.sin(n*12.9898+a)*43758.5453%1)*3}
+function drawFrames(){ document.querySelectorAll('.frame').forEach((f,i)=>{ const s=f.querySelector('svg'), p=s&&s.querySelector('path'); if(!p) return;
+  const w=f.clientWidth, h=f.clientHeight, o=3; s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const d=`M${o+wob(i,1)} ${o+2} C${w*.3} ${o-1+wob(i,2)} ${w*.7} ${o+2} ${w-o} ${o+wob(i,3)} C${w-o+1} ${h*.3} ${w-o-1+wob(i,4)} ${h*.7} ${w-o} ${h-o} C${w*.7} ${h-o+1} ${w*.3} ${h-o-1+wob(i,5)} ${o} ${h-o} C${o+1} ${h*.7} ${o-1} ${h*.3} ${o+2} ${o+10}`;
+  p.setAttribute('d',d); f.style.setProperty('--len', Math.ceil(p.getTotalLength()+20)); }); }
+drawFrames(); addEventListener('resize',drawFrames); addEventListener('load',drawFrames);
+const _render=render; render=function(){_render(); drawFrames();};
 
-/* the toss */
-const stage = document.getElementById('stage'), result = document.getElementById('result');
-const nYou = document.getElementById('nYou'), nMe = document.getElementById('nMe');
-const RING1='<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M10 6 C40 -2 92 2 96 18 C100 34 60 40 30 37 C6 35 -2 24 4 14 C8 8 18 4 26 4"/></svg>';
-const RING2='<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M86 5 C56 -2 8 2 4 18 C0 34 40 40 70 37 C94 35 102 24 96 14 C92 8 82 4 74 5"/></svg>';
-let tossing=false;
-document.querySelectorAll('[data-call]').forEach(b=>b.addEventListener('click',()=>{
-  if(tossing) return; tossing=true;
-  const call=b.dataset.call;
-  stage.classList.remove('shown'); hands.you.set(0); hands.me.set(0);
-  result.innerHTML = '<span class="pencil">1, 2, 3...</span>';
+/* the toss: a full-screen moment */
+const arena=$('#arena'), verdict=$('#verdict'); let busy=false, lastFocus=null;
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+function closeArena(go){
+  arena.classList.add('leave'); document.body.classList.remove('lock');
+  setTimeout(()=>{arena.className='arena'; verdict.className='verdict'; verdict.innerHTML='';},800);
+  if(go) $('#work').scrollIntoView({behavior:'auto'}); else lastFocus&&lastFocus.focus();
+}
+async function toss(call){
+  if(busy) return; busy=true; lastFocus=document.activeElement;
+  $('#callwas').textContent=`you called ${call}`;
+  H.you.set(0); H.me.set(0); arena.className='arena'; verdict.className='verdict'; verdict.innerHTML='';
+  document.body.classList.add('lock'); arena.classList.add('on'); $('#ax').focus();
+  await wait(60); arena.classList.add('in'); await wait(900);
+  arena.classList.add('pumping'); await wait(1050); arena.classList.remove('pumping');
   const you=1+Math.floor(Math.random()*6), me=1+Math.floor(Math.random()*6);
-  [hands.you.svg, hands.me.svg].forEach(s=>{s.classList.remove('pump'); void s.getBoundingClientRect(); if(!RM) s.classList.add('pump');});
-  setTimeout(()=>{
-    hands.you.set(you); hands.me.set(me); nYou.textContent=you; nMe.textContent=me; stage.classList.add('shown');
-    const sum=you+me, par=sum%2?'odd':'even', won=par===call;
-    if(won){
-      result.innerHTML = `<div class="sum">${you} + ${me} = ${sum}, ${par}.</div>You won the toss. Who bats first?<div class="pick">
-        <button class="btn-h red" data-first="ux">UX${RING1}</button><button class="btn-h red" data-first="games">games${RING2}</button></div>`;
-    } else {
-      const first = Math.random()<.5?'ux':'games';
-      result.innerHTML = `<div class="sum">${you} + ${me} = ${sum}, ${par}.</div>I won the toss, so ${SIDES[first].name} bats first. <button class="pen" data-first="${first}">See it${UL}</button>`;
-    }
-    result.querySelectorAll('[data-first]').forEach(x=>x.addEventListener('click',()=>{
-      const f=x.dataset.first; order=[f, f==='ux'?'games':'ux']; render();
-      document.getElementById('work').scrollIntoView({behavior:RM?'auto':'smooth'});
-    }));
-    tossing=false;
-  }, RM?0:1000);
-}));
+  H.you.set(you); H.me.set(me); $('#nYou').textContent=you; $('#nMe').textContent=me;
+  arena.classList.add('slam'); await wait(250); arena.classList.add('shown'); await wait(500);
+  const sum=you+me, par=sum%2?'odd':'even', won=par===call;
+  if(won){
+    verdict.innerHTML=`<div class="sum">${you} + ${me} = ${sum}, ${par}</div><div class="msg">You won the toss. Who bats first?</div><div class="pick"><button class="btn-h" style="color:var(--red)" data-first="ux">UX${RING1}</button><button class="btn-h" style="color:var(--red)" data-first="games">Games${RING2}</button></div>`;
+  } else {
+    const f=Math.random()<.5?'ux':'games';
+    verdict.innerHTML=`<div class="sum">${you} + ${me} = ${sum}, ${par}</div><div class="msg">I won the toss. ${SIDES[f].name} bats first.</div><div class="pick"><button class="btn-h" style="color:var(--red)" data-first="${f}">Let's go${RING1}</button></div>`;
+  }
+  requestAnimationFrame(()=>verdict.classList.add('on'));
+  verdict.querySelectorAll('[data-first]').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.first; order=[f,f==='ux'?'games':'ux']; render(); closeArena(true);}));
+  verdict.querySelector('[data-first]').focus({preventScroll:true});
+  busy=false;
+}
+document.querySelectorAll('[data-call]').forEach(b=>b.addEventListener('click',()=>toss(b.dataset.call)));
+$('#ax').addEventListener('click',()=>{closeArena(true)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&arena.classList.contains('on')) closeArena(false)});
 })();
 </script>
 </body>
