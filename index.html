@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Anish Goel is a game developer and designer at SCAD. Selected work in games, UX, brand and film." />
-<meta property="og:title" content="Anish Goel, game developer and designer" />
-<meta property="og:description" content="Games, UX, brand and film, from code to games. Based in Savannah, GA." />
+<meta name="description" content="Anish Goel is a UX and game designer at SCAD. Award-winning UX, finished games, and the same process behind both." />
+<meta property="og:title" content="Anish Goel, UX and game designer" />
+<meta property="og:description" content="I design through play. Award-winning UX, built with a game designer's brain. Based in Savannah, GA." />
 <meta property="og:site_name" content="Anish Goel" />
 <meta property="og:image" content="https://anishg-portfolio.vercel.app/images/share/home.jpg?v=2" />
 <meta property="og:image:width" content="1200" />
@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://anishg-portfolio.vercel.app/" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
-<title>Anish Goel, game developer and designer</title>
+<title>Anish Goel, UX and game designer</title>
 <link rel="icon" href="favicon-ag.svg" type="image/svg+xml" />
 <link href="fonts/home.css" rel="stylesheet" />
 <style>
@@ -155,6 +155,30 @@
 
   /* ── sections ── */
   section { padding-top: 140px; }
+  .prizes { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 1150px) and (min-width: 861px) {
+    .prizes { grid-template-columns: repeat(2, 1fr); }
+    .prizes li:nth-child(3) { padding-left: 0; border-left: 0; }
+    .prizes li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  /* how I work */
+  .process .lede { font-size: clamp(22px, 2vw, 30px); max-width: 30ch; line-height: 1.25; margin-top: 28px; }
+  .steps { list-style: none; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+  .steps li { padding: 22px 28px 26px 0; }
+  .steps li + li { padding-left: 28px; border-left: 1px solid var(--line); }
+  .steps .n { display: block; font-size: 13px; letter-spacing: .08em; color: var(--lamp, var(--soft)); font-variant-numeric: tabular-nums; }
+  .steps b { display: block; margin-top: 10px; font-size: clamp(22px, 2vw, 28px); font-weight: 600; font-stretch: 90%; line-height: 1.15; letter-spacing: -.01em; }
+  .steps p { color: var(--soft); margin-top: 6px; }
+  @media (max-width: 1150px) {
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .steps li:nth-child(3) { padding-left: 0; border-left: 0; }
+    .steps li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 860px) {
+    .steps { grid-template-columns: 1fr; margin-top: 32px; }
+    .steps li, .steps li + li { padding: 18px 0; border-left: 0; }
+    .steps li + li { border-top: 1px solid var(--line); }
+  }
   h2 { font-size: clamp(56px, 9vw, 150px); font-weight: 800; font-stretch: 78%; line-height: .86; letter-spacing: -.035em; margin-left: -.03em; }
   .head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; }
 
@@ -798,8 +822,6 @@
     <a class="l" href="#work">Work</a>
     <a class="l" href="#about">About</a>
     <a class="l" href="contact.html">Contact</a>
-    <a class="l" href="portfolios.html">Portfolios</a>
-    <a class="l" href="pricing.html">Pricing</a>
     <a class="btn solid" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
   </div>
 </header>
@@ -813,7 +835,7 @@
       <div class="scene s-code v-cmdk" data-k="0">
         <div class="term">
           <h1 class="who" aria-label="Anish Goel"><span id="typed"></span><i class="caret" aria-hidden="true"></i></h1>
-          <p class="ln">Game developer and designer, now in Savannah, GA.</p>
+          <p class="ln">I design through play. Award-winning UX, built with a game designer's brain. Savannah, GA.</p>
         </div>
         <div class="pal">
           <div class="bar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2a5 5 0 1 1 0 10A5 5 0 0 1 7 2zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm4.3 6.9 3 3-1.4 1.4-3-3z"/></svg><p class="q" aria-hidden="true"><span id="cmd"></span><i class="caret"></i><span class="ghost" id="ghost"></span></p><kbd><span id="liveTxt">type</span></kbd></div>
@@ -890,9 +912,10 @@
 
   <div class="wrap">
     <ul class="prizes">
-      <li><b>Winner, European Product Design Awards 2026</b><p>For the DishCover redesign, with a team of five.</p><button class="u" data-open="dishcover">View DishCover</button></li>
-      <li><b>$2,000 SCAD StartUp scholarship</b><p>For the Cogniva companion robot interface.</p><button class="u" data-open="cogniva">View Cogniva</button></li>
       <li><b>Designed and shipped in 48 hours</b><p>MYON, built at Figbuild 2026 and live on Vercel.</p><button class="u" data-open="myon">View MYON</button></li>
+      <li><b>$2,000 SCAD StartUp scholarship</b><p>For the Cogniva companion robot interface.</p><button class="u" data-open="cogniva">View Cogniva</button></li>
+      <li><b>Winner, European Product Design Awards 2026</b><p>For the DishCover redesign, with a team of five.</p><button class="u" data-open="dishcover">View DishCover</button></li>
+      <li><b>A finished Unity game, free on itch.io</b><p>Hooker. A seven-room tutorial teaches the hook, dash and punch one at a time, so the first boss tests what you already know.</p><button class="u" data-open="hooker">View Hooker</button></li>
     </ul>
   </div>
 
@@ -909,6 +932,20 @@
 
 
 
+  <!-- how I work: the one process behind both the UX and the games -->
+  <section id="process" class="process">
+    <div class="wrap">
+      <h2>How I work</h2>
+      <p class="lede">Same process, two worlds. A playtest and a usability test are the same thing with different names.</p>
+      <ol class="steps">
+        <li><span class="n">01</span><b>Understand</b><p>Who is playing, and what do they actually want?</p></li>
+        <li><span class="n">02</span><b>Prototype</b><p>Paper, Figma, Unity. Whatever gets it into someone's hands fastest.</p></li>
+        <li><span class="n">03</span><b>Test</b><p>Watch real people use it. Playtesting reshaped De Mortuis. Testing on friends' phones reshaped Heard.</p></li>
+        <li><span class="n">04</span><b>Iterate</b><p>Cut what confuses. Keep what clicks.</p></li>
+      </ol>
+    </div>
+  </section>
+
   <!-- a side quest after the main work: one strip that leads to the 3D page -->
   <div class="wrap sidequest">
     <a href="3d.html">
@@ -923,7 +960,7 @@
       <div class="ab">
         <div>
           <h2>About</h2>
-          <p class="bio">Started with <a class="chip c0" href="#zoom" data-ch="0">code</a>, then <a class="chip c1" href="#work" data-ch="1" title="See the film work">cameras</a>, then <a class="chip c2" href="#work" data-ch="2" title="See the brand work">graphic design</a>, then <a class="chip c3" href="#work" data-ch="3" title="See the UX work">UX</a>. Now <a class="chip c4" href="#work" data-ch="4" title="See the games">games</a>, where all of it meets.</p>
+          <p class="bio">Started with <a class="chip c0" href="#zoom" data-ch="0">code</a>, then <a class="chip c1" href="#work" data-ch="1" title="See the film work">cameras</a>, <a class="chip c2" href="#work" data-ch="2" title="See the brand work">graphic design</a> and <a class="chip c3" href="#work" data-ch="3" title="See the UX work">UX</a>. <a class="chip c4" href="#work" data-ch="4" title="See the games">Games</a> came last, and that's where it all clicked. A good game teaches without explaining and makes you want to come back. I design products the same way.</p>
           <dl class="facts">
             <dt>Studying</dt><dd>BFA Interactive Design and Game Development, minor in UX Design, SCAD, 2029</dd>
             <dt>Builds games in</dt><dd>Unity, Unreal Engine and Twine</dd>
@@ -936,7 +973,7 @@
           <div class="pic frame"><img src="images/me/anish-steps.jpg" alt="Anish Goel sitting on stone steps in a black shirt, smiling" loading="lazy" /></div>
           <div class="id">
             <b>Anish Goel</b>
-            <span class="soft">Game developer and designer</span>
+            <span class="soft">UX and game designer</span>
             <p><span class="dot" aria-hidden="true"></span>Available for work</p>
             <p>Savannah, GA <span class="soft" id="clock"></span></p>
           </div>
@@ -952,10 +989,6 @@
         <li><span class="when">Grades 8 to 12</span><div><b>Audio-visual lead</b><span>Podar International School</span></div><p>Five years of Annual Day and Independence Day films. Each played once, to a full hall, so it had to be right the first time.</p></li>
       </ul>
 
-      <h3 class="exp-h">Off the clock</h3>
-      <ul class="ledger" aria-label="Off the clock">
-        <li><span class="when">Keys</span><div><b>Electronic keyboard</b><span>Trinity College London</span></div><p>Five graded exams, Initial through Grade 4, with distinctions at Initial and Grade 3.</p></li>
-      </ul>
 
       <div class="side">
         <div><b>I also build portfolios</b><p>If your work is good and your site doesn't show it, I'll design and build one that does.</p></div>

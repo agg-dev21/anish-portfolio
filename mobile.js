@@ -31,7 +31,7 @@
     ph.innerHTML = `
       <div class="pl-top"><span class="pl-mono">AG</span><span class="pl-live"><i></i>Available for work</span></div>
       <h1 class="pl-name"><span>Anish</span><span>Goel</span></h1>
-      <p class="pl-sub">Game developer and designer. Code, then cameras, then design, then UX. <b>Now games.</b></p>
+      <p class="pl-sub">UX and game designer. Award-winning apps, finished games. <b>I design through play.</b></p>
       <div class="pl-deck" aria-roledescription="carousel" aria-label="Projects">
         ${list.map((w, i) => `<a class="pl-card" href="work-${w.id}.html" data-i="${i}" style="--bg:${w.bg || '#0c1a1f'}" aria-label="${esc(w.name)}, ${esc(w.label)}">
           <span class="pl-pic${w.contain ? ' contain' : ''}"><img src="${w.cover}" alt="" draggable="false" ${i > 2 ? 'loading="lazy"' : ''} /></span>
