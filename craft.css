@@ -25,12 +25,12 @@ legend, .lab, .cs-tag, .cs-facts dt, .cs-did h2, .cs-next span, .tier .tn, .cs-f
 .tier.sig .tn, .tier.on .tn { color: var(--ink) !important; }
 .cs-full .cue::after { animation: none; transform: none; opacity: .5; }
 
-/* headings: one display weight, the rest at 500, hierarchy from size */
-h1, .cs-top h1, .cs-next b, .done h2 { font-weight: 600 !important; font-stretch: 82% !important; letter-spacing: -.035em !important; }
-.cs-beat h2, .cs-out p, .cs-more h2, .cs-end h2, .howgo h2, .fh { font-weight: 500 !important; font-stretch: 88% !important; letter-spacing: -.025em !important; }
-.cs-hook { font-weight: 500 !important; font-stretch: 92% !important; letter-spacing: -.015em !important; margin-top: 24px !important; }
-.cs-did li, .cs-cards b, .cs-pairs figcaption, .paths b, .card b, .steps4 b, .ach b, .cs-list li { font-weight: 500 !important; font-stretch: 100% !important; letter-spacing: -.005em !important; }
-.cs-stats b, .cs-nums b, .tier .amt b { font-weight: 500 !important; font-stretch: 85% !important; font-variant-numeric: tabular-nums; }
+/* headings: thick and condensed like the brand, one step lighter than before so they speak instead of shout */
+h1, .cs-top h1, .cs-next b, .done h2 { font-weight: 800 !important; font-stretch: 78% !important; letter-spacing: -.04em !important; }
+.cs-beat h2, .cs-out p, .cs-more h2, .cs-end h2, .howgo h2, .fh { font-weight: 800 !important; font-stretch: 80% !important; letter-spacing: -.03em !important; }
+.cs-hook { font-weight: 700 !important; font-stretch: 85% !important; letter-spacing: -.02em !important; margin-top: 24px !important; }
+.cs-did li, .cs-cards b, .cs-pairs figcaption, .paths b, .card b, .steps4 b, .ach b, .cs-list li { font-weight: 700 !important; font-stretch: 88% !important; letter-spacing: -.01em !important; }
+.cs-stats b, .cs-nums b, .tier .amt b { font-weight: 800 !important; font-stretch: 78% !important; font-variant-numeric: tabular-nums; }
 .lede b { font-weight: 400 !important; color: inherit !important; }
 
 /* the award: a quiet line in the accent, not a badge */
