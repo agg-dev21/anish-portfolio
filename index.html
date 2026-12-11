@@ -1,563 +1,509 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Anish Goel, UX and game designer</title>
-<meta name="description" content="Anish Goel is a UX and game designer at SCAD. Swing across paper islands to see his work, or skip straight to the grid." />
-<meta property="og:title" content="Anish Goel, UX and game designer" />
-<meta property="og:description" content="A portfolio you can play. Grapple across islands, one project each." />
-<meta property="og:image" content="https://anishg-portfolio.vercel.app/images/share/home.jpg?v=2" />
-<meta property="og:url" content="https://anishg-portfolio.vercel.app/" />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#f3e6c8" />
-<link rel="icon" href="favicon-ag.svg" type="image/svg+xml" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anish Goel · UX and game design</title>
+<meta name="description" content="Anish Goel designs apps and makes games. UX, product UI and game design from SCAD, Savannah.">
+<meta property="og:title" content="Anish Goel · UX and game design">
+<meta property="og:description" content="I design apps and make games. Same hand, different numbers.">
+<meta property="og:image" content="images/hc/share.jpg">
+<meta name="theme-color" content="#f3ecdc">
+<link rel="icon" href="favicon-ag.svg">
+<link rel="preload" href="fonts/hand/anish-hand.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: "Bricolage"; src: url(fonts/bricolage-grotesque-latin-fbdbf8.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
-  @font-face { font-family: "Pixel"; src: url(fonts/silkscreen-latin-5788ca.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-  :root { --ink: #2a2135; --paper: #fbf3e1; --soft: #6e6276; --rope: #e8553a; --ux: #3f6fd8; --game: #e0457b; --brand: #2a9d72; --eo: cubic-bezier(.23, 1, .32, 1); }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
-  body { background: #f3e6c8; color: var(--ink); font: 400 16px/1.5 "Bricolage", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
-  body.list { overflow: auto; }
-  a { color: inherit; }
-  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--rope); outline-offset: 3px; border-radius: 8px; }
-  #world { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  /* paper grain over everything, like printed card stock */
-  body::after { content: ""; position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 14px; font-weight: 700; font-size: 16px; text-decoration: none; border: 3px solid var(--ink); transition: transform .16s var(--eo), box-shadow .16s var(--eo), background .2s; box-shadow: 0 5px 0 var(--ink); }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 0 var(--ink); }
-  .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
-  .btn.solid { background: var(--rope); color: #fff; }
-  .btn.ghost { background: var(--paper); }
-  .px { font-family: "Pixel", monospace; letter-spacing: .03em; }
+@font-face{font-family:"Anish Hand";src:url(fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Kalam";src:url(fonts/hand/kalam-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{
+  --paper:#f4eddd; --card:#fbf7ee; --ink:#1d2a6b; --ink-soft:#3b4782; --red:#c23a2b;
+  --pencil:#6f6a62; --rule:rgba(64,104,186,.16); --margin:rgba(205,72,64,.55);
+  --lh:40px; --fs:24px; --gut:clamp(20px,5vw,72px); --mx:96px;
+  --hand:"Anish Hand","Kalam","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font:400 var(--fs)/var(--lh) var(--hand);
+  background-color:var(--paper);
+  background-image:linear-gradient(rgba(246,240,227,.62),rgba(246,240,227,.62)),url(images/hc/paper.jpg);
+  background-size:auto,1600px auto;background-attachment:scroll,fixed;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.sheet{position:relative;min-height:100vh;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px) var(--lh));
+  background-position:0 12px}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:var(--mx);width:2px;background:var(--margin);box-shadow:5px 0 0 rgba(205,72,64,.25);pointer-events:none}
+a{color:inherit}
+p{margin:0 0 var(--lh)}
+h1,h2,h3{font-weight:400;margin:0}
+.wrap{padding-left:calc(var(--mx) + var(--gut));padding-right:var(--gut);max-width:1500px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--card);padding:6px 14px;z-index:99;border-radius:6px}
+.skip:focus{left:12px}
+:focus-visible{outline:3px dashed var(--red);outline-offset:4px;border-radius:4px}
+.pencil{color:var(--pencil)}
+.red{color:var(--red)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 
-  #load { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: #f3e6c8; transition: opacity .6s var(--eo), visibility .6s; }
-  #load.done { opacity: 0; visibility: hidden; }
-  #load .bar { width: 200px; height: 14px; border: 3px solid var(--ink); background: var(--paper); }
-  #load .bar i { display: block; height: 100%; width: 0; background: var(--rope); transition: width .2s; }
-  #load p { margin-top: 14px; font-size: 11px; text-align: center; }
+.pen{position:relative;text-decoration:none;display:inline-block;min-height:44px;line-height:44px}
+.pen svg{position:absolute;left:0;bottom:4px;width:100%;height:12px;overflow:visible;pointer-events:none}
+.pen svg path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset .45s ease}
+.pen:hover svg path,.pen:focus-visible svg path{stroke-dashoffset:0}
+.pen.solid svg path{stroke-dashoffset:0}
 
-  #title { position: fixed; inset: 0; z-index: 30; display: grid; align-content: end; padding: 0 clamp(20px, 5vw, 72px) clamp(28px, 7vh, 72px); pointer-events: none; transition: opacity .6s var(--eo), transform .6s var(--eo); }
-  #title.gone { opacity: 0; transform: translateY(24px); }
-  #title > * { pointer-events: auto; }
-  #title.gone > * { pointer-events: none; }
-  #title h1 { font-weight: 800; font-stretch: 76%; font-size: clamp(76px, 14vw, 220px); line-height: .8; letter-spacing: -.03em; color: var(--paper); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 0 var(--ink); }
-  #title .row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 22px 40px; margin-top: 28px; }
-  #title .card { max-width: 440px; padding: 18px 20px; background: var(--paper); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 6px 0 var(--ink); }
-  #title p.sub { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.38; }
-  #title p.sub b { font-weight: 800; }
-  #title .keys { margin-top: 12px; font-size: 10px; color: var(--soft); }
-  #title .acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;
+  background:linear-gradient(rgba(244,237,221,.94),rgba(244,237,221,.82));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.nav .me{font-size:34px;white-space:nowrap}
+.nav ul a{white-space:nowrap}
+section,.ball,#work{scroll-margin-top:84px}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,34px);list-style:none;margin:0;padding:0;font-size:24px}
 
-  .top { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 16px clamp(16px, 3vw, 32px); pointer-events: none; }
-  .top > * { pointer-events: auto; }
-  .top .me { margin-right: auto; font-weight: 800; font-size: 19px; text-decoration: none; padding: 6px 12px; background: var(--paper); border: 3px solid var(--ink); border-radius: 12px; }
-  .top .btn { min-height: 40px; padding: 0 14px; font-size: 14px; background: var(--paper); box-shadow: 0 4px 0 var(--ink); }
-  .dots { position: fixed; left: 50%; bottom: 20px; z-index: 20; transform: translateX(-50%); display: flex; gap: 6px; padding: 7px 9px; background: var(--paper); border: 3px solid var(--ink); border-radius: 12px; opacity: 0; transition: opacity .5s; }
-  body.playing .dots { opacity: 1; }
-  .dots i { width: 10px; height: 10px; border-radius: 3px; border: 2px solid var(--ink); }
-  .dots i.seen { background: var(--ink); }
-  .dots i.here { background: var(--rope); }
-  .ctl { position: fixed; right: clamp(16px, 3vw, 32px); bottom: 20px; z-index: 20; font-size: 10px; text-align: right; line-height: 2.1; padding: 8px 12px; background: var(--paper); border: 3px solid var(--ink); border-radius: 12px; opacity: 0; transition: opacity .5s; }
-  body.playing .ctl { opacity: 1; }
-  .ctl kbd { font: 700 10px/1 "Pixel", monospace; padding: 3px 5px; border: 2px solid var(--ink); border-radius: 4px; }
+.hand{display:block;overflow:visible}
+.hand .g{filter:url(#boil)}
+.hand .skin{fill:var(--card);stroke:var(--ink);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
+.hand .line{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.hand .hatch{fill:none;stroke:var(--ink);stroke-width:1.4;opacity:.45;stroke-linecap:round}
+.hand .f{transform-box:view-box;transition:transform .42s cubic-bezier(.3,1.5,.5,1)}
+.hand .f.c{transform:scaleY(.26)}
+.hand .f .skin,.hand .f .line{vector-effect:non-scaling-stroke}
+.hand .th{transform-box:view-box;transform-origin:56px 228px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.hand[data-t="in"] .th{transform:rotate(64deg)}
+.hand[data-t="out"] .th{transform:rotate(-40deg)}
+.hand[data-t="up"] .th{transform:translate(-2px,-58px) rotate(-4deg)}
+.mirror{transform:scaleX(-1)}
 
-  #panel { position: fixed; left: clamp(16px, 3vw, 32px); bottom: clamp(64px, 9vh, 88px); z-index: 25; width: min(440px, calc(100vw - 32px)); padding: 20px 20px 18px; border-radius: 20px; background: var(--paper); border: 3px solid var(--ink); box-shadow: 0 7px 0 var(--ink);
-    transform: translateY(24px) rotate(-1deg); opacity: 0; visibility: hidden; transition: transform .45s var(--eo), opacity .3s, visibility .45s; }
-  #panel.show { transform: rotate(-1deg); opacity: 1; visibility: visible; }
-  #panel .tg { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tag { font: 700 10px/1 "Pixel", monospace; padding: 6px 8px 5px; border-radius: 6px; color: #fff; border: 2px solid var(--ink); }
-  .tag.ux { background: var(--ux); } .tag.games { background: var(--game); } .tag.brand { background: var(--brand); } .tag.me { background: var(--ink); }
-  .tag.aw { background: #ffd36b; color: var(--ink); }
-  #panel h2 { font-weight: 800; font-stretch: 80%; font-size: clamp(34px, 3.4vw, 48px); line-height: .9; letter-spacing: -.02em; margin-top: 12px; }
-  #panel .meta { color: var(--soft); margin-top: 8px; font-size: 15px; }
-  #panel p.ln { margin-top: 10px; font-size: 16px; line-height: 1.45; }
-  #panel .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
-  #panel .btn { min-height: 44px; }
-  #panel .nx { font-size: 10px; color: var(--soft); }
-  #panel dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin-top: 12px; font-size: 14px; }
-  #panel dt { color: var(--soft); }
+.loader{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background-color:var(--paper);
+  background-image:linear-gradient(rgba(246,240,227,.62),rgba(246,240,227,.62)),url(images/hc/paper.jpg);background-size:auto,1600px auto;
+  transition:opacity .5s ease,visibility .5s}
+.loader.done{opacity:0;visibility:hidden}
+.loader .in{display:flex;align-items:center;gap:28px}
+.loader .hand{width:150px}
+.loader .n{font-size:150px;line-height:1;color:var(--red);min-width:1ch}
+.loader .say{position:absolute;bottom:18vh;width:100%;text-align:center;color:var(--pencil)}
 
-  .pad { position: fixed; left: 0; right: 0; bottom: 0; z-index: 22; display: none; justify-content: space-between; align-items: end; padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); pointer-events: none; }
-  body.touch.playing .pad { display: flex; }
-  body.touch.playing .ctl { display: none; }
-  body.touch.playing .dots { bottom: auto; top: 74px; }
-  body.touch.playing #panel { bottom: auto; top: 112px; padding: 14px 16px; }
-  body.touch.playing #panel p.ln, body.touch.playing #panel dl, body.touch.playing #panel .meta { display: none; }
-  body.touch.playing #panel h2 { font-size: 30px; margin-top: 8px; }
-  body.touch.playing #panel .acts { margin-top: 10px; }
-  .pad .g { display: flex; gap: 10px; pointer-events: auto; }
-  .pad button { width: 62px; height: 62px; border-radius: 16px; background: var(--paper); border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink); font: 700 11px/1 "Pixel", monospace; touch-action: none; user-select: none; -webkit-user-select: none; }
-  .pad button.on { background: var(--rope); color: #fff; transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
-  .pad .big { width: 74px; height: 74px; }
+.hero{min-height:calc(100svh - 72px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:'intro stage' 'toss stage' 'result stage';column-gap:24px;align-content:center;align-items:end;padding-top:30px;padding-bottom:var(--lh)}
+.intro{grid-area:intro}.toss{grid-area:toss}.result{grid-area:result}.stage{grid-area:stage;align-self:center}
+.hero h1{font-size:clamp(76px,min(10vw,17vh),180px);line-height:.95;margin-left:-.04em}
+.hero h1 span{display:block}
+.hero h1 span:last-child{padding-left:.55em}
+.hero .lede{font-size:clamp(28px,2.5vw,38px);line-height:1.45;margin:18px 0 8px;max-width:22ch}
+.hero .who{color:var(--pencil);max-width:40ch;margin-bottom:24px;font-size:22px}
+.toss .q{font-size:30px}
+.call{display:flex;gap:28px;margin-top:6px;flex-wrap:wrap}
+.btn-h{position:relative;font-size:38px;padding:6px 26px;min-height:56px;transition:transform .15s ease}
+.btn-h svg{position:absolute;inset:-6px -10px;width:calc(100% + 20px);height:calc(100% + 12px);overflow:visible;pointer-events:none}
+.btn-h svg path{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.btn-h:hover{transform:translateY(-2px) rotate(-1.5deg)}
+.btn-h:active{transform:translateY(1px) scale(.97)}
+.btn-h.red{color:var(--red)}
+.btn-h.red svg path{stroke:var(--red)}
+.stage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;justify-items:center;max-width:460px;margin-left:auto;width:100%}
+.stage .who-h{text-align:center;color:var(--pencil);font-size:22px}
+.stage [data-hand]{width:min(190px,100%)}
+.stage .num{font-size:64px;line-height:1;height:64px;color:var(--red);text-align:center;opacity:0;transform:translateY(8px);transition:.3s}
+.stage.shown .num{opacity:1;transform:none}
+.pump{animation:pump .32s ease-in-out 3}
+@keyframes pump{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(-6deg)}}
+.result{min-height:calc(var(--lh)*3);margin-top:20px;font-size:28px;line-height:40px}
+.result .sum{color:var(--red);font-size:36px;line-height:44px}
+.result .pick{display:flex;gap:24px;margin-top:10px;flex-wrap:wrap}
+.skipto{color:var(--pencil);font-size:22px}
 
-  #list { position: fixed; inset: 0; z-index: 40; overflow-y: auto; background: var(--paper); visibility: hidden; opacity: 0; transition: opacity .4s var(--eo), visibility .4s; }
-  body.list #list { visibility: visible; opacity: 1; }
-  #list .wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 56px); }
-  #list header { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 3px solid var(--ink); }
-  #list header .wrap { display: flex; align-items: center; gap: 10px; height: 72px; }
-  #list header b { margin-right: auto; font-weight: 800; font-size: 19px; }
-  #list header .btn { min-height: 40px; font-size: 14px; }
-  #list h2 { font-weight: 800; font-stretch: 76%; font-size: clamp(64px, 10vw, 150px); line-height: .82; letter-spacing: -.03em; margin: 60px 0 18px; }
-  #list .intro { max-width: 46ch; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; }
-  .filters { display: flex; gap: 8px; margin: 28px 0 34px; }
-  .filters button { min-height: 40px; padding: 0 16px; border-radius: 12px; font-weight: 700; font-size: 14px; border: 3px solid var(--ink); background: var(--paper); }
-  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 28px; }
-  .item { display: block; text-decoration: none; transition: transform .3s var(--eo); }
-  .item[hidden] { display: none; }
-  .item .im { position: relative; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #e9dcc0; border: 3px solid var(--ink); box-shadow: 0 6px 0 var(--ink); }
-  .item .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--eo); }
-  .item .im.contain img { object-fit: contain; padding: 10%; }
-  .item .im .tg { position: absolute; left: 12px; top: 12px; display: flex; gap: 6px; }
-  .item h3 { font-weight: 800; font-size: 26px; line-height: 1.1; margin-top: 16px; }
-  .item p { color: var(--soft); }
-  @media (hover: hover) { .item:hover { transform: translateY(-3px) rotate(-.5deg); } .item:hover .im img { transform: scale(1.03); } }
-  .foot { display: flex; flex-wrap: wrap; gap: 14px 40px; justify-content: space-between; align-items: end; margin-top: 90px; padding: 40px 0 60px; border-top: 3px solid var(--ink); }
-  .foot p { max-width: 44ch; font-size: 18px; }
-  .foot .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.game{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,5vw,80px);padding-top:calc(var(--lh)*2)}
+.aside{position:sticky;top:96px;align-self:start;height:calc(100vh - 120px);display:flex;flex-direction:column}
+.aside .row{display:flex;align-items:flex-end;gap:14px}
+.aside [data-hand]{width:170px}
+.aside .run{font-size:120px;line-height:.8;color:var(--red);min-width:1ch}
+.board{margin-top:var(--lh);border:2.5px solid var(--ink);border-radius:6px 14px 8px 12px;padding:6px 14px;transform:rotate(-1deg);background:rgba(251,247,238,.55)}
+.board div{display:flex;justify-content:space-between;gap:16px;font-size:24px}
+.board .now{color:var(--red)}
+.balls{display:flex;gap:4px;margin-top:var(--lh);flex-wrap:wrap}
+.balls button{position:relative;width:44px;height:44px;font-size:28px;line-height:44px;text-align:center}
+.balls button svg{position:absolute;inset:-2px;width:48px;height:48px;overflow:visible;pointer-events:none}
+.balls button svg path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:170;stroke-dashoffset:170;transition:stroke-dashoffset .4s}
+.balls button.on svg path,.balls button:hover svg path{stroke-dashoffset:0}
+.note{margin-top:auto;color:var(--pencil);font-size:21px;line-height:30px;transform:rotate(-2deg);max-width:240px}
+.note b{font-weight:400;color:var(--red)}
 
-  @media (max-width: 720px) {
-    .grid { grid-template-columns: 1fr; gap: 44px; }
-    #title .keys { display: none; }
-    #title h1 { -webkit-text-stroke-width: 3px; text-shadow: 0 5px 0 var(--ink); font-size: 24vw; }
-    #title .card { padding: 14px 16px; }
-    #title p.sub { font-size: 16px; }
-    #title .acts .btn { flex: 1; }
-    #list header b { font-size: 16px; }
-    #list header .btn { padding: 0 12px; }
-    .long { display: none; }
-    .top .hide-m { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+.inn-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:12px}
+.inn-h h2{font-size:clamp(46px,5.5vw,84px);line-height:1}
+.inn-h h2 small{display:block;font-size:26px;line-height:var(--lh);color:var(--pencil);margin-bottom:6px}
+.swap{color:var(--pencil);font-size:22px}
+.innings{padding-bottom:calc(var(--lh)*3)}
+.innings + .innings{border-top:2px dashed rgba(29,42,107,.25);padding-top:calc(var(--lh)*2)}
+.ball{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);align-items:center;min-height:min(78vh,720px);padding:var(--lh) 0}
+.ball.alt .shot{order:2}
+.shot{position:relative;display:block;background:#fff;padding:12px 12px 14px;box-shadow:0 10px 24px rgba(50,38,14,.16),0 1px 2px rgba(50,38,14,.2);transform:rotate(var(--r,-1.2deg));transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .35s}
+.ball.alt .shot{--r:1.1deg}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--b,#ddd)}
+.shot::before,.shot::after{content:"";position:absolute;top:-14px;width:96px;height:30px;background:rgba(236,226,190,.82);box-shadow:0 1px 2px rgba(0,0,0,.08);mix-blend-mode:multiply;z-index:1}
+.shot::before{left:18px;transform:rotate(-7deg)}
+.shot::after{right:18px;transform:rotate(6deg)}
+.ball:hover .shot{transform:rotate(0deg) translateY(-3px);box-shadow:0 18px 34px rgba(50,38,14,.2),0 1px 2px rgba(50,38,14,.2)}
+.shot img{transition:transform .5s ease}
+.ball:hover .shot img{transform:scale(1.02)}
+.shot{overflow:visible}
+.shot .clip{overflow:hidden}
+.txt .no{font-size:28px;color:var(--red)}
+.txt h3{font-size:clamp(46px,4.6vw,72px);line-height:1;margin:2px 0 10px}
+.txt h3 a{text-decoration:none}
+.txt .meta{color:var(--pencil)}
+.txt .award{display:inline-block;color:var(--red);position:relative;margin:4px 0 0}
+.txt .award svg{position:absolute;left:-8px;bottom:0;width:calc(100% + 16px);height:10px;overflow:visible}
+.txt .award path{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round}
+.txt .line{max-width:34ch;margin-top:var(--lh)}
+.collapsed .ball{display:none}
+.bat{display:none;font-size:30px;margin-top:var(--lh)}
+.collapsed .bat{display:inline-block}
+
+.extras{padding-top:calc(var(--lh)*2);padding-bottom:calc(var(--lh)*3)}
+.sec-h{font-size:clamp(56px,7vw,110px);line-height:1}
+.sec-h + .pencil{margin-top:12px}
+.xgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:calc(var(--lh)*1.5);align-items:start}
+.x{text-decoration:none;display:block;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.x:hover{transform:translateY(-3px)}
+.x .shot{padding:9px 9px 10px}
+.x .shot img{aspect-ratio:4/3}
+.x:nth-child(2) .shot{--r:1.6deg}.x:nth-child(3) .shot{--r:-.8deg}.x:nth-child(4) .shot{--r:1.2deg}
+.x h3{font-size:34px;line-height:40px;margin-top:22px}
+.x p{font-size:21px;line-height:30px;color:var(--ink-soft);margin:4px 0 0}
+.x .tag{color:var(--red);font-size:21px}
+.scrap{background:var(--card);padding:26px 22px 22px;box-shadow:0 8px 20px rgba(50,38,14,.14);transform:rotate(-1.4deg);position:relative;aspect-ratio:4/3.3;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 29px,var(--rule) 29px 30px)}
+.scrap .big{font-size:44px;line-height:48px}
+.scrap::before{content:"";position:absolute;top:-13px;left:50%;width:90px;height:28px;margin-left:-45px;background:rgba(236,226,190,.82);transform:rotate(-3deg);mix-blend-mode:multiply}
+
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center;padding-top:calc(var(--lh)*2);padding-bottom:calc(var(--lh)*3);min-height:90vh}
+.polaroid{background:#fff;padding:14px 14px 70px;box-shadow:0 14px 30px rgba(50,38,14,.2);transform:rotate(-3deg);position:relative;max-width:440px}
+.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
+.polaroid .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:30px}
+.polaroid::before{content:"";position:absolute;top:-16px;left:50%;width:110px;height:32px;margin-left:-55px;background:rgba(236,226,190,.85);transform:rotate(2deg);mix-blend-mode:multiply}
+.about .txt2 p{max-width:36ch}
+.about .links{display:flex;gap:28px;flex-wrap:wrap}
+
+.contact{min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--lh)*2);padding-bottom:calc(var(--lh)*2)}
+.contact h2{font-size:clamp(70px,11vw,190px);line-height:.95}
+.contact .mail{font-size:clamp(26px,3.6vw,56px);margin-top:var(--lh);align-self:flex-start;color:var(--red);word-break:break-all;line-height:1.3}
+.contact .links{display:flex;gap:32px;flex-wrap:wrap;margin-top:var(--lh)}
+.foot{padding-top:var(--lh);padding-bottom:var(--lh);color:var(--pencil);font-size:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.badge{display:none}
+
+@media (max-width:1100px){
+  .xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  :root{--lh:34px;--fs:21px;--mx:26px;--gut:20px}
+  .sheet::before{box-shadow:4px 0 0 rgba(205,72,64,.2)}
+  .nav{height:64px}
+  .nav ul{font-size:19px;gap:10px}
+  .contact .mail{max-width:100%}
+  .nav .me{font-size:24px}
+  .hero{grid-template-columns:1fr;grid-template-areas:'intro' 'toss' 'stage' 'result';min-height:auto;padding-top:8px}
+  .contact .mail{font-size:clamp(18px,5.4vw,30px);word-break:normal}
+  .hero h1 span:last-child{padding-left:.35em}
+  .stage{max-width:300px;margin:16px auto 0}
+  .stage [data-hand]{width:120px}
+  .stage .num{font-size:48px;height:48px}
+  .game{grid-template-columns:1fr;padding-top:var(--lh)}
+  .aside{display:none}
+  .ball,.ball.alt{grid-template-columns:1fr;min-height:0;gap:22px;padding:calc(var(--lh)*1.25) 0}
+  .ball.alt .shot{order:0}
+  .xgrid{gap:28px 18px}
+  .x h3{font-size:28px;line-height:34px}
+  .scrap .big{font-size:34px;line-height:38px}
+  .about{grid-template-columns:1fr;min-height:0}
+  .polaroid{max-width:300px;margin:0 auto}
+  .badge{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;
+    background:var(--card);border:2px solid var(--ink);border-radius:18px 12px 16px 14px;padding:4px 12px 4px 6px;box-shadow:0 8px 18px rgba(50,38,14,.18);
+    opacity:0;transform:translateY(16px);transition:.3s;pointer-events:none}
+  .badge.show{opacity:1;transform:none}
+  .badge [data-hand]{width:44px}
+  .badge .bn{font-size:34px;color:var(--red);line-height:1}
+  .badge .bs{font-size:18px;line-height:20px;color:var(--pencil)}
+}
+@media (max-width:560px){
+  .nav ul li.opt,.nav .ln{display:none}
+  .xgrid{grid-template-columns:1fr}
+  .btn-h{font-size:32px}
+  .scrap{aspect-ratio:auto}
+}
+@media (max-width:360px){.nav ul{gap:8px;font-size:17px}.nav .me{font-size:21px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+  .loader{display:none}
+}
 </style>
 </head>
 <body>
-<canvas id="world" aria-hidden="true"></canvas>
+<a class="skip" href="#work">Skip to the work</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="boil" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="1" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 
-<div id="load" role="status"><div><div class="bar"><i id="loadBar"></i></div><p class="px">CUTTING OUT THE ISLANDS</p></div></div>
-
-<div class="top">
-  <a class="me" href="./">Anish Goel</a>
-  <button class="btn" id="toList">List view</button>
-  <a class="btn hide-m" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="in"><div data-hand="l"></div><div class="n" id="ln">1</div></div>
+  <div class="say">loading, one finger at a time</div>
 </div>
 
-<section id="title" aria-label="Anish Goel">
-  <h1>Anish<br />Goel</h1>
-  <div class="row">
-    <div class="card">
-      <p class="sub"><b>UX and game designer at SCAD.</b> Every island out there is one of my projects. Swing across with the grappling hook from my game Hooker, or skip the game and see the grid.</p>
-      <p class="keys px">← → RUN &nbsp; SPACE JUMP &nbsp; SHIFT OR CLICK TO HOOK</p>
+<div class="sheet">
+<header class="nav wrap">
+  <a class="me pen" href="#top">Anish<span class="ln"> Goel</span><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+  <nav aria-label="Main"><ul>
+    <li><a class="pen" href="#work">work<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
+    <li class="opt"><a class="pen" href="#extras">extras<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
+    <li><a class="pen" href="#about">about<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
+    <li><a class="pen" href="#contact">contact<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
+  </ul></nav>
+</header>
+
+<main id="top">
+<section class="hero wrap" aria-label="Intro">
+  <div class="intro">
+    <h1><span>Anish</span><span>Goel</span></h1>
+    <p class="lede">I design apps and make games. Same hand, different numbers.</p>
+    <p class="who">Sophomore at SCAD, studying Interactive Design and Game Development with a minor in UX. From Mumbai, working in Savannah.</p>
+  </div>
+    <div class="toss" id="toss">
+      <div class="q">Let's toss for who bats first. Call it:</div>
+      <div class="call">
+        <button class="btn-h" data-call="odd">odd<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M10 6 C40 -2 92 2 96 18 C100 34 60 40 30 37 C6 35 -2 24 4 14 C8 8 18 4 26 4"/></svg></button>
+        <button class="btn-h" data-call="even">even<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M86 5 C56 -2 8 2 4 18 C0 34 40 40 70 37 C94 35 102 24 96 14 C92 8 82 4 74 5"/></svg></button>
+      </div>
     </div>
-    <div class="acts">
-      <button class="btn solid" id="playBtn">Play the portfolio</button>
-      <button class="btn ghost" id="skipBtn">Just show me the work</button>
+    <div class="result" id="result" aria-live="polite"><a class="skipto pen" href="#work">or skip the toss and see the work<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a></div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="who-h">you</div><div class="who-h">me</div>
+    <div class="num" id="nYou"></div><div class="num" id="nMe"></div>
+    <div data-hand="you" class="mirror"></div><div data-hand="me"></div>
+  </div>
+</section>
+
+<div class="game wrap" id="work">
+  <aside class="aside" aria-label="Scoreboard">
+    <div class="row"><div data-hand="main"></div><div class="run" id="run">1</div></div>
+    <div class="board" id="board"></div>
+    <div class="balls" id="balls" aria-label="Jump to a project"></div>
+    <p class="note">one hand, many jobs: it loaded the page, threw the toss, keeps the score, and <b>gives a thumbs up</b> when you open a project.</p>
+  </aside>
+  <div id="innings"></div>
+</div>
+
+<section class="extras wrap" id="extras" aria-labelledby="xh">
+  <h2 class="sec-h" id="xh">Extras</h2>
+  <p class="pencil">Runs that didn't come off the bat, but still count.</p>
+  <div class="xgrid">
+    <a class="x" href="portfolios.html">
+      <div class="scrap"><div class="big">Portfolio websites</div><p style="margin-top:12px;font-size:21px;line-height:30px">I design and build portfolio sites for artists and designers, like this one.</p></div>
+      <h3>See the sites</h3>
+    </a>
+    <a class="x" href="work-ecgc.html">
+      <div class="shot"><img src="images/hc/ecgc.jpg" alt="Poster for the animated show Extra Credit Ghost Club" loading="lazy" style="object-position:50% 30%"></div>
+      <h3>Extra Credit Ghost Club</h3>
+      <span class="tag">special mention</span>
+      <p>I voice Kavir Acharya, the lead of an animated show in production.</p>
+    </a>
+    <a class="x" href="work-forsyth.html">
+      <div class="shot"><img src="images/covers/forsyth-wide.jpg" alt="Plant pattern from Forsyth Park in four colour harmonies" loading="lazy"></div>
+      <h3>Forsyth Patterns</h3>
+      <p>One plant motif, coloured four ways.</p>
+    </a>
+    <a class="x" href="work-buko.html">
+      <div class="shot"><img src="images/covers/buko-wide.jpg" alt="Buko Break candy packaging render" loading="lazy"></div>
+      <h3>Buko Break</h3>
+      <p>Candy packaging, modelled and animated in Blender.</p>
+    </a>
+  </div>
+</section>
+
+<section class="about wrap" id="about" aria-labelledby="ah">
+  <div class="polaroid"><img src="images/hc/me.jpg" alt="Anish Goel by a fountain in Savannah" loading="lazy"><div class="cap">that's me</div></div>
+  <div class="txt2">
+    <h2 class="sec-h" id="ah">The batter</h2>
+    <p style="margin-top:var(--lh)">I grew up in Mumbai playing hand cricket under the desk in school. Now I study game development at SCAD with a minor in UX, and I keep finding they are the same job: give someone a clear goal, make every input feel good, and get out of the way.</p>
+    <p>I've shipped an app in 48 hours, won a European Product Design Award with my DishCover team, and built games in Unity, Twine and Processing. I also voice the lead in an animated show.</p>
+    <div class="links">
+      <a class="pen" href="resume/Anish_Goel_Resume.pdf">Read my resume<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+      <a class="pen" href="classic.html">Old version of this site<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
     </div>
   </div>
 </section>
 
-<div id="panel" role="region" aria-live="polite" aria-label="Project"></div>
-<div class="dots" id="dots" aria-hidden="true"></div>
-<div class="ctl px" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> RUN &nbsp;<kbd>SPACE</kbd> JUMP<br /><kbd>SHIFT</kbd> OR CLICK NEAR A RING TO HOOK ACROSS</div>
-<div class="pad" aria-hidden="true">
-  <div class="g"><button data-k="left">◀</button><button data-k="right">▶</button></div>
-  <div class="g"><button data-k="hook">HOOK</button><button class="big" data-k="jump">JUMP</button></div>
-</div>
-
-<section id="list" aria-label="All work">
-  <header><div class="wrap"><b>Anish Goel</b><button class="btn ghost" id="backPlay"><span class="long">Back to the&nbsp;</span>Islands</button><a class="btn solid" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a></div></header>
-  <div class="wrap">
-    <h2>Work</h2>
-    <p class="intro">UX and game designer at SCAD. My UX work won a European Product Design Award, and my games are finished and playable. I also build portfolio sites for other creatives.</p>
-    <div class="filters" role="group" aria-label="Filter the work">
-      <button data-f="all">All</button><button data-f="ux">UX</button><button data-f="games">Games</button>
-    </div>
-    <div class="grid" id="grid"></div>
-    <div class="foot">
-      <p><b>Special mention:</b> I voice Kavir Acharya, the lead in Extra Credit Ghost Club, an animated show in production.</p>
-      <div class="acts"><a class="btn solid" href="mailto:anishgoel.design@gmail.com">anishgoel.design@gmail.com</a><a class="btn ghost" href="portfolios.html">Portfolio sites</a><a class="btn ghost" href="https://linkedin.com/in/anishg-design" target="_blank" rel="noopener">LinkedIn</a></div>
-    </div>
+<section class="contact wrap" id="contact" aria-labelledby="ch">
+  <h2 id="ch">Your turn<br>to bat.</h2>
+  <a class="mail pen solid" href="mailto:anishgoel.design@gmail.com">anishgoel.design@gmail.com<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+  <div class="links">
+    <a class="pen" href="https://linkedin.com/in/anishg-design">LinkedIn<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+    <a class="pen" href="https://instagram.com/anishg_dsgn">Instagram<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
+    <a class="pen" href="contact.html">Contact form<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg></a>
   </div>
 </section>
+</main>
+<footer class="foot wrap"><span>Every letter on this page is my own handwriting, turned into a font.</span><span>© 2026 Anish Goel</span></footer>
+</div>
+
+<div class="badge" id="badge" aria-hidden="true"><div data-hand="badge"></div><div class="bn" id="bn">1</div><div class="bs" id="bs">UX<br>1/5</div></div>
 
 <script src="work.js"></script>
-<script type="module">
-import * as THREE from './three.module.min.js';
+<script>
+(() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const UL = '<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 6 C30 3 60 8 98 4"/></svg>';
 
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const lerp = (a, b, t) => a + (b - a) * t;
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const touch = matchMedia('(pointer: coarse)').matches;
-if (touch) document.body.classList.add('touch');
-const byId = id => WORK.find(w => w.id === id);
+/* the hand: one component, many roles */
+const FINGERS = [[48,28,30],[80,28,18],[112,28,28],[144,26,52]];
+const BASE = 136;
+function handSVG(){
+  const f = FINGERS.map(([x,w,t])=>`<g class="f" style="transform-origin:${x+w/2}px ${BASE}px"><rect class="skin" x="${x}" y="${t}" width="${w}" height="${BASE+8-t}" rx="${w/2}"/><path class="line" d="M${x+7} ${t+16} q${w/2-7} -6 ${w-14} 0"/><path class="line" d="M${x+6} ${t+46} q${w/2-6} 4 ${w-12} 0" style="opacity:.6"/></g>`).join('');
+  return `<svg class="hand" viewBox="0 0 220 304" aria-hidden="true"><g class="g">${f}
+  <path class="skin" d="M44 140 C44 128 52 124 62 124 L164 124 C174 124 180 130 180 142 L180 214 C180 248 156 268 126 270 L100 270 C66 268 44 246 44 214 Z"/>
+  <path class="line" d="M72 268 L70 302 M154 264 L157 302"/>
+  <path class="line" d="M74 196 C98 186 124 190 154 178" style="opacity:.55"/>
+  <path class="line" d="M70 232 C92 222 112 226 132 212" style="opacity:.55"/>
+  <path class="hatch" d="M164 200 l10 -10 M160 216 l16 -16 M156 232 l20 -20 M150 248 l22 -22"/>
+  <g class="th"><rect class="skin" x="40" y="148" width="32" height="90" rx="16"/><path class="line" d="M47 164 q9 -6 18 0"/></g>
+  </g></svg>`;
+}
+function makeHand(el){
+  el.innerHTML = handSVG();
+  const svg = el.firstElementChild, fs = [...svg.querySelectorAll('.f')];
+  let cur = -1;
+  return {el, svg, set(n){
+    if(n===cur) return; cur=n;
+    const up = n>=1 && n<=5 ? Math.min(n,4) : 0;
+    fs.forEach((f,i)=>f.classList.toggle('c', i>=up));
+    svg.dataset.t = n===5 ? 'out' : n===6 ? 'up' : 'in';
+  }};
+}
+const hands = {};
+document.querySelectorAll('[data-hand]').forEach(el=>{hands[el.dataset.hand]=makeHand(el); hands[el.dataset.hand].set(0)});
 
-/* ═══ content ═══ */
-const ORDER = ['myon', 'cogniva', 'dishcover', 'hooker', 'demortuis', 'strife', 'heard', 'marlowe', 'lyricwave'];
-const ART = { myon: 'images/myon/myon-patch-mockup.png', demortuis: 'images/demortuis/gallery.jpg', hooker: 'images/hooker/itch-bg.png' };
-const DARK = { myon: '#17141c' };
-const TAG = { ux: 'UX', games: 'GAME', brand: 'BRAND' };
-let filter = new URLSearchParams(location.search).get('for'); if (!['ux', 'games'].includes(filter)) filter = 'all';
-const projects = ORDER.map(byId).filter(Boolean);
-const stops = [
-  ...projects.filter(p => filter === 'all' || p.type === filter).map(p => ({ kind: 'work', p, art: ART[p.id] || p.cover.split('?')[0] })),
-  { kind: 'about', art: 'images/me/anish-cut.webp' },
-  { kind: 'contact' },
-];
-
-/* list view */
-$('#grid').innerHTML = [...projects, byId('buko'), byId('forsyth')].filter(Boolean).map(p => `<a class="item" href="work-${p.id}.html" data-type="${p.type}">
-  <div class="im${DARK[p.id] ? ' contain' : ''}"${DARK[p.id] ? ` style="background:${DARK[p.id]}"` : ''}><img src="${esc(ART[p.id] || p.cover)}" alt="" loading="lazy" /><span class="tg"><span class="tag ${p.type}">${TAG[p.type]}</span>${p.award ? `<span class="tag aw">${esc(p.award)}</span>` : ''}</span></div>
-  <h3>${esc(p.name)}</h3><p>${esc(p.label)}, ${esc(p.year)}</p></a>`).join('');
-const setF = f => { document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); document.querySelectorAll('.item').forEach(c => c.hidden = f !== 'all' && c.dataset.type !== f); };
-document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => setF(b.dataset.f)));
-setF(filter);
-const openList = () => { document.body.classList.add('list'); $('#list').scrollTop = 0; $('#backPlay').focus({ preventScroll: true }); };
-const closeList = () => document.body.classList.remove('list');
-$('#toList').addEventListener('click', openList); $('#skipBtn').addEventListener('click', openList); $('#backPlay').addEventListener('click', closeList);
-
-/* ═══ renderer: flat colour, ink outlines, paper ═══ */
-const canvas = $('#world');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 1.75));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.NoToneMapping;
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-const scene = new THREE.Scene();
-scene.fog = new THREE.Fog('#f3e6c8', 80, 240);
-const camera = new THREE.PerspectiveCamera(32, 1, .1, 700);
-
-/* the sky: flat bands like a painted backdrop */
-const sky = new THREE.Mesh(new THREE.SphereGeometry(450, 32, 16), new THREE.ShaderMaterial({
-  side: THREE.BackSide, depthWrite: false, fog: false,
-  uniforms: { a: { value: new THREE.Color('#f7d9a6') }, b: { value: new THREE.Color('#f3e6c8') }, c: { value: new THREE.Color('#9fd3c7') } },
-  vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
-  fragmentShader: `uniform vec3 a, b, c; varying vec3 vP;
-    void main(){ float h = vP.y; vec3 col = mix(a, b, step(.08, h)); col = mix(col, c, step(.32, h)); gl_FragColor = vec4(col, 1.);
-      #include <colorspace_fragment>
-    }`,
-}));
-scene.add(sky);
-/* a big paper sun */
-const sunDisc = new THREE.Mesh(new THREE.CircleGeometry(26, 40), new THREE.MeshBasicMaterial({ color: '#ffb84d', fog: false }));
-sunDisc.position.set(140, 70, -380); scene.add(sunDisc);
-
-const hemi = new THREE.HemisphereLight('#fff6e6', '#b9a7c9', 1.6); scene.add(hemi);
-const sun = new THREE.DirectionalLight('#ffffff', 1.6);
-sun.position.set(40, 60, 30); sun.castShadow = true;
-sun.shadow.mapSize.set(touch ? 1024 : 2048, touch ? 1024 : 2048);
-Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 30, bottom: -30, near: 1, far: 200 });
-sun.shadow.bias = -.0008; sun.shadow.normalBias = .04;
-scene.add(sun, sun.target);
-
-/* toon shading: two hard bands, like flat cut paper */
-const ramp = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 255, 255, 255, 255]), 2, 1);
-ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
-const toon = (color, extra = {}) => new THREE.MeshToonMaterial({ color, gradientMap: ramp, ...extra });
-const INK = new THREE.MeshBasicMaterial({ color: '#2a2135', side: THREE.BackSide });
-/* ink outline: an inflated back-face copy of the mesh */
-function ink(mesh, w = .06) {
-  if (!mesh.geometry.boundingSphere) mesh.geometry.computeBoundingSphere();
-  const o = new THREE.Mesh(mesh.geometry, INK);
-  const r = mesh.geometry.boundingSphere.radius || 1;
-  o.scale.setScalar(1 + w / r * 2); o.position.copy(mesh.geometry.boundingSphere.center).multiplyScalar(-(1 + w / r * 2) + 1);
-  o.raycast = () => {}; mesh.add(o); return mesh;
+if(!RM){
+  const turb = document.querySelector('#boil feTurbulence'); let s=1;
+  setInterval(()=>{ if(!document.hidden) turb.setAttribute('seed', (s = s%6+1)); }, 140);
 }
 
-/* the sea: flat teal with paper waves */
-const seaGeo = new THREE.PlaneGeometry(900, 420, 90, 42); seaGeo.rotateX(-Math.PI / 2);
-const seaBase = seaGeo.attributes.position.array.slice();
-const sea = new THREE.Mesh(seaGeo, toon('#4fa3b8', { flatShading: true }));
-sea.position.y = -34; sea.receiveShadow = true; scene.add(sea);
+/* loader: the hand counts 1 to 6, once per visit */
+const loader = document.getElementById('loader');
+let seen = 1; try{ seen = sessionStorage.getItem('hc-seen'); }catch(e){}
+if(RM || seen){ loader.classList.add('done'); }
+else{
+  try{sessionStorage.setItem('hc-seen',1)}catch(e){}
+  const ln = document.getElementById('ln'); let i=1;
+  hands.l.set(1);
+  const t = setInterval(()=>{ i++; if(i>6){clearInterval(t); setTimeout(()=>loader.classList.add('done'),260); return;}
+    hands.l.set(i); ln.textContent=i; }, 230);
+}
 
-/* ═══ building blocks ═══ */
-const rand = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
-const MAT = {
-  grass: toon('#9ccf6b'), grass2: toon('#7fc27a'),
-  rock: toon('#e09a62', { flatShading: true }), rock2: toon('#c4785a', { flatShading: true }),
-  trunk: toon('#7a4f3a'), leaf: toon('#f2766b', { flatShading: true }), leaf2: toon('#f2b134', { flatShading: true }),
-  frame: toon('#fbf3e1'), post: toon('#2a2135'),
-  ring: new THREE.MeshBasicMaterial({ color: '#e8553a' }),
-  rope: new THREE.MeshBasicMaterial({ color: '#2a2135' }),
-  cloud: toon('#fffaf0', { flatShading: true }),
+/* the work, as two innings */
+const by = id => WORK.find(w=>w.id===id);
+const COVERS = {myon:'images/hc/myon.jpg', dishcover:'images/hc/dishcover.jpg', hooker:'images/hc/hooker.jpg', marlowe:'images/hc/marlowe.jpg', demortuis:'images/hc/demortuis.jpg'};
+const SIDES = {
+  ux:{name:'UX', sub:'Apps and interfaces, from research to a shipped front end.', ids:['myon','cogniva','dishcover','heard','lyricwave']},
+  games:{name:'Games', sub:'Games I designed and built, on screen and on the table.', ids:['hooker','demortuis','strife','marlowe']}
 };
-function jitter(geo, amt, keepTop) {
-  const p = geo.attributes.position;
-  for (let i = 0; i < p.count; i++) { if (keepTop !== undefined && p.getY(i) > keepTop) continue; p.setXYZ(i, p.getX(i) + (rand() - .5) * amt, p.getY(i) + (rand() - .5) * amt, p.getZ(i) + (rand() - .5) * amt); }
-  geo.computeVertexNormals(); return geo;
+const lens = new URLSearchParams(location.search).get('for');
+let order = lens==='games' ? ['games','ux'] : ['ux','games'];
+let collapseSecond = lens==='ux' || lens==='games';
+const box = document.getElementById('innings');
+
+function ballHTML(p,n,side){
+  const cover = COVERS[p.id] || p.cover;
+  const award = p.award ? `<div class="award">${p.award}<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M1 7 C25 3 50 9 99 4"/></svg></div>` : '';
+  return `<article class="ball ${n%2?'':'alt'}" id="${side}-${n}" data-side="${side}" data-n="${n}">
+    <a class="shot" href="work-${p.id}.html" tabindex="-1" aria-hidden="true" style="--b:${p.bg||'#e9e2d2'}"><div class="clip"><img src="${cover}" alt="" loading="lazy" ${p.pos?`style="object-position:${p.pos}"`:''}></div></a>
+    <div class="txt">
+      <div class="no">ball ${n}</div>
+      <h3><a href="work-${p.id}.html">${p.name}</a></h3>
+      <div class="meta">${p.label}, ${p.year}</div>
+      ${award}
+      <p class="line">${p.line}</p>
+      <a class="pen cs" href="work-${p.id}.html">Read the case study${UL}</a>
+    </div></article>`;
 }
-const mesh = (geo, mat, shadow = true) => { const m = new THREE.Mesh(geo, mat); m.castShadow = shadow; m.receiveShadow = true; return m; };
-function tree(s = 1) {
-  const g = new THREE.Group();
-  const t = ink(mesh(new THREE.CylinderGeometry(.18 * s, .26 * s, 1.6 * s, 6), MAT.trunk), .05); t.position.y = .8 * s; g.add(t);
-  const m = rand() > .5 ? MAT.leaf : MAT.leaf2;
-  [[0, 2.1, 0, 1.15], [.55, 1.7, .25, .8], [-.5, 1.8, -.1, .85]].forEach(([x, y, z, r]) => { const b = ink(mesh(jitter(new THREE.IcosahedronGeometry(r * s, 0), .18 * s), m), .07); b.position.set(x * s, y * s, z * s); g.add(b); });
-  return g;
-}
-const manager = new THREE.LoadingManager(() => done(), (u, a, b) => { $('#loadBar').style.width = (a / b * 100) + '%'; });
-const loader = new THREE.TextureLoader(manager);
-function tex(src, cb) { const t = loader.load(src, cb); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
-
-/* ═══ the islands ═══ */
-const GAP = 25, R = 6.2;
-const islands = stops.map((s, i) => {
-  const x = i * GAP, y = [0, 3, -1.5, 4, .5, 5, 1, 3.5, -1, 4.5, 2, 3][i % 12];
-  const g = new THREE.Group(); g.position.set(x, y, 0);
-  const top = ink(mesh(new THREE.CylinderGeometry(R, R * .95, 1.1, 18, 1), i % 2 ? MAT.grass2 : MAT.grass), .08);
-  top.position.y = -.55; g.add(top);
-  const hgt = 9 + rand() * 4;
-  const under = ink(mesh(jitter(new THREE.ConeGeometry(R * .93, hgt, 9, 3), .9), i % 2 ? MAT.rock2 : MAT.rock), .1);
-  under.rotation.x = Math.PI; under.position.y = -1.1 - hgt / 2; g.add(under);
-  for (let k = 0; k < 3; k++) { const r = ink(mesh(jitter(new THREE.DodecahedronGeometry(.35 + rand() * .4, 0), .12), MAT.rock), .05); r.position.set((rand() - .5) * R * 1.4, 0, 1.6 + rand() * 3); g.add(r); }
-  const t1 = tree(.9 + rand() * .5); t1.position.set(-R * .64, 0, -2.4 - rand()); g.add(t1);
-  if (rand() > .35) { const t2 = tree(.7 + rand() * .4); t2.position.set(R * .72, 0, -1.6); g.add(t2); }
-
-  /* the billboard: the project's own art pasted on a card */
-  if (s.art) {
-    const w = s.kind === 'about' ? 4.2 : 6.4, h = s.kind === 'about' ? 5.2 : 4.8, cy = 1.6 + h / 2;
-    const b = new THREE.Group(); b.position.set(.4, 0, -3.2); b.rotation.z = (rand() - .5) * .05;
-    [-w * .38, w * .38].forEach(px => { const p = mesh(new THREE.BoxGeometry(.18, 1.7, .18), MAT.post); p.position.set(px, .85, 0); b.add(p); });
-    const f = ink(mesh(new THREE.BoxGeometry(w + .5, h + .5, .24), MAT.frame), .08); f.position.y = cy; b.add(f);
-    const bgc = DARK[s.p?.id] || (s.kind === 'about' ? '#f2b134' : null);
-    if (bgc) { const bg = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: bgc })); bg.position.set(0, cy, .125); b.add(bg); }
-    const m = new THREE.MeshBasicMaterial({ transparent: true });
-    const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); pic.position.set(0, cy, .13); b.add(pic);
-    m.map = tex(s.art, t => { const ar = t.image.width / t.image.height, target = w / h;
-      if (bgc) { const sc = ar > target ? [1, target / ar] : [ar / target, 1]; pic.scale.set(sc[0] * .9, sc[1] * .9, 1); if (s.kind === 'about') pic.position.y = cy - (h - h * sc[1] * .9) / 2; }
-      else { t.repeat.set(ar > target ? target / ar : 1, ar > target ? 1 : ar / target); t.offset.set((1 - t.repeat.x) / 2, (1 - t.repeat.y) / 2); } });
-    g.add(b);
-  }
-  if (s.kind === 'contact') { /* a mailbox with its flag up */
-    const bx = new THREE.Group(); bx.position.set(.8, 0, -1.8);
-    const post = mesh(new THREE.BoxGeometry(.28, 2.2, .28), MAT.post); post.position.y = 1.1; bx.add(post);
-    const bod = ink(mesh(new THREE.BoxGeometry(1.9, 1.15, 1.15), toon('#e8553a')), .07); bod.position.y = 2.6; bx.add(bod);
-    const flag = ink(mesh(new THREE.BoxGeometry(.12, .95, .55), MAT.frame), .04); flag.position.set(1.02, 3.15, .3); bx.add(flag);
-    g.add(bx);
-  }
-  scene.add(g);
-  return { x, y, s, g };
-});
-
-/* grapple rings hang above each gap */
-const rings = islands.slice(0, -1).map((a, i) => {
-  const b = islands[i + 1];
-  const r = ink(new THREE.Mesh(new THREE.TorusGeometry(.6, .17, 8, 22), MAT.ring), .05);
-  r.position.set((a.x + b.x) / 2, Math.max(a.y, b.y) + 9.5, 0); scene.add(r);
-  return r;
-});
-
-/* scenery: cut-out islands in layers behind, clouds */
-for (let i = 0; i < 24; i++) {
-  const rr = 3 + rand() * 6, hh = 8 + rand() * 10;
-  const m = mesh(jitter(new THREE.ConeGeometry(rr, hh, 7, 2), 1.2), rand() > .5 ? MAT.rock : MAT.rock2, false);
-  m.rotation.x = Math.PI; m.position.set(-60 + rand() * (islands.length * GAP + 120), -6 + rand() * 30, -70 - rand() * 90); scene.add(m);
-  const cap = mesh(new THREE.CylinderGeometry(rr * 1.02, rr, .9, 9), MAT.grass2, false); cap.position.copy(m.position); cap.position.y += hh / 2; scene.add(cap);
-}
-const clouds = [];
-for (let i = 0; i < 16; i++) {
-  const c = new THREE.Group();
-  for (let k = 0; k < 4; k++) { const b = ink(mesh(new THREE.SphereGeometry(1.4 + rand() * 1.4, 10, 6), MAT.cloud, false), .1); b.position.set(k * 1.8 - 2.7, rand() * .8, rand()); b.scale.y = .62; c.add(b); }
-  c.position.set(-40 + rand() * (islands.length * GAP + 80), 14 + rand() * 16, -16 - rand() * 46); c.userData.v = .25 + rand() * .4; scene.add(c); clouds.push(c);
+function render(){
+  box.innerHTML = order.map((side,k)=>{
+    const S = SIDES[side], collapsed = collapseSecond && k===1;
+    return `<section class="innings ${collapsed?'collapsed':''}" data-side="${side}" aria-labelledby="h-${side}">
+      <div class="inn-h"><h2 id="h-${side}"><small>${k===0?'First':'Second'} innings</small>${S.name}</h2>
+      ${k===0?`<button class="swap pen" data-swap>swap innings${UL}</button>`:''}</div>
+      <p class="pencil">${S.sub} ${S.ids.length} projects.</p>
+      <button class="bat pen" data-bat>Bat anyway?${UL}</button>
+      ${S.ids.map((id,i)=>ballHTML(by(id),i+1,side)).join('')}
+    </section>`;
+  }).join('');
+  bind(); score(order[0],1);
 }
 
-/* ═══ the voxel me, inked ═══ */
-const SKIN = toon('#b47a52'), HAIR = toon('#2a1f1a'), SHIRT = toon('#4a4a36'), JEANS = toon('#3f62a3'), SHOE = toon('#fbf3e1'), GLASS = new THREE.MeshBasicMaterial({ color: '#2a2135' });
-const box = (w, h, d, m, x = 0, y = 0, z = 0, line = .04) => { const b = mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); if (line) ink(b, line); return b; };
-const hero = new THREE.Group(), body = new THREE.Group(); hero.add(body);
-body.add(box(.9, 1, .52, SHIRT, 0, 1.55));
-const head = new THREE.Group(); head.position.y = 2.42; body.add(head);
-head.add(box(.78, .78, .74, SKIN));
-head.add(box(.84, .26, .8, HAIR, 0, .37, 0), box(.84, .5, .2, HAIR, 0, .1, -.32, 0), box(.16, .3, .5, HAIR, -.38, .15, -.1, 0), box(.16, .3, .5, HAIR, .38, .15, -.1, 0), box(.3, .14, .22, HAIR, .18, .52, .2, 0));
-head.add(box(.28, .2, .04, GLASS, -.19, .05, .39, 0), box(.28, .2, .04, GLASS, .19, .05, .39, 0), box(.12, .04, .04, GLASS, 0, .08, .39, 0));
-const legL = new THREE.Group(), legR = new THREE.Group(); legL.position.set(-.22, 1.05, 0); legR.position.set(.22, 1.05, 0);
-legL.add(box(.36, .9, .4, JEANS, 0, -.45), box(.4, .18, .54, SHOE, 0, -.95, .06)); legR.add(box(.36, .9, .4, JEANS, 0, -.45), box(.4, .18, .54, SHOE, 0, -.95, .06));
-const armL = new THREE.Group(), armR = new THREE.Group(); armL.position.set(-.6, 1.95, 0); armR.position.set(.6, 1.95, 0);
-armL.add(box(.28, .4, .3, SHIRT, 0, -.18), box(.24, .55, .26, SKIN, 0, -.62)); armR.add(box(.28, .4, .3, SHIRT, 0, -.18), box(.24, .55, .26, SKIN, 0, -.62));
-body.add(legL, legR, armL, armR);
-hero.scale.setScalar(1.05); scene.add(hero);
+const board = document.getElementById('board'), balls = document.getElementById('balls'), run = document.getElementById('run');
+const bn = document.getElementById('bn'), bs = document.getElementById('bs');
+let state = {side:order[0], n:1};
+function score(side,n){
+  state={side,n};
+  const tot = SIDES[side].ids.length;
+  board.innerHTML = order.map(s=>{
+    const t=SIDES[s].ids.length, done = s===side ? n : (order.indexOf(s)<order.indexOf(side) ? t : 0);
+    return `<div class="${s===side?'now':''}"><span>${SIDES[s].name}</span><span>${done}/${t}</span></div>`;
+  }).join('');
+  balls.innerHTML = SIDES[side].ids.map((id,i)=>`<button data-go="${side}-${i+1}" class="${i+1===n?'on':''}" aria-label="Ball ${i+1}: ${by(id).name}">${i+1}<svg viewBox="0 0 44 44"><path d="M30 6 C44 12 44 34 26 40 C10 44 2 32 4 20 C6 10 16 4 26 5"/></svg></button>`).join('');
+  run.textContent = n; bn.textContent = n; bs.innerHTML = `${SIDES[side].name}<br>${n}/${tot}`;
+  hands.main.set(n); hands.badge.set(n);
+}
+balls.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b) document.getElementById(b.dataset.go).scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
 
-/* rope */
-const rope = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 1, 6), MAT.rope); rope.visible = false; scene.add(rope);
+let io;
+function bind(){
+  io && io.disconnect();
+  io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const d=e.target.dataset; score(d.side,+d.n);} }),{rootMargin:'-45% 0px -45% 0px'});
+  box.querySelectorAll('.ball').forEach(b=>{
+    io.observe(b);
+    const thumbs=()=>{hands.main.set(6);hands.badge.set(6);run.textContent='6';bn.textContent='6';};
+    const back=()=>score(state.side,state.n);
+    b.querySelectorAll('.cs,h3 a,.shot').forEach(a=>{a.addEventListener('mouseenter',thumbs);a.addEventListener('mouseleave',back);a.addEventListener('focus',thumbs);a.addEventListener('blur',back)});
+  });
+  box.querySelector('[data-swap]')?.addEventListener('click',()=>{order.reverse(); render(); document.getElementById('work').scrollIntoView({behavior:RM?'auto':'smooth'})});
+  box.querySelectorAll('[data-bat]').forEach(b=>b.addEventListener('click',()=>{collapseSecond=false; b.closest('.innings').classList.remove('collapsed'); b.remove();}));
+}
+render();
+if(lens){ requestAnimationFrame(()=>document.getElementById('work').scrollIntoView()); }
 
-/* ═══ physics, in the x-y plane ═══ */
-const P = { x: 0, y: 0, vx: 0, vy: 0, on: 0, face: 1, jumps: 0, hook: null, last: 0, t: 0, flight: 0 };
-const G = -38, RUN = 10, JUMP = 15.5;
-const keys = { left: false, right: false, hook: false };
-let playing = false, here = -1; const seen = new Set();
-function placeOn(i) { const isl = islands[i]; P.x = isl.x - 2; P.y = isl.y; P.vx = P.vy = 0; P.on = i + 1; P.jumps = 0; P.hook = null; P.last = i; }
-placeOn(0);
-function ground(px, py, prevY) {
-  for (let i = 0; i < islands.length; i++) { const isl = islands[i]; if (Math.abs(px - isl.x) < R - .3 && prevY >= isl.y - .05 && py <= isl.y) return i; }
-  return -1;
-}
-function tryHook() {
-  if (P.hook) return;
-  let best = -1, bd = 1e9;
-  rings.forEach((r, i) => { const dx = r.position.x - P.x, dy = r.position.y - (P.y + 1.8), d = Math.hypot(dx, dy); if (d < 17 && dy > -2 && d < bd) { bd = d; best = i; } });
-  if (best < 0) { flash('Get closer to a ring, then hook.'); return; }
-  const r = rings[best];
-  P.hook = { r, len: Math.hypot(r.position.x - P.x, r.position.y - (P.y + 1.8)) }; P.on = 0; P.jumps = 1; P.vx = P.vy = 0;
-}
-function release() { if (!P.hook) return; P.hook = null; P.vy += 3; }
-function jump() {
-  if (P.hook) { release(); P.vy = Math.max(P.vy, 9); return; }
-  if (P.on || P.jumps < 2) { P.vy = P.on ? JUMP : JUMP * .85; P.on = 0; P.jumps++; }
-}
-let touchHook = false, mouseHook = false;
-function step(dt) {
-  P.t += dt;
-  const want = playing ? (keys.right ? 1 : 0) - (keys.left ? 1 : 0) : 0;
-  if (want) P.face = want;
-  if (P.hook) {
-    /* the hook zips you up to the ring, then flings you onto the next island */
-    const ax = P.hook.r.position.x, ay = P.hook.r.position.y - 2.6;
-    const dx = ax - P.x, dy = ay - P.y, d = Math.hypot(dx, dy), sp = 30;
-    if (d > sp * dt) { P.x += dx / d * sp * dt; P.y += dy / d * sp * dt; }
-    else {
-      const dir = want || P.face;
-      let tgt = null; for (const isl of islands) if ((isl.x - ax) * dir > 0 && (!tgt || Math.abs(isl.x - ax) < Math.abs(tgt.x - ax))) tgt = isl;
-      P.hook = null;
-      if (tgt) { const T = .85, tx = tgt.x - dir * 1.5, ty = tgt.y + .2; P.vx = (tx - P.x) / T; P.vy = (ty - P.y - .5 * G * T * T) / T; P.flight = T; }
-      else { P.vx = dir * 6; P.vy = 8; }
-      P.face = dir;
+const badge = document.getElementById('badge');
+new IntersectionObserver(es=>es.forEach(e=>badge.classList.toggle('show',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}).observe(box);
+
+/* the toss */
+const stage = document.getElementById('stage'), result = document.getElementById('result');
+const nYou = document.getElementById('nYou'), nMe = document.getElementById('nMe');
+const RING1='<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M10 6 C40 -2 92 2 96 18 C100 34 60 40 30 37 C6 35 -2 24 4 14 C8 8 18 4 26 4"/></svg>';
+const RING2='<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M86 5 C56 -2 8 2 4 18 C0 34 40 40 70 37 C94 35 102 24 96 14 C92 8 82 4 74 5"/></svg>';
+let tossing=false;
+document.querySelectorAll('[data-call]').forEach(b=>b.addEventListener('click',()=>{
+  if(tossing) return; tossing=true;
+  const call=b.dataset.call;
+  stage.classList.remove('shown'); hands.you.set(0); hands.me.set(0);
+  result.innerHTML = '<span class="pencil">1, 2, 3...</span>';
+  const you=1+Math.floor(Math.random()*6), me=1+Math.floor(Math.random()*6);
+  [hands.you.svg, hands.me.svg].forEach(s=>{s.classList.remove('pump'); void s.getBoundingClientRect(); if(!RM) s.classList.add('pump');});
+  setTimeout(()=>{
+    hands.you.set(you); hands.me.set(me); nYou.textContent=you; nMe.textContent=me; stage.classList.add('shown');
+    const sum=you+me, par=sum%2?'odd':'even', won=par===call;
+    if(won){
+      result.innerHTML = `<div class="sum">${you} + ${me} = ${sum}, ${par}.</div>You won the toss. Who bats first?<div class="pick">
+        <button class="btn-h red" data-first="ux">UX${RING1}</button><button class="btn-h red" data-first="games">games${RING2}</button></div>`;
+    } else {
+      const first = Math.random()<.5?'ux':'games';
+      result.innerHTML = `<div class="sum">${you} + ${me} = ${sum}, ${par}.</div>I won the toss, so ${SIDES[first].name} bats first. <button class="pen" data-first="${first}">See it${UL}</button>`;
     }
-  } else if (P.on) {
-    const isl = islands[P.on - 1];
-    P.vx = lerp(P.vx, want * RUN, 1 - Math.exp(-dt * 14));
-    P.x += P.vx * dt; P.y = isl.y;
-    if (Math.abs(P.x - isl.x) > R - .3) { P.on = 0; P.jumps = 1; }
-  } else {
-    if (P.flight > 0) P.flight -= dt; else P.vx = lerp(P.vx, want ? want * RUN : P.vx, 1 - Math.exp(-dt * 3));
-    const prevY = P.y; P.vy = Math.max(P.vy + G * dt, -40); P.x += P.vx * dt; P.y += P.vy * dt;
-    if (P.vy <= 0) { const g = ground(P.x, P.y, prevY); if (g >= 0) { P.y = islands[g].y; P.vy = 0; P.vx *= .3; P.flight = 0; P.on = g + 1; P.jumps = 0; land(g); } }
-    if (P.y < -30) { splash(); placeOn(P.last); }
-  }
-}
-function land(i) { P.last = i; if (i !== here) arrive(i); }
-
-/* ═══ the UX layer: what you see when you land ═══ */
-const panel = $('#panel');
-const dots = $('#dots'); dots.innerHTML = stops.map(() => '<i></i>').join('');
-function arrive(i) {
-  here = i; seen.add(i);
-  [...dots.children].forEach((d, k) => { d.classList.toggle('seen', seen.has(k)); d.classList.toggle('here', k === i); });
-  if (!playing) return;
-  const s = stops[i], n = stops[i + 1];
-  const next = n ? `<span class="nx px">NEXT: ${n.kind === 'work' ? esc(n.p.name.toUpperCase()) : n.kind === 'about' ? 'ABOUT ME' : 'SAY HI'} →</span>` : '';
-  if (s.kind === 'work') {
-    const p = s.p;
-    panel.innerHTML = `<div class="tg"><span class="tag ${p.type}">${TAG[p.type]}</span>${p.award ? `<span class="tag aw">${esc(p.award)}</span>` : ''}</div>
-      <h2>${esc(p.name)}</h2><p class="meta">${esc(p.label)}, ${esc(p.year)}</p><p class="ln">${esc(p.line)}</p>
-      <div class="acts"><a class="btn solid" href="work-${p.id}.html">Open the case study</a>${next}</div>`;
-  } else if (s.kind === 'about') {
-    panel.innerHTML = `<div class="tg"><span class="tag me">ABOUT</span></div><h2>Hi, I'm Anish.</h2>
-      <p class="ln">From Mumbai, studying Interactive Design and Game Development at SCAD with a minor in UX. I started out editing films, taught myself graphic design, then found UX. Games came last, and they use everything before them.</p>
-      <dl><dt>Builds games in</dt><dd>Unity, Unreal Engine, Twine</dd><dt>Designs in</dt><dd>Figma, then HTML, CSS and JS</dd><dt>Also</dt><dd>Lead voice in Extra Credit Ghost Club. I build portfolio sites too.</dd></dl>
-      <div class="acts"><a class="btn solid" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="btn ghost" href="portfolios.html">Portfolio sites</a>${next}</div>`;
-  } else {
-    panel.innerHTML = `<div class="tg"><span class="tag me">CONTACT</span></div><h2>You made it. Let's make something.</h2>
-      <p class="ln">I'm looking for UX and game design roles. Email is the fastest way to reach me.</p>
-      <div class="acts"><a class="btn solid" href="mailto:anishgoel.design@gmail.com">anishgoel.design@gmail.com</a><a class="btn ghost" href="https://linkedin.com/in/anishg-design" target="_blank" rel="noopener">LinkedIn</a></div>`;
-  }
-  panel.classList.add('show');
-}
-let flashT = 0;
-function flash(msg) { panel.innerHTML = `<p class="px" style="font-size:12px">${esc(msg)}</p>`; panel.classList.add('show'); clearTimeout(flashT); flashT = setTimeout(() => here >= 0 && arrive(here), 1400); }
-
-/* ═══ paper confetti on landing, a splash in the sea ═══ */
-const sparks = [], sparkGeo = new THREE.PlaneGeometry(.22, .22);
-const COLS = ['#e8553a', '#f2b134', '#fbf3e1', '#3f6fd8'].map(c => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
-function burst(x, y, n, mats = COLS) { if (still) return; for (let i = 0; i < n; i++) { const m = new THREE.Mesh(sparkGeo, mats[i % mats.length]); m.position.set(x, y, (Math.random() - .5)); scene.add(m); sparks.push({ m, vx: (Math.random() - .5) * 7, vy: 2 + Math.random() * 6, r: Math.random() * 10, life: .9 }); } }
-function splash() { burst(P.x, -33, 26, [new THREE.MeshBasicMaterial({ color: '#fbf3e1', side: THREE.DoubleSide })]); flash('Splash. Back to the last island.'); }
-
-/* ═══ animating the voxel me ═══ */
-let wasOn = true;
-function animate(dt) {
-  hero.position.set(P.x, P.y, 0);
-  hero.rotation.y = lerp(hero.rotation.y, P.face > 0 ? Math.PI * .5 - .4 : -Math.PI * .5 + .4, 1 - Math.exp(-dt * 10));
-  const sp = Math.abs(P.vx), t = P.t;
-  if (P.hook) { armR.rotation.x = lerp(armR.rotation.x, -Math.PI * .95, .3); armL.rotation.x = lerp(armL.rotation.x, -.4, .2); legL.rotation.x = lerp(legL.rotation.x, .5, .2); legR.rotation.x = lerp(legR.rotation.x, -.3, .2); }
-  else if (!P.on) { armR.rotation.x = lerp(armR.rotation.x, -2.4, .2); armL.rotation.x = lerp(armL.rotation.x, -2.4, .2); legL.rotation.x = lerp(legL.rotation.x, .6, .2); legR.rotation.x = lerp(legR.rotation.x, -.2, .2); }
-  else if (sp > .6) { const a = Math.sin(t * 15) * .9; legL.rotation.x = a; legR.rotation.x = -a; armL.rotation.x = -a * .8; armR.rotation.x = a * .8; body.position.y = Math.abs(Math.cos(t * 15)) * .12; }
-  else { [legL, legR, armL, armR].forEach(l => l.rotation.x = lerp(l.rotation.x, 0, .2)); body.position.y = Math.sin(t * 2.4) * .03; head.rotation.z = Math.sin(t * 1.2) * .04; }
-  if (P.on && !wasOn) burst(P.x, P.y + .2, 12);
-  wasOn = !!P.on;
-  if (P.hook) {
-    const hand = new THREE.Vector3(); armR.children[1].getWorldPosition(hand);
-    const a = P.hook.r.position, mid = hand.clone().add(a).multiplyScalar(.5), len = hand.distanceTo(a);
-    rope.visible = true; rope.position.copy(mid); rope.scale.set(1, len, 1); rope.lookAt(a); rope.rotateX(Math.PI / 2);
-  } else rope.visible = false;
-}
-
-/* ═══ camera ═══ */
-const cam = { x: 0, y: 6, z: 34 };
-function frameCam(dt, intro) {
-  const mobile = innerWidth < 720;
-  const tx = intro ? P.x + (mobile ? 1 : 9) : P.x + P.face * 3 + (mobile ? 0 : 3), ty = mobile ? (intro ? P.y + 3.5 : P.y + 1.5) : (intro ? P.y + 4.5 : P.y + 4), tz = mobile ? (intro ? 40 : 46) : intro ? 31 : 35;
-  const k = 1 - Math.exp(-dt * (intro ? 1.6 : 4));
-  cam.x = lerp(cam.x, tx, k); cam.y = lerp(cam.y, ty, k); cam.z = lerp(cam.z, tz, k);
-  camera.position.set(cam.x, cam.y + 2.5, cam.z); camera.lookAt(cam.x, cam.y, 0);
-  sun.position.set(cam.x + 30, 60, 40); sun.target.position.set(cam.x, 0, 0);
-}
-
-/* ═══ loop ═══ */
-function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
-addEventListener('resize', resize); resize();
-const clock = new THREE.Clock();
-function frame() {
-  const dt = Math.min(clock.getDelta(), 1 / 30);
-  let acc = dt; while (acc > 0) { const s = Math.min(acc, 1 / 120); step(s); acc -= s; }
-  if (P.on && P.on - 1 !== here) arrive(P.on - 1);
-  animate(dt); frameCam(dt, !playing);
-  const t = clock.elapsedTime;
-  rings.forEach((r, i) => { r.rotation.y = t * 1.3 + i; });
-  clouds.forEach(c => { c.position.x += c.userData.v * dt; });
-  if (!still) { const p = seaGeo.attributes.position; for (let i = 0; i < p.count; i++) { const x = seaBase[i * 3], z = seaBase[i * 3 + 2]; p.setY(i, Math.sin(x * .05 + t * .8) * .9 + Math.cos(z * .08 + t * .6) * .7); } p.needsUpdate = true; seaGeo.computeVertexNormals(); }
-  for (let i = sparks.length - 1; i >= 0; i--) { const s = sparks[i]; s.life -= dt; s.vy += G * .3 * dt; s.m.position.x += s.vx * dt; s.m.position.y += s.vy * dt; s.m.rotation.set(s.r += dt * 8, s.r * .7, 0); if (s.life <= 0) { scene.remove(s.m); sparks.splice(i, 1); } }
-  renderer.render(scene, camera);
-  requestAnimationFrame(frame);
-}
-
-/* ═══ start ═══ */
-let started = false;
-function done() { if (started) return; started = true; $('#load').classList.add('done'); }
-setTimeout(done, 6000);
-function play() { playing = true; document.body.classList.add('playing'); $('#title').classList.add('gone'); closeList(); here = -1; arrive(P.on ? P.on - 1 : P.last); }
-$('#playBtn').addEventListener('click', play);
-
-/* ═══ input ═══ */
-addEventListener('keydown', e => {
-  if (document.body.classList.contains('list')) { if (e.key === 'Escape') closeList(); return; }
-  const k = e.key;
-  if (!playing) { if (k === 'Enter' && document.activeElement === document.body) play(); return; }
-  if (k === 'ArrowLeft' || k === 'a' || k === 'A') { keys.left = true; e.preventDefault(); }
-  else if (k === 'ArrowRight' || k === 'd' || k === 'D') { keys.right = true; e.preventDefault(); }
-  else if (k === ' ' || k === 'ArrowUp' || k === 'w' || k === 'W') { if (!e.repeat) jump(); e.preventDefault(); }
-  else if (k === 'Shift' || k === 'x' || k === 'X' || k === 'k' || k === 'K') { if (!e.repeat) { keys.hook = true; tryHook(); } e.preventDefault(); }
-});
-addEventListener('keyup', e => {
-  const k = e.key;
-  if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.left = false;
-  if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.right = false;
-  if (k === 'Shift' || k === 'x' || k === 'X' || k === 'k' || k === 'K') keys.hook = false;
-});
-canvas.addEventListener('pointerdown', e => { if (!playing || e.pointerType === 'touch') return; mouseHook = true; tryHook(); });
-addEventListener('pointerup', e => { if (e.pointerType !== 'touch') mouseHook = false; });
-document.querySelectorAll('.pad button').forEach(b => {
-  const k = b.dataset.k;
-  const down = e => { e.preventDefault(); b.classList.add('on'); if (k === 'left' || k === 'right') keys[k] = true; else if (k === 'jump') jump(); else { touchHook = true; tryHook(); } };
-  const up = e => { e.preventDefault(); b.classList.remove('on'); if (k === 'left' || k === 'right') keys[k] = false; if (k === 'hook') touchHook = false; };
-  b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
-});
-
-requestAnimationFrame(frame);
-window.__game = { P, islands, rings, keys, play };
+    result.querySelectorAll('[data-first]').forEach(x=>x.addEventListener('click',()=>{
+      const f=x.dataset.first; order=[f, f==='ux'?'games':'ux']; render();
+      document.getElementById('work').scrollIntoView({behavior:RM?'auto':'smooth'});
+    }));
+    tossing=false;
+  }, RM?0:1000);
+}));
+})();
 </script>
 </body>
 </html>
