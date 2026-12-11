@@ -1,15 +1,17 @@
 // UX world: the Figma app in dark theme, turned into a 3D place.
-// The canvas is the floor, the Layers and Design panels are slabs standing in the world,
-// the top bar floats overhead, and the frames orbit on the canvas between them.
-// Layout is computed from the camera frustum so panels and frames never overlap.
+// Panels, buttons and every word are real geometry: text is extruded from the font outlines
+// (Inter for UI and small text, Anish's handwriting only for big names). Layout is computed
+// from the camera frustum and text is wrapped to its panel, so nothing overlaps.
+// On phones the 3D panels give way to an HTML bottom sheet; the frames stay 3D and swipe.
 import * as THREE from './three.module.min.js';
+import { loadFont, text3D, wrap, measure } from './text3d.js';
 
-const BG = 0x1e1e1e, PANEL = '#2c2c2c', LINE = '#3a3a3a', TXT = '#e6e6e6', MUTED = '#9a9a9a', BLUE = '#0d99ff';
-const F = s => `${s}px Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`;
-const HANDF = s => `${s}px "Anish Hand"`;
+const BG = 0x1e1e1e, BLUE = 0x0d99ff;
 
-export function startUX({ canvas, projects, onActive, onOpen }) {
+export async function startUX({ canvas, projects, onActive, onOpen }) {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [UI, HAND] = await Promise.all([loadFont('fonts/hand/inter-glyphs.json'), loadFont('fonts/hand/hand-glyphs.json')]);
+
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -18,28 +20,42 @@ export function startUX({ canvas, projects, onActive, onOpen }) {
   scene.background = new THREE.Color(BG);
   scene.fog = new THREE.Fog(BG, 18, 40);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-  scene.add(new THREE.AmbientLight(0xffffff, 1.25));
-  const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(-4, 9, 8); key.castShadow = true;
+  scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-5, 8, 10); key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14 }); key.shadow.radius = 8; scene.add(key);
+  const rim = new THREE.DirectionalLight(0x8ab8ff, .6); rim.position.set(6, 3, -6); scene.add(rim);
 
-  // ---------- helpers ----------
-  const tex = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return { c, x: c.getContext('2d'), t }; };
-  const rr = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
-  function slab(w, h, d, texture) { // a panel with real thickness; the front face carries the UI
-    const side = new THREE.MeshStandardMaterial({ color: 0x262626, roughness: .9 });
-    const face = new THREE.MeshStandardMaterial({ map: texture, roughness: .85 });
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [side, side, side, side, face, side]); m.castShadow = true; return m;
+  // ---------- materials ----------
+  const M = {};
+  const mat = (c, e = .25, r = .55) => M[c + '|' + e] || (M[c + '|' + e] = new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: e, roughness: r, metalness: .05 }));
+  const TXT = mat(0xe6e6e6, .35), WHITE = mat(0xffffff, .5), MUTED = mat(0x9a9a9a, .25), PANEL = mat(0x2c2c2c, 0, .85), FIELD = mat(0x383838, .05, .8),
+    LINE = mat(0x3d3d3d, .05), BLU = mat(BLUE, .45, .4), BLUT = new THREE.MeshStandardMaterial({ color: BLUE, transparent: true, opacity: .26, roughness: .6 }),
+    ORANGE = mat(0xff8a65, .4), ORT = new THREE.MeshStandardMaterial({ color: 0xf24e1e, transparent: true, opacity: .22 });
+
+  function rbox(w, h, d, r, m) {
+    const s = new THREE.Shape(), x = -w / 2, y = -h / 2; r = Math.max(.001, Math.min(r, w / 2, h / 2));
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+    const bev = Math.min(d * .3, .02, h * .2);
+    const g = new THREE.ExtrudeGeometry(s, { depth: Math.max(.002, d - bev * 2), bevelEnabled: bev > .001, bevelThickness: bev, bevelSize: bev, bevelSegments: 2, curveSegments: 6 });
+    g.translate(0, 0, -d / 2 + bev);
+    const mesh = new THREE.Mesh(g, m); mesh.castShadow = true; mesh.receiveShadow = true; return mesh;
   }
-  function label(text, w, h, draw) { const T = tex(w, h); draw(T.x, w, h, text); T.t.needsUpdate = true; return T.t; }
+  function put(group, font, str, size, m, x, y, z, opts = {}) {
+    const t = text3D(font, str, m, { size, depth: opts.depth ?? size * .22, curve: font === HAND ? 2 : 4, align: opts.align || 'left' });
+    t.position.set(x, y - size * .78, z); group.add(t); return t;
+  }
+  const disposeGroup = g => { g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); g.clear(); };
 
-  // ---------- floor: the dark canvas with its dot grid ----------
-  const floorMat = new THREE.ShaderMaterial({
+  // ---------- floor ----------
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.ShaderMaterial({
     transparent: true,
     vertexShader: `varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
     fragmentShader: `varying vec3 vW; void main(){ vec2 g=fract(vW.xz*1.5)-.5; float d=smoothstep(.06,.035,length(g)); float f=smoothstep(28.,5.,length(vW.xz)); gl_FragColor=vec4(vec3(.42),d*.5*f); }`
-  });
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), floorMat); floor.rotation.x = -Math.PI / 2; floor.position.y = -1.3; scene.add(floor);
-  const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.ShadowMaterial({ opacity: .35 })); shadowFloor.rotation.x = -Math.PI / 2; shadowFloor.position.y = -1.29; shadowFloor.receiveShadow = true; scene.add(shadowFloor);
+  }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -1.3; scene.add(floor);
+  const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.ShadowMaterial({ opacity: .35 }));
+  shadowFloor.rotation.x = -Math.PI / 2; shadowFloor.position.y = -1.29; shadowFloor.receiveShadow = true; scene.add(shadowFloor);
 
   // ---------- frames, orbiting ----------
   const ring = new THREE.Group(); scene.add(ring);
@@ -48,7 +64,7 @@ export function startUX({ canvas, projects, onActive, onOpen }) {
   const frames = projects.map((p, i) => {
     const g = new THREE.Group();
     const t = loader.load(p.cover); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-    const mat = new THREE.ShaderMaterial({
+    const fm = new THREE.ShaderMaterial({
       uniforms: { map: { value: t }, uBend: { value: 0 }, uDim: { value: 0 }, uBg: { value: new THREE.Color(p.bg || '#111') } },
       vertexShader: `uniform float uBend; varying vec2 vUv; void main(){ vUv=uv; vec3 q=position; q.z-=uBend*q.x*q.x*.12; gl_Position=projectionMatrix*modelViewMatrix*vec4(q,1.); }`,
       fragmentShader: `uniform sampler2D map; uniform float uDim; uniform vec3 uBg; varying vec2 vUv;
@@ -56,119 +72,124 @@ export function startUX({ canvas, projects, onActive, onOpen }) {
 #include <colorspace_fragment>
         }`
     });
-    const img = new THREE.Mesh(new THREE.PlaneGeometry(FW, FH, 24, 1), mat); img.position.z = .031; g.add(img);
-    const back = new THREE.Mesh(new THREE.BoxGeometry(FW, FH, .06), new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: .8 })); back.castShadow = true; g.add(back);
-    const tab = new THREE.Mesh(new THREE.PlaneGeometry(2.2, .26), new THREE.MeshBasicMaterial({ transparent: true, map: label(p.name, 560, 66, (x, w, h, s) => { x.font = F(30); x.fillStyle = MUTED; x.textBaseline = 'middle'; x.fillText(s, 2, h / 2); }) }));
-    tab.position.set(-FW / 2 + 1.1, FH / 2 + .2, .03); g.add(tab);
+    const img = new THREE.Mesh(new THREE.PlaneGeometry(FW, FH, 24, 1), fm); img.position.z = .036; g.add(img);
+    g.add(rbox(FW + .02, FH + .02, .07, .03, mat(0x2a2a2a, 0, .8)));
+    const tab = put(g, UI, p.name, .17, MUTED, -FW / 2, FH / 2 + .38, 0);
     const sel = new THREE.Group();
-    sel.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(FW + .05, FH + .05)), new THREE.LineBasicMaterial({ color: BLUE })));
-    const hg = new THREE.PlaneGeometry(.13, .13), hm = new THREE.MeshBasicMaterial({ color: 0xffffff }), he = new THREE.LineBasicMaterial({ color: BLUE });
-    for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]]) { const h = new THREE.Mesh(hg, hm); h.position.set(a * (FW / 2 + .025), b * (FH / 2 + .025), .04); sel.add(h); const e = new THREE.LineSegments(new THREE.EdgesGeometry(hg), he); e.position.copy(h.position); sel.add(e); }
-    const pill = new THREE.Mesh(new THREE.PlaneGeometry(1.25, .28), new THREE.MeshBasicMaterial({ transparent: true, map: label(p.size, 320, 72, (x, w, h, s) => { x.fillStyle = BLUE; rr(x, 0, 0, w, h, 14); x.fill(); x.font = F(28); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, w / 2, h / 2 + 1); }) }));
-    pill.position.set(-FW / 2 + .62, -FH / 2 - .3, .04); sel.add(pill); sel.visible = false; g.add(sel);
-    // a comment pin with Anish's avatar, the note in his handwriting
-    const pin = new THREE.Mesh(new THREE.PlaneGeometry(1.7, .62), new THREE.MeshBasicMaterial({ transparent: true, map: label(p.note, 680, 248, (x, w, h, s) => {
-      x.fillStyle = '#383838'; rr(x, 4, 4, w - 8, h - 8, 34); x.fill(); x.strokeStyle = '#4a4a4a'; x.lineWidth = 3; x.stroke();
-      x.fillStyle = '#f24e1e'; x.beginPath(); x.arc(64, 68, 34, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = F(32); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('A', 64, 70);
-      x.textAlign = 'left'; x.font = F(24); x.fillStyle = MUTED; x.fillText('Anish · just now', 116, 52);
-      x.font = HANDF(40); x.fillStyle = TXT; const words = s.split(' '); let line = '', y = 108;
-      for (const wd of words) { const tt = line ? line + ' ' + wd : wd; if (x.measureText(tt).width > w - 150) { x.fillText(line, 116, y); y += 46; line = wd; } else line = tt; } x.fillText(line, 116, y);
-    }) }));
-    pin.position.set(FW / 2 - .85, -FH / 2 - .45, .12); g.add(pin);
+    sel.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(FW + .06, FH + .06)), new THREE.LineBasicMaterial({ color: BLUE })));
+    for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]]) {
+      const h = rbox(.15, .15, .05, .02, mat(0xffffff, .5)); h.position.set(a * (FW / 2 + .03), b * (FH / 2 + .03), .06); sel.add(h);
+    }
+    const pw = measure(UI, p.size, .14) + .3, pill = rbox(pw, .3, .06, .1, BLU); pill.position.set(-FW / 2 + pw / 2, -FH / 2 - .32, .04); sel.add(pill);
+    put(sel, UI, p.size, .14, WHITE, -FW / 2 + .15, -FH / 2 - .32 + .08, .08);
+    // comment pin: avatar + Anish's note (small text, so Inter)
+    const pin = new THREE.Group();
+    const lines = wrap(UI, p.note, .13, 2.15).slice(0, 2), ph = .36 + lines.length * .2;
+    const card = rbox(2.75, ph, .07, .12, mat(0x383838, .05, .8)); card.position.set(0, -ph / 2, 0); pin.add(card);
+    const av = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .05, 24), mat(0xf24e1e, .4)); av.rotation.x = Math.PI / 2; av.position.set(-1.16, -.2, .05); pin.add(av);
+    put(pin, UI, 'A', .14, WHITE, -1.21, -.13, .08);
+    put(pin, UI, 'Anish · just now', .1, MUTED, -.92, -.08, .04);
+    lines.forEach((ln, k) => put(pin, UI, ln, .13, TXT, -.92, -.24 - k * .2, .04));
+    pin.position.set(FW / 2 - 1.375, -FH / 2 - .2, .1); sel.add(pin);
+    sel.visible = false; g.add(sel);
     const a = i * step; g.position.set(Math.sin(a) * R, .85, Math.cos(a) * R); g.rotation.y = a; ring.add(g);
-    return { g, mat, sel, pin, img };
+    return { g, fm, sel, pin, img, tab, a };
   });
 
-  // ---------- the Figma UI as objects in the world ----------
-  const PW = 3.3, PH = 4.9;
-  const layersT = tex(660, 980), designT = tex(660, 980), topT = tex(2000, 120);
-  const layers = slab(PW, PH, .14, layersT.t); scene.add(layers);
-  const design = slab(PW, PH, .14, designT.t); scene.add(design);
-  const topbar = slab(12, .72, .1, topT.t); scene.add(topbar);
-  let openRect = null, rowRects = [];
-  function drawTop() {
-    const { x, c } = topT, w = c.width, h = c.height;
-    x.fillStyle = PANEL; rr(x, 0, 0, w, h, 28); x.fill(); x.textBaseline = 'middle';
-    x.save(); x.translate(56, h / 2); [[0, -16], [0, 0], [0, 16], [16, -16], [16, 0]].forEach(([a, b], k) => { x.fillStyle = ['#f24e1e', '#a259ff', '#1abcfe', '#ff7262', '#0acf83'][k]; x.beginPath(); x.arc(a, b, 8, 0, 7); x.fill(); }); x.restore();
-    x.fillStyle = MUTED; x.font = F(34); x.fillText("Anish's files  /", 120, h / 2); x.fillStyle = TXT; x.fillText('UX', 370, h / 2);
-    ['#f24e1e', '#14ae5c', '#9747ff'].forEach((col, k) => { x.fillStyle = col; x.beginPath(); x.arc(w - 560 + k * 46, h / 2, 24, 0, 7); x.fill(); x.strokeStyle = PANEL; x.lineWidth = 6; x.stroke(); });
-    x.fillStyle = '#3a3a3a'; rr(x, w - 380, 26, 130, 68, 14); x.fill(); x.fillStyle = TXT; x.font = F(32); x.beginPath(); x.moveTo(w - 330, 42); x.lineTo(w - 300, 60); x.lineTo(w - 330, 78); x.closePath(); x.fill();
-    x.fillStyle = BLUE; rr(x, w - 230, 26, 180, 68, 14); x.fill(); x.fillStyle = '#fff'; x.fillText('Share', w - 182, h / 2 + 1);
-    topT.t.needsUpdate = true;
-  }
-  function drawLayers(active) {
-    const { x, c } = layersT, w = c.width, h = c.height; x.clearRect(0, 0, w, h);
-    x.fillStyle = PANEL; rr(x, 0, 0, w, h, 34); x.fill();
-    x.font = F(32); x.fillStyle = TXT; x.textBaseline = 'middle'; x.fillText('Pages', 40, 64);
-    x.fillStyle = '#383838'; rr(x, 20, 100, w - 40, 66, 12); x.fill(); x.fillStyle = TXT; x.fillText('UX', 70, 133);
-    x.fillStyle = MUTED; x.fillText('Game design', 70, 205); x.font = F(24); x.fillText('soon', w - 110, 205);
-    x.fillStyle = LINE; x.fillRect(0, 250, w, 3);
-    x.font = F(32); x.fillStyle = TXT; x.fillText('Layers', 40, 304);
-    rowRects = [];
+  // ---------- the Figma UI, built in 3D (desktop) ----------
+  const PW = 3.3, PH = 4.9, PD = .14, FZ = PD / 2 + .004, X0 = -PW / 2 + .2;
+  const layers = new THREE.Group(), design = new THREE.Group(), topbar = new THREE.Group();
+  scene.add(layers, design, topbar);
+  const clickables = [];
+
+  layers.add(rbox(PW, PH, PD, .16, PANEL));
+  { let y = PH / 2 - .22;
+    put(layers, UI, 'Pages', .15, TXT, X0, y, FZ); y -= .36;
+    const pg = rbox(PW - .3, .34, .03, .07, FIELD); pg.position.set(0, y - .17, FZ); layers.add(pg);
+    put(layers, UI, 'UX', .14, TXT, X0 + .25, y - .07, FZ + .015); y -= .44;
+    put(layers, UI, 'Game design', .14, MUTED, X0 + .25, y - .07, FZ); put(layers, UI, 'soon', .1, MUTED, PW / 2 - .2, y - .1, FZ, { align: 'right' }); y -= .44;
+    const dv = rbox(PW, .012, .01, 0, LINE); dv.position.set(0, y, FZ); layers.add(dv); y -= .18;
+    put(layers, UI, 'Layers', .15, TXT, X0, y, FZ); y -= .36;
+    layers.userData.rowY = [];
     projects.forEach((p, i) => {
-      const y = 350 + i * 96;
-      if (i === active) { x.fillStyle = 'rgba(13,153,255,.22)'; rr(x, 16, y, w - 32, 80, 12); x.fill(); }
-      x.strokeStyle = i === active ? BLUE : MUTED; x.lineWidth = 3; x.strokeRect(46, y + 26, 28, 28); x.beginPath(); x.moveTo(46, y + 36); x.lineTo(74, y + 36); x.moveTo(56, y + 26); x.lineTo(56, y + 54); x.stroke();
-      x.fillStyle = i === active ? '#fff' : TXT; x.font = F(32); x.fillText(p.name, 100, y + 41);
-      x.fillStyle = MUTED; x.font = F(24); x.fillText(p.size, w - 40 - x.measureText(p.size).width, y + 41);
-      rowRects.push([16 / w, y / h, (w - 16) / w, (y + 80) / h]);
+      const ry = y - i * .46;
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(PW - .3, .4, .02), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(0, ry - .2, FZ); hit.userData.go = i; layers.add(hit); clickables.push(hit);
+      const ic = rbox(.16, .16, .03, .02, MUTED); ic.position.set(X0 + .12, ry - .2, FZ); layers.add(ic);
+      put(layers, UI, p.name, .14, TXT, X0 + .35, ry - .12, FZ);
+      put(layers, UI, p.size, .1, MUTED, PW / 2 - .2, ry - .15, FZ, { align: 'right' });
+      layers.userData.rowY.push(ry - .2);
     });
-    x.fillStyle = MUTED; x.font = HANDF(34); x.fillText('click a layer, or drag', 40, h - 50);
-    layersT.t.needsUpdate = true;
+    const hl = rbox(PW - .3, .4, .02, .07, BLUT); hl.position.set(0, layers.userData.rowY[0], FZ + .002); layers.add(hl); layers.userData.hl = hl;
+    put(layers, UI, 'Click a layer, or drag the canvas', .1, MUTED, X0, -PH / 2 + .4, FZ);
   }
-  function wrap(x, text, mw) { const out = []; let line = ''; for (const wd of text.split(' ')) { const t = line ? line + ' ' + wd : wd; if (x.measureText(t).width > mw) { out.push(line); line = wd; } else line = t; } out.push(line); return out; }
-  function drawDesign(i) {
-    const p = projects[i], { x, c } = designT, w = c.width, h = c.height; x.clearRect(0, 0, w, h);
-    x.fillStyle = PANEL; rr(x, 0, 0, w, h, 34); x.fill(); x.textBaseline = 'middle';
-    x.font = F(32); x.fillStyle = TXT; x.fillText('Design', 40, 64); x.fillStyle = MUTED; x.fillText('Prototype', 190, 64);
-    x.fillStyle = LINE; x.fillRect(0, 108, w, 3);
-    x.font = F(24); x.fillStyle = MUTED; x.fillText('Frame', 40, 150);
-    x.font = HANDF(76); x.fillStyle = '#fff'; x.fillText(p.name, 40, 214);
-    x.font = F(24); x.fillStyle = MUTED; x.fillText('W', 40, 290); x.fillText('H', 330, 290);
+
+  design.add(rbox(PW, PH, PD, .16, PANEL));
+  const dyn = new THREE.Group(); design.add(dyn);
+  let openBtn = null;
+  function buildDesign(i) {
+    const p = projects[i]; disposeGroup(dyn); let y = PH / 2 - .22;
+    put(dyn, UI, 'Design', .15, WHITE, X0, y, FZ); put(dyn, UI, 'Prototype', .15, MUTED, X0 + .85, y, FZ); y -= .36;
+    const d1 = rbox(PW, .012, .01, 0, LINE); d1.position.set(0, y, FZ); dyn.add(d1); y -= .2;
+    put(dyn, UI, 'Frame', .1, MUTED, X0, y, FZ); y -= .2;
+    const nm = put(dyn, HAND, p.name, .42, WHITE, X0, y, FZ, { depth: .07 });               // the one big word: his handwriting
+    const maxW = PW - .4; if (nm.geometry.userData.width > maxW) nm.scale.setScalar(maxW / nm.geometry.userData.width); y -= .56;
     const [W, H] = p.size.split(' × ');
-    x.fillStyle = '#383838'; rr(x, 76, 262, 220, 56, 10); x.fill(); rr(x, 366, 262, 220, 56, 10); x.fill();
-    x.fillStyle = TXT; x.font = F(28); x.fillText(W, 96, 291); x.fillText(H, 386, 291);
-    x.fillStyle = LINE; x.fillRect(0, 350, w, 3);
-    x.font = F(24); x.fillStyle = MUTED; x.fillText('Type', 40, 392); x.fillStyle = TXT; x.font = F(28); x.fillText(`${p.label}, ${p.year}`, 40, 432);
-    let y = 490;
-    if (p.award) { x.font = F(24); x.fillStyle = MUTED; x.fillText('Award', 40, y); x.font = F(26); const aw = x.measureText(p.award).width + 32; x.fillStyle = 'rgba(242,78,30,.18)'; rr(x, 40, y + 22, aw, 48, 10); x.fill(); x.fillStyle = '#ff8a65'; x.fillText(p.award, 56, y + 47); y += 110; }
-    x.fillStyle = LINE; x.fillRect(0, y, w, 3); y += 44;
-    x.font = F(24); x.fillStyle = MUTED; x.fillText('Description', 40, y); y += 46;
-    x.font = HANDF(40); x.fillStyle = TXT; const by = h - 130; for (const ln of wrap(x, p.line, w - 80)) { if (y > by - 40) break; x.fillText(ln, 40, y); y += 46; }
-    x.fillStyle = BLUE; rr(x, 40, by, w - 80, 84, 16); x.fill();
-    x.fillStyle = '#fff'; x.font = F(32); x.textAlign = 'center'; x.fillText('Open case study', w / 2, by + 43); x.textAlign = 'left';
-    openRect = [40 / w, by / h, (w - 40) / w, (by + 84) / h];
-    designT.t.needsUpdate = true;
+    put(dyn, UI, 'W', .1, MUTED, X0, y - .05, FZ); put(dyn, UI, 'H', .1, MUTED, X0 + 1.5, y - .05, FZ);
+    for (const [fx, v] of [[X0 + .2, W], [X0 + 1.7, H]]) { const f = rbox(1.1, .3, .03, .06, FIELD); f.position.set(fx + .55, y - .15, FZ); dyn.add(f); put(dyn, UI, v, .12, TXT, fx + .1, y - .06, FZ + .015); }
+    y -= .48;
+    const d2 = rbox(PW, .012, .01, 0, LINE); d2.position.set(0, y, FZ); dyn.add(d2); y -= .2;
+    put(dyn, UI, 'Type', .1, MUTED, X0, y, FZ); y -= .2;
+    const ty = `${p.label}, ${p.year}`, tsz = Math.min(.13, (PW - .4) / Math.max(1, measure(UI, ty, 1)));
+    put(dyn, UI, ty, tsz, TXT, X0, y, FZ); y -= .32;
+    if (p.award) {
+      put(dyn, UI, 'Award', .1, MUTED, X0, y, FZ); y -= .2;
+      const aw = Math.min(PW - .4, measure(UI, p.award, .12) + .26), chip = rbox(aw, .3, .03, .07, ORT); chip.position.set(X0 + aw / 2, y - .15, FZ); dyn.add(chip);
+      put(dyn, UI, p.award, .12, ORANGE, X0 + .13, y - .07, FZ + .015); y -= .46;
+    }
+    const d3 = rbox(PW, .012, .01, 0, LINE); d3.position.set(0, y, FZ); dyn.add(d3); y -= .2;
+    put(dyn, UI, 'Description', .1, MUTED, X0, y, FZ); y -= .2;
+    const btnY = -PH / 2 + .38, lh = .2, room = Math.floor((y - (btnY + .34)) / lh);
+    const ls = wrap(UI, p.line, .12, PW - .42), shown = ls.slice(0, Math.max(1, room));
+    shown.forEach((ln, k) => put(dyn, UI, k === shown.length - 1 && ls.length > shown.length ? ln.replace(/\s*\S*$/, '…') : ln, .12, TXT, X0, y - k * lh, FZ));
+    openBtn = rbox(PW - .4, .44, .08, .1, BLU); openBtn.position.set(0, btnY, FZ + .02); openBtn.userData.open = true; dyn.add(openBtn);
+    put(dyn, UI, 'Open case study', .15, WHITE, 0, btnY + .09, FZ + .065, { align: 'center' });
+    for (let k = clickables.length - 1; k >= 0; k--) if (clickables[k].userData.open) clickables.splice(k, 1);
+    clickables.push(openBtn);
   }
-  drawTop(); drawLayers(0); drawDesign(0);
 
-  // bits on the canvas: components and a vector path, kept behind the ring
-  const bits = [];
+  const TW = 12;
+  topbar.add(rbox(TW, .72, .1, .2, PANEL));
+  { const z = .054;
+    [[0, .1, 0xf24e1e], [0, -.02, 0xa259ff], [0, -.14, 0x1abcfe], [.12, .1, 0xff7262], [.12, -.02, 0x0acf83]].forEach(([a, b, c]) => { const d = new THREE.Mesh(new THREE.SphereGeometry(.055, 16, 12), mat(c, .4)); d.position.set(-TW / 2 + .4 + a, b + .02, z); topbar.add(d); });
+    put(topbar, UI, "Anish's files  /", .17, MUTED, -TW / 2 + .8, .09, z);
+    put(topbar, UI, 'UX', .17, WHITE, -TW / 2 + .8 + measure(UI, "Anish's files  / ", .17) + .08, .09, z);
+    [0xf24e1e, 0x14ae5c, 0x9747ff].forEach((c, k) => { const s = new THREE.Mesh(new THREE.SphereGeometry(.14, 20, 14), mat(c, .35)); s.position.set(TW / 2 - 2.75 + k * .24, 0, z + .02); topbar.add(s); });
+    const play = rbox(.62, .42, .05, .08, FIELD); play.position.set(TW / 2 - 1.75, 0, z); topbar.add(play);
+    const tri = new THREE.Shape(); tri.moveTo(-.07, -.09); tri.lineTo(.1, 0); tri.lineTo(-.07, .09); tri.closePath();
+    const tm = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: .04, bevelEnabled: false }), WHITE); tm.position.set(TW / 2 - 1.75, 0, z + .025); topbar.add(tm);
+    const share = rbox(.95, .42, .06, .08, BLU); share.position.set(TW / 2 - .75, 0, z); topbar.add(share);
+    put(topbar, UI, 'Share', .15, WHITE, TW / 2 - .75, .085, z + .035, { align: 'center' });
+  }
+
   const comp = new THREE.Mesh(new THREE.OctahedronGeometry(.42, 0), new THREE.MeshStandardMaterial({ color: 0x9747ff, emissive: 0x3d1a80, roughness: .4 }));
-  comp.userData = { y: 4.1 };
-  const comp2 = new THREE.Mesh(new THREE.OctahedronGeometry(.6, 0), new THREE.MeshBasicMaterial({ color: 0x9747ff, wireframe: true })); comp2.userData = { y: 2.9 };
+  comp.castShadow = true; scene.add(comp);
 
-  // multiplayer cursors
   function cursor(name, color) {
     const g = new THREE.Group(), s = new THREE.Shape();
     s.moveTo(0, 0); s.lineTo(0, -.6); s.lineTo(.15, -.46); s.lineTo(.28, -.72); s.lineTo(.37, -.68); s.lineTo(.25, -.42); s.lineTo(.45, -.42); s.closePath();
-    g.add(new THREE.Mesh(new THREE.ShapeGeometry(s), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })));
-    g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(s.getPoints().map(p => new THREE.Vector3(p.x, p.y, .002))), new THREE.LineBasicMaterial({ color: 0xffffff })));
-    const tw = Math.max(.9, name.length * .17);
-    const tag = new THREE.Mesh(new THREE.PlaneGeometry(tw, .3), new THREE.MeshBasicMaterial({ transparent: true, map: label(name, Math.round(tw * 300), 90, (x, w, h, t) => { x.fillStyle = color; rr(x, 0, 0, w, h, 22); x.fill(); x.font = F(40); x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.fillText(t, 24, h / 2 + 2); }) }));
-    tag.position.set(.5 + tw / 2, -.8, 0); g.add(tag); scene.add(g); return g;
+    g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: .05, bevelEnabled: true, bevelThickness: .01, bevelSize: .015, bevelSegments: 1 }), mat(color, .45)));
+    const tw = measure(UI, name, .15) + .3, tag = rbox(tw, .3, .06, .1, mat(color, .45)); tag.position.set(.5 + tw / 2, -.8, 0); g.add(tag);
+    put(g, UI, name, .15, WHITE, .65, -.8 + .085, .035); scene.add(g); return g;
   }
-  const crowd = [
-    { g: cursor('Anish', '#f24e1e'), a: .4, r: 1.6, y: 3.3, s: .22 },
-  ];
+  const crowd = [{ g: cursor('Anish', 0xf24e1e), a: .4, r: 1.6, y: 3.3, s: .22 }];
   const you = cursor('you', BLUE);
 
-  // ---------- layout from the frustum, so nothing overlaps ----------
-  let portrait = false, ringScale = 1, camZ = 14;
+  // ---------- layout from the frustum ----------
+  let portrait = false, ringScale = 1, camZ = 14, sheetFrac = .46;
   function layout() {
-    const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false);
+    const r = canvas.getBoundingClientRect(); if (!r.width) return; renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / r.height; portrait = camera.aspect < .9;
-    camera.fov = portrait ? 52 : 40; camera.updateProjectionMatrix();
+    camera.fov = portrait ? 46 : 40; camera.updateProjectionMatrix();
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     if (!portrait) {
       camZ = R + 9.5;
@@ -181,14 +202,15 @@ export function startUX({ canvas, projects, onActive, onOpen }) {
       layers.visible = design.visible = true;
       const innerEdge = px - PW * s / 2 - .55, dF = camZ - R;
       ringScale = Math.min(1.08, (innerEdge * dF / dP) * 2 / (FW + .4));
-      const tb = Math.min(12, halfW * 1.7); topbar.scale.set(tb / 12, 1, 1); topbar.position.set(0, halfH * .82 + .9, -1.5); topbar.visible = true;
+      const tb = Math.min(1, halfW * 1.7 / TW); topbar.scale.setScalar(tb); topbar.position.set(0, halfH * .82 + .9, -1.5); topbar.visible = true;
       camera.clearViewOffset();
     } else {
-      camZ = R + 10.5;
+      // phone: the frames fill the space between the HTML header and the bottom sheet
+      camZ = R + 8.2;
       const dF = camZ - R, halfW = tan * dF * camera.aspect;
-      ringScale = Math.min(1, (halfW * 2 * .84) / (FW + .3));
+      ringScale = Math.min(1.1, (halfW * 2 * .9) / (FW + .2));
       layers.visible = design.visible = topbar.visible = false;
-      const w = r.width, h = r.height; camera.setViewOffset(w, h, 0, h * .2, w, h); // frames sit above the HTML card
+      const w = r.width, h = r.height; camera.setViewOffset(w, h, 0, h * sheetFrac * .5 - h * .03, w, h);
     }
     ring.scale.setScalar(ringScale);
   }
@@ -199,47 +221,64 @@ export function startUX({ canvas, projects, onActive, onOpen }) {
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(), youPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -3), tmp = new THREE.Vector3();
   const setPtr = e => { const r = canvas.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = -((e.clientY - r.top) / r.height * 2 - 1); };
   canvas.addEventListener('pointerdown', e => { setPtr(e); down = { x: e.clientX, d: drag }; moved = 0; });
-  canvas.addEventListener('pointermove', e => { setPtr(e); if (!down) return; const r = canvas.getBoundingClientRect(), dx = e.clientX - down.x; moved = Math.max(moved, Math.abs(dx)); const nd = down.d - dx / r.width * 2.6; dragV = nd - drag; drag = nd; });
+  canvas.addEventListener('pointermove', e => {
+    setPtr(e); if (!down) { hover(); return; }
+    const r = canvas.getBoundingClientRect(), dx = e.clientX - down.x; moved = Math.max(moved, Math.abs(dx));
+    const nd = down.d - dx / r.width * (portrait ? 1.6 : 2.6); dragV = nd - drag; drag = nd;
+  });
   canvas.addEventListener('pointercancel', () => { down = null; });
+  function pick() {
+    v2.set(mx, my); ray.setFromCamera(v2, camera);
+    return ray.intersectObjects(portrait ? frames.map(f => f.img) : [...clickables, ...frames.map(f => f.img)], false)[0];
+  }
+  function hover() { const h = pick(); canvas.style.cursor = h ? 'pointer' : 'grab'; if (openBtn) openBtn.scale.setScalar(h && h.object === openBtn ? 1.04 : 1); }
   canvas.addEventListener('pointerup', () => {
     if (down && moved < 6) {
-      v2.set(mx, my); ray.setFromCamera(v2, camera);
-      const hit = ray.intersectObjects([layers, design, ...frames.map(f => f.img)], false)[0];
-      if (hit && hit.object.visible !== false) {
-        const inR = (rc, u) => u.x >= rc[0] && u.x <= rc[2] && (1 - u.y) >= rc[1] && (1 - u.y) <= rc[3];
-        if (hit.object === design && hit.uv && openRect && inR(openRect, hit.uv)) onOpen(projects[active]);
-        else if (hit.object === layers && hit.uv) { const k = rowRects.findIndex(rc => inR(rc, hit.uv)); if (k >= 0) goTo(k); }
-        else { const k = frames.findIndex(f => f.img === hit.object); if (k >= 0) { if (k === active) onOpen(projects[k]); else goTo(k); } }
+      const hit = pick();
+      if (hit) {
+        const o = hit.object;
+        if (o.userData.open) onOpen(projects[active]);
+        else if (o.userData.go !== undefined) goTo(o.userData.go);
+        else { const k = frames.findIndex(f => f.img === o); if (k >= 0) { if (k === active) onOpen(projects[k]); else goTo(k); } }
       }
     }
     down = null; snapT = 0;
   });
-  const target = () => progress * (n - 1) + drag;
+  let useScroll = true;
+  const target = () => (useScroll ? progress * (n - 1) : 0) + drag;
   function goTo(k) { drag += k - Math.round(Math.max(0, Math.min(n - 1, target()))); dragV = 0; snapT = 0; }
 
   // ---------- loop ----------
-  const clock = new THREE.Clock();
+  const clock = new THREE.Clock(); let paused = false;
   function frame() {
+    requestAnimationFrame(frame);
+    if (paused) { clock.getDelta(); return; }
     const dt = Math.min(.05, clock.getDelta()), t = clock.elapsedTime;
     if (!down) { drag += dragV; dragV *= .9; snapT += dt; if (snapT > .25) { const ti = target(), sn = Math.round(Math.max(0, Math.min(n - 1, ti))); drag += (sn - ti) * .08; } }
     const goal = -Math.max(-.35, Math.min(n - .65, target())) * step, prev = angle;
     angle += (goal - angle) * (RM ? 1 : .09); vel = vel * .85 + (angle - prev) * 6; ring.rotation.y = angle;
     const idx = ((Math.round(-angle / step) % n) + n) % n;
-    if (idx !== active) { active = idx; drawLayers(idx); drawDesign(idx); onActive(projects[idx], idx); }
+    if (idx !== active) { active = idx; buildDesign(idx); onActive(projects[idx], idx); }
+    const hl = layers.userData.hl; hl.position.y += (layers.userData.rowY[active] - hl.position.y) * .25;
     frames.forEach((f, i) => {
-      const on = i === active; f.sel.visible = on;
-      f.mat.uniforms.uDim.value += ((on ? 0 : 1) - f.mat.uniforms.uDim.value) * .1;
-      f.mat.uniforms.uBend.value = RM ? 0 : Math.max(-1.6, Math.min(1.6, vel * 6));
-      f.pin.visible = on; f.pin.position.y = -FH / 2 - .45 + Math.sin(t * 1.4) * .03;
+      const on = i === active; f.sel.visible = on; f.pin.visible = on && !portrait;
+      f.tab.visible = Math.cos(f.a + angle) > .35;   // no mirrored labels on frames facing away
+      f.fm.uniforms.uDim.value += ((on ? 0 : 1) - f.fm.uniforms.uDim.value) * .1;
+      f.fm.uniforms.uBend.value = RM ? 0 : Math.max(-1.6, Math.min(1.6, vel * 6));
+      f.pin.position.y = -FH / 2 - .2 + Math.sin(t * 1.4) * .03;
     });
-    bits.forEach((b, k) => { b.position.y = b.userData.y + Math.sin(t * .8 + k) * .15; b.rotation.y += dt * .4; });
-    comp.position.set(-5.4 * ringScale, comp.position.y, -7); 
-    crowd.forEach(o => { o.a += dt * o.s; o.g.position.set(Math.sin(o.a) * o.r * ringScale, o.y + Math.sin(t + o.r) * .25, -2 + Math.cos(o.a) * .8); o.g.quaternion.copy(camera.quaternion); });
+    comp.position.set(-5.4 * ringScale, -.4 + Math.sin(t * .8) * .15, -7); comp.rotation.y += dt * .4;
+    crowd.forEach(o => { o.a += dt * o.s; o.g.position.set(Math.sin(o.a) * o.r * ringScale, o.y + Math.sin(t + o.r) * .25, -2 + Math.cos(o.a) * .8); o.g.quaternion.copy(camera.quaternion); o.g.visible = !portrait; });
+    you.visible = !portrait;
     v2.set(mx, my); ray.setFromCamera(v2, camera); if (ray.ray.intersectPlane(youPlane, tmp)) { you.position.lerp(tmp, .25); you.quaternion.copy(camera.quaternion); }
-    camera.position.set(mx * .6, 2.1 + my * .35, camZ); camera.lookAt(0, portrait ? .7 : 1.05, 0);
+    camera.position.set(portrait ? 0 : mx * .6, portrait ? 1.6 : 2.1 + my * .35, camZ); camera.lookAt(0, portrait ? .85 : 1.05, 0);
     renderer.render(scene, camera);
-    requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  return { setProgress: p => { progress = p; }, goTo };
+  return {
+    setProgress: p => { progress = p; }, goTo, relayout: layout,
+    setScrollDriven: on => { if (useScroll !== on) { drag = target() - (on ? progress * (n - 1) : 0); useScroll = on; } },
+    setPaused: v => { paused = v; },
+    get active() { return active; }
+  };
 }

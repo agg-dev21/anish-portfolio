@@ -12,12 +12,13 @@
 <link rel="preload" href="fonts/hand/anish-hand.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Anish Hand";src:url(fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Jakarta";src:url(fonts/fonts/jakarta-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{--paper:#f4efe4;--card:#fbf8f1;--ink:#1d2a6b;--ink-soft:#46518a;--red:#c23a2b;--pencil:#77716a;--blue:#0d99ff;
-  --hand:"Anish Hand","Comic Sans MS",cursive;--ui:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --hand:"Anish Hand","Comic Sans MS",cursive;--sans:"Jakarta",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--ui:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --out:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.45,.5,1);--gut:clamp(18px,5vw,80px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:400 22px/1.5 var(--hand);background:var(--paper) url(images/hc/grain.jpg) 0 0/320px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;color:var(--ink);font:400 17px/1.6 var(--sans);background:var(--paper) url(images/hc/grain.jpg) 0 0/320px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}p{margin:0 0 1em}h1,h2,h3{font-weight:400;margin:0}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .wrap{padding-left:var(--gut);padding-right:var(--gut);max-width:1560px;margin:0 auto}
@@ -34,7 +35,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nav.solid{background:rgba(244,239,228,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .nav.dark{color:#e9e6dc;background:rgba(12,14,11,.6)}
 .nav.hide{transform:translateY(-100%)}
-.nav .me{font-size:28px;white-space:nowrap}
+.nav .me{font:400 28px var(--hand);white-space:nowrap}
+.nav ul{font-size:15px;font-weight:500}
 .nav ul{display:flex;gap:clamp(12px,2.4vw,34px);list-style:none;margin:0;padding:0}
 .nav ul a{white-space:nowrap}
 
@@ -50,8 +52,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .land{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;padding-top:72px;padding-bottom:18px;overflow:hidden}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:14px}
 .head .wname{display:block;width:clamp(170px,17vw,280px);height:auto;--sp:.55}
-.head .tag{color:var(--pencil);font-size:20px;margin:0;opacity:0;transform:translateY(6px);animation:up .6s var(--out) 2.3s forwards}
-.tblbox{position:relative;flex:1;min-height:0;transform-origin:var(--ox,25%) var(--oy,55%);will-change:transform}
+.head .tag{color:var(--pencil);font-size:15px;margin:0;opacity:0;transform:translateY(6px);animation:up .6s var(--out) 2.3s forwards}
+.tblbox{position:relative;flex:1;min-height:0}
 .tbl{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:var(--hh) minmax(0,1fr)}
 .th.ux{grid-area:1/1}.th.gm{grid-area:1/2}.cell.ux{grid-area:2/1}.cell.gm{grid-area:2/2}
 .ln{position:absolute;overflow:visible;pointer-events:none}
@@ -74,80 +76,100 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cell.ux .ph{--r:-2deg;--dl:1.6s}.cell.gm .ph{--r:2deg;--dl:1.85s}
 .cap{opacity:0;transform:translateY(10px);animation:up .7s var(--out) var(--dl) forwards}
 .cell.ux .cap{--dl:2.1s}.cell.gm .cap{--dl:2.3s}
-.cap .big{font-size:clamp(24px,2.1vw,34px);line-height:1.25;margin:0 0 10px}
-.cap .list{color:var(--pencil);font-size:19px;line-height:1.5;margin:0 0 12px}
-.cap .go{font-size:24px;color:var(--red)}
+.cap .big{font:400 clamp(24px,2.1vw,34px)/1.25 var(--hand);margin:0 0 10px}
+.cap .list{color:var(--pencil);font-size:14px;line-height:1.6;margin:0 0 14px}
+.cap .go{font-size:15px;font-weight:600;color:var(--red)}
 .cell.gm .cap .go{color:var(--ink)}
-.cap .soon{display:inline-block;font-size:17px;color:var(--pencil);border:1.5px solid currentColor;border-radius:14px 10px 12px 9px;padding:0 10px;margin-left:6px;line-height:28px}
-.hint{position:absolute;left:0;right:0;bottom:-6px;text-align:center;color:var(--pencil);font-size:19px;opacity:0;animation:up .6s var(--out) 2.8s forwards;pointer-events:none}
+.cap .soon{display:inline-block;font-size:12px;color:var(--pencil);border:1.5px solid currentColor;border-radius:14px 10px 12px 9px;padding:0 10px;margin-left:6px;line-height:28px}
+.hint{position:relative;margin-top:10px;text-align:center;color:var(--pencil);font-size:13px;opacity:0;animation:up .6s var(--out) 2.8s forwards;pointer-events:none}
 
 /* ---------- UX world: Figma, dark theme, in 3D ---------- */
-.uxw{position:relative;z-index:1;height:620svh;margin-top:-100svh;background:#1e1e1e}
-.ux-stick{position:sticky;top:0;height:100svh;overflow:hidden}
-#uxgl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.uxw{position:relative;z-index:1;height:620svh;margin-top:-100svh;pointer-events:none}
+.uxlayer{position:fixed;inset:0;z-index:4;background:#1e1e1e;visibility:hidden;clip-path:inset(50% 50% 50% 50%)}
+.uxlayer.on{visibility:visible}
+#uxgl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;transform-origin:0 0}
+.uxlayer .mhead,.uxlayer .sheet{opacity:0;transition:opacity .35s}
+.uxlayer.full .mhead,.uxlayer.full .sheet{opacity:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.card{display:none}
+.mhead,.sheet{display:none}
+.games,.extras,.about,.contact,.foot{position:relative;z-index:5}
+.extras,.about,.contact,.foot{background:var(--paper) url(images/hc/grain.jpg) 0 0/320px}
 /* ---------- games (coming) ---------- */
 .games{position:relative;background:#0c0e0b;color:#d9d6cc;min-height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,100px);align-items:center;padding-top:100px;padding-bottom:80px}
 .games img{display:block;width:100%;max-width:440px;aspect-ratio:4/5;object-fit:cover;filter:contrast(1.05)}
-.games h2{font-size:clamp(70px,9vw,140px);line-height:.95;animation:flick 6s steps(1) infinite}
+.games h2{font:400 clamp(70px,9vw,140px)/.95 var(--hand);animation:flick 6s steps(1) infinite}
 @keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.35}94%{opacity:1}96%{opacity:.6}97%{opacity:1}}
-.games .lede2{font-size:26px;max-width:28ch;margin:18px 0 26px;color:#bdb9ae}
+.games .lede2{font-size:18px;max-width:28ch;margin:18px 0 26px;color:#bdb9ae}
 .glist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
 .glist li{border-bottom:1px solid rgba(255,255,255,.12)}
 .glist a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;text-decoration:none;padding:12px 0;min-height:44px;transition:color .2s,padding .3s var(--out)}
 .glist a:hover{color:#fff;padding-left:10px}
-.glist span:last-child{color:#7e7a70;font-size:18px}
+.glist span:first-child{font:400 26px var(--hand)}.glist span:last-child{color:#7e7a70;font-size:14px}
 
 /* ---------- extras / about / contact ---------- */
 .extras{padding-top:16vh;padding-bottom:10vh}
-.sec-h{font-size:clamp(64px,8vw,130px);line-height:.95}
+.sec-h{font:400 clamp(64px,8vw,130px)/.95 var(--hand)}
 .xgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:46px}
 .x{text-decoration:none;display:block}
 .x .im{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;outline:2px solid var(--ink);outline-offset:6px;transition:transform .5s var(--out)}
 .x:hover .im{transform:translateY(-3px)}
-.x .sites{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(28px,2.6vw,40px);line-height:1.1;padding:20px;outline:2px solid var(--ink);outline-offset:6px;background:var(--card)}
-.x h3{font-size:30px;line-height:1.15;margin-top:18px}
-.x p{font-size:19px;line-height:1.45;color:var(--ink-soft);margin:6px 0 0}
-.x .tag{color:var(--red);font-size:19px}
+.x .sites{font-family:var(--hand);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(28px,2.6vw,40px);line-height:1.1;padding:20px;outline:2px solid var(--ink);outline-offset:6px;background:var(--card)}
+.x h3{font:400 30px/1.15 var(--hand);margin-top:18px}
+.x p{font-size:15px;line-height:1.45;color:var(--ink-soft);margin:6px 0 0}
+.x .tag{color:var(--red);font-size:13px;font-weight:600}
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,7vw,120px);align-items:center;min-height:90vh;padding-top:60px;padding-bottom:60px}
 .polaroid{background:#fff;padding:14px 14px 64px;box-shadow:0 18px 40px rgba(50,38,14,.16);transform:rotate(-3deg);position:relative;max-width:400px;transition:transform .5s var(--spring)}
 .polaroid:hover{transform:rotate(-1deg) translateY(-4px)}
 .polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
-.polaroid .cp{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:28px}
-.about p{max-width:34ch}.about .links{display:flex;gap:28px;flex-wrap:wrap}
+.polaroid .cp{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:400 28px var(--hand)}
+.about p{max-width:52ch;font-size:17px}.about .links{display:flex;gap:28px;flex-wrap:wrap}
 .contact{min-height:90vh;display:flex;flex-direction:column;justify-content:center}
-.contact h2{font-size:clamp(76px,12vw,200px);line-height:.92}
-.contact .mail{font-size:clamp(20px,3.4vw,50px);margin-top:34px;align-self:flex-start;color:var(--red);line-height:1.3}
+.contact h2{font:400 clamp(76px,12vw,200px)/.92 var(--hand)}
+.contact .mail{font:400 clamp(20px,3.4vw,50px) var(--hand);margin-top:34px;align-self:flex-start;color:var(--red);line-height:1.3}
 .contact .links{display:flex;gap:30px;flex-wrap:wrap;margin-top:18px}
-.foot{padding-top:26px;padding-bottom:26px;color:var(--pencil);font-size:18px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot{padding-top:26px;padding-bottom:26px;color:var(--pencil);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 @media (max-width:1100px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
-  body{font-size:20px}
-  .nav{height:58px}.nav .me{font-size:23px}.nav ul{gap:12px;font-size:18px}.nav .ln2,.nav li.opt{display:none}
+  body{font-size:16px}
+  .nav{height:58px}.nav .me{font-size:23px}.nav ul{gap:12px;font-size:13px}.nav .ln2,.nav li.opt{display:none}
   .land{padding-top:64px}
   .head{margin-bottom:8px}.head .wname{width:150px}.head .tag{font-size:16px}
   .tbl{--hh:64px}
   .cell{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;gap:12px;padding:16px 10px}
   .ph{height:auto;width:100%;max-height:none}
-  .cap .big{font-size:20px}.cap .list{display:none}.cap .go{font-size:20px}.cap .soon{font-size:14px;margin:4px 0 0}
-  .hint{font-size:16px}
-  .card{display:block;position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));background:#2c2c2c;color:#e6e6e6;border:1px solid #3a3a3a;border-radius:16px;padding:14px 16px 14px;font:13px/1.4 var(--ui);box-shadow:0 14px 40px rgba(0,0,0,.45)}
-  .crow{display:flex;justify-content:space-between;color:#9a9a9a;font-size:12px}
-  .cname{font:400 32px/1.1 var(--hand);color:#fff;margin:2px 0 4px}
-  .cline{font:400 17px/1.4 var(--hand);color:#cfcfcf;margin:0 0 12px;min-height:3em}
-  .cbtns{display:flex;gap:8px;align-items:stretch}
+  .cap .big{font-size:20px}.cap .list{display:none}.cap .go{font-size:13px}.cap .soon{font-size:11px;margin:6px 0 0}
+  .hint{font-size:12px}
+  .uxw{height:200svh}
+  .mhead{display:flex;position:absolute;top:calc(58px + env(safe-area-inset-top));left:12px;right:12px;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 14px;background:#2c2c2c;border:1px solid #3a3a3a;border-radius:12px;color:#e6e6e6;font:500 13px var(--ui)}
+  .mhead i{font-style:normal;color:#9a9a9a}.mback{font-size:20px;color:#9a9a9a}.mcount{color:#9a9a9a}
+  .sheet{display:block;position:absolute;left:0;right:0;bottom:0;height:46%;background:#2c2c2c;border-top:1px solid #3a3a3a;border-radius:18px 18px 0 0;color:#e6e6e6;padding:8px 16px calc(14px + env(safe-area-inset-bottom));font:14px/1.45 var(--ui);box-shadow:0 -12px 40px rgba(0,0,0,.4);display:flex;flex-direction:column}
+  .grab{width:38px;height:4px;border-radius:2px;background:#4a4a4a;margin:0 auto 10px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:#1e1e1e;border-radius:10px;padding:3px;margin-bottom:12px}
+  .seg button{font:600 13px var(--ui);color:#9a9a9a;min-height:36px;border-radius:8px}
+  .seg button.on{background:#383838;color:#fff}
+  .pane{flex:1;min-height:0;display:flex;flex-direction:column}
+  .pane[hidden]{display:none}
+  .k{color:#9a9a9a;font-size:11px}
+  .cname{font:400 34px/1.05 var(--hand);color:#fff;margin:2px 0 6px}
+  .meta2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#bdbdbd;font-size:12px;margin-bottom:8px}
+  .aw{background:rgba(242,78,30,.18);color:#ff8a65;border-radius:6px;padding:2px 8px;font-weight:600}.aw:empty{display:none}
+  .cline{color:#cfcfcf;font-size:14px;margin:0 0 10px;flex:1;min-height:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+  .cbtns{display:flex;gap:8px}
   .cbtns .open{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
   .nav2{width:46px;min-height:46px;border-radius:10px;background:#383838;color:#fff;font-size:24px;line-height:1}
-  .nav2:active,.cbtns .open:active{transform:scale(.97)}
+  .nav2:active,.cbtns .open:active,.lrows button:active{transform:scale(.97)}
+  .lrows{list-style:none;margin:0;padding:0;overflow:auto}
+  .lrows button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 12px;border-radius:9px;font:500 14px var(--ui);color:#e6e6e6;text-align:left}
+  .lrows button span:last-child{color:#9a9a9a;font-size:12px}
+  .lrows button.on{background:rgba(13,153,255,.22);color:#fff}
   .games{grid-template-columns:1fr;padding-top:80px}
   .games img{max-width:300px}
   .xgrid{gap:28px 16px}.x h3{font-size:24px}
   .about{grid-template-columns:1fr;min-height:0}.polaroid{max-width:270px;margin:0 auto}
 }
 @media (max-width:560px){.xgrid{grid-template-columns:1fr}}
-@media (max-width:360px){.nav ul{gap:8px;font-size:16px}.nav .me{font-size:20px}}
+@media (max-width:360px){.nav ul{gap:8px;font-size:12px}.nav .me{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.games h2{animation:none}}
 </style>
 </head>
@@ -187,24 +209,29 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <span class="cap"><p class="big">Games I designed and built, on screen and on the table.</p><p class="list">Hooker · De Mortuis · Strife · Marlowe Manor</p><span class="go">enter the game</span><span class="soon">3D world coming</span></span>
         </a>
       </div>
-      <div class="hint">scroll down to fall into the UX side</div>
     </div>
+    <div class="hint">scroll to open the UX file</div>
   </section>
 </div>
 
-<section class="uxw" id="ux" aria-label="UX work, as a 3D Figma world">
-  <div class="ux-stick">
-    <canvas id="uxgl" aria-hidden="true"></canvas>
-    <aside class="card" aria-live="polite">
-      <div class="crow"><span class="k">Frame</span><span class="cnt" id="cCnt">1 / 5</span></div>
+<section class="uxw" id="ux" aria-label="UX work, as a 3D Figma file"></section>
+<div class="uxlayer" id="uxlayer" aria-hidden="false">
+  <canvas id="uxgl" aria-hidden="true"></canvas>
+  <div class="mhead"><span class="mback">&#8249;</span><span><i>Anish's files /</i> <b>UX</b></span><span class="mcount" id="mCount">1 / 5</span></div>
+  <aside class="sheet" id="sheet">
+    <div class="grab"></div>
+    <div class="seg" role="tablist"><button role="tab" class="on" data-tab="design" aria-selected="true">Design</button><button role="tab" data-tab="layers" aria-selected="false">Layers</button></div>
+    <div class="pane" id="pDesign">
+      <div class="k">Frame</div>
       <div class="cname" id="cName">MYON</div>
+      <div class="meta2"><span id="cType"></span><span class="aw" id="cAw"></span></div>
       <p class="cline" id="cLine"></p>
       <div class="cbtns"><button class="nav2" id="cPrev" aria-label="Previous project">&#8249;</button><a class="open" id="cOpen" href="work-myon.html">Open case study</a><button class="nav2" id="cNext" aria-label="Next project">&#8250;</button></div>
-    </aside>
-    <nav class="sr" aria-label="UX projects" id="srlist"></nav>
-
-  </div>
-</section>
+    </div>
+    <div class="pane" id="pLayers" hidden><ul class="lrows" id="lRows"></ul></div>
+  </aside>
+  <nav class="sr" aria-label="UX projects" id="srlist"></nav>
+</div>
 
 <section class="games wrap" id="games" aria-labelledby="gh">
   <img src="images/hc/me-game.jpg" alt="" loading="lazy">
@@ -262,7 +289,7 @@ const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 const nav = $('#nav'); let ly = 0;
 const games = $('#games');
 function navState(){ const y = scrollY, g = games.getBoundingClientRect();
-  nav.classList.toggle('solid', y > 40); nav.classList.toggle('hide', y > ly && y > 400); nav.classList.toggle('dark', g.top < 60 && g.bottom > 60); ly = y; }
+  nav.classList.toggle('solid', y > 40); nav.classList.toggle('hide', y > ly && y > 400); const lay = document.getElementById('uxlayer'); nav.classList.toggle('dark', (g.top < 60 && g.bottom > 60) || (lay.classList.contains('on') && lay.style.clipPath === 'none')); ly = y; }
 
 /* genre links scroll to their side */
 document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault();
@@ -270,15 +297,29 @@ document.addEventListener('click', e => { const a = e.target.closest('[data-go]'
   const top = id === 'ux' ? el.getBoundingClientRect().top + scrollY + innerHeight * .02 : el.getBoundingClientRect().top + scrollY;
   scrollTo({ top, behavior: RM ? 'auto' : 'smooth' }); });
 
-/* landing: scrolling falls into the UX column */
-const wrap = $('#landwrap'), box = $('#tblbox'), land = $('#land');
-function setOrigin(){ const c = document.querySelector('.cell.ux .ph').getBoundingClientRect(), b = box.getBoundingClientRect();
-  box.style.setProperty('--ox', ((c.left + c.width/2 - b.left) / b.width * 100) + '%'); box.style.setProperty('--oy', ((c.top + c.height/2 - b.top) / b.height * 100) + '%'); }
-function landStep(){ const r = wrap.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight), 0, 1);
-  const e = p * p * (3 - 2 * p);
-  box.style.transform = p > 0 ? `scale(${1 + e * 7})` : '';
-  const f = clamp((p - .45) / .45, 0, 1); land.style.opacity = 1 - f; land.style.pointerEvents = p > .5 ? 'none' : '';
-  if (p > .05 && !world) bootWorld(); }
+/* landing → UX: a live preview of the Figma file opens out of the UX column and fills the screen */
+const wrap = $('#landwrap'), layer = $('#uxlayer'), cvs = $('#uxgl'), uxPh = document.querySelector('.cell.ux .ph');
+let hovering = false;
+document.querySelector('.cell.ux').addEventListener('mouseenter', () => { hovering = true; if (!world) bootWorld(); landStep(); });
+document.querySelector('.cell.ux').addEventListener('mouseleave', () => { hovering = false; landStep(); });
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function landStep(){
+  const r = wrap.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight), 0, 1);
+  const u = ux.getBoundingClientRect(), past = u.bottom <= 0;
+  const show = !past && (p > 0 || hovering);
+  layer.classList.toggle('on', show);
+  if (world) world.setPaused(!show);
+  if (!show) return;
+  const k = ease(clamp((p - .04) / .76, 0, 1)), a = uxPh.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+  const L = a.left * (1 - k), T = a.top * (1 - k), Rr = (W - a.right) * (1 - k), B = (H - a.bottom) * (1 - k), rad = 14 * (1 - k);
+  layer.style.clipPath = k >= 1 ? 'none' : `inset(${T}px ${Rr}px ${B}px ${L}px round ${rad}px)`;
+  // the whole file, shrunk to fit the opening, so the preview shows the full scene and grows into it
+  const rw = W - L - Rr, rh = H - T - B, sc = Math.max(rw / W, rh / H), tx = L + (rw - W * sc) / 2, ty = T + (rh - H * sc) / 2;
+  cvs.style.transform = k >= 1 ? '' : `translate(${tx}px,${ty}px) scale(${sc})`;
+  layer.classList.toggle('full', k >= 1);
+  if (p > .05 && !world) bootWorld();
+  if (world && k > 0 && k < 1) world.relayout && world.relayout();
+}
 
 /* UX world */
 const ux = $('#ux');
@@ -288,25 +329,33 @@ const NOTE = { myon:'shipped a real front end in 48 hrs', cogniva:'designing for
 const SIZE = { myon:'390 × 844', cogniva:'1280 × 800', dishcover:'390 × 844', heard:'1440 × 900', lyricwave:'1920 × 1080' };
 const projects = UXP.map(id => { const w = WORK.find(x => x.id === id); return { ...w, cover: COVER[id] || w.cover, note: NOTE[id], size: SIZE[id] }; });
 $('#srlist').innerHTML = projects.map(p => `<a href="work-${p.id}.html">${p.name}: ${p.label}</a>`).join('');
+$('#lRows').innerHTML = projects.map((p,i) => `<li><button data-i="${i}"><span>${p.name}</span><span>${p.size}</span></button></li>`).join('');
 let world = null, booting = false, activeI = 0;
+const phone = () => matchMedia('(max-width:900px)').matches;
 function showActive(p, i){ activeI = i;
-  $('#cName').textContent = p.name; $('#cLine').textContent = p.line; $('#cOpen').href = `work-${p.id}.html`; $('#cCnt').textContent = `${i + 1} / ${projects.length}`; }
+  $('#cName').textContent = p.name; $('#cType').textContent = `${p.label}, ${p.year}`; $('#cAw').textContent = p.award || '';
+  $('#cLine').textContent = p.line; $('#cOpen').href = `work-${p.id}.html`; $('#mCount').textContent = `${i + 1} / ${projects.length}`;
+  document.querySelectorAll('#lRows button').forEach((b,k) => b.classList.toggle('on', k === i)); }
 showActive(projects[0], 0);
-function jump(i){ i = clamp(i, 0, projects.length - 1); const r = ux.getBoundingClientRect(), span = r.height - innerHeight;
-  scrollTo({ top: r.top + scrollY + span * (i / (projects.length - 1)), behavior: RM ? 'auto' : 'smooth' }); }
+function jump(i){ i = clamp(i, 0, projects.length - 1); if (world) world.goTo(i); }
 $('#cPrev').addEventListener('click', () => jump(activeI - 1)); $('#cNext').addEventListener('click', () => jump(activeI + 1));
+$('#lRows').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { jump(+b.dataset.i); tab('design'); } });
+function tab(name){ document.querySelectorAll('.seg button').forEach(b => { const on = b.dataset.tab === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  $('#pDesign').hidden = name !== 'design'; $('#pLayers').hidden = name !== 'layers'; }
+document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tab(b.dataset.tab); });
 async function bootWorld(){ if (booting) return; booting = true;
   try { await document.fonts.load('40px "Anish Hand"');
     const { startUX } = await import('./ux-world.js');
-    world = startUX({ canvas: $('#uxgl'), projects, onActive: showActive, onOpen: p => location.href = `work-${p.id}.html` });
-    uxStep();
+    world = await startUX({ canvas: $('#uxgl'), projects, onActive: showActive, onOpen: p => location.href = `work-${p.id}.html` });
+    world.setScrollDriven(!phone()); landStep(); uxStep();
   } catch (err) { console.error(err); } }
 function uxStep(){ if (!world) return; const r = ux.getBoundingClientRect(); world.setProgress(clamp(-r.top / (r.height - innerHeight), 0, 1)); }
+addEventListener('resize', () => { if (world) world.setScrollDriven(!phone()); });
 function onScroll(){ navState(); landStep(); uxStep(); }
 addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', () => { setOrigin(); onScroll(); });
-setOrigin(); onScroll();
-setTimeout(() => { if (!world) bootWorld(); }, 3200);
+addEventListener('resize', onScroll);
+onScroll();
+setTimeout(() => { if (!world) bootWorld(); }, 1800);
 </script>
 </body>
 </html>
