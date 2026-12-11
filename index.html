@@ -29,9 +29,13 @@
     --foil: linear-gradient(135deg, var(--gold-lo), var(--gold-hi) 40%, var(--gold) 60%, var(--gold-lo));
     --gut: clamp(18px, 4vw, 56px);
     --ease: cubic-bezier(.2, .8, .2, 1);
+    --eo: cubic-bezier(.23, 1, .32, 1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
   body { background: var(--bg); color: var(--ink); font: 400 17px/1.55 "Archivo", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -84,6 +88,7 @@
   .hero h1 { font-size: clamp(88px, 15vw, 230px); margin-top: 6px; }
   .hero h1 span { display: block; }
   .hero h1 span + span { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+  .hero h1 .ln { font-style: normal; }
   .hero .sub { max-width: 30ch; margin-top: 26px; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.35; color: var(--soft); }
   .hero .sub b { color: var(--ink); font-weight: 600; }
   .choose { margin-top: 38px; }
@@ -93,6 +98,9 @@
   .pick .flip { position: relative; display: block; aspect-ratio: 5 / 7; transform-style: preserve-3d; transition: transform .7s var(--ease); }
   .pick:hover .flip { transform: translateY(-8px); }
   .pick.up .flip { transform: rotateY(180deg); }
+  .pick .fr { visibility: hidden; transition: visibility 0s .3s; }
+  .pick.up .fr { visibility: visible; }
+  .pick.up .bk { visibility: hidden; transition: visibility 0s .3s; }
   .pick .side { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 10px; }
   .pick .bk { padding: 1px; background: var(--foil); box-shadow: 0 18px 30px -14px #000; }
   .pick .bk::before { content: ""; position: absolute; inset: 1px; border-radius: 9px;
@@ -116,10 +124,14 @@
   .switch button:hover { color: var(--ink); }
   .switch button[aria-pressed="true"] { background: var(--ink); color: #000; }
   .switch button[aria-pressed="true"] .s-ux { color: #3a4f8f; }
+  .switch button[aria-pressed="true"] .s-jk { color: #6b5120; }
+  .switch button:focus-visible, .arrows button:focus-visible, .info .open:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
   /* the curved wall: cards on the inside of a cylinder */
   .wall { position: relative; height: clamp(470px, 38vw, 560px); margin-top: 30px; overflow: hidden; perspective: 1800px; perspective-origin: 50% 40%; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; }
   .wall.drag { cursor: grabbing; }
+  .wall:focus-visible { outline: 2px solid var(--gold); outline-offset: -8px; border-radius: 18px; }
+  .pick:focus-visible .flip { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 10px; }
   .wall .ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
   .wall .slot { position: absolute; display: block; width: var(--cw); left: calc(var(--cw) / -2); top: calc(var(--cw) * -.7); transform-style: preserve-3d; -webkit-user-drag: none; text-decoration: none; }
   .wall .slot img { pointer-events: none; }
@@ -128,7 +140,11 @@
   .wall .slot .gcard.back .nm { inset: 0; display: grid; place-content: center; text-align: center; }
   .wall .slot .gcard.back .nm b { font-size: clamp(26px, 2.6vw, 40px); }
   .wall .floor { position: absolute; left: 10%; right: 10%; bottom: 0; height: 40px; background: radial-gradient(50% 50% at 50% 50%, rgba(217, 180, 106, .18), transparent 70%); filter: blur(10px); pointer-events: none; }
-  .info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; align-items: end; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); min-height: 160px; }
+  .info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; align-items: end; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); min-height: 220px; }
+  .info > * { transition: opacity .14s var(--eo), transform .14s var(--eo); }
+  .info.swap > * { opacity: 0; transform: translateY(4px); }
+  .wall .ring { transition: opacity .16s var(--eo); }
+  .wall .ring.out { opacity: 0; }
   .info h3 { font-size: clamp(44px, 5vw, 76px); }
   .info .meta { color: var(--soft); margin-top: 10px; }
   .info p { max-width: 60ch; margin-top: 10px; }
@@ -144,21 +160,48 @@
 
   /* statement: words fill as you scroll */
   .say { font-family: "Instrument Serif", serif; font-size: clamp(40px, 5.6vw, 88px); line-height: 1.04; letter-spacing: -.01em; max-width: 19ch; }
-  .say .w { opacity: .14; transition: opacity .35s; }
+  .say .w { opacity: .24; transition: opacity .35s; }
   .say .w.lit { opacity: 1; }
   .say .w.g { color: var(--red); } .say .w.u { color: var(--ux); }
 
-  /* the whole deck: a list that warps with scroll speed */
-  .deck { list-style: none; margin-top: 40px; border-top: 1px solid var(--line); }
-  .deck li { border-bottom: 1px solid var(--line); }
-  .deck a { display: grid; grid-template-columns: 3.2em minmax(0, 1fr) auto; align-items: baseline; gap: 18px; padding: 14px 0; text-decoration: none; transform-origin: 0 50%; will-change: transform; }
-  .deck .sx { font-family: "Instrument Serif", serif; font-size: clamp(24px, 2.6vw, 38px); }
-  .deck .t { font-weight: 800; font-stretch: 62%; text-transform: uppercase; font-size: clamp(44px, 7vw, 108px); line-height: .9; transition: color .25s, letter-spacing .4s var(--ease); }
-  .deck .k { color: var(--soft); font-size: 15px; text-align: right; }
-  .deck a:hover .t { color: var(--gold-hi); letter-spacing: .01em; }
-  .peek { position: fixed; left: 0; top: 0; z-index: 40; width: 260px; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .25s; box-shadow: 0 30px 60px -20px #000, 0 0 0 1px var(--gold-lo); }
-  .peek.on { opacity: 1; }
-  .peek img { width: 100%; height: 100%; object-fit: cover; }
+  /* selected work: big panels that stack as you scroll */
+  .feats { margin-top: 44px; }
+  .feat { position: sticky; top: 84px; display: block; height: calc(100svh - 120px); min-height: 520px; margin-bottom: 6vh; border-radius: 22px; overflow: hidden; text-decoration: none; color: var(--ink); background: #0c0b09;
+    transform-origin: 50% 0; will-change: transform; box-shadow: 0 0 0 1px rgba(217, 180, 106, .22), 0 -30px 60px -20px #000; }
+  .feat .im { position: absolute; inset: 0; }
+  .feat .im img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.2s var(--eo); }
+  .feat .im.contain { background: #000; }
+  .feat .im.contain img { object-fit: contain; padding: 4% 30% 22% 30%; transform: none; }
+  .feat:hover .im img { transform: scale(1.0); }
+  .feat .im.contain img, .feat:hover .im.contain img { transform: none; }
+  .feat .im.myonx { background: radial-gradient(55% 60% at 28% 40%, rgba(255, 112, 40, .26), transparent 70%), radial-gradient(40% 50% at 80% 30%, rgba(255, 80, 60, .12), transparent 70%), #060504; }
+  .feat .im.myonx img { position: absolute; width: auto; height: auto; transform: none; object-fit: contain; transition: transform 1.2s var(--eo); }
+  .feat .im.myonx .patch { left: 6%; top: 18%; width: 46%; }
+  .feat .im.myonx .ph { border-radius: 26px; box-shadow: 0 40px 80px -20px #000, 0 0 0 1px rgba(255, 255, 255, .08); }
+  .feat .im.myonx .p1 { right: 9%; top: 9%; height: 70%; }
+  .feat .im.myonx .p2 { right: 27%; top: 15%; height: 62%; opacity: .85; }
+  .feat:hover .im.myonx .patch { transform: translateY(-6px); }
+  .feat:hover .im.myonx .p1 { transform: translateY(-10px); }
+  .feat .im::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .35), transparent 28%, transparent 45%, rgba(0, 0, 0, .9)); }
+  .feat .top { position: absolute; top: 26px; left: 30px; right: 30px; display: flex; justify-content: space-between; align-items: start; z-index: 2; }
+  .feat .top .rk { font-family: "Instrument Serif", serif; font-size: 40px; line-height: .85; display: grid; justify-items: center; color: var(--gold-hi); }
+  .feat .top .rk i { font-style: normal; font-size: .7em; }
+  .feat .top .rk.r { color: var(--red); } .feat .top .rk.u { color: var(--ux); }
+  .feat .top .n { font-size: 14px; color: rgba(239, 234, 224, .75); font-variant-numeric: tabular-nums; }
+  .feat .bot { position: absolute; left: 30px; right: 30px; bottom: 28px; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 18px 40px; }
+  .feat h3 { font-size: clamp(64px, 10vw, 160px); transform-origin: 0 100%; }
+  .feat .meta { margin-top: 12px; color: rgba(239, 234, 224, .72); }
+  .feat p.ln2 { max-width: 46ch; margin-top: 8px; font-size: 18px; }
+  .feat .award { display: inline-block; margin-top: 14px; padding: 5px 12px; border-radius: 99px; font-size: 14px; font-weight: 600; color: #000; background: var(--foil); }
+  .feat .go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 99px; background: var(--ink); color: #000; font-weight: 600; white-space: nowrap; transition: background .25s, transform .16s var(--eo); }
+  .feat:hover .go { background: var(--gold-hi); }
+  .feat:active .go { transform: scale(.97); }
+  .feat:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .other { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 30px 0 0; border-top: 1px solid var(--line); }
+  .other p { font-family: "Instrument Serif", serif; font-size: clamp(28px, 3vw, 44px); line-height: 1.05; }
+  .other button { min-height: 48px; padding: 0 24px; border-radius: 99px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold-hi); transition: background .25s, color .25s, transform .16s var(--eo); }
+  .other button:hover { background: var(--gold); color: #000; }
+  .other button:active { transform: scale(.97); }
 
   /* the rules */
   .rules { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
@@ -166,7 +209,6 @@
   .rules .gcard .rk { font-size: 54px; }
   .rules .gcard .nm b { font-size: clamp(30px, 2.8vw, 44px); }
   .rules .gcard .nm p { margin-top: 10px; color: var(--soft); font-size: 15.5px; line-height: 1.45; }
-  .rules li:nth-child(even) { margin-top: 30px; }
 
   /* about: the work orbiting the person */
   .about { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); align-items: center; margin-top: 30px; }
@@ -191,7 +233,7 @@
 
   /* contact */
   .contact { padding-bottom: 90px; }
-  .contact h2 { font-size: clamp(80px, 16vw, 250px); }
+  .contact h2 { font-size: clamp(72px, 12vw, 190px); }
   .contact .mail { display: inline-block; margin-top: 26px; font-size: clamp(22px, 3vw, 40px); font-weight: 600; text-underline-offset: 6px; text-decoration-thickness: 1px; text-decoration-color: var(--gold); }
   .contact .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
   .contact .links a, .contact .links button { text-decoration: none; padding: 11px 20px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; transition: box-shadow .25s; }
@@ -209,6 +251,30 @@
   .ach span { display: block; font-size: 13px; color: var(--soft); }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; padding: 10px 18px; border-radius: 99px; background: var(--ink); color: #000; font-weight: 600; transition: .3s var(--ease); pointer-events: none; z-index: 60; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+
+  /* press feedback: the interface heard you */
+  .info .open, .switch button, .arrows button, .contact .links a, .contact .links button, .nav .cv, .extra a { transition: transform .16s var(--eo), background .25s, color .25s, box-shadow .25s; }
+  .info .open:active, .switch button:active, .arrows button:active, .contact .links a:active, .contact .links button:active, .nav .cv:active, .extra a:active { transform: scale(.97); }
+  .pick:active .flip { transform: scale(.97); }
+  .pick.up:active .flip { transform: rotateY(180deg) scale(.97); }
+
+  /* cursor: a ring that says what a drag or click will do */
+  .cur { position: fixed; left: 0; top: 0; z-index: 90; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; pointer-events: none; box-shadow: inset 0 0 0 1.5px var(--gold); display: grid; place-items: center; opacity: 0;
+    transition: width .3s var(--eo), height .3s var(--eo), margin .3s var(--eo), background .3s, opacity .2s; }
+  .cur span { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: #000; opacity: 0; transition: opacity .2s; }
+  .cur.on { opacity: 1; }
+  .cur.big { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--gold-hi); }
+  .cur.big span { opacity: 1; }
+  .cur.mid { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+  @media (hover: hover) and (pointer: fine) { .wall, .wall .slot { cursor: none; } }
+
+  /* the name rises on load, once */
+  .hero h1 > span { overflow: hidden; padding-bottom: .05em; margin-bottom: -.05em; }
+  .hero h1 .ln { display: block; transform: translateY(108%); transition: transform 1.1s var(--eo); }
+  .hero h1 > span + span .ln { transition-delay: .09s; }
+  .hero .sub, .choose { opacity: 0; transform: translateY(10px); transition: opacity .8s var(--eo) .45s, transform .8s var(--eo) .45s; }
+  html.ready .hero h1 .ln, html.ready .hero .sub, html.ready .choose { transform: none; opacity: 1; }
 
   @media (max-width: 980px) {
     .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -233,32 +299,48 @@
     .switch button { flex: 1; padding: 10px 6px; font-size: 14px; }
     .wall { height: calc(var(--cw) * 1.4 + 110px); margin-top: 20px; }
     .info { grid-template-columns: 1fr; }
+    .info { min-height: 300px; grid-template-columns: minmax(0, 1fr); }
+    .info .ctl { display: flex !important; flex-wrap: wrap; }
+    .feat { top: 70px; height: calc(100svh - 96px); min-height: 460px; border-radius: 18px; }
+    .feat .top { top: 18px; left: 18px; right: 18px; }
+    .feat .bot { left: 18px; right: 18px; bottom: 20px; grid-template-columns: minmax(0, 1fr); }
+    .feat h3 { font-size: clamp(48px, 15vw, 80px); }
+    .feat p.ln2 { font-size: 16px; }
+    .feat .im.contain img { padding: 14% 12% 40%; }
+    .feat .im.myonx .patch { left: 8%; top: 14%; width: 84%; }
+    .feat .im.myonx .p2 { display: none; }
+    .feat .im.myonx .p1 { right: 10%; top: 26%; height: 34%; border-radius: 14px; }
     .info .ctl { justify-items: start; grid-template-columns: auto auto; align-items: center; gap: 14px; }
     .deck a { grid-template-columns: 1.6em minmax(0, 1fr); gap: 10px; }
     .deck .k { grid-column: 2; text-align: left; margin-top: -4px; }
     .rules { grid-template-columns: 1fr; }
     .rules .gcard { aspect-ratio: auto; min-height: 220px; }
-    .rules li:nth-child(even) { margin-top: 0; }
     .extra { grid-template-columns: 1fr; }
     .facts { grid-template-columns: 1fr; gap: 2px; }
     .facts dd { margin-bottom: 12px; }
   }
+  @media (max-width: 380px) {
+    .nav .lv { display: none; }
+    .nav .me { font-size: 19px; }
+    .nav .cv { padding: 8px 12px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .hero h1 .ln, .hero .sub, .choose { transform: none !important; opacity: 1 !important; }
     *, *::before, *::after { transition-duration: .01ms !important; }
   }
 </style>
+<noscript><style>.hero h1 .ln, .hero .sub, .choose { transform: none !important; opacity: 1 !important; }</style></noscript>
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="me big" href="#top">Anish Goel</a>
-    <a class="l" href="#hand">Work</a>
+    <a class="l" href="#work">Work</a>
     <a class="l" href="#rules">How I work</a>
     <a class="l" href="#about">About</a>
     <a class="l" href="#contact">Contact</a>
-    <span class="lv" id="lv" aria-hidden="true">Lv 1</span>
     <a class="cv" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
   </div>
   <div class="xp" aria-hidden="true"><i id="xp"></i></div>
@@ -270,7 +352,7 @@
     <div class="wrap">
       <div class="col">
         <p class="kk serif">Khel Kar, by playing</p>
-        <h1 class="big"><span>Anish</span><span>Goel</span></h1>
+        <h1 class="big"><span><i class="ln">Anish</i></span><span><i class="ln" style="font-style:normal">Goel</i></span></h1>
         <p class="sub"><b>UX and game designer at SCAD.</b> My UX work won a European Product Design Award. My games are finished, and you can play them in a browser.</p>
         <div class="choose">
           <p id="ask" aria-live="polite">Pick a hand. It decides what you see first.</p>
@@ -291,16 +373,24 @@
     <p class="poke" aria-hidden="true">Move through the portrait</p>
   </section>
 
-  <section id="hand" aria-label="Work">
+  <section id="work" aria-label="Selected work">
     <div class="wrap">
       <div class="head">
-        <h2 class="big" id="handTitle">Full deck</h2>
+        <h2 class="big" id="handTitle">Selected work</h2>
         <div class="switch" role="group" aria-label="Change your hand">
           <button data-hand="ux"><span class="s-ux">♠</span> UX</button>
           <button data-hand="games"><span class="s-gm">♥</span> Games</button>
           <button data-hand="all"><span class="s-jk">★</span> Everything</button>
         </div>
       </div>
+      <div class="feats" id="feats"></div>
+      <div class="other" id="other"></div>
+    </div>
+  </section>
+
+  <section id="hand" aria-label="Every project">
+    <div class="wrap">
+      <h2 class="big">The whole deck</h2>
     </div>
     <div class="wall" id="wall" tabindex="0" aria-roledescription="carousel" aria-label="Projects. Use the arrow keys to spin through them.">
       <div class="ring" id="ring"></div>
@@ -315,14 +405,6 @@
     <div class="wrap">
       <p class="say fill">Nobody reads a manual for <span class="g">Hooker</span>. Seven rooms teach the hook, the dash and the punch, one at a time. I design <span class="u">apps</span> that way, and I playtest <span class="g">games</span> the way a <span class="u">UX</span> designer runs usability tests.</p>
     </div>
-  </section>
-
-  <section id="deck" aria-label="Every project">
-    <div class="wrap">
-      <h2 class="big">The whole deck</h2>
-      <ul class="deck" id="deckList"></ul>
-    </div>
-    <div class="peek" id="peek" aria-hidden="true"><img alt="" /></div>
   </section>
 
   <section id="rules" aria-label="How I work">
@@ -383,10 +465,11 @@
     <a href="classic.html">The classic version of this site</a>
   </div>
 </footer>
-<div class="ach" id="ach" role="status" aria-live="polite"><div class="ic">★</div><div><small></small><b></b><span></span></div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="cur" id="cur" aria-hidden="true"><span></span></div>
 
 <script src="work.js"></script>
+<script src="lenis.min.js"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
@@ -395,31 +478,20 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const byId = id => WORK.find(w => w.id === id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+let lenis = null;
+if (!still && window.Lenis) {
+  lenis = new Lenis({ lerp: .1, anchors: true });
+  const tickL = t => { lenis.raf(t); requestAnimationFrame(tickL); }; requestAnimationFrame(tickL);
+}
+document.addEventListener('focusin', e => {
+  if (!lenis) return; const r = e.target.getBoundingClientRect();
+  if (r.top < 70 || r.bottom > innerHeight) lenis.scrollTo(e.target, { offset: -innerHeight / 3, immediate: true, force: true });
+});
+const scrollToEl = el => lenis ? lenis.scrollTo(el, { offset: -10 }) : el.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+setTimeout(() => document.documentElement.classList.add('ready'), 1200);
 
-/* ── achievements: progress feedback, the game way ── */
-const ACH = {
-  hand: ['♠', 'First draw', 'You picked a hand.'],
-  both: ['♥', 'Two-suited', 'You looked at both UX and games.'],
-  spin: ['↻', 'Shuffler', 'You spun through the deck.'],
-  dots: ['✦', 'Disruptor', 'You scattered the portrait.'],
-  end: ['★', 'Completionist', 'You made it to the end.'],
-};
-let got = []; try { got = JSON.parse(sessionStorage.getItem('ach') || '[]'); } catch (e) {}
-const queue = []; let showing = false;
-function unlock(k) {
-  if (got.includes(k)) return; got.push(k);
-  try { sessionStorage.setItem('ach', JSON.stringify(got)); } catch (e) {}
-  queue.push(k); if (!showing) next();
-}
-function next() {
-  const k = queue.shift(); if (!k) { showing = false; return; } showing = true;
-  const el = $('#ach'), [ic, t, d] = ACH[k];
-  el.querySelector('.ic').textContent = ic;
-  el.querySelector('small').textContent = `Achievement unlocked, ${got.indexOf(k) + 1} of ${Object.keys(ACH).length}`;
-  el.querySelector('b').textContent = t; el.querySelector('span').textContent = d;
-  el.classList.add('show');
-  setTimeout(() => { el.classList.remove('show'); setTimeout(next, 600); }, 3200);
-}
+const unlock = () => {};
 
 /* ── the deck: spades are UX, hearts are games, clubs are brand ── */
 const DECK = [
@@ -454,7 +526,7 @@ const seen = new Set();
 
 /* ── the curved wall ── */
 const wall = $('#wall'), ring = $('#ring'), info = $('#info');
-let cards = [], slots = [], pos = 0, target = 0, raf = 0, maxSeen = 0, dragging = false;
+let cards = [], slots = [], pos = 0, target = 0, raf = 0, maxSeen = 0, dragging = false, sv = 0;
 const geo = () => {
   const m = innerWidth < 720;
   const cw = m ? Math.min(innerWidth * .52, 240) : clamp(innerWidth * .16, 200, 250);
@@ -470,9 +542,11 @@ function setHand(k, opts = {}) {
   document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.hand === k));
   document.querySelectorAll('.pick').forEach(p => p.classList.toggle('up', p.dataset.hand === k));
   $('#ask').textContent = { ux: 'You drew the UX hand. Switch any time.', games: 'You drew the games hand. Switch any time.', all: 'You drew the full deck. Switch any time.' }[k];
-  $('#handTitle').textContent = HANDS[k].title;
-  deal(HANDS[k].cards);
-  if (opts.scroll) setTimeout(() => $('#hand').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }), still ? 0 : 700);
+  $('#handTitle').textContent = { ux: 'UX hand', games: 'Games hand', all: 'Selected work' }[k];
+  const fe = $('#feats');
+  if (fe.children.length && !still && opts.user && !opts.scroll) { fe.style.transition = 'opacity .16s'; fe.style.opacity = 0; setTimeout(() => { feats(k); fe.style.opacity = 1; }, 170); }
+  else feats(k);
+  if (opts.scroll) setTimeout(() => scrollToEl($('#work')), still ? 0 : 700);
 }
 function deal(list) {
   cards = list; maxSeen = 0; shown = -1;
@@ -498,16 +572,23 @@ function run() {
   cancelAnimationFrame(raf);
   const loop = () => {
     if (dragging) { render(); raf = requestAnimationFrame(loop); return; }
-    pos += (target - pos) * (still ? 1 : .11);
-    if (Math.abs(target - pos) < .0008) pos = target;
+    if (still) pos = target;
+    else { sv += (target - pos) * .075; sv *= .74; pos += sv; }
+    if (Math.abs(target - pos) < .0008 && Math.abs(sv) < .0008) { pos = target; sv = 0; }
     render();
     if (pos !== target) raf = requestAnimationFrame(loop);
   };
   raf = requestAnimationFrame(loop);
 }
-let shown = -1;
+let shown = -1, swapT = 0, pend = 0;
 function show(i) {
   if (i === shown && info.innerHTML) return; shown = i;
+  if (!info.innerHTML || still) return paint(i);
+  pend = i; if (swapT) return;
+  info.classList.add('swap');
+  swapT = setTimeout(() => { paint(pend); info.classList.remove('swap'); swapT = 0; }, 140);
+}
+function paint(i) {
   maxSeen++; if (maxSeen >= 4) unlock('spin');
   const c = cards[i]; if (!c) return;
   const action = c.flip ? `<button class="open" data-flip="${c.flip}">${c.flip === 'games' ? 'Show me the games' : 'Show me the UX work'}</button>`
@@ -548,7 +629,7 @@ wall.addEventListener('pointermove', e => {
 });
 const end = e => {
   if (!dragging) return; dragging = false; wall.classList.remove('drag');
-  if (moved) { go(Math.round(pos + clamp(vel * 6, -2, 2))); return; }
+  if (moved) { sv = clamp(vel, -.6, .6); go(Math.round(pos + clamp(vel * 5, -2.5, 2.5))); return; }
   const el = document.elementsFromPoint(e.clientX, e.clientY).map(n => n.closest && n.closest('.slot')).find(Boolean);
   if (!el) { run(); return; }
   const i = +el.dataset.i, n = cards.length;
@@ -561,7 +642,53 @@ wall.addEventListener('click', e => { if (e.target.closest('.slot')) e.preventDe
 
 document.querySelectorAll('.pick').forEach(p => p.addEventListener('click', () => setHand(p.dataset.hand, { scroll: true, user: true })));
 document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => setHand(b.dataset.hand, { user: true })));
-if (hand) setHand(hand); else { deal(HANDS.all.cards); document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.hand === 'all')); }
+
+/* ── selected work: the projects take the screen ── */
+const FEAT = { ux: ['myon', 'cogniva', 'dishcover', 'heard'], games: ['hooker', 'demortuis', 'strife', 'marlowe'], all: ['myon', 'cogniva', 'hooker', 'dishcover', 'demortuis'] };
+const BIG = { myon: 'images/myon/myon-product-mockup.png', cogniva: 'images/covers/cogniva-wide.jpg', dishcover: 'images/dishcover/redesign/cover-wide.jpg', hooker: 'images/hooker/itch-bg.png',
+  demortuis: 'images/demortuis/gallery.jpg', strife: 'images/covers/strife-wide.jpg', marlowe: 'images/marlowe/art-cover.jpg', heard: 'images/covers/heard-wide.jpg' };
+let panels = [], heads = [];
+function feats(k) {
+  const list = FEAT[k].map(id => DECK.find(c => c.id === id)).filter(Boolean);
+  $('#feats').innerHTML = list.map((c, i) => `<a class="feat" href="work-${c.id}.html" aria-label="${esc(c.name)}, open the case study">
+    ${c.id === 'myon' ? `<span class="im myonx"><img class="patch" src="images/myon/myon-patch-mockup.png" alt="" /><img class="ph p2" src="images/myon/screenshot-2026-04-25-194738.jpg" alt="" loading="lazy" /><img class="ph p1" src="images/myon/screenshot-2026-04-25-194702.jpg" alt="" /></span>`
+      : `<span class="im"><img src="${esc(BIG[c.id] || c.cover)}" alt="" loading="${i ? 'lazy' : 'eager'}" /></span>`}
+    <span class="top"><span class="rk${suitCls(c.suit)}">${c.rank}<i>${c.suit}</i></span><span class="n">${String(i + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}</span></span>
+    <span class="bot"><span><h3 class="big">${esc(c.name)}</h3><span class="meta" style="display:block">${esc(c.label)}, ${esc(c.year)}</span><p class="ln2">${esc(c.line)}</p>${c.award ? `<span class="award">${esc(c.award)}</span>` : ''}</span><span class="go">Open the case study</span></span></a>`).join('');
+  const o = $('#other');
+  o.innerHTML = k === 'ux' ? '<p>That was the UX hand. I make games the same way.</p><button data-to="games">Show me the games</button>'
+    : k === 'games' ? '<p>That was the games hand. The same process won a European Product Design Award.</p><button data-to="ux">Show me the UX work</button>'
+    : '<p>There are more in the deck below, including brand work and a voice role.</p><button data-to="deck">See the whole deck</button>';
+  panels = [...document.querySelectorAll('.feat')]; heads = panels.map(p => p.querySelector('h3'));
+  stack();
+}
+$('#other').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.to === 'deck') return scrollToEl($('#hand'));
+  setHand(b.dataset.to, { user: true }); scrollToEl($('#work'));
+});
+/* each panel sinks back as the next one slides over it; the titles lean with scroll speed */
+let lastY = scrollY, skew = 0;
+function stack() {
+  const top = innerWidth < 720 ? 70 : 84;
+  panels.forEach((p, i) => {
+    const nx = panels[i + 1]; let f = 0;
+    if (nx) f = clamp((innerHeight - nx.getBoundingClientRect().top) / (innerHeight - top), 0, 1);
+    p.style.transform = still ? '' : `scale(${1 - f * .07})`;
+    p.style.filter = f ? `brightness(${1 - f * .55})` : '';
+  });
+}
+function lean() {
+  const v = scrollY - lastY; lastY = scrollY;
+  skew += ((still ? 0 : clamp(v * .25, -8, 8)) - skew) * .12;
+  if (Math.abs(skew) > .02) heads.forEach(h => h.style.transform = `skewY(${skew * .4}deg)`);
+  else if (skew) { skew = 0; heads.forEach(h => h.style.transform = ''); }
+  requestAnimationFrame(lean);
+
+deal(HANDS.all.cards);
+if (hand) setHand(hand); else { feats('all'); document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.hand === 'all')); }
+}
+requestAnimationFrame(lean);
 
 /* ── holo glare and tilt: light follows the pointer ── */
 if (fine) {
@@ -572,6 +699,26 @@ if (fine) {
     if (g.classList.contains('tilt') && !still) g.style.transform = `perspective(900px) rotateX(${(.5 - y) * 10}deg) rotateY(${(x - .5) * 12}deg)`;
   });
   document.querySelectorAll('.gcard.tilt').forEach(g => g.addEventListener('pointerleave', () => g.style.transform = ''));
+}
+
+/* ── cursor ring: names what a drag or click does ── */
+if (fine) {
+  const cur = $('#cur'), lab = cur.querySelector('span');
+  let cx = -100, cy = -100, tx = -100, ty = -100;
+  addEventListener('pointermove', e => {
+    tx = e.clientX; ty = e.clientY; cur.classList.add('on');
+    const t = e.target;
+    let label = '', mid = false;
+    if (t.closest && t.closest('.wall')) { const sl = t.closest('.slot'); label = dragging ? 'Drag' : sl && sl.classList.contains('on') ? 'Open' : 'Drag'; }
+    else if (t.closest && t.closest('.feat')) label = 'Open';
+    else if (t.closest && t.closest('.orbit .ob')) label = 'View';
+    else if (t.closest && t.closest('a, button')) mid = true;
+    cur.classList.toggle('big', !!label); cur.classList.toggle('mid', mid && !label);
+    if (label) lab.textContent = label;
+  });
+  document.addEventListener('pointerleave', () => cur.classList.remove('on'));
+  const follow = () => { cx += (tx - cx) * (still ? 1 : .28); cy += (ty - cy) * (still ? 1 : .28); cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(follow); };
+  requestAnimationFrame(follow);
 }
 
 /* ── particle portrait ── */
@@ -628,34 +775,6 @@ hero.addEventListener('pointerleave', () => { mx = my = -9999; });
 hero.addEventListener('touchend', () => { mx = my = -9999; });
 new IntersectionObserver(([en]) => onHero = en.isIntersecting).observe(hero);
 
-/* ── the whole deck list: warps with scroll speed, peeks a cover on hover ── */
-const ALL = [...DECK, JOKER];
-const suitColor = s => s === '♥' ? 'var(--red)' : s === '♠' ? 'var(--ux)' : 'var(--gold)';
-$('#deckList').innerHTML = ALL.map(c => `<li><a href="work-${c.id}.html" data-img="${esc(c.cover || '')}">
-  <span class="sx" style="color:${suitColor(c.suit)}">${c.suit}</span>
-  <span class="t">${esc(c.name)}</span><span class="k">${esc(c.label)}, ${esc(c.year)}</span></a></li>`).join('');
-const rows = [...document.querySelectorAll('.deck a')];
-let lastY = scrollY, skew = 0;
-const peek = $('#peek'), pimg = peek.querySelector('img');
-let px = 0, py = 0, ptx = 0, pty = 0;
-if (fine) {
-  rows.forEach(a => {
-    a.addEventListener('pointerenter', () => { if (a.dataset.img) { pimg.src = a.dataset.img; peek.classList.add('on'); } });
-    a.addEventListener('pointerleave', () => peek.classList.remove('on'));
-  });
-  addEventListener('pointermove', e => { ptx = e.clientX + 24; pty = e.clientY - 90; });
-}
-function warp() {
-  const v = scrollY - lastY; lastY = scrollY;
-  const goal = still ? 0 : clamp(v * .35, -14, 14);
-  skew += (goal - skew) * .12;
-  if (Math.abs(skew) > .02) rows.forEach((a, i) => a.style.transform = `skewY(${skew * .45}deg) translateX(${skew * (i % 2 ? 2.2 : -2.2)}px) scaleY(${1 + Math.abs(skew) / 60})`);
-  else if (skew !== 0) { skew = 0; rows.forEach(a => a.style.transform = ''); }
-  if (fine) { const dx = ptx - px; px += dx * .18; py += (pty - py) * .18; peek.style.transform = `translate(${px}px, ${py}px) rotate(${clamp(dx * .08, -10, 10)}deg)`; }
-  requestAnimationFrame(warp);
-}
-requestAnimationFrame(warp);
-
 /* ── orbit: the work circling the person ── */
 const orbit = $('#orbit');
 const OB = ['myon', 'cogniva', 'dishcover', 'hooker', 'demortuis', 'strife', 'marlowe', 'lyricwave'].map(byId).filter(Boolean);
@@ -689,15 +808,12 @@ document.querySelectorAll('.fill').forEach(p => {
   p.innerHTML = walk(p, '');
 });
 const words = [...document.querySelectorAll('.fill .w')];
-const nav = $('#nav'), xp = $('#xp'), lv = $('#lv');
-const LV = ['#hand', '#deck', '#rules', '#about', '#contact'].map(s => $(s));
+const nav = $('#nav'), xp = $('#xp');
 function onScroll() {
   nav.classList.toggle('solid', scrollY > 40);
   const max = document.documentElement.scrollHeight - innerHeight, f = max > 0 ? scrollY / max : 0;
   xp.style.transform = `scaleX(${f})`;
-  const n = 1 + LV.filter(s => s.getBoundingClientRect().top < innerHeight * .5).length;
-  lv.textContent = n >= 6 ? 'Lv Max' : 'Lv ' + n;
-  if (f > .97) unlock('end');
+  stack();
   const line = innerHeight * (innerWidth < 720 ? .8 : .72);
   words.forEach(w => w.classList.toggle('lit', still || w.getBoundingClientRect().top < line));
 }
