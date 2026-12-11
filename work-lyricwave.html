@@ -337,6 +337,7 @@
 <script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
 <style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #241a6e; }</style>
 <link rel="stylesheet" href="mobile.css" />
+<link rel="stylesheet" href="figma-case.css" />
 </head>
 <body>
 <div id="abyss" aria-hidden="true"></div>
@@ -534,5 +535,6 @@ const onScroll = () => document.documentElement.classList.toggle('scrolled', scr
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 </script>
 <script src="mobile.js"></script>
+<script src="figma-case.js"></script>
 </body>
 </html>

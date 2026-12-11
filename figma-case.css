@@ -1,0 +1,49 @@
+/* UX case studies, dressed as the dark Figma file from the homepage. Loaded after each page's own styles. */
+@font-face{font-family:"Anish Hand";src:url(fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Jakarta";src:url(fonts/fonts/jakarta-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#1e1e1e;--ink:#e6e6e6;--soft:#9a9a9a;--line:#3a3a3a;--raise:#2c2c2c;--lamp:#0d99ff;--tide:#0d99ff;
+  --font:"Jakarta",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--hand:"Anish Hand","Comic Sans MS",cursive}
+html{background:#1e1e1e}
+::selection{background:#0d99ff;color:#fff}
+#abyss{background:#1e1e1e!important;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.3px)!important;background-size:18px 18px!important}
+:focus-visible{outline:2px solid #0d99ff}
+/* panels are flat Figma panels, not glass */
+.glass{background:#2c2c2c!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 1px 0 #3a3a3a inset,0 18px 40px -20px rgba(0,0,0,.6)!important;border:1px solid #3a3a3a}
+.glass::before{display:none!important}
+/* big words in his handwriting, everything small in a clean sans */
+h1,.cs-top h1,.cs-top h1.long{font-family:var(--hand)!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important}
+.sec>h2,.cs-did h2,.cs-beat h2,main h2,.next b{font-family:var(--hand)!important;font-weight:400!important;letter-spacing:0!important}
+.cs-tag,.crumb,.cs-crumb{color:#0d99ff!important;font-family:var(--font)!important;letter-spacing:.02em}
+.cs-tag i{color:#9a9a9a}
+.award,.cs-award{background:rgba(242,78,30,.18)!important;color:#ff8a65!important;border:0!important;border-radius:6px!important;font-family:var(--font)!important;letter-spacing:0!important}
+.award::before{display:none}
+/* buttons: Figma blue */
+.btn{border-radius:8px!important;border-color:#3a3a3a!important}
+.btn.solid{background:#0d99ff!important;color:#fff!important;border-color:#0d99ff!important}
+.btn.solid:hover{background:#0b85dc!important}
+/* pictures are frames: nothing gets cropped, and they select on hover */
+.pic img,.cs-reel img,.wall img,.cs-full img,.cover img,.cs-fig img{object-fit:contain!important}
+.pic,.cs-reel,.wall button{background-color:#141414}
+.pic,.cs-reel,.wall button,.cs-full .bd{transition:outline-color .2s,box-shadow .2s;outline:1.5px solid transparent;outline-offset:3px}
+.pic:hover,.cs-reel:hover,.wall button:hover,.wall button:focus-visible{outline-color:#0d99ff}
+/* the nav bar as Figma's top bar */
+.nav .bar{background:#2c2c2c!important;border:1px solid #3a3a3a;border-radius:12px}
+.nav .me-link{font-family:var(--hand)!important;font-weight:400!important;font-size:24px}
+.nav .btn.solid{background:#0d99ff!important;border-color:#0d99ff!important}
+.figcrumb{display:flex;align-items:center;gap:8px;font:500 13px var(--font);color:#9a9a9a;margin-right:auto;margin-left:14px}
+.figcrumb b{color:#e6e6e6;font-weight:600}
+.figcrumb .dots{display:grid;grid-template-columns:6px 6px;gap:2px}
+.figcrumb .dots i{width:6px;height:6px;border-radius:50%}
+@media (max-width:860px){.figcrumb{display:none}}
+/* a Layers panel: the page's sections, like a Figma file */
+.figlayers{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:50;width:200px;background:#2c2c2c;border:1px solid #3a3a3a;border-radius:12px;padding:10px 8px;font:500 12.5px/1.3 var(--font);color:#e6e6e6;box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+.figlayers h4{margin:0 8px 8px;font:600 12px var(--font);color:#9a9a9a}
+.figlayers a{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:7px;text-decoration:none;color:#cfcfcf;min-height:32px;white-space:nowrap;overflow:hidden}
+.figlayers a span{overflow:hidden;text-overflow:ellipsis}
+.figlayers a::before{content:"#";color:#7a7a7a;font-weight:600}
+.figlayers a:hover{background:#383838}
+.figlayers a.on{background:rgba(13,153,255,.22);color:#fff}
+@media (min-width:1200px){body.has-layers main,body.has-layers footer{padding-left:236px}}
+@media (max-width:1199px){.figlayers{display:none}}
+main h2,.cs-beat h2,.sec>h2{line-height:1.12!important}
+h1,.cs-top h1{line-height:1!important}
