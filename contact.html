@@ -234,6 +234,7 @@
           <p class="note" id="fileNote">A brief, a deck, a PDF: share it as a Google Drive, Dropbox, OneDrive, Box, Figma, Behance or GitHub link. I don't take uploads, so everything opens in a viewer first. Anything else you'd like to share, we can go over it on a call.</p></div>
         <div class="f"><label for="fMsg"><span id="msgLab">Your message</span><span id="count">0 / 1500</span></label><textarea id="fMsg" name="message" required maxlength="1500" placeholder="What you have in mind, in your own words."></textarea></div>
         <div class="hp" aria-hidden="true"><label for="fHp">Leave this empty</label><input id="fHp" name="_honey" tabindex="-1" autocomplete="off" /></div>
+        <div class="h-captcha" data-captcha="true" data-theme="light"></div>
         <div class="send"><button class="btn solid" type="submit" id="sendBtn">Send to Anish</button><p class="status" id="status" role="status" aria-live="polite"></p></div>
       </form>
       <div class="done" id="done" tabindex="-1">
@@ -324,6 +325,8 @@ form.addEventListener('submit', async e => {
   }
   if (message.length < 10) { msg.focus(); return say('Tell me a little more, even one sentence.', true); }
   if ($('#fHp').value) return;
+  const captcha = ($('textarea[name=h-captcha-response]') || {}).value || '';
+  if (!captcha) return say('Tick the "I am human" box above the button, then send.', true);
   const role = picked('role'), org = v('#fOrg'), kinds = picked('kind'), budget = picked('budget');
   const subject = path === 'hire' ? `Hiring: ${role ? role.toLowerCase() + ' role' : 'a role'}${org ? ' at ' + org : ''}, from ${name}`
     : path === 'project' ? `Project: ${kinds ? kinds.toLowerCase() : 'a new project'}${budget ? ' (' + budget + ')' : ''}, from ${name}`
@@ -339,10 +342,11 @@ form.addEventListener('submit', async e => {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(Object.fromEntries(Object.entries({
         access_key: FORM_KEY, from_name: 'Anish Goel portfolio', replyto: email, subject,
-        ...fields, 'Shared file': v('#fFile'), Message: message, Name: name, Email: email, botcheck: '',
+        ...fields, 'Shared file': v('#fFile'), Message: message, Name: name, Email: email, botcheck: '', 'h-captcha-response': captcha,
       }).filter(([k, val]) => val || k === 'botcheck')))
     });
     const d = await r.json().catch(() => ({}));
+    if (window.hcaptcha) try { window.hcaptcha.reset(); } catch (_) {}
     if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'not sent');
     $('#doneText').textContent = `Thanks, ${name.split(/\s+/)[0]}. I'll write back to ${email} within a day${path === 'project' ? ', with a few questions and a rough plan' : ''}.`;
     $('#box').classList.add('sent'); $('#done').focus();
@@ -355,5 +359,6 @@ form.addEventListener('submit', async e => {
 })();
 </script>
 <script src="mobile.js"></script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>

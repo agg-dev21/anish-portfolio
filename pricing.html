@@ -261,6 +261,7 @@
         </div>
         <div class="f"><label for="fMsg"><span>Your work, and what the site should do</span><span id="count">0 / 1500</span></label><textarea id="fMsg" name="message" required maxlength="1500" placeholder="What you make, who should see it, and anything you already picture for the site."></textarea></div>
         <div class="hp" aria-hidden="true"><label for="fHp">Leave this empty</label><input id="fHp" name="_honey" tabindex="-1" autocomplete="off" /></div>
+        <div class="h-captcha" data-captcha="true" data-theme="light"></div>
         <div class="send"><button class="btn solid" type="submit" id="sendBtn">Send to Anish</button><p class="status" id="status" role="status" aria-live="polite"></p></div>
       </form>
       <div class="done" id="done" tabindex="-1">
@@ -338,6 +339,8 @@ form.addEventListener('submit', async e => {
   if (v('#fWork') && !$('#fWork').checkValidity()) { $('#fWork').focus(); return say('Links should start with https://', true); }
   if (message.length < 10) { msg.focus(); return say('Tell me a little about your work, even one sentence.', true); }
   if ($('#fHp').value) return;
+  const captcha = ($('textarea[name=h-captcha-response]') || {}).value || '';
+  if (!captcha) return say('Tick the "I am human" box above the button, then send.', true);
   btn.disabled = true; btn.textContent = 'Sending…'; say('');
   try {
     // Web3Forms delivers to anishgoel.design@gmail.com; the access key is public by design
@@ -347,10 +350,11 @@ form.addEventListener('submit', async e => {
         access_key: FORM_KEY, from_name: 'Anish Goel portfolio', replyto: email,
         subject: `Portfolio site: ${pkg || 'package not picked'}, from ${name}`,
         'Looking for': 'A portfolio site', Package: pkg || 'Not picked', Makes: picked('make'), 'Work now': v('#fWork'), 'Needed by': v('#fDue'),
-        Message: message, Name: name, Email: email, botcheck: '',
+        Message: message, Name: name, Email: email, botcheck: '', 'h-captcha-response': captcha,
       }).filter(([k, val]) => val || k === 'botcheck')))
     });
     const d = await r.json().catch(() => ({}));
+    if (window.hcaptcha) try { window.hcaptcha.reset(); } catch (_) {}
     if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'not sent');
     $('#doneText').textContent = `Thanks, ${name.split(/\s+/)[0]}. I'll write back to ${email} within a day, with a first idea for your site.`;
     $('#box').classList.add('sent'); $('#done').focus();
@@ -364,5 +368,6 @@ form.addEventListener('submit', async e => {
 })();
 </script>
 <script src="mobile.js"></script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>
