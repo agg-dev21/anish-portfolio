@@ -106,7 +106,7 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;ba
 .uxbar button{white-space:nowrap;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:#cfcfcf;font:600 14px var(--ui);cursor:pointer;transition:background .2s,color .2s}
 .uxbar button:hover{background:#383838;color:#fff}.uxbar button[aria-pressed=true]{background:#0d99ff;color:#fff}
 .uxbar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
-body.mode-pick .uxw,body.mode-pick #uxlayer,body.mode-pick #games,body.mode-ux #games,body.mode-game .uxw,body.mode-game #uxlayer,body.mode-extras .uxw,body.mode-extras #uxlayer,body.mode-extras #games,body.mode-pick #extras,body.mode-ux #extras,body.mode-game #extras{display:none}
+body.mode-pick .uxw,body.mode-pick #uxlayer,body.mode-pick #games,body.mode-ux #games,body.mode-game .uxw,body.mode-game #uxlayer,body.mode-extras .uxw,body.mode-extras #uxlayer,body.mode-extras #games{display:none}
 body.mode-pick .landwrap,body.mode-game .landwrap,body.mode-extras .landwrap{height:auto;min-height:100svh}
 .pickrow{display:flex;justify-content:center;margin-top:18px;opacity:0;animation:up .6s var(--out) 2.8s forwards}
 .allbtn{font:500 15px var(--ui);color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:12px 9px 11px 8px;min-height:46px;padding:0 22px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
@@ -125,7 +125,7 @@ body.mode-pick .landwrap,body.mode-game .landwrap,body.mode-extras .landwrap{hei
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mhead,.sheet{display:none}
 .games,.extras,.about,.contact,.foot{position:relative;z-index:5}
-.extras,.about,.contact,.foot{background:var(--paper)}
+.extras,.about,.contact,.foot{background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
 /* ---------- games: walk into the arcade ---------- */
 .games{position:relative;background:#0b0c1a;color:#ecebf5;padding-top:100px;padding-bottom:70px}
 .ghead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -558,14 +558,20 @@ function landStep(){
   const show = !past && (p > 0 || hovering);
   layer.classList.toggle('on', show);
   if (world) world.setPaused(!show);
-  if (!show) return;
-  const k = ease(clamp((p - .04) / .76, 0, 1)), a = uxPh.getBoundingClientRect(), W = innerWidth, H = innerHeight;
-  const L = a.left * (1 - k), T = a.top * (1 - k), Rr = (W - a.right) * (1 - k), B = (H - a.bottom) * (1 - k), rad = 14 * (1 - k);
-  layer.style.clipPath = k >= 1 ? 'none' : `inset(${T}px ${Rr}px ${B}px ${L}px round ${rad}px)`;
-  // the whole file, shrunk to fit the opening, so the preview shows the full scene and grows into it
-  const rw = W - L - Rr, rh = H - T - B, sc = Math.max(rw / W, rh / H), tx = L + (rw - W * sc) / 2, ty = T + (rh - H * sc) / 2;
-  cvs.style.transform = k >= 1 ? '' : `translate(${tx}px,${ty}px) scale(${sc})`;
+  if (!show) { const ld = document.querySelector('.land'); if (!past) { ld.style.transform = ''; ld.style.opacity = ''; ld.style.filter = ''; } return; }
+  // entering the file: the table steps back and dims, and the dark Figma file comes up out of the distance (no crop, no mask)
+  const k = ease(clamp((p - .04) / .76, 0, 1)), W = innerWidth, H = innerHeight;
+  layer.style.clipPath = 'none';
+  const land = document.querySelector('.land');
+  land.style.transform = k > 0 && k < 1 ? `scale(${1 - .08 * k})` : ''; land.style.opacity = k > 0 ? String(1 - k) : ''; land.style.filter = k > 0 && k < 1 ? `blur(${(6 * k).toFixed(1)}px)` : '';
+  cvs.style.transformOrigin = '50% 50%';
+  cvs.style.transform = k >= 1 ? '' : `scale(${.72 + .28 * k})`;
   layer.classList.toggle('full', k >= 1);
+  if (k >= 1) { const e = clamp(1 - u.bottom / H, 0, 1), s = 1 - .1 * ease(e);
+    cvs.style.transform = e > 0 ? `scale(${s})` : '';
+    layer.style.opacity = e > 0 ? String(1 - .9 * ease(e)) : '';
+    layer.style.filter = e > 0 ? `blur(${(4 * e).toFixed(1)}px)` : '';
+  } else { layer.style.opacity = String(Math.min(1, k * 1.4)); layer.style.filter = `blur(${(8 * (1 - k)).toFixed(1)}px)`; }
   if (p > .05 && !world) bootWorld();
   if (world && k > 0 && k < 1) world.relayout && world.relayout();
 }
