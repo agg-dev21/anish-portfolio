@@ -50,10 +50,10 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
 
   // ---------- space: a far shell of dots, Figma's canvas grid turned into stars ----------
   {
-    const N = 1600, pos = new Float32Array(N * 3);
+    const N = 500, pos = new Float32Array(N * 3);
     for (let i = 0; i < N; i++) { const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, r = 40 + Math.random() * 20, s = Math.sqrt(1 - u * u); pos.set([r * s * Math.cos(th), r * u, r * s * Math.sin(th)], i * 3); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x6a6a6a, size: .12, sizeAttenuation: true, fog: false })));
+    scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x4a4a4a, size: .1, sizeAttenuation: true, fog: false })));
   }
   key.position.set(-8, 12, 14);
 
@@ -62,7 +62,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   function makePiece(content, w, h, opts = {}) {
     const g = new THREE.Group(); g.add(content); scene.add(g);
     const hit = new THREE.Mesh(new THREE.BoxGeometry(w, h, .4), new THREE.MeshBasicMaterial({ visible: false })); g.add(hit);
-    const p = { group: g, w, h, title: opts.title || '', hit, phase: Math.random() * 6 }; hit.userData.piece = p; g.userData.piece = p;
+    const p = { group: g, w, h, title: opts.title || '', kind: opts.kind || 'feature', hit, phase: Math.random() * 6 }; hit.userData.piece = p; g.userData.piece = p;
     pieces.push(p); return g;
   }
   // a Design panel for a project (3D text, wrapped to width)
@@ -118,8 +118,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     const g = new THREE.Group();
     put(g, HAND, 'UX', 1.9, WHITE, 0, 2.1, 0, { align: 'center', depth: .3 });
     put(g, UI, "Anish's files  /  UX", .24, MUTED, 0, -.05, 0, { align: 'center' });
-    put(g, UI, 'Drag to look around. Click any piece to fly to it.', .17, TXT, 0, -.5, 0, { align: 'center' });
-    makePiece(g, 6.5, 4, { title: 'UX' });
+        makePiece(g, 6.5, 3.4, { title: 'UX', kind: 'title' });
   }
   // project pieces: a frame and its Design panel
   const frameGroups = [];
@@ -128,7 +127,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     const f = frameMesh(p, FW), panel = designPanel(p, PW, PH);
     f.position.set(-(PW + .5) / 2, .3, 0); panel.position.set((FW + .5) / 2, 0, .2); panel.rotation.y = -.15;
     g.add(f, panel); frameGroups.push(g);
-    makePiece(g, FW + PW + .7, Math.max(FH + 1, PH), { title: p.name });
+    makePiece(g, FW + PW + .7, Math.max(FH + 1, PH), { title: p.name, kind: 'project' });
   });
   autoLayout(); components(); penTool(); comments();
   // ---------- feature: auto layout ----------
@@ -225,48 +224,12 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     makePiece(g, W, H + 1.8, { title: 'Comments', tool: 'comment' });
   }
 
-  // ---------- last stop: the next page ----------
-  {
-    const g = new THREE.Group();
-    const door = rbox(4.6, 3.2, .12, .12, mat(0x262626, 0, .85)); g.add(door);
-    const lockB = rbox(.7, .55, .2, .08, MUTED); lockB.position.set(0, .2, .12); g.add(lockB);
-    const shackle = new THREE.Mesh(new THREE.TorusGeometry(.22, .05, 12, 24, Math.PI), MUTED); shackle.position.set(0, .48, .12); g.add(shackle);
-    put(g, HAND, 'Game design', .5, WHITE, 0, -.25, .08, { align: 'center', depth: .08 });
-    put(g, UI, 'Next page. A 3D game world, being built.', .13, MUTED, 0, -1.25, .08, { align: 'center' });
-    const btn = rbox(2.6, .42, .08, .1, BLU); btn.position.set(0, -2.15, .05); g.add(btn);
-    put(g, UI, 'See the games for now', .14, WHITE, 0, -2.065, .1, { align: 'center' });
-    click(btn, () => onEnd());
-    makePiece(g, 4.8, 4.9, { title: 'Game design' });
-  }
-
-
-  // a floating toolbar piece
-  {
-    const g = new THREE.Group(); g.add(rbox(4.2, .8, .1, .3, PANEL));
-    const icons = ['V', 'F', 'P', 'T', 'C'], names = ['Move', 'Frame', 'Pen', 'Text', 'Comment'];
-    icons.forEach((ic, k) => { const b = rbox(.62, .56, .06, .12, k === 0 ? BLU : FIELD); b.position.set(-1.6 + k * .8, 0, .06); g.add(b); put(g, UI, ic, .2, WHITE, -1.6 + k * .8, .1, .1, { align: 'center' }); click(b, () => { g.children.forEach(c => { if (c.userData.tool !== undefined) c.material = FIELD; }); b.material = BLU; }); b.userData.tool = k; });
-    put(g, UI, 'Toolbar', .12, MUTED, -2.1, .75, 0);
-    makePiece(g, 4.4, 1.6, { title: 'Toolbar' });
-  }
-  // multiplayer cursor that follows you through the file
-  function cursor(name, color) {
-    const g = new THREE.Group(), s = new THREE.Shape();
-    s.moveTo(0, 0); s.lineTo(0, -.6); s.lineTo(.15, -.46); s.lineTo(.28, -.72); s.lineTo(.37, -.68); s.lineTo(.25, -.42); s.lineTo(.45, -.42); s.closePath();
-    g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: .05, bevelEnabled: true, bevelThickness: .01, bevelSize: .015, bevelSegments: 1 }), mat(color, .45)));
-    const tw = measure(UI, name, .15) + .3, tag = rbox(tw, .3, .06, .1, mat(color, .45)); tag.position.set(.5 + tw / 2, -.8, 0); g.add(tag);
-    put(g, UI, name, .15, WHITE, .65, -.8 + .085, .035); g.scale.setScalar(.7); scene.add(g); return g;
-  }
-
-  const crowd = [cursor('Anish', 0xf24e1e), cursor('recruiter', 0x14ae5c), cursor('you?', BLUE)].map((g, k) => ({ g, a: k * 2.1, r: 7 + k * 2.5, y: (k - 1) * 2.4, s: (k % 2 ? -1 : 1) * (.07 + k * .02) }));
-  const bits = [];
-  for (let k = 0; k < 7; k++) { const m = k % 2 ? new THREE.Mesh(new THREE.OctahedronGeometry(.35 + Math.random() * .3, 0), PUR) : new THREE.Mesh(new THREE.OctahedronGeometry(.4 + Math.random() * .3, 0), new THREE.MeshBasicMaterial({ color: PURPLE, wireframe: true })); const a = Math.random() * 6.28, r = 5 + Math.random() * 14; m.position.set(Math.cos(a) * r, (Math.random() - .5) * 10, Math.sin(a) * r); scene.add(m); bits.push(m); }
-
   // ---------- arrange the pieces around the title, in a loose shell ----------
   function arrange() {
     const rest = pieces.slice(1), n = rest.length;
     pieces[0].home = new THREE.Vector3(0, 0, 0);
     rest.forEach((p, i) => {
-      const a = i / n * Math.PI * 2 + .3, ring = i % 2, R = ring ? 15 : 12.5, y = (ring ? 3.2 : -2.6) + Math.sin(i * 1.7) * .8;
+      const a = i / n * Math.PI * 2 + .3, ring = i % 2, R = ring ? 19 : 15, y = (ring ? 4.2 : -3.4) + Math.sin(i * 1.7) * .6;
       p.home = new THREE.Vector3(Math.sin(a) * R, y, Math.cos(a) * R);
     });
     pieces.forEach(p => { p.scatter = p.home.clone(); p.group.position.copy(p.home); });
@@ -275,18 +238,26 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   // Tidy up, like Figma's: every piece snaps into a neat grid facing you
   let tidy = false, aimTheta = null, aimPhi = null;
   function tidyHomes() {
-    const rest = pieces.slice(1), cols = camera.aspect < .9 ? 2 : 3, cw = 9.6, ch = 6.4, rows = Math.ceil(rest.length / cols);
-    pieces[0].tidy = new THREE.Vector3(0, (rows * ch) / 2 + 2.2, 0);
-    rest.forEach((p, i) => { const r = Math.floor(i / cols), c = i % cols, inRow = Math.min(cols, rest.length - r * cols);
-      p.tidy = new THREE.Vector3((c - (inRow - 1) / 2) * cw, (rows / 2 - r - .5) * ch, 0); });
-    return { w: cols * cw, h: rows * ch + 7.5 };
+    const proj = pieces.filter(p => p.kind === 'project'), feat = pieces.filter(p => p.kind === 'feature'), title = pieces.find(p => p.kind === 'title');
+    const cols = camera.aspect < .9 ? 1 : camera.aspect < 1.4 ? 2 : 3, cw = 9.4, ch = 6.2, rows = Math.ceil(proj.length / cols);
+    const fcols = camera.aspect < .9 ? 2 : 4, fcw = 5.2, fch = 3.4, frows = Math.ceil(feat.length / fcols);
+    const totalH = 3.6 + rows * ch + 1.2 + frows * fch; let y = totalH / 2;
+    title.tidy = new THREE.Vector3(0, y - 1.6, 0); title.tscale = 1; y -= 3.6;
+    proj.forEach((p, i) => { const r = Math.floor(i / cols), c = i % cols, inRow = Math.min(cols, proj.length - r * cols);
+      p.tidy = new THREE.Vector3((c - (inRow - 1) / 2) * cw, y - (r + .5) * ch, 0); p.tscale = 1; });
+    y -= rows * ch + 1.2;
+    feat.forEach((p, i) => { const r = Math.floor(i / fcols), c = i % fcols, inRow = Math.min(fcols, feat.length - r * fcols);
+      p.tidy = new THREE.Vector3((c - (inRow - 1) / 2) * fcw, y - (r + .5) * fch, 0); p.tscale = .62; });
+    const topH = 3.6 + rows * ch; // the title and the projects: what the first view fits
+    if (cols === 1) return { w: cw * .92, h: 3.6 + ch * 1.4, cy: totalH / 2 - (3.6 + ch * 1.4) / 2 + .6 };   // phone: fill the width, pan down for more
+    return { w: cols * cw, h: topH + 2.4, cy: totalH / 2 - topH / 2 + 1.3 };
   }
   function setTidy(on) {
     tidy = on; focused = null; onFocus && onFocus(null);
     if (on) { const box = tidyHomes(); pieces.forEach(p => p.home = p.tidy.clone()); aimTheta = 0; aimPhi = Math.PI / 2;
-      const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); goalRadius = Math.min(R_MAX_T, Math.max((box.w / 2) / (tan * camera.aspect), (box.h / 2) / tan) * 1.05);
-      goalTarget.set(0, 1.6, 0); }
-    else { pieces.forEach(p => p.home = p.scatter.clone()); goalTarget.set(0, 0, 0); goalRadius = 30; aimPhi = 1.25; }
+      const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); goalRadius = Math.min(R_MAX_T, Math.max((box.w / 2) / (tan * camera.aspect), (box.h / 2 + .8) / tan) * 1.02);
+      goalTarget.set(0, box.cy - .5, 0); }
+    else { pieces.forEach(p => { p.home = p.scatter.clone(); p.tscale = 1; }); goalTarget.set(0, 0, 0); goalRadius = 30; aimPhi = 1.25; }
   }
 
   // ---------- camera: orbit with inertia, zoom, fly-to ----------
@@ -294,7 +265,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   let theta = .35, phi = 1.25, radius = 30, goalRadius = 30, vTheta = 0, vPhi = 0, idle = 0, focused = null;
   const R_MIN = 4, R_MAX = 34, R_MAX_T = 70;
   function size() { const r = canvas.getBoundingClientRect(); if (!r.width) return; renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.fov = camera.aspect < .9 ? 58 : 42; camera.updateProjectionMatrix(); }
-  size(); addEventListener('resize', size);
+  size(); addEventListener('resize', () => { size(); if (tidy && !focused) setTidy(true); });
   function fitRadius(p) { const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); return Math.max((p.w / 2) / (tan * camera.aspect), (p.h / 2) / tan) * 1.15 + .6; }
   function focus(p) {
     focused = p; idle = 0;
@@ -322,10 +293,11 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     if (down) {
       moved = Math.max(moved, Math.hypot(e.clientX - down.x, e.clientY - down.y));
       if (dragging) { const p = new THREE.Vector3(); if (ray.ray.intersectPlane(dragging.plane, p)) dragging.obj.userData.drag(p); }
+      else if (tidy) { const r = canvas.getBoundingClientRect(), u = radius * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2 / r.height; goalTarget.x -= (e.clientX - last.x) * u; goalTarget.y += (e.clientY - last.y) * u; target.copy(goalTarget); }
       else { const r = canvas.getBoundingClientRect(); vTheta = -(e.clientX - last.x) / r.width * 4; vPhi = -(e.clientY - last.y) / r.height * 2.4; theta += vTheta; phi = Math.max(.35, Math.min(2.6, phi + vPhi)); }
       last = { x: e.clientX, y: e.clientY }; return;
     }
-    const h = pick()[0]; canvas.style.cursor = h ? (pieceOf(h.object) === focused ? (h.object.userData.drag ? 'grab' : 'pointer') : 'zoom-in') : 'grab';
+    const h = pick()[0]; canvas.style.cursor = h ? (pieceOf(h.object) === focused ? (h.object.userData.drag ? 'grab' : 'pointer') : 'zoom-in') : (tidy ? 'move' : 'grab');
   });
   const up = () => {
     if (down && !dragging && moved < 7) {
@@ -366,7 +338,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     if (aimTheta !== null) { let d = aimTheta - theta; d = Math.atan2(Math.sin(d), Math.cos(d)); theta += d * .08; if (Math.abs(d) < .002) aimTheta = null; }
     if (aimPhi !== null) { phi += (aimPhi - phi) * .08; if (Math.abs(aimPhi - phi) < .002) aimPhi = null; }
     target.lerp(goalTarget, RM ? 1 : .07);
-    scene.fog.near = Math.max(22, radius * .9); scene.fog.far = Math.max(60, radius * 2.2); radius += (goalRadius - radius) * (RM ? 1 : .07);
+    scene.fog.near = tidy ? 400 : Math.max(22, radius * .9); scene.fog.far = tidy ? 500 : Math.max(60, radius * 2.2); radius += (goalRadius - radius) * (RM ? 1 : .07);
     camera.position.set(target.x + radius * Math.sin(phi) * Math.sin(theta), target.y + radius * Math.cos(phi), target.z + radius * Math.sin(phi) * Math.cos(theta));
     camera.lookAt(target);
     key.target.position.copy(target);
@@ -380,18 +352,18 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
       if (focused && !still && !tidy) goal.add(p.home.clone().sub(focused.home).setY(0).normalize().multiplyScalar(9));
       p.cur.lerp(goal, tidy ? .09 : .05);
       p.group.position.set(p.cur.x, p.cur.y + bob, p.cur.z);
-      const sc = focused && !still && !tidy ? .75 : 1; p.group.scale.setScalar(p.group.scale.x + (sc - p.group.scale.x) * .06);
+      const sc = (focused && !still && !tidy ? .75 : 1) * (tidy ? (p.tscale || 1) : 1); p.group.scale.setScalar(p.group.scale.x + (sc - p.group.scale.x) * .06);
       if (tidy) q.identity(); else { m4.lookAt(camera.position, p.group.position, camera.up); q.setFromRotationMatrix(m4); }
       const tilt = still || tidy ? 0 : Math.sin(t * .4 + p.phase) * .05;
       const e = new THREE.Euler().setFromQuaternion(q, 'YXZ'); e.z += tilt; q.setFromEuler(e);
       p.group.quaternion.slerp(q, still ? .2 : .06);
     });
     if (focused) { goalTarget.copy(focused.cur || focused.home); }
-    crowd.forEach(o => { o.a += dt * o.s; o.g.position.set(Math.sin(o.a) * o.r, o.y + Math.sin(t + o.r) * .5, Math.cos(o.a) * o.r); o.g.quaternion.copy(camera.quaternion); });
-    bits.forEach((b, k) => { b.rotation.y += dt * .3; b.rotation.x += dt * .17; b.position.y += Math.sin(t * .5 + k) * .002; });
     ticks.forEach(fn => fn(dt, t));
     renderer.render(scene, camera);
   }
+  setTidy(true); radius = goalRadius; theta = 0; phi = Math.PI / 2; aimTheta = aimPhi = null; target.copy(goalTarget);
+  pieces.forEach(p => { p.cur = p.home.clone(); p.group.position.copy(p.home); p.group.scale.setScalar(p.tscale || 1); });
   requestAnimationFrame(frame);
   return { setPaused: v => { paused = v; }, relayout: size, back: () => focus(null), setProgress: () => {}, tidy: on => setTidy(on), get isTidy() { return tidy; } };
 }
