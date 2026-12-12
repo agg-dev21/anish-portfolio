@@ -12,11 +12,12 @@
   const p = WORK.find(w => w.id === id), main = $('#main');
   if (!p) { main.innerHTML = '<p style="padding:40px">That project isn\'t here. <a href="index.html">Back to the table</a></p>'; return; }
 
-  const isUX = p.type === 'ux', world = isUX ? 'figma' : 'arcade';
+  const EXTRAS = ['ecgc', 'forsyth', 'buko'];
+  const isUX = p.type === 'ux', isX = EXTRAS.includes(p.id), world = isUX ? 'figma' : isX ? 'paper' : 'arcade';
   const root = document.documentElement; root.dataset.world = world;
-  if (!isUX) root.style.setProperty('--acc', ACC[p.id] || '#ff3df2');
+  if (!isUX && !isX) root.style.setProperty('--acc', ACC[p.id] || '#ff3df2');
   const g = PAGES[p.id] || {}, c = (typeof CASES !== 'undefined' && CASES[p.id]) || {};
-  const list = isUX ? UX : GAMES, home = isUX ? 'index.html#ux' : 'index.html#games';
+  const list = isUX ? UX : isX ? EXTRAS : GAMES, home = isUX ? 'index.html#ux' : isX ? 'index.html#extras' : 'index.html#games';
   const next = WORK.find(w => w.id === list[(list.indexOf(p.id) + 1) % list.length]) || p;
   document.title = `${p.name}, by Anish Goel`;
   const md = document.querySelector('meta[name=description]'); if (md) md.content = p.line;
@@ -34,7 +35,7 @@
     return `<li${me ? ' class="me"' : ''}>${url ? `<a class="card" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(a)}${b ? ', ' + esc(b) : ''}, on LinkedIn">${inner}</a>` : `<div class="card">${inner}</div>`}</li>`;
   }).join('')}</ul>`;
   const credits = (g.after || []).filter(s => s.people || s.tools);
-  const more = c.more || [];
+  const more = [...(c.more || [])];
 
   // the first screen: the thing itself
   const r = c.reel || (p.cover ? {} : null);
@@ -59,7 +60,9 @@
     const t = `<div class="t"><p class="cs-tag">${esc(b.tag)}</p><h2>${esc(b.claim)}</h2>${b.desc ? `<p class="cs-desc">${esc(b.desc)}</p>` : ''}${extra}</div>`;
     return { cls: '', html: `<div class="${rowCls}${wide ? ' wide' : ''}${!wide && k % 2 ? ' flip' : ''}">${t}${fig}</div>${below}` };
   };
-  const beats = c.beats || [];
+  // a project with no written case yet tells its story from its page notes
+  const beats = c.beats && c.beats.length ? c.beats : (g.sections || []).map(sec => ({ tag: sec.h, claim: sec.big || sec.h, desc: (sec.p || []).join(' '), list: sec.steps ? sec.steps.map(x => x[0]) : null }));
+  if (!more.length && !(c.beats && c.beats.length) && p.shots) more.push(...p.shots.slice(0, 8));
 
   if (isUX) {
     // ---------------- the Figma file ----------------
@@ -103,6 +106,30 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const fid = e.target.id; document.querySelectorAll('.fg-frame.on').forEach(f => f.classList.remove('on')); e.target.classList.add('on');
       marks.forEach(m => m.classList.toggle('on', m.dataset.f === fid)); const chip = document.querySelector(`.fg-chips a[data-f="${fid}"]`); if (chip) chip.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }), { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('.fg-frame').forEach(f => io.observe(f));
+  } else if (isX) {
+    // ---------------- paper: the extras live on the same desk as the home page ----------------
+    const nc = CASES[next.id] || {}, nr = nc.reel || {}, nImg = nr.poster ? src(nr.poster) : nr.img ? src(nr.img) : next.cover;
+    const heroPic = reel || (p.cover ? `<div class="cs-reel"><img src="${esc(p.cover)}" alt="${esc(p.name)}" fetchpriority="high" /></div>` : '');
+    const rule = '<svg class="pp-rule" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6 C220 4 470 9 720 5 S950 7 997 6"/></svg>';
+    main.innerHTML = `
+      <header class="pp-top"><a href="${home}">&#8592; Extras</a><a class="pp-me" href="index.html">Anish Goel</a><a href="work-${next.id}.html">Next &#8594;</a></header>
+      <section class="pp-hero">
+        <div><p class="pp-crumb"><a href="${home}">Extras</a> / ${esc(p.label)}, ${esc(p.year)}</p>
+          <h1 class="${p.name.length > 14 ? 'long' : ''}">${esc(p.name)}</h1>
+          ${p.award ? `<p class="pp-award">${esc(g.award || p.award)}</p>` : ''}
+          <p class="pp-hook">${esc(c.hook || p.line)}</p>${c.sub ? `<p class="pp-sub">${esc(c.sub)}</p>` : ''}${cta}</div>
+        ${heroPic ? `<div class="pp-photo"><span class="tape" aria-hidden="true"></span>${heroPic}</div>` : ''}
+      </section>
+      <div class="pp-body">
+        <div class="pp-card"><dl>${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+          ${did.length ? `<div class="pp-did"><h2>My part</h2><ul>${did.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}</div>
+        ${g.stats ? `<div class="pp-notes">${g.stats.map(([a, b]) => `<div class="pp-note"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
+        ${beats.map((b, k) => { const x = beatInner(b, k, 'pp-row'); return `${rule}<section class="pp-beat ${x.cls}">${x.html}</section>`; }).join('')}
+        ${rule}<section class="pp-out"><p>${esc(c.outcome || p.result || '')}</p>${cta}</section>
+        ${more.length ? `<section class="pp-more"><h2>More from the project</h2><div class="cs-wall">${more.map(x => zb(x)).join('')}</div></section>` : ''}
+        ${credits.length ? `<div class="pp-end">${credits.map(s2 => `<section><h2>${esc(s2.h)}</h2>${s2.people ? people(s2.people) : ''}${s2.tools ? `<ul class="cs-tools">${s2.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>` : ''}
+        <a class="pp-next" href="work-${next.id}.html"><div><small>Next on the desk</small><b>${esc(next.name)}</b><em>Open it &#8594;</em></div><div class="pv"><span class="tape" aria-hidden="true"></span><img src="${esc(nImg)}" alt="" loading="lazy" /></div></a>
+      </div>`;
   } else {
     // ---------------- the arcade cabinet ----------------
     const full = r && r.full, nAcc = ACC[next.id] || '#ff3df2';
@@ -138,7 +165,7 @@
       games: '<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r=".9"/><circle cx="17.5" cy="13" r=".9"/>', about: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/>', contact: '<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>' };
     const tabs = [['table', 'Table', 'index.html'], ['ux', 'UX', 'index.html#ux'], ['games', 'Games', 'index.html#games'], ['about', 'About', 'index.html#about'], ['contact', 'Contact', 'index.html#contact']];
     const bar = document.createElement('nav'); bar.className = 'tabbar'; bar.setAttribute('aria-label', 'Sections');
-    bar.innerHTML = tabs.map(([k, l, h]) => `<a href="${h}" data-t="${k}"${k === (isUX ? 'ux' : 'games') ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${I2[k]}</svg><span>${l}</span></a>`).join('');
+    bar.innerHTML = tabs.map(([k, l, h]) => `<a href="${h}" data-t="${k}"${k === (isUX ? 'ux' : isX ? '' : 'games') ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${I2[k]}</svg><span>${l}</span></a>`).join('');
     document.body.appendChild(bar); }
 
   // interactive pieces (strife.js, cogniva.js, lw-page.js)

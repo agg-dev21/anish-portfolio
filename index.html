@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cell.ux .ph{--r:-2deg;--dl:1.6s}.cell.gm .ph{--r:2deg;--dl:1.85s}
 .cap{opacity:0;transform:translateY(10px);animation:up .7s var(--out) var(--dl) forwards}
 .cell.ux .cap{--dl:2.1s}.cell.gm .cap{--dl:2.3s}
-.cap .big{font:400 clamp(24px,2.1vw,34px)/1.25 var(--hand);margin:0 0 10px}
+.cap .big{font:500 clamp(18px,1.5vw,23px)/1.4 var(--ui);margin:0 0 10px;text-wrap:pretty}
 .cap .list{color:var(--pencil);font-size:14px;line-height:1.6;margin:0 0 14px}
 .cap .go{font-size:15px;font-weight:600;color:var(--red)}
 .cell.gm .cap .go{color:var(--ink)}
@@ -156,6 +156,20 @@ html.gaming{overflow:hidden}
 .gbtns{display:flex;gap:8px;flex-wrap:wrap}
 .gopen,.gback{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:10px;font:600 13px var(--ui);text-decoration:none}
 .gopen{background:#ff3df2;color:#14001a}.gback{background:rgba(255,255,255,.1);color:#fff}
+.gview{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.gview button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:transparent;color:#c9c7e6;font:600 14px var(--ui);cursor:pointer;transition:background .2s,color .2s}
+.gview button:hover{color:#fff}.gview button[aria-pressed=true]{background:#ff3df2;color:#14001a;box-shadow:0 0 22px -4px #ff3df2}
+.gcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:6px}
+.gcards[hidden]{display:none}
+.gcard2{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;background:#15142b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:transform .25s var(--out),box-shadow .25s}
+.gcard2:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1.5px var(--c),0 0 36px -10px var(--c)}
+.gcard2 img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.gcard2 div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.gcard2 b{font:700 18px/1.25 var(--ui)}.gcard2 span{color:#a9a7c8;font-size:14px}
+.gcard2 em{margin-top:auto;padding-top:10px;font-style:normal;font-weight:600;font-size:14px;color:var(--c)}
+.arcade.off{display:none}
+@media (max-width:1000px){.gcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.gview{width:100%}.gview button{flex:1;padding:0 8px}.gcards{gap:12px}.gcard2 div{padding:12px}.gcard2 b{font-size:16px}}
 .glist{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
 .glist li{border-bottom:1px solid rgba(255,255,255,.12)}
 .glist a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;text-decoration:none;padding:12px 0;min-height:44px;transition:color .2s,padding .3s var(--out)}
@@ -173,10 +187,26 @@ html.gaming{overflow:hidden}
 .sec-h{font:400 clamp(64px,8vw,130px)/.95 var(--hand)}
 .xgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:46px}
 .x{text-decoration:none;display:block}
+.xhint{color:var(--pencil);font-size:15px;margin-top:10px}
+/* the desk: polaroids and a sticky note, taped down, that you can pick up and throw */
+.xgrid.desk{position:relative;display:block;height:clamp(520px,62vh,640px);margin-top:26px}
+.desk .x{position:absolute;width:clamp(200px,18vw,270px);padding:12px 12px 16px;background:#fbf8f1;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 30px -18px rgba(40,30,10,.55);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;
+  transform:translate(var(--tx,0px),var(--ty,0px)) rotate(var(--rot,0deg));transition:box-shadow .2s}
+.desk .x.drop{transition:transform .9s cubic-bezier(.34,1.4,.64,1),box-shadow .2s}
+.desk .x.held{cursor:grabbing;box-shadow:0 2px 0 rgba(0,0,0,.04),0 34px 50px -20px rgba(40,30,10,.6)}
+.desk .x .im{outline:0;aspect-ratio:4/3}
+.desk .x:hover .im{transform:none}
+.desk .x img{pointer-events:none;-webkit-user-drag:none}
+.desk .x.note{background:#ffe680}
+.desk .x.note .sites{outline:0;background:transparent;aspect-ratio:4/3;font-size:clamp(30px,2.6vw,40px)}
+.x .tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(236,226,190,.85);transform:rotate(var(--tr,-3deg));mix-blend-mode:multiply;z-index:2}
+.x:nth-child(odd) .tape{--tr:4deg}
+.desk .x h3{font:600 18px/1.3 var(--ui);margin-top:12px}
+.desk .x p{font-size:14px;margin-top:4px}
 .x .im{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;outline:2px solid var(--ink);outline-offset:6px;transition:transform .5s var(--out)}
 .x:hover .im{transform:translateY(-3px)}
 .x .sites{font-family:var(--hand);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(28px,2.6vw,40px);line-height:1.1;padding:20px;outline:2px solid var(--ink);outline-offset:6px;background:var(--card)}
-.x h3{font:400 30px/1.15 var(--hand);margin-top:18px}
+.x h3{font:600 19px/1.3 var(--ui);margin-top:16px}
 .x p{font-size:15px;line-height:1.45;color:var(--ink-soft);margin:6px 0 0}
 .x .tag{color:var(--red);font-size:13px;font-weight:600}
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,7vw,120px);align-items:center;min-height:90vh;padding-top:60px;padding-bottom:60px}
@@ -229,10 +259,18 @@ html.gaming{overflow:hidden}
   .lrows button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 12px;border-radius:9px;font:500 14px var(--ui);color:#e6e6e6;text-align:left}
   .lrows button span:last-child{color:#9a9a9a;font-size:12px}
   .lrows button.on{background:rgba(13,153,255,.22);color:#fff}
-  .xgrid{gap:28px 16px}.x h3{font-size:24px}
+  .xgrid{gap:28px 16px}.x h3{font-size:18px}
   .about{grid-template-columns:1fr;min-height:0}.polaroid{max-width:270px;margin:0 auto}
 }
-@media (max-width:560px){.xgrid{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .xgrid:not(.desk){display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px calc(var(--gut) * -1) 0;padding:20px var(--gut) 26px;scrollbar-width:none}
+  .xgrid:not(.desk)::-webkit-scrollbar{display:none}
+  .xgrid:not(.desk) .x{position:relative;flex:0 0 76%;scroll-snap-align:center;padding:12px 12px 16px;background:#fbf8f1;box-shadow:0 18px 30px -18px rgba(40,30,10,.55);transform:rotate(var(--rot,0deg))}
+  .xgrid:not(.desk) .x .im,.xgrid:not(.desk) .x .sites{outline:0}
+  .xgrid:not(.desk) .x.note{background:#ffe680}
+  .xgrid:not(.desk) .x.note .sites{background:transparent}
+  .xhint{font-size:14px}
+}
 /* ---------- phones: a table you read top to bottom, and a UX file made for thumbs ---------- */
 @media (max-width:760px){
   /* navigation that never goes away: the name on top, the sections under your thumb */
@@ -270,7 +308,7 @@ html.gaming{overflow:hidden}
   .cell{grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;align-content:stretch;gap:14px;padding:12px 14px}
   .ph{height:100%;width:auto;max-height:100%;aspect-ratio:4/5;justify-self:start}
   .ph::after{width:56px;height:18px;margin-left:-28px;top:-8px}
-  .cap .big{font-size:clamp(19px,5.4vw,23px);line-height:1.2;margin-bottom:8px}
+  .cap .big{font-size:15px;line-height:1.4;margin-bottom:6px}
   .cap .go{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.25}
   .cap .go::after{content:"\2192";margin-left:6px}
   .pickrow{margin-top:12px}.allbtn{width:100%;min-height:50px}
@@ -416,7 +454,7 @@ html.gaming{overflow:hidden}
 <section class="games" id="games" aria-labelledby="gh">
   <div class="ghead wrap">
     <h2 id="gh">Game design</h2>
-    <p class="lede2">Walk into the arcade. Every cabinet is a game I made.</p><a class="backtbl" href="#top" data-mode="pick">&#8592; Back to the table</a>
+    <p class="lede2">Walk into the arcade, or skip straight to the games.</p><div class="gview" role="group" aria-label="How to see the games"><button type="button" id="gvArc" aria-pressed="true">Walk the arcade</button><button type="button" id="gvList" aria-pressed="false">Just the games</button></div><a class="backtbl" href="#top" data-mode="pick">&#8592; Back to the table</a>
   </div>
   <div class="arcade wrap">
     <div class="screen" id="arcadebox">
@@ -431,22 +469,19 @@ html.gaming{overflow:hidden}
         <div class="gbtns"><a id="gcOpen" class="gopen" href="#">Open case study</a><button id="gcBack" class="gback">Back to the arcade</button></div></div>
       </div>
     </div>
-    <ul class="glist">
-      <li><a href="work-hooker.html"><span>Hooker</span><span>2D action platformer, Unity</span></a></li>
-      <li><a href="work-demortuis.html"><span>De Mortuis</span><span>Visual novel, Twine</span></a></li>
-      <li><a href="work-strife.html"><span>Strife of the Sovereigns</span><span>Board game</span></a></li>
-      <li><a href="work-marlowe.html"><span>Midnight at Marlowe Manor</span><span>Horror mystery, Processing</span></a></li>
-    </ul>
+    <div class="gcards wrap" id="gcards" hidden></div>
   </div>
 </section>
 
 <section class="extras wrap" id="extras" aria-labelledby="xh">
   <h2 class="sec-h" id="xh">Extras</h2>
-  <div class="xgrid">
-    <a class="x" href="portfolios.html"><div class="sites">I build portfolio websites</div><h3>See the sites</h3><p>For artists and designers.</p></a>
-    <a class="x" href="work-ecgc.html"><img class="im" src="images/hc/ecgc.jpg" alt="Poster for the animated show Extra Credit Ghost Club" loading="lazy" style="object-position:50% 30%"><h3>Extra Credit Ghost Club</h3><span class="tag">special mention</span><p>I voice Kavir Acharya, the lead of an animated show.</p></a>
-    <a class="x" href="work-forsyth.html"><img class="im" src="images/covers/forsyth-wide.jpg" alt="Plant pattern from Forsyth Park in four colour harmonies" loading="lazy"><h3>Forsyth Patterns</h3><p>One plant motif, coloured four ways.</p></a>
-    <a class="x" href="work-buko.html"><img class="im" src="images/covers/buko-wide.jpg" alt="Buko Break candy packaging render" loading="lazy"><h3>Buko Break</h3><p>Candy packaging, modelled in Blender.</p></a>
+  <p class="xhint" aria-hidden="true">Things on my desk. Pick them up, throw them around, click one to open it.</p>
+  <div class="xgrid" id="xboard">
+    <a class="x note" href="portfolios.html"><span class="tape" aria-hidden="true"></span><div class="sites">I build portfolio websites</div><h3>See the sites</h3><p>For artists and designers.</p></a>
+    <a class="x" href="work-ecgc.html"><span class="tape" aria-hidden="true"></span><img class="im" src="images/hc/ecgc.jpg" alt="Poster for the animated show Extra Credit Ghost Club" loading="lazy" style="object-position:50% 30%"><h3>Extra Credit Ghost Club</h3><span class="tag">special mention</span><p>I voice Kavir Acharya, the lead of an animated show.</p></a>
+    <a class="x" href="work-forsyth.html"><span class="tape" aria-hidden="true"></span><img class="im" src="images/covers/forsyth-wide.jpg" alt="Plant pattern from Forsyth Park in four colour harmonies" loading="lazy"><h3>Forsyth Patterns</h3><p>One plant motif, coloured four ways.</p></a>
+    <a class="x" href="3d.html"><span class="tape" aria-hidden="true"></span><img class="im" src="images/idus/a10-1.jpg" alt="Executive desk modelled in Rhino and rendered in KeyShot" loading="lazy"><h3>Ten weeks in Rhino</h3><p>Industrial design models, one a week.</p></a>
+    <a class="x" href="work-buko.html"><span class="tape" aria-hidden="true"></span><img class="im" src="images/covers/buko-wide.jpg" alt="Buko Break candy packaging render" loading="lazy"><h3>Buko Break</h3><p>Candy packaging, modelled in Blender.</p></a>
   </div>
 </section>
 
@@ -482,7 +517,7 @@ const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 const nav = $('#nav'); let ly = 0;
 const games = $('#games');
 function navState(){ const y = scrollY, g = games.getBoundingClientRect();
-  nav.classList.toggle('solid', y > 40); const lay = document.getElementById('uxlayer'), um = document.getElementById('uxm').getBoundingClientRect(); nav.classList.toggle('dark', (g.top < 60 && g.bottom > 60) || (um.top < 60 && um.bottom > 60) || (lay.classList.contains('on') && lay.style.clipPath === 'none')); ly = y;
+  nav.classList.toggle('solid', y > 40); const lay = document.getElementById('uxlayer'), um = document.getElementById('uxm').getBoundingClientRect(); nav.classList.toggle('dark', (g.top < 60 && g.bottom > 60) || (um.top < 60 && um.bottom > 60) || (lay.classList.contains('on') && lay.style.clipPath === 'none' && (() => { const ur = document.getElementById('ux').getBoundingClientRect(); return ur.top < 60 && ur.bottom > 60; })())); ly = y;
   // which tab is lit
   const mid = innerHeight * .45, at = el => { if (!el || !el.offsetParent && el.id !== 'top') return false; const r = el.getBoundingClientRect(); return r.top < mid && r.bottom > mid; };
   let t = 'table';
@@ -584,6 +619,64 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
   j.addEventListener('pointerup', end); j.addEventListener('pointercancel', end); }
 
 { const hs = location.hash.slice(1); if (hs === 'ux' || hs === 'games' || hs === 'all') { const m = hs === 'games' ? 'game' : hs; setMode(m); addEventListener('load', () => setTimeout(() => go(m), 60), { once: true }); } }
+/* Extras: a desk. Cards drop onto it when you arrive; on a big screen you can pick them up and throw them */
+{ const board = $('#xboard'), cards = [...board.querySelectorAll('.x')];
+  const SPOTS = [[0, .08, -5], [.2, .34, 3], [.4, .04, -2.5], [.6, .30, 4.5], [.8, .08, -3.5]];
+  const ROT = [-3, 2.5, -1.5, 3.5, -2];
+  const canDesk = () => matchMedia('(min-width:900px) and (hover:hover)').matches;
+  let desk = false, z = 10;
+  cards.forEach((c, i) => c.style.setProperty('--rot', ROT[i % ROT.length] + 'deg'));
+  $('.xhint').textContent = canDesk() ? 'Things on my desk. Pick them up, throw them around, click one to open it.' : 'Things on my desk. Swipe through, tap one to open it.';
+  function place(drop){
+    const W = board.clientWidth, H = board.clientHeight;
+    cards.forEach((c, i) => { const [x, y, r] = SPOTS[i % SPOTS.length]; const cw = c.offsetWidth;
+      c.dataset.x = Math.min(x * W, W - cw); c.dataset.y = y * H; c.dataset.r = r;
+      if (drop) { c.classList.remove('drop'); c.style.setProperty('--tx', c.dataset.x + 'px'); c.style.setProperty('--ty', (-H - 200 - i * 60) + 'px'); c.style.setProperty('--rot', (r * 4) + 'deg'); }
+      else { c.style.setProperty('--tx', c.dataset.x + 'px'); c.style.setProperty('--ty', c.dataset.y + 'px'); c.style.setProperty('--rot', r + 'deg'); } });
+  }
+  function setup(){ if (!canDesk()) { if (desk) { board.classList.remove('desk'); cards.forEach((c, i) => { c.removeAttribute('style'); c.style.setProperty('--rot', ROT[i % ROT.length] + 'deg'); }); desk = false; } return; }
+    if (!desk) { board.classList.add('desk'); desk = true; place(!RM && !dropped); } else place(false); }
+  let dropped = false;
+  new IntersectionObserver((es, o) => { if (!es[0].isIntersecting || !desk || dropped) return; dropped = true; o.disconnect();
+    cards.forEach((c, i) => setTimeout(() => { c.classList.add('drop'); c.style.setProperty('--ty', c.dataset.y + 'px'); c.style.setProperty('--rot', c.dataset.r + 'deg'); setTimeout(() => c.classList.remove('drop'), 950); }, 140 * i)); }, { threshold: .3 }).observe(board);
+  // pick up, drag, throw: the card swings with how fast you move it, then slides to a stop
+  cards.forEach(c => {
+    let st = null;
+    c.addEventListener('pointerdown', e => { if (!desk || e.button) return; e.preventDefault(); c.classList.remove('drop'); c.classList.add('held'); c.style.zIndex = ++z;
+      st = { sx: e.clientX, sy: e.clientY, x: +c.dataset.x, y: +c.dataset.y, vx: 0, vy: 0, lx: e.clientX, ly: e.clientY, lt: performance.now(), moved: 0 }; c.setPointerCapture(e.pointerId); });
+    c.addEventListener('pointermove', e => { if (!st) return; const now = performance.now(), dt = Math.max(8, now - st.lt);
+      st.vx = st.vx * .6 + (e.clientX - st.lx) / dt * 16 * .4; st.vy = st.vy * .6 + (e.clientY - st.ly) / dt * 16 * .4; st.lx = e.clientX; st.ly = e.clientY; st.lt = now;
+      st.moved = Math.max(st.moved, Math.hypot(e.clientX - st.sx, e.clientY - st.sy));
+      c.dataset.x = st.x + e.clientX - st.sx; c.dataset.y = st.y + e.clientY - st.sy;
+      c.style.setProperty('--tx', c.dataset.x + 'px'); c.style.setProperty('--ty', c.dataset.y + 'px'); c.style.setProperty('--rot', (+c.dataset.r + Math.max(-25, Math.min(25, st.vx * 1.6))) + 'deg'); });
+    const up = e => { if (!st) return; c.classList.remove('held'); const s = st; st = null;
+      if (s.moved < 6) { location.href = c.href; return; }
+      let vx = s.vx, vy = s.vy; const W = board.clientWidth, H = board.clientHeight, cw = c.offsetWidth, ch = c.offsetHeight;
+      c.dataset.r = (+c.dataset.r + vx * .6 + (Math.random() - .5) * 6).toFixed(1);
+      const glide = () => { if (RM) vx = vy = 0; vx *= .9; vy *= .9;
+        let x = +c.dataset.x + vx, y = +c.dataset.y + vy;
+        if (x < -cw * .3 || x > W - cw * .7) { vx *= -.5; x = Math.max(-cw * .3, Math.min(W - cw * .7, x)); }
+        if (y < -40 || y > H - ch * .5) { vy *= -.5; y = Math.max(-40, Math.min(H - ch * .5, y)); }
+        c.dataset.x = x; c.dataset.y = y; c.style.setProperty('--tx', x + 'px'); c.style.setProperty('--ty', y + 'px');
+        const rot = +c.dataset.r + Math.max(-25, Math.min(25, vx * 1.6)); c.style.setProperty('--rot', rot + 'deg');
+        if (Math.hypot(vx, vy) > .3) requestAnimationFrame(glide); else c.style.setProperty('--rot', c.dataset.r + 'deg'); };
+      requestAnimationFrame(glide); };
+    c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+    c.addEventListener('click', e => { if (desk) e.preventDefault(); });   // the pointer handler decides
+    c.addEventListener('keydown', e => { if (e.key === 'Enter') location.href = c.href; });
+  });
+  setup(); addEventListener('resize', () => setup());
+}
+/* games: walk the arcade, or just see the games */
+{ const ACC2 = { hooker: '#ff3df2', demortuis: '#3df2ff', strife: '#ffd34d', marlowe: '#39ffb6' };
+  const esc2 = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  $('#gcards').innerHTML = GAMES.map(g => `<a class="gcard2" href="work-${esc2(g.id)}.html" style="--c:${ACC2[g.id] || '#ff3df2'}"><img src="${esc2(g.cover)}" alt="" loading="lazy"><div><b>${esc2(g.name)}</b><span>${esc2(g.label)}, ${esc2(g.year)}</span><em>Open the case study &#8594;</em></div></a>`).join('');
+  const arc = document.querySelector('.arcade'); arc.after($('#gcards'));
+  const view = list => { $('#gvArc').setAttribute('aria-pressed', !list); $('#gvList').setAttribute('aria-pressed', list); $('#gcards').hidden = !list; arc.classList.toggle('off', list);
+    try { localStorage.setItem('gview', list ? 'list' : 'arcade'); } catch (e) {} if (typeof arcade !== 'undefined' && arcade) arcade.setPaused(list); };
+  $('#gvArc').addEventListener('click', () => view(false)); $('#gvList').addEventListener('click', () => view(true));
+  let saved = null; try { saved = localStorage.getItem('gview'); } catch (e) {} if (saved === 'list') view(true);
+}
 /* the phone UX file */
 { const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   $('#uxmn').textContent = projects.length + ' frames';

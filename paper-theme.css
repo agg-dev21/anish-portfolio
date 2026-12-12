@@ -1,0 +1,29 @@
+/* The paper theme, laid over the older pages (portfolios, pricing, contact, the Rhino page)
+   so they sit on the same desk as the home page. Their layouts stay as they were. */
+@font-face{font-family:"Anish Hand";src:url(fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Jakarta";src:url(fonts/jakarta-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--font:"Jakarta",system-ui,sans-serif;--hand:"Anish Hand",cursive}
+html{background:#f4efe4 url(images/hc/grain.jpg) 0 0/320px!important}
+#abyss,#board{display:none!important}
+body{color:var(--ink)}
+::selection{background:#1d2a6b;color:#f4efe4}
+h1:not(.alike){font-family:var(--hand)!important;font-weight:400!important;letter-spacing:0!important;line-height:1!important;font-size:clamp(56px,7vw,112px)!important}
+@media (max-width:760px){h1:not(.alike){font-size:clamp(48px,14vw,64px)!important}}
+/* the bar on top: same as home, always there */
+.nav{position:fixed!important;transform:none!important;background:rgba(244,239,228,.9)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(29,42,107,.1)!important;color:#1d2a6b!important}
+.nav .me-link{font:400 28px var(--hand)!important;color:#1d2a6b}
+.nav .l{font-weight:500}
+.nav .l[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.nav .btn{background:#1d2a6b!important;color:#f4efe4!important;box-shadow:none!important}
+/* buttons and fields read as ink on paper */
+.btn.solid,.btn.primary{background:#1d2a6b!important;color:#f4efe4!important}
+input,textarea,select{color:#1d2a6b}
+input::placeholder,textarea::placeholder{color:rgba(29,42,107,.45)}
+/* phones: the section bar from the home page */
+@media (max-width:760px){
+  .nav .l{display:none!important}
+  .mtab{left:10px!important;right:10px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;height:62px!important;border-radius:20px!important;padding:5px!important;
+    background:rgba(24,23,34,.9)!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 30px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.08)!important;border:0!important}
+  .mtab a{color:#a9a8c0!important;border-radius:15px!important;font:600 12px var(--font)!important}
+  .mtab a[aria-current]{background:rgba(255,255,255,.1)!important;color:#fff!important}
+}

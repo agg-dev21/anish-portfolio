@@ -15,12 +15,12 @@
 <link rel="icon" href="favicon-ag.svg" type="image/svg+xml" />
 <link href="fonts/contact.css" rel="stylesheet" />
 <style>
-  :root { --bg: #071014; --ink: #ece4d0; --soft: #8f9c98; --line: rgba(236, 228, 208, .14); --lamp: #e9b44c; --tide: #a8ecd9; --font: "Archivo", "Helvetica Neue", Arial, sans-serif; --gut: 32px; --ease: cubic-bezier(.22, 1, .36, 1); }
+  :root { --bg: #f4efe4; --ink: #1d2a6b; --soft: #5d5a72; --line: rgba(29, 42, 107, .16); --lamp: #c23a2b; --tide: #0d99ff; --font: "Archivo", "Helvetica Neue", Arial, sans-serif; --gut: 32px; --ease: cubic-bezier(.22, 1, .36, 1); }
   * { box-sizing: border-box; margin: 0; }
   html { background: var(--bg); -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
   body { font: 400 17px/1.55 var(--font); color: var(--ink); background: transparent; overflow-x: hidden; }
   ::selection { background: var(--lamp); color: var(--bg); }
-  #abyss { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #071014; background-image: radial-gradient(rgba(236, 228, 208, .07) 1px, transparent 1.4px); background-size: 14px 14px; background-position: 7px 7px; }
+  #abyss { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #f4efe4; background-image: radial-gradient( rgba(29, 42, 107, .07) 1px, transparent 1.4px); background-size: 14px 14px; background-position: 7px 7px; }
   #board { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
   a { color: inherit; }
   button, input, textarea, select { font: inherit; color: inherit; }
@@ -36,7 +36,7 @@
   .btn.solid:hover { background: var(--lamp); }
 
   .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; transition: background .4s var(--ease); }
-  html.scrolled .nav { background: rgba(7, 16, 20, .84); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+  html.scrolled .nav { background:  rgba(244, 239, 228, .84); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
   .nav .bar { display: flex; align-items: center; gap: 28px; max-width: 1480px; height: 66px; margin: 0 auto; padding: 0 var(--gut); }
   .nav .me-link { margin-right: auto; font-weight: 700; font-stretch: 85%; font-size: 19px; letter-spacing: -.01em; text-decoration: none; }
   .nav a.l { position: relative; font-size: 15px; text-decoration: none; opacity: .62; padding: 8px 0; transition: opacity .3s; }
@@ -59,20 +59,20 @@
   .pfnote a { color: var(--lamp); font-weight: 700; }
   .chips input { position: absolute; opacity: 0; pointer-events: none; }
   .chips label { cursor: pointer; padding: 12px 18px; border-radius: 999px; font-size: 16px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--line); transition: background .25s, color .25s, box-shadow .25s, transform .25s var(--ease); user-select: none; }
-  .chips label:hover { box-shadow: inset 0 0 0 1.5px rgba(236, 228, 208, .5); transform: translateY(-1px); }
+  .chips label:hover { box-shadow: inset 0 0 0 1.5px  rgba(29, 42, 107, .5); transform: translateY(-1px); }
   .chips input:checked + label { background: var(--ink); color: var(--bg); box-shadow: none; }
   .chips input:focus-visible + label { outline: 2px solid var(--lamp); outline-offset: 3px; }
   /* the first choice: three big cards that decide what the rest of the form asks */
   .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .paths input { position: absolute; opacity: 0; pointer-events: none; }
   .paths label { display: block; cursor: pointer; padding: 20px 20px 22px; border-radius: 18px; box-shadow: inset 0 0 0 1.5px var(--line); transition: background .3s, box-shadow .3s, transform .35s var(--ease); }
-  .paths label:hover { box-shadow: inset 0 0 0 1.5px rgba(236, 228, 208, .5); transform: translateY(-2px); }
+  .paths label:hover { box-shadow: inset 0 0 0 1.5px  rgba(29, 42, 107, .5); transform: translateY(-2px); }
   .paths b { display: block; font-size: 22px; font-weight: 800; font-stretch: 85%; letter-spacing: -.015em; }
   .paths span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--soft); }
   .paths input:checked + label { background: var(--ink); color: var(--bg); box-shadow: none; }
-  .paths input:checked + label span { color: rgba(7, 16, 20, .72); }
+  .paths input:checked + label span { color:  rgba(244, 239, 228, .72); }
   .paths input:focus-visible + label { outline: 2px solid var(--lamp); outline-offset: 3px; }
-  .branch { display: grid; gap: 34px; padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px var(--line); animation: open .45s var(--ease); }
+  .branch { display: grid; gap: 34px; padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, .45); box-shadow: inset 0 0 0 1px var(--line); animation: open .45s var(--ease); }
   .branch[hidden] { display: none; }
   @keyframes open { from { opacity: 0; transform: translateY(10px); } }
   legend i { font: 500 13px/1 var(--font); color: var(--soft); margin-left: 8px; font-style: normal; }
@@ -80,12 +80,12 @@
   .f { display: flex; flex-direction: column; gap: 8px; }
   .f label { font-size: 14px; color: var(--soft); display: flex; justify-content: space-between; gap: 10px; }
   .f label i { font-style: normal; opacity: .7; }
-  .f input, .f textarea, .f select { width: 100%; background: rgba(255, 255, 255, .05); border: 0; border-radius: 14px; padding: 15px 16px; font-size: 18px; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .3s, background .3s; }
+  .f input, .f textarea, .f select { width: 100%; background: rgba(255, 255, 255, .6); border: 0; border-radius: 14px; padding: 15px 16px; font-size: 18px; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .3s, background .3s; }
   .f select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--soft) 50%), linear-gradient(135deg, var(--soft) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
-  .f select option { background: #0c1a1f; color: var(--ink); }
+  .f select option { background: #fbf8f1; color: var(--ink); }
   .f textarea { min-height: 180px; resize: vertical; line-height: 1.45; }
-  .f input:focus, .f textarea:focus, .f select:focus { outline: none; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 2px var(--lamp); }
-  .f input::placeholder, .f textarea::placeholder { color: rgba(236, 228, 208, .32); }
+  .f input:focus, .f textarea:focus, .f select:focus { outline: none; background: rgba(255, 255, 255, .75); box-shadow: inset 0 0 0 2px var(--lamp); }
+  .f input::placeholder, .f textarea::placeholder { color:  rgba(29, 42, 107, .32); }
   .note { margin: 8px 2px 0; font-size: 14px; line-height: 1.5; color: var(--soft); max-width: 62ch; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .send { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -96,7 +96,7 @@
   .status a { color: inherit; }
 
   aside { position: sticky; top: 96px; display: grid; gap: 12px; }
-  .card { padding: 24px; border-radius: 22px; background: rgba(12, 26, 31, .88); box-shadow: inset 0 0 0 1px var(--line); }
+  .card { padding: 24px; border-radius: 22px; background:  rgba(251, 248, 241, .88); box-shadow: inset 0 0 0 1px var(--line); }
   .card b { display: block; font-size: 22px; font-weight: 800; font-stretch: 85%; letter-spacing: -.01em; }
   .card p { color: var(--soft); margin-top: 6px; font-size: 15.5px; }
   .card .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #5fd38a; margin-right: 8px; box-shadow: 0 0 0 3px rgba(95, 211, 138, .18); vertical-align: 1px; }
@@ -104,7 +104,7 @@
   .direct .btn { height: 46px; justify-content: space-between; padding: 0 18px; font-size: 15px; }
   .direct .btn span { color: var(--soft); font-weight: 500; }
 
-  .done { display: none; padding: 48px; border-radius: 28px; background: rgba(12, 26, 31, .9); box-shadow: inset 0 0 0 1px var(--line); }
+  .done { display: none; padding: 48px; border-radius: 28px; background:  rgba(251, 248, 241, .9); box-shadow: inset 0 0 0 1px var(--line); }
   .done h2 { font-size: clamp(56px, 8vw, 128px); font-weight: 900; font-stretch: 75%; line-height: .85; letter-spacing: -.04em; color: var(--lamp); }
   .done p { font-size: clamp(19px, 1.6vw, 24px); margin-top: 18px; max-width: 34ch; }
   .done .btn { margin-top: 28px; margin-right: 8px; }
@@ -130,6 +130,7 @@
 <script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
 <style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #241a6e; }</style>
 <link rel="stylesheet" href="mobile.css" />
+<link rel="stylesheet" href="paper-theme.css?v=1" />
 </head>
 <body>
 <div id="abyss" aria-hidden="true"></div>
@@ -138,11 +139,11 @@
 <header class="nav">
   <div class="bar">
     <a class="me-link" href="index.html">Anish<span class="sn">&nbsp;Goel</span></a>
-    <a class="l" href="index.html#work">Work</a>
+    <a class="l" href="index.html#ux">UX</a>
+    <a class="l" href="index.html#games">Games</a>
+    <a class="l" href="index.html#extras">Extras</a>
     <a class="l" href="index.html#about">About</a>
     <a class="l" href="contact.html" aria-current="page">Contact</a>
-    <a class="l" href="portfolios.html">Portfolios</a>
-    <a class="l" href="pricing.html">Pricing</a>
     <a class="btn" href="resume/Anish_Goel_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
   </div>
 </header>
