@@ -115,18 +115,46 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mhead,.sheet{display:none}
 .games,.extras,.about,.contact,.foot{position:relative;z-index:5}
 .extras,.about,.contact,.foot{background:var(--paper) url(images/hc/grain.jpg) 0 0/320px}
-/* ---------- games (coming) ---------- */
-.games{position:relative;background:#141833;color:#ecebf5;min-height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,100px);align-items:center;padding-top:100px;padding-bottom:80px}
-
-.games h2{font:400 clamp(70px,9vw,140px)/.95 var(--hand)}
-@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.35}94%{opacity:1}96%{opacity:.6}97%{opacity:1}}
-.games .lede2{font-size:18px;max-width:28ch;margin:44px 0 26px;color:#b9bbd6}
-.glist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
+/* ---------- games: walk into the arcade ---------- */
+.games{position:relative;background:#0b0c1a;color:#ecebf5;padding-top:100px;padding-bottom:70px}
+.ghead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.games h2{font:400 clamp(64px,8vw,130px)/1 var(--hand);color:#fff;text-shadow:0 0 24px rgba(255,61,242,.45)}
+.games .lede2{font-size:17px;color:#b9bbd6;margin:0 0 14px;max-width:36ch}
+.arcade{margin-top:26px}
+.screen{position:relative;height:min(78svh,760px);border-radius:18px;overflow:hidden;background:#0b0c1a;border:1px solid #2a2950;box-shadow:0 0 0 1px rgba(255,61,242,.08),0 30px 80px -30px rgba(122,92,255,.4)}
+#gamegl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.enter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding-bottom:9%;background:linear-gradient(transparent 40%,rgba(11,12,26,.75));color:#fff;transition:opacity .4s}
+.enter .eh{font:400 clamp(34px,4vw,56px) var(--hand);text-shadow:0 0 20px #ff3df2;padding:6px 26px;border:2px solid #ff3df2;border-radius:16px 12px 14px 10px;box-shadow:0 0 22px rgba(255,61,242,.5),inset 0 0 18px rgba(255,61,242,.25);transition:transform .2s}
+.enter:hover .eh{transform:scale(1.04)}
+.enter .es{font-size:13px;color:#c9c7e6}
+.screen.on .enter{opacity:0;pointer-events:none}
+.ahud{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 12px var(--ui);color:#c9c7e6;opacity:0;pointer-events:none;transition:opacity .3s}
+.screen.on .ahud{opacity:1;pointer-events:auto}
+.ahud span{background:rgba(11,12,26,.6);padding:6px 10px;border-radius:8px}
+.ahud button{font:600 12px var(--ui);color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);min-height:36px;padding:0 14px;border-radius:9px}
+.joy,.aplay{display:none}
+.gcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 28px));background:#15142b;border:2px solid #ff3df2;border-radius:16px;overflow:hidden;box-shadow:0 0 40px rgba(255,61,242,.35);display:grid;grid-template-columns:200px 1fr}
+.gcard[hidden]{display:none}
+.gcard img{width:100%;height:100%;object-fit:contain;background:#000}
+.gcb{padding:18px 18px 16px}
+.gk{font:600 11px var(--ui);color:#3df2ff;letter-spacing:.06em;text-transform:uppercase}
+.gcb h3{font:400 34px/1.05 var(--hand);color:#fff;margin:4px 0 8px}
+.gcb p{font-size:14px;color:#c9c7e6;margin:0 0 14px}
+.gbtns{display:flex;gap:8px;flex-wrap:wrap}
+.gopen,.gback{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:10px;font:600 13px var(--ui);text-decoration:none}
+.gopen{background:#ff3df2;color:#14001a}.gback{background:rgba(255,255,255,.1);color:#fff}
+.glist{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
 .glist li{border-bottom:1px solid rgba(255,255,255,.12)}
 .glist a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;text-decoration:none;padding:12px 0;min-height:44px;transition:color .2s,padding .3s var(--out)}
 .glist a:hover{color:#fff;padding-left:10px}
-.glist span:first-child{font:400 26px var(--hand)}.glist span:last-child{color:#7e7a70;font-size:14px}
-
+.glist span:first-child{font:400 26px var(--hand)}.glist span:last-child{color:#8d8bb0;font-size:14px}
+@media (hover:none){
+  .screen.on .joy{display:block;position:absolute;left:18px;bottom:18px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);touch-action:none}
+  .joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,61,242,.55);box-shadow:0 0 18px rgba(255,61,242,.6)}
+  .screen.on .aplay.on{display:block;position:absolute;right:18px;bottom:34px;width:84px;height:84px;border-radius:50%;background:#ff3df2;color:#14001a;font:700 16px var(--ui);box-shadow:0 0 24px rgba(255,61,242,.7)}
+  .ahud span{display:none}
+}
+@media (max-width:640px){.gcard{grid-template-columns:1fr}.gcard img{height:150px}.screen{height:72svh}}
 /* ---------- extras / about / contact ---------- */
 .extras{padding-top:16vh;padding-bottom:10vh}
 .sec-h{font:400 clamp(64px,8vw,130px)/.95 var(--hand)}
@@ -188,8 +216,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .lrows button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 12px;border-radius:9px;font:500 14px var(--ui);color:#e6e6e6;text-align:left}
   .lrows button span:last-child{color:#9a9a9a;font-size:12px}
   .lrows button.on{background:rgba(13,153,255,.22);color:#fff}
-  .games{grid-template-columns:1fr;padding-top:80px}
-  .gph{max-width:300px}
   .xgrid{gap:28px 16px}.x h3{font-size:24px}
   .about{grid-template-columns:1fr;min-height:0}.polaroid{max-width:270px;margin:0 auto}
 }
@@ -274,36 +300,24 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <nav class="sr" aria-label="UX projects" id="srlist"></nav>
 </div>
 
-<section class="games wrap" id="games" aria-labelledby="gh">
-  <span class="gph"><img src="images/hc/me-game-color.jpg" alt="" loading="lazy"><svg class="doodles" viewBox="0 0 880 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <g class="hp" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path class="dw" pathLength="1" d="M322 372 C300 300 318 226 372 206 C420 190 458 222 462 262" stroke="#fff" stroke-width="22"/>
-    <path class="dw" pathLength="1" d="M322 372 C300 300 318 226 372 206 C420 190 458 222 462 262" stroke="#f24e1e" stroke-width="13"/>
-    <rect class="dp" x="292" y="334" width="58" height="84" rx="24" fill="#f24e1e" stroke="#fff" stroke-width="7"/>
-    <path class="dw" pathLength="1" d="M307 354 v44" stroke="#fff" stroke-width="5"/>
-  </g>
-  <g class="sg dp" shape-rendering="crispEdges">
-    <path d="M336 336 h30 v6 h-30z" fill="#111"/>
-    <path d="M362 322 h72 v8 h4 v24 h-8 v8 h-56 v-8 h-8 v-24 h-4z" fill="#111"/>
-    <path d="M434 330 h12 v10 h-12z" fill="#111"/>
-    <path d="M444 316 h52 v8 h4 v22 h-8 v8 h-42 v-8 h-6 v-22 z" fill="#111"/>
-    <path d="M372 330 h10 v8 h-10z M384 340 h8 v6 h-8z M454 324 h10 v8 h-10z M466 334 h8 v6 h-8z" fill="#fff"/>
-  </g>
-  <g class="dt" font-family="Anish Hand, cursive">
-    <text x="560" y="250" font-size="96" fill="#fff" stroke="#1d2a6b" stroke-width="6" paint-order="stroke">GG</text>
-    <text x="520" y="500" font-size="54" fill="#ffd34d" stroke="#1d2a6b" stroke-width="5" paint-order="stroke">+100 XP</text>
-    <text x="70" y="640" font-size="52" fill="#fff" stroke="#1d2a6b" stroke-width="5" paint-order="stroke">player 1</text>
-  </g>
-  <g fill="none" stroke-linecap="round" stroke-width="6">
-    <path class="dw" pathLength="1" d="M180 660 C230 690 260 690 300 660" stroke="#fff"/>
-    <path class="dw" pathLength="1" d="M286 646 L302 660 L282 670" stroke="#fff"/>
-    <path class="dw" pathLength="1" d="M560 300 l14 -30 l14 30 l-14 30z M260 230 l10 -20 l10 20 l-10 20z M640 400 l8 -16 l8 16 l-8 16z" stroke="#ffd34d"/>
-  </g>
-</svg>
-</span>
-  <div>
+<section class="games" id="games" aria-labelledby="gh">
+  <div class="ghead wrap">
     <h2 id="gh">Game design</h2>
-    <p class="lede2">A 3D game world is being built here. Until it opens, the games:</p>
+    <p class="lede2">Walk into the arcade. Every cabinet is a game I made.</p>
+  </div>
+  <div class="arcade wrap">
+    <div class="screen" id="arcadebox">
+      <canvas id="gamegl" aria-hidden="true"></canvas>
+      <button class="enter" id="enter"><span class="eh">Enter the arcade</span><span class="es">click to play · WASD or arrows to walk · drag to look · E at a cabinet</span></button>
+      <div class="ahud" id="ahud"><span>WASD / arrows walk · drag to look · E to play · Esc to leave</span><button id="aexit">Leave</button></div>
+      <div class="joy" id="joy"><i></i></div>
+      <button class="aplay" id="aplay">Play</button>
+      <div class="gcard" id="gcard" role="dialog" aria-modal="true" aria-labelledby="gcName" hidden>
+        <img id="gcImg" alt="">
+        <div class="gcb"><div class="gk" id="gcType"></div><h3 id="gcName"></h3><p id="gcLine"></p>
+        <div class="gbtns"><a id="gcOpen" class="gopen" href="#">Open case study</a><button id="gcBack" class="gback">Back to the arcade</button></div></div>
+      </div>
+    </div>
     <ul class="glist">
       <li><a href="work-hooker.html"><span>Hooker</span><span>2D action platformer, Unity</span></a></li>
       <li><a href="work-demortuis.html"><span>De Mortuis</span><span>Visual novel, Twine</span></a></li>
@@ -406,6 +420,35 @@ async function bootWorld(){ if (booting) return; booting = true;
     landStep(); uxStep();
   } catch (err) { console.error(err); } }
 function uxStep(){ if (!world) return; const r = ux.getBoundingClientRect(); world.setProgress(clamp(-r.top / (r.height - innerHeight), 0, 1)); }
+
+/* Game design: the arcade */
+const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WORK.find(x => x.id === id); return { ...w, cover: ({hooker:'images/hc/hooker.jpg', demortuis:'images/hc/demortuis.jpg', marlowe:'images/hc/marlowe.jpg'})[id] || w.cover }; });
+let arcade = null, arcadeBooting = false;
+const abox = $('#arcadebox'), gcard = $('#gcard');
+async function bootArcade(){ if (arcadeBooting) return; arcadeBooting = true;
+  await document.fonts.load('40px "Anish Hand"');
+  const { startArcade } = await import('./game-world.js');
+  arcade = await startArcade({ canvas: $('#gamegl'), games: GAMES,
+    onNear: g => $('#aplay').classList.toggle('on', !!g),
+    onPlay: g => { $('#gcImg').src = g.cover; $('#gcName').textContent = g.name; $('#gcType').textContent = `${g.label}, ${g.year}`; $('#gcLine').textContent = g.line;
+      $('#gcOpen').href = `work-${g.id}.html`; gcard.hidden = false; arcade.setActive(false); $('#gcOpen').focus(); } });
+  arcade.setPaused(!arcadeVisible); window.__arcade = arcade; }
+let arcadeVisible = false;
+new IntersectionObserver(es => es.forEach(e => { arcadeVisible = e.isIntersecting; if (e.isIntersecting && !arcade) bootArcade(); if (arcade) arcade.setPaused(!e.isIntersecting); }), { rootMargin: '200px 0px' }).observe(abox);
+function enterArcade(on){ abox.classList.toggle('on', on); if (arcade) arcade.setActive(on); if (on && !arcade) bootArcade().then(() => arcade.setActive(true)); }
+$('#enter').addEventListener('click', () => enterArcade(true));
+$('#aexit').addEventListener('click', () => enterArcade(false));
+$('#gcBack').addEventListener('click', () => { gcard.hidden = true; if (arcade) arcade.setActive(true); });
+$('#aplay').addEventListener('click', () => arcade && arcade.interact());
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) { gcard.hidden = true; arcade && arcade.setActive(true); } } });
+/* phone joystick */
+{ const j = $('#joy'), k = j.querySelector('i'); let id = null, cx = 0, cy = 0;
+  j.addEventListener('pointerdown', e => { id = e.pointerId; j.setPointerCapture(id); const r = j.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; move(e); });
+  const move = e => { if (e.pointerId !== id) return; let dx = e.clientX - cx, dy = e.clientY - cy; const d = Math.hypot(dx, dy), m = 44; if (d > m) { dx *= m / d; dy *= m / d; } k.style.transform = `translate(${dx}px,${dy}px)`; arcade && arcade.setJoy(dx / m, dy / m); };
+  j.addEventListener('pointermove', move);
+  const end = () => { id = null; k.style.transform = ''; arcade && arcade.setJoy(0, 0); };
+  j.addEventListener('pointerup', end); j.addEventListener('pointercancel', end); }
+
 function onScroll(){ navState(); landStep(); uxStep(); }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
