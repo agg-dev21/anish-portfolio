@@ -128,6 +128,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .enter:hover .eh{transform:scale(1.04)}
 .enter .es{font-size:13px;color:#c9c7e6}
 .screen.on .enter{opacity:0;pointer-events:none}
+.screen.on{position:fixed;inset:0;height:100svh;z-index:80;border-radius:0;border:0;cursor:none}
+html.gaming{overflow:hidden}
+.screen.on .gcard,.screen.on .ahud{cursor:auto}
 .ahud{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 12px var(--ui);color:#c9c7e6;opacity:0;pointer-events:none;transition:opacity .3s}
 .screen.on .ahud{opacity:1;pointer-events:auto}
 .ahud span{background:rgba(11,12,26,.6);padding:6px 10px;border-radius:8px}
@@ -308,8 +311,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="arcade wrap">
     <div class="screen" id="arcadebox">
       <canvas id="gamegl" aria-hidden="true"></canvas>
-      <button class="enter" id="enter"><span class="eh">Enter the arcade</span><span class="es">click to play · WASD or arrows to walk · drag to look · E at a cabinet</span></button>
-      <div class="ahud" id="ahud"><span>WASD / arrows walk · drag to look · E to play · Esc to leave</span><button id="aexit">Leave</button></div>
+      <button class="enter" id="enter"><span class="eh">Enter the arcade</span><span class="es">First person · mouse to look · WASD to walk · Shift to run · E to play</span></button>
+      <div class="ahud" id="ahud"><span>WASD walk · Shift run · E play · Esc leave</span><button id="aexit">Leave</button></div>
       <div class="joy" id="joy"><i></i></div>
       <button class="aplay" id="aplay">Play</button>
       <div class="gcard" id="gcard" role="dialog" aria-modal="true" aria-labelledby="gcName" hidden>
@@ -430,12 +433,14 @@ async function bootArcade(){ if (arcadeBooting) return; arcadeBooting = true;
   const { startArcade } = await import('./game-world.js');
   arcade = await startArcade({ canvas: $('#gamegl'), games: GAMES,
     onNear: g => $('#aplay').classList.toggle('on', !!g),
+    onExit: () => { if (gcard.hidden) enterArcade(false); },
     onPlay: g => { $('#gcImg').src = g.cover; $('#gcName').textContent = g.name; $('#gcType').textContent = `${g.label}, ${g.year}`; $('#gcLine').textContent = g.line;
       $('#gcOpen').href = `work-${g.id}.html`; gcard.hidden = false; arcade.setActive(false); $('#gcOpen').focus(); } });
   arcade.setPaused(!arcadeVisible); window.__arcade = arcade; }
 let arcadeVisible = false;
 new IntersectionObserver(es => es.forEach(e => { arcadeVisible = e.isIntersecting; if (e.isIntersecting && !arcade) bootArcade(); if (arcade) arcade.setPaused(!e.isIntersecting); }), { rootMargin: '200px 0px' }).observe(abox);
-function enterArcade(on){ abox.classList.toggle('on', on); if (arcade) arcade.setActive(on); if (on && !arcade) bootArcade().then(() => arcade.setActive(true)); }
+const aHome = abox.parentElement;
+function enterArcade(on){ if (on && abox.parentElement !== document.body) document.body.appendChild(abox); if (!on && abox.parentElement !== aHome) aHome.appendChild(abox); abox.classList.toggle('on', on); document.documentElement.classList.toggle('gaming', on); if (arcade) arcade.relayout(); if (arcade) arcade.setActive(on); if (on && !arcade) bootArcade().then(() => arcade.setActive(true)); }
 $('#enter').addEventListener('click', () => enterArcade(true));
 $('#aexit').addEventListener('click', () => enterArcade(false));
 $('#gcBack').addEventListener('click', () => { gcard.hidden = true; if (arcade) arcade.setActive(true); });
