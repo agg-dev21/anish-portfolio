@@ -99,6 +99,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .uxback{position:absolute;left:50%;top:76px;transform:translate(-50%,-8px);background:#2c2c2c;border:1px solid #3a3a3a;color:#e6e6e6;font:600 13px var(--ui);border-radius:10px;min-height:40px;padding:0 16px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .uxback.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .uxback:hover{background:#383838}
+.uxtidy{position:absolute;right:var(--gut);top:76px;display:flex;align-items:center;gap:8px;background:#2c2c2c;border:1px solid #3a3a3a;color:#e6e6e6;font:600 13px var(--ui);border-radius:10px;min-height:40px;padding:0 14px;opacity:0;pointer-events:none;transition:opacity .3s,background .2s}
+.uxlayer.full .uxtidy{opacity:1;pointer-events:auto}
+.uxtidy:hover{background:#383838}.uxtidy[aria-pressed=true]{background:#0d99ff;border-color:#0d99ff;color:#fff}
+.uxtidy svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5}
 .skipux{position:absolute;right:var(--gut);bottom:22px;color:#9a9a9a;font:500 13px var(--ui);text-decoration:none;min-height:44px;line-height:44px;opacity:0;transition:opacity .3s}
 .uxlayer.full .skipux{opacity:1}
 .skipux:hover{color:#fff}
@@ -160,6 +164,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .skipux{bottom:auto;top:66px;right:14px}
   .uxhint{left:14px;right:14px;text-align:center}
   .uxback{top:112px}
+  .uxtidy{top:112px;right:14px}
+  .uxback.on{left:14px;transform:none}
   .mhead{display:flex;position:absolute;top:calc(58px + env(safe-area-inset-top));left:12px;right:12px;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 14px;background:#2c2c2c;border:1px solid #3a3a3a;border-radius:12px;color:#e6e6e6;font:500 13px var(--ui)}
   .mhead i{font-style:normal;color:#9a9a9a}.mback{font-size:20px;color:#9a9a9a}.mcount{color:#9a9a9a}
   .sheet{display:block;position:absolute;left:0;right:0;bottom:0;height:46%;background:#2c2c2c;border-top:1px solid #3a3a3a;border-radius:18px 18px 0 0;color:#e6e6e6;padding:8px 16px calc(14px + env(safe-area-inset-bottom));font:14px/1.45 var(--ui);box-shadow:0 -12px 40px rgba(0,0,0,.4);display:flex;flex-direction:column}
@@ -262,8 +268,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div class="uxlayer" id="uxlayer" aria-hidden="false">
   <canvas id="uxgl" aria-hidden="true"></canvas>
   <a class="skipux" href="#games">skip the file</a>
-  <div class="uxhint">Drag to orbit · scroll to zoom · click any piece</div>
+  <div class="uxhint">Drag to orbit · scroll to zoom where you point · click any piece</div>
   <button class="uxback" id="uxback">&#8592; Back to the overview</button>
+  <button class="uxtidy" id="uxtidy" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg><span>Tidy up</span></button>
   <nav class="sr" aria-label="UX projects" id="srlist"></nav>
 </div>
 
@@ -395,6 +402,7 @@ async function bootWorld(){ if (booting) return; booting = true;
       onEnd: () => games.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }),
       onFocus: name => { $('#uxback').classList.toggle('on', !!name); } });
     $('#uxback').addEventListener('click', () => world.back());
+    $('#uxtidy').addEventListener('click', () => { const on = !world.isTidy; world.tidy(on); $('#uxtidy').setAttribute('aria-pressed', on); $('#uxtidy span').textContent = on ? 'Scatter' : 'Tidy up'; });
     landStep(); uxStep();
   } catch (err) { console.error(err); } }
 function uxStep(){ if (!world) return; const r = ux.getBoundingClientRect(); world.setProgress(clamp(-r.top / (r.height - innerHeight), 0, 1)); }

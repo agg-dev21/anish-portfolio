@@ -130,6 +130,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     g.add(f, panel); frameGroups.push(g);
     makePiece(g, FW + PW + .7, Math.max(FH + 1, PH), { title: p.name });
   });
+  autoLayout(); components(); penTool(); comments();
   // ---------- feature: auto layout ----------
   function autoLayout() {
     const g = new THREE.Group(), W = 6.2, H = 2.6;
@@ -268,24 +269,40 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
       const a = i / n * Math.PI * 2 + .3, ring = i % 2, R = ring ? 15 : 12.5, y = (ring ? 3.2 : -2.6) + Math.sin(i * 1.7) * .8;
       p.home = new THREE.Vector3(Math.sin(a) * R, y, Math.cos(a) * R);
     });
-    pieces.forEach(p => p.group.position.copy(p.home));
+    pieces.forEach(p => { p.scatter = p.home.clone(); p.group.position.copy(p.home); });
   }
   arrange();
+  // Tidy up, like Figma's: every piece snaps into a neat grid facing you
+  let tidy = false, aimTheta = null, aimPhi = null;
+  function tidyHomes() {
+    const rest = pieces.slice(1), cols = camera.aspect < .9 ? 2 : 3, cw = 9.6, ch = 6.4, rows = Math.ceil(rest.length / cols);
+    pieces[0].tidy = new THREE.Vector3(0, (rows * ch) / 2 + 2.2, 0);
+    rest.forEach((p, i) => { const r = Math.floor(i / cols), c = i % cols, inRow = Math.min(cols, rest.length - r * cols);
+      p.tidy = new THREE.Vector3((c - (inRow - 1) / 2) * cw, (rows / 2 - r - .5) * ch, 0); });
+    return { w: cols * cw, h: rows * ch + 7.5 };
+  }
+  function setTidy(on) {
+    tidy = on; focused = null; onFocus && onFocus(null);
+    if (on) { const box = tidyHomes(); pieces.forEach(p => p.home = p.tidy.clone()); aimTheta = 0; aimPhi = Math.PI / 2;
+      const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); goalRadius = Math.min(R_MAX_T, Math.max((box.w / 2) / (tan * camera.aspect), (box.h / 2) / tan) * 1.05);
+      goalTarget.set(0, 1.6, 0); }
+    else { pieces.forEach(p => p.home = p.scatter.clone()); goalTarget.set(0, 0, 0); goalRadius = 30; aimPhi = 1.25; }
+  }
 
   // ---------- camera: orbit with inertia, zoom, fly-to ----------
   const target = new THREE.Vector3(), goalTarget = new THREE.Vector3();
   let theta = .35, phi = 1.25, radius = 30, goalRadius = 30, vTheta = 0, vPhi = 0, idle = 0, focused = null;
-  const R_MIN = 4, R_MAX = 34;
+  const R_MIN = 4, R_MAX = 34, R_MAX_T = 70;
   function size() { const r = canvas.getBoundingClientRect(); if (!r.width) return; renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.fov = camera.aspect < .9 ? 58 : 42; camera.updateProjectionMatrix(); }
   size(); addEventListener('resize', size);
   function fitRadius(p) { const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); return Math.max((p.w / 2) / (tan * camera.aspect), (p.h / 2) / tan) * 1.15 + .6; }
   function focus(p) {
     focused = p; idle = 0;
-    if (!p || p === pieces[0] && false) { goalTarget.set(0, 0, 0); goalRadius = 30; onFocus && onFocus(null); return; }
+    if (!p) { if (tidy) { setTidy(true); } else { goalTarget.set(0, 0, 0); goalRadius = 30; } onFocus && onFocus(null); return; }
     goalTarget.copy(p.group.position); goalRadius = fitRadius(p);
     // swing round so we face the piece from outside the shell
-    const dir = p.group.position.clone().setY(0); if (dir.lengthSq() > .1) { const want = Math.atan2(dir.x, dir.z); let d = want - theta; d = Math.atan2(Math.sin(d), Math.cos(d)); theta += d; }
-    phi = 1.45; onFocus && onFocus(p.title);
+    const dir = p.group.position.clone().setY(0); if (!tidy && dir.lengthSq() > .1) { const want = Math.atan2(dir.x, dir.z); let d = want - theta; d = Math.atan2(Math.sin(d), Math.cos(d)); theta += d; }
+    if (!tidy) phi = 1.45; onFocus && onFocus(p.title);
   }
 
   // ---------- input ----------
@@ -322,12 +339,20 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', () => { down = null; dragging = null; });
   canvas.addEventListener('wheel', e => {
-    // zoom inside the space; at full zoom-out the page is allowed to scroll on
-    const out = e.deltaY > 0;
-    if (out && goalRadius >= R_MAX - .01 && !focused) return;
+    // zoom toward whatever is under the cursor; fully zoomed out, the page scrolls on
+    const out = e.deltaY > 0, maxR = tidy ? R_MAX_T : R_MAX;
+    if (out && goalRadius >= maxR - .01 && !focused) return;
     e.preventDefault(); idle = 0;
-    if (focused && out) { focus(null); return; }
-    goalRadius = Math.max(R_MIN, Math.min(R_MAX, goalRadius * (1 + e.deltaY * .0012)));
+    if (focused && out) { focused = null; onFocus && onFocus(null); }
+    ptr(e);
+    const hit = ray.intersectObjects(pieces.map(p => p.hit), false)[0];
+    let point = hit ? hit.point : null;
+    if (!point) { const pl = new THREE.Plane().setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()).negate(), goalTarget); point = new THREE.Vector3(); if (!ray.ray.intersectPlane(pl, point)) point = goalTarget.clone(); }
+    const nr = Math.max(R_MIN, Math.min(maxR, goalRadius * (1 + Math.max(-.5, Math.min(.5, e.deltaY * .0015)))));
+    const k = 1 - nr / goalRadius;          // move the target toward the point by the share we zoomed
+    goalTarget.lerp(point, Math.max(-.6, Math.min(.85, k)));
+    if (out && nr >= maxR - .5) goalTarget.lerp(tidy ? new THREE.Vector3(0, .8, 0) : new THREE.Vector3(), .3);
+    goalRadius = nr;
   }, { passive: false });
   addEventListener('keydown', e => { if (e.key === 'Escape' && focused) focus(null); });
 
@@ -337,24 +362,27 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     requestAnimationFrame(frame);
     if (paused) { clock.getDelta(); return; }
     const dt = Math.min(.05, clock.getDelta()), t = clock.elapsedTime;
-    if (!down) { theta += vTheta; phi = Math.max(.35, Math.min(2.6, phi + vPhi)); vTheta *= .92; vPhi *= .9; idle += dt; if (idle > 4 && !focused && !RM) theta += dt * .05; }
-    target.lerp(goalTarget, RM ? 1 : .07); radius += (goalRadius - radius) * (RM ? 1 : .07);
+    if (!down) { theta += vTheta; phi = Math.max(.35, Math.min(2.6, phi + vPhi)); vTheta *= .92; vPhi *= .9; idle += dt; if (idle > 4 && !focused && !tidy && !RM) theta += dt * .05; }
+    if (aimTheta !== null) { let d = aimTheta - theta; d = Math.atan2(Math.sin(d), Math.cos(d)); theta += d * .08; if (Math.abs(d) < .002) aimTheta = null; }
+    if (aimPhi !== null) { phi += (aimPhi - phi) * .08; if (Math.abs(aimPhi - phi) < .002) aimPhi = null; }
+    target.lerp(goalTarget, RM ? 1 : .07);
+    scene.fog.near = Math.max(22, radius * .9); scene.fog.far = Math.max(60, radius * 2.2); radius += (goalRadius - radius) * (RM ? 1 : .07);
     camera.position.set(target.x + radius * Math.sin(phi) * Math.sin(theta), target.y + radius * Math.cos(phi), target.z + radius * Math.sin(phi) * Math.cos(theta));
     camera.lookAt(target);
     key.target.position.copy(target);
     // pieces drift and turn to face you, so the text always reads
     pieces.forEach(p => {
       const still = p === focused;
-      const bob = still ? 0 : Math.sin(t * .6 + p.phase) * .35;
+      const bob = still || tidy ? 0 : Math.sin(t * .6 + p.phase) * .35;
       // when you fly to one piece, the rest drift out of the way so nothing sits in front of it
       if (!p.cur) p.cur = p.home.clone();
       const goal = tmp.copy(p.home);
-      if (focused && !still) goal.add(p.home.clone().sub(focused.home).setY(0).normalize().multiplyScalar(9));
-      p.cur.lerp(goal, .05);
+      if (focused && !still && !tidy) goal.add(p.home.clone().sub(focused.home).setY(0).normalize().multiplyScalar(9));
+      p.cur.lerp(goal, tidy ? .09 : .05);
       p.group.position.set(p.cur.x, p.cur.y + bob, p.cur.z);
-      const sc = focused && !still ? .75 : 1; p.group.scale.setScalar(p.group.scale.x + (sc - p.group.scale.x) * .06);
-      m4.lookAt(camera.position, p.group.position, camera.up); q.setFromRotationMatrix(m4);
-      const tilt = still ? 0 : Math.sin(t * .4 + p.phase) * .05;
+      const sc = focused && !still && !tidy ? .75 : 1; p.group.scale.setScalar(p.group.scale.x + (sc - p.group.scale.x) * .06);
+      if (tidy) q.identity(); else { m4.lookAt(camera.position, p.group.position, camera.up); q.setFromRotationMatrix(m4); }
+      const tilt = still || tidy ? 0 : Math.sin(t * .4 + p.phase) * .05;
       const e = new THREE.Euler().setFromQuaternion(q, 'YXZ'); e.z += tilt; q.setFromEuler(e);
       p.group.quaternion.slerp(q, still ? .2 : .06);
     });
@@ -365,5 +393,5 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     renderer.render(scene, camera);
   }
   requestAnimationFrame(frame);
-  return { setPaused: v => { paused = v; }, relayout: size, back: () => focus(null), setProgress: () => {} };
+  return { setPaused: v => { paused = v; }, relayout: size, back: () => focus(null), setProgress: () => {}, tidy: on => setTidy(on), get isTidy() { return tidy; } };
 }
