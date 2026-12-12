@@ -1,6 +1,6 @@
 /* UX case studies, dressed as the dark Figma file from the homepage. Loaded after each page's own styles. */
 @font-face{font-family:"Anish Hand";src:url(fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Jakarta";src:url(fonts/fonts/jakarta-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(fonts/jakarta-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{--bg:#1e1e1e;--ink:#e6e6e6;--soft:#9a9a9a;--line:#3a3a3a;--raise:#2c2c2c;--lamp:#0d99ff;--tide:#0d99ff;
   --font:"Jakarta",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--hand:"Anish Hand","Comic Sans MS",cursive}
 html{background:#1e1e1e}
