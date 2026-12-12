@@ -272,7 +272,7 @@ export async function startArcade({ canvas, games, onPlay, onNear, onExit }) {
   function interact() { if (near >= 0) onPlay && onPlay(games[near]); }
 
   // ---------- loop ----------
-  function size() { const r = canvas.getBoundingClientRect(); if (!r.width) return; renderer.setSize(r.width, r.height, false); composer.setSize(r.width, r.height); bloom.resolution.set(r.width / 2, r.height / 2); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+  function size() { const r = { width: canvas.clientWidth, height: canvas.clientHeight }; if (!r.width) return; /* clientWidth ignores CSS transforms, so the opening zoom can't leave it low-res */ renderer.setSize(r.width, r.height, false); composer.setSize(r.width, r.height); bloom.resolution.set(r.width / 2, r.height / 2); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
   size(); addEventListener('resize', size); new ResizeObserver(size).observe(canvas);
   const clock = new THREE.Clock(), pos = new THREE.Vector3(0, 0, FZ + 4.6), vel = new THREE.Vector3(), ray = new THREE.Raycaster(), hits = cabinets.map(c => c.hit);
   let paused = false, bob = 0, roll = 0, fov = 72, eye = 1.65;

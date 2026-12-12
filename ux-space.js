@@ -264,8 +264,9 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   const target = new THREE.Vector3(), goalTarget = new THREE.Vector3();
   let theta = .35, phi = 1.25, radius = 30, goalRadius = 30, vTheta = 0, vPhi = 0, idle = 0, focused = null;
   const R_MIN = 4, R_MAX = 34, R_MAX_T = 70;
-  function size() { const r = canvas.getBoundingClientRect(); if (!r.width) return; renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.fov = camera.aspect < .9 ? 58 : 42; camera.updateProjectionMatrix(); }
+  function size() { const r = { width: canvas.clientWidth, height: canvas.clientHeight }; if (!r.width) return; /* clientWidth ignores CSS transforms, so the opening zoom can't leave it low-res */ renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.fov = camera.aspect < .9 ? 58 : 42; camera.updateProjectionMatrix(); }
   size(); addEventListener('resize', () => { size(); if (tidy && !focused) setTidy(true); });
+  { let lw = 0; new ResizeObserver(() => { const w = canvas.clientWidth; if (w && w !== lw) { const first = !lw; lw = w; size(); if (tidy && !focused) { setTidy(true); if (first) { radius = goalRadius; target.copy(goalTarget); } } } }).observe(canvas); }
   function fitRadius(p) { const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); return Math.max((p.w / 2) / (tan * camera.aspect), (p.h / 2) / tan) * 1.15 + .6; }
   function focus(p) {
     focused = p; idle = 0;

@@ -11,11 +11,12 @@
     contact: '<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>',
     resume: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>',
   };
+  I.games = '<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r=".9"/><circle cx="17.5" cy="13" r=".9"/>';
   const tabs = [
-    ['work', 'Work', home ? '#work' : 'index.html#work'],
-    ['about', 'About', home ? '#about' : 'index.html#about'],
-    ['portfolios', 'Portfolios', 'portfolios.html'],
-    ['contact', 'Contact', 'contact.html'],
+    ['portfolios', 'UX', 'index.html#ux'],
+    ['games', 'Games', 'index.html#games'],
+    ['about', 'About', 'index.html#about'],
+    ['contact', 'Contact', 'index.html#contact'],
     ['resume', 'Résumé', 'resume/Anish_Goel_Resume.pdf'],
   ];
   const bar = document.createElement('nav');
@@ -98,7 +99,9 @@
   const mark = k => bar.querySelectorAll('a').forEach(a => a.dataset.k === k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 
   // which tab is lit
-  if (page === 'project.html' || /^work-/.test(page)) mark('work');
+  const GAME_PAGES = ['work-hooker.html', 'work-demortuis.html', 'work-strife.html', 'work-marlowe.html', 'work-ecgc.html', 'work-revelation.html', 'work-buko.html'];
+  if (/^work-/.test(page)) mark(GAME_PAGES.includes(page) ? 'games' : 'portfolios');
+  else if (page === 'project.html') mark('portfolios');
   else if (page === 'portfolios.html') mark('portfolios');
   else if (page === 'contact.html') mark('contact');
   else if (home) {

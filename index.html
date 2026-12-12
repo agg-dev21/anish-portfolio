@@ -12,7 +12,7 @@
 <link rel="preload" href="fonts/hand/anish-hand.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Anish Hand";src:url(fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Jakarta";src:url(fonts/fonts/jakarta-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(fonts/jakarta-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{--paper:#f4efe4;--card:#fbf8f1;--ink:#1d2a6b;--ink-soft:#46518a;--red:#c23a2b;--pencil:#77716a;--blue:#0d99ff;
   --hand:"Anish Hand","Comic Sans MS",cursive;--sans:"Jakarta",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--ui:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --out:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.45,.5,1);--gut:clamp(18px,5vw,80px)}
@@ -109,6 +109,8 @@ body.mode-pick .landwrap,body.mode-game .landwrap{height:auto;min-height:100svh}
 .pickrow{display:flex;justify-content:center;margin-top:18px;opacity:0;animation:up .6s var(--out) 2.8s forwards}
 .allbtn{font:500 15px var(--ui);color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:12px 9px 11px 8px;min-height:46px;padding:0 22px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .allbtn:hover{background:var(--ink);color:var(--paper,#f4f1ea);transform:translateY(-1px)}.allbtn:active{transform:translateY(1px)}
+.ln.m2,.ln.m3{display:none}
+.uxm{display:none}
 .backtbl{display:inline-flex;align-items:center;min-height:44px;color:#b9bbd6;font:500 14px var(--ui);text-decoration:none}.backtbl:hover{color:#fff}
 .skipux{position:absolute;right:var(--gut);bottom:22px;color:#9a9a9a;font:500 13px var(--ui);text-decoration:none;min-height:44px;line-height:44px;opacity:0;transition:opacity .3s}
 .uxlayer.full .skipux{opacity:1}
@@ -230,6 +232,69 @@ html.gaming{overflow:hidden}
   .about{grid-template-columns:1fr;min-height:0}.polaroid{max-width:270px;margin:0 auto}
 }
 @media (max-width:560px){.xgrid{grid-template-columns:1fr}}
+/* ---------- phones: a table you read top to bottom, and a UX file made for thumbs ---------- */
+@media (max-width:760px){
+  .uxw,#uxlayer{display:none!important}
+  body.mode-ux .landwrap,body.mode-all .landwrap{height:auto;min-height:100svh}
+  body.mode-ux .uxm,body.mode-all .uxm{display:block}
+  .land{position:relative;height:100svh;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  .head{margin-bottom:10px}.head .tag{font-size:14px;line-height:1.4}
+  .tbl{--hh:54px;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--hh) minmax(0,1fr) var(--hh) minmax(0,1fr)}
+  .th.ux{grid-area:1/1}.cell.ux{grid-area:2/1}.th.gm{grid-area:3/1}.cell.gm{grid-area:4/1}
+  .ln.c{display:none}.ln.m2,.ln.m3{display:block}
+  .ln.m2{top:calc(50% - 6px)}.ln.m3{top:calc(50% + var(--hh) - 6px)}
+  .th{justify-content:flex-start;padding:0 16px}.th .wcol{height:calc(var(--hh) * .6)}.th.gm .wcol{height:calc(var(--hh) * .74)}
+  .cell{grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;align-content:stretch;gap:14px;padding:12px 14px}
+  .ph{height:100%;width:auto;max-height:100%;aspect-ratio:4/5;justify-self:start}
+  .ph::after{width:56px;height:18px;margin-left:-28px;top:-8px}
+  .cap .big{font-size:clamp(19px,5.4vw,23px);line-height:1.2;margin-bottom:8px}
+  .cap .go{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.25}
+  .cap .go::after{content:"\2192";margin-left:6px}
+  .pickrow{margin-top:12px}.allbtn{width:100%;min-height:50px}
+  /* UX file */
+  .uxm{position:relative;z-index:5;background:#1e1e1e;color:#e6e6e6;font-family:var(--ui);padding:0 0 calc(28px + env(safe-area-inset-bottom));min-height:100svh;
+    background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.3px);background-size:18px 18px}
+  .uxm-bar{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;height:52px;padding:0 6px;background:rgba(44,44,44,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #3a3a3a;font-size:14px}
+  .uxm-bar a{display:grid;place-items:center;width:44px;height:44px;color:#cfcfcf;font-size:20px;text-decoration:none;border-radius:10px}
+  .uxm-bar a:active{background:#383838}
+  .uxm-bar span{text-align:center;color:#9a9a9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.uxm-bar i{font-style:normal;color:#5a5a5a}.uxm-bar b{color:#fff;font-weight:600}
+  .uxm-n{font-size:12px;padding:0 10px}
+  .uxm-head{padding:30px 18px 10px}
+  .uxm-head h2{font:400 72px/1 var(--hand);color:#fff;margin:0 0 10px}
+  .uxm-head p{color:#a8a8a8;font-size:15px;line-height:1.5;margin:0;max-width:34ch}
+  .uxm-list{list-style:none;margin:0;padding:10px 0 0;display:grid;gap:34px}
+  .uxm-card{padding:0 18px}
+  .uxm-lbl{display:flex;justify-content:space-between;color:#8a8a8a;font-size:13px;margin:0 2px 8px}
+  .uxm-frame{position:relative;display:block;width:100%;aspect-ratio:16/10;border:0;padding:0;border-radius:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .uxm-frame img{width:100%;height:100%;object-fit:contain;display:block;border-radius:4px}
+  .uxm-sel{position:absolute;inset:-3px;border:1.5px solid #0d99ff;border-radius:5px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .uxm-sel i{position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid #0d99ff;border-radius:2px}
+  .uxm-sel i:nth-child(1){left:-5px;top:-5px}.uxm-sel i:nth-child(2){right:-5px;top:-5px}.uxm-sel i:nth-child(3){left:-5px;bottom:-5px}.uxm-sel i:nth-child(4){right:-5px;bottom:-5px}
+  .uxm-sel em{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);background:#0d99ff;color:#fff;font:600 11px var(--ui);font-style:normal;padding:3px 8px;border-radius:5px;white-space:nowrap}
+  .uxm-card.on .uxm-sel{opacity:1}
+  .uxm-panel{margin-top:40px;background:#2c2c2c;border:1px solid #3a3a3a;border-radius:14px;padding:6px 16px 16px}
+  .uxm-tabs{display:flex;gap:18px;border-bottom:1px solid #3a3a3a;margin:0 -16px 12px;padding:0 16px}
+  .uxm-tabs span{display:inline-flex;align-items:center;min-height:40px;font-size:13px;font-weight:600;color:#7a7a7a}.uxm-tabs span:first-child{color:#fff;box-shadow:inset 0 -2px #fff}
+  .uxm-k{color:#8a8a8a;font-size:12px;margin:0 0 2px}
+  .uxm-name{font:400 38px/1.05 var(--hand);color:#fff;margin:0 0 10px}
+  .uxm-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#c4c4c4;font-size:13px;margin:0 0 12px}
+  .uxm-aw{background:rgba(242,78,30,.18);color:#ff8a65;border-radius:6px;padding:3px 8px;font-weight:600;font-size:12px}
+  .uxm-line{color:#d4d4d4;font-size:15px;line-height:1.5;margin:0 0 14px}
+  .uxm-open{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:#0d99ff;color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s}
+  .uxm-open:active{transform:scale(.97)}
+  .uxm-play{margin:44px 18px 0;background:#2c2c2c;border:1px solid #3a3a3a;border-radius:14px;padding:16px}
+  .uxm-play h3{font:400 30px/1 var(--hand);color:#fff;margin:0 0 6px}.uxm-play p{color:#a8a8a8;font-size:14px;margin:0 0 14px}
+  .uxm-sw{display:flex;gap:10px;margin-bottom:16px}
+  .uxm-sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;background:var(--c);background-clip:padding-box;box-shadow:0 0 0 1px #4a4a4a;cursor:pointer}
+  .uxm-sw button[aria-pressed=true]{box-shadow:0 0 0 2px #fff}
+  .uxm-inst{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .uxm-inst span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--btn,#0d99ff);color:#fff;font-weight:600;font-size:14px;transition:background .3s}
+  .uxm-inst .main{outline:1.5px dashed #c084fc;outline-offset:3px}
+  .uxm-backtbl{display:flex;align-items:center;justify-content:center;min-height:48px;margin:26px 18px 0;border:1px solid #3a3a3a;border-radius:10px;color:#cfcfcf;text-decoration:none;font-size:15px}
+  /* the arcade on a phone */
+  .ahud button{min-height:44px;padding:0 18px;font-size:14px}
+  .ghead .backtbl{margin-top:4px}
+}
 @media (max-width:360px){.nav ul{gap:8px;font-size:12px}.nav .me{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.games h2{animation:none}}
 </style>
@@ -255,6 +320,8 @@ html.gaming{overflow:hidden}
       <div class="tbl">
         <svg class="ln h t" style="--dl:.05s" viewBox="0 0 1000 12" preserveAspectRatio="none"><path pathLength="1" d="M4 7 C250 4 520 9 760 5 S960 7 996 6"/></svg>
         <svg class="ln h m" style="--dl:.55s" viewBox="0 0 1000 12" preserveAspectRatio="none"><path pathLength="1" d="M2 5 C200 8 480 4 700 7 S940 5 998 6"/></svg>
+        <svg class="ln h m2" style="--dl:.62s" viewBox="0 0 1000 12" preserveAspectRatio="none"><path pathLength="1" d="M3 6 C220 4 470 9 720 5 S950 7 997 6"/></svg>
+        <svg class="ln h m3" style="--dl:.7s" viewBox="0 0 1000 12" preserveAspectRatio="none"><path pathLength="1" d="M997 5 C760 8 500 4 260 7 S50 5 3 6"/></svg>
         <svg class="ln h b" style="--dl:.45s" viewBox="0 0 1000 12" preserveAspectRatio="none"><path pathLength="1" d="M998 6 C800 8 520 4 300 7 S60 5 3 6"/></svg>
         <svg class="ln v l" style="--dl:.25s" viewBox="0 0 12 1000" preserveAspectRatio="none"><path pathLength="1" d="M6 3 C8 260 4 520 7 760 S5 960 6 997"/></svg>
         <svg class="ln v c" style="--dl:.7s" viewBox="0 0 12 1000" preserveAspectRatio="none"><path pathLength="1" d="M6 2 C4 240 8 500 5 740 S7 950 6 998"/></svg>
@@ -309,6 +376,18 @@ html.gaming{overflow:hidden}
   <div class="uxbar" role="group" aria-label="View"><button id="vgrid" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>Grid</button><button id="vspace" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><ellipse cx="8" cy="8" rx="6" ry="2.4"/></svg>Free space</button></div>
   <nav class="sr" aria-label="UX projects" id="srlist"></nav>
 </div>
+
+<section class="uxm" id="uxm" aria-labelledby="uxmh">
+  <div class="uxm-bar"><a href="#top" data-mode="pick" aria-label="Back to the table">&#8592;</a><span>Anish's files <i>/</i> <b>UX</b></span><span class="uxm-n" id="uxmn"></span></div>
+  <header class="uxm-head"><h2 id="uxmh">UX</h2><p>Apps and interfaces, from research to a shipped front end. Tap a frame to select it.</p></header>
+  <ol class="uxm-list" id="uxmlist"></ol>
+  <section class="uxm-play" aria-labelledby="uxmp">
+    <h3 id="uxmp">Playground</h3><p>One main component, three instances. Change the main one.</p>
+    <div class="uxm-sw" role="group" aria-label="Component colour"></div>
+    <div class="uxm-inst"><span class="main">Hire Anish</span><span>Hire Anish</span><span>Hire Anish</span><span>Hire Anish</span></div>
+  </section>
+  <a class="uxm-backtbl" href="#top" data-mode="pick">&#8592; Back to the table</a>
+</section>
 
 <section class="games" id="games" aria-labelledby="gh">
   <div class="ghead wrap">
@@ -383,12 +462,13 @@ function navState(){ const y = scrollY, g = games.getBoundingClientRect();
 
 /* genre links scroll to their side */
 /* the two sides stay apart: pick one, or ask for all of it */
+const PHONE = matchMedia('(max-width:760px)');
 function setMode(m){ document.body.classList.remove('mode-pick','mode-ux','mode-game','mode-all'); document.body.classList.add('mode-' + m);
   if (m !== 'pick') history.replaceState(null, '', '#' + (m === 'game' ? 'games' : m)); else if (/^#(ux|games|all)$/.test(location.hash)) history.replaceState(null, '', location.pathname); if (m === 'pick' || m === 'game') { layer.classList.remove('on','full'); if (world) world.setPaused(true); } }
 function go(m){ setMode(m); requestAnimationFrame(() => {
   if (m === 'pick') return scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
-  const el = document.getElementById(m === 'game' ? 'games' : 'ux');
-  const top = m === 'game' ? el.getBoundingClientRect().top + scrollY : el.getBoundingClientRect().top + scrollY + innerHeight * .02;
+  const el = document.getElementById(m === 'game' ? 'games' : PHONE.matches ? 'uxm' : 'ux');
+  const top = m === 'game' || PHONE.matches ? el.getBoundingClientRect().top + scrollY : el.getBoundingClientRect().top + scrollY + innerHeight * .02;
   scrollTo({ top, behavior: RM ? 'auto' : 'smooth' }); }); }
 document.addEventListener('click', e => { const a = e.target.closest('[data-go],[data-mode]'); if (!a) return; e.preventDefault();
   if (a.dataset.mode) return go(a.dataset.mode);
@@ -401,6 +481,7 @@ const wrap = $('#landwrap'), layer = $('#uxlayer'), cvs = $('#uxgl'), uxPh = doc
 let hovering = false;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function landStep(){
+  if (PHONE.matches) return;
   if (!document.body.classList.contains('mode-ux') && !document.body.classList.contains('mode-all')) return;
   const r = wrap.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight), 0, 1);
   const u = ux.getBoundingClientRect(), past = u.bottom <= 0;
@@ -429,7 +510,7 @@ const projects = UXP.map(id => { const w = WORK.find(x => x.id === id); return {
 $('#srlist').innerHTML = projects.map(p => `<a href="work-${p.id}.html">${p.name}: ${p.label}</a>`).join('');
 let world = null, booting = false;
 const phone = () => matchMedia('(max-width:900px)').matches;
-async function bootWorld(){ if (booting) return; booting = true;
+async function bootWorld(){ if (booting || PHONE.matches) return; booting = true;
   try { await document.fonts.load('40px "Anish Hand"');
     const { startSpace } = await import('./ux-space.js');
     world = await startSpace({ canvas: $('#uxgl'), projects, onOpen: p => location.href = `work-${p.id}.html`,
@@ -472,7 +553,23 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
   const end = () => { id = null; k.style.transform = ''; arcade && arcade.setJoy(0, 0); };
   j.addEventListener('pointerup', end); j.addEventListener('pointercancel', end); }
 
-{ const hs = location.hash.slice(1); if (hs === 'ux' || hs === 'games' || hs === 'all') setMode(hs === 'games' ? 'game' : hs); }
+{ const hs = location.hash.slice(1); if (hs === 'ux' || hs === 'games' || hs === 'all') { const m = hs === 'games' ? 'game' : hs; setMode(m); addEventListener('load', () => setTimeout(() => go(m), 60), { once: true }); } }
+/* the phone UX file */
+{ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  $('#uxmn').textContent = projects.length + ' frames';
+  $('#uxmlist').innerHTML = projects.map((p, i) => `<li class="uxm-card"><div class="uxm-lbl"><span>${esc(p.name)}</span><span>Frame ${i + 1}</span></div>
+    <button class="uxm-frame" type="button" aria-label="Select the ${esc(p.name)} frame" style="background:${esc(p.bg || '#141414')}"><img src="${esc(p.cover)}" alt="${esc(p.name)}, ${esc(p.label)}" loading="lazy"><span class="uxm-sel"><i></i><i></i><i></i><i></i>${p.size ? `<em>${esc(p.size)}</em>` : ''}</span></button>
+    <div class="uxm-panel"><div class="uxm-tabs" aria-hidden="true"><span>Design</span><span>Prototype</span></div>
+      <p class="uxm-k">Frame</p><h3 class="uxm-name">${esc(p.name)}</h3>
+      <p class="uxm-k">Type</p><div class="uxm-meta"><span>${esc(p.label)}, ${esc(p.year)}</span>${p.award ? `<span class="uxm-aw">${esc(p.award)}</span>` : ''}</div>
+      <p class="uxm-k">Description</p><p class="uxm-line">${esc(p.line)}</p>
+      <a class="uxm-open" href="work-${esc(p.id)}.html">Open case study</a></div></li>`).join('');
+  document.querySelectorAll('.uxm-frame').forEach(b => b.addEventListener('click', () => { const c = b.closest('.uxm-card'), on = !c.classList.contains('on'); document.querySelectorAll('.uxm-card.on').forEach(x => x.classList.remove('on')); c.classList.toggle('on', on); }));
+  const sw = $('.uxm-sw'), cols = [['Figma blue', '#0d99ff'], ['Orange', '#f24e1e'], ['Green', '#14ae5c'], ['Purple', '#a259ff']];
+  sw.innerHTML = cols.map(([n, c], i) => `<button type="button" style="--c:${c}" aria-label="${n}" aria-pressed="${i === 0}"></button>`).join('');
+  sw.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('.uxm-inst').style.setProperty('--btn', b.style.getPropertyValue('--c')); });
+  if (matchMedia('(hover:none)').matches) { const es = $('#enter .es'); if (es) es.textContent = 'First person · joystick to walk · drag to look · Play at a cabinet'; }
+}
 function onScroll(){ navState(); landStep(); uxStep(); }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
