@@ -133,6 +133,14 @@
       </div>`;
   }
 
+  // phones: the same section bar as the home page, always under your thumb
+  { const I2 = { table: '<path d="M4 5h16v14H4z"/><path d="M12 5v14M4 9.5h16"/>', ux: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3.5"/>',
+      games: '<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r=".9"/><circle cx="17.5" cy="13" r=".9"/>', about: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/>', contact: '<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>' };
+    const tabs = [['table', 'Table', 'index.html'], ['ux', 'UX', 'index.html#ux'], ['games', 'Games', 'index.html#games'], ['about', 'About', 'index.html#about'], ['contact', 'Contact', 'index.html#contact']];
+    const bar = document.createElement('nav'); bar.className = 'tabbar'; bar.setAttribute('aria-label', 'Sections');
+    bar.innerHTML = tabs.map(([k, l, h]) => `<a href="${h}" data-t="${k}"${k === (isUX ? 'ux' : 'games') ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${I2[k]}</svg><span>${l}</span></a>`).join('');
+    document.body.appendChild(bar); }
+
   // interactive pieces (strife.js, cogniva.js, lw-page.js)
   main.querySelectorAll('[data-widget]').forEach(w => { const f = window.WIDGETS && WIDGETS[w.dataset.widget]; if (f) f(w); });
 
