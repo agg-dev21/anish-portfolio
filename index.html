@@ -67,12 +67,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .th.ux .wcol{--at:1.1s;--sp:.8}.th.gm .wcol{--at:1.3s;--sp:.38}
 .tbl{--hh:clamp(70px,12vh,120px)}
 .cell{position:relative;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(14px,2.2vw,36px);align-items:center;padding:clamp(14px,2.4vw,40px);text-decoration:none;min-height:0;transition:background .4s}
-.cell:hover{background:rgba(29,42,107,.035)}
-.cell.gm:hover{background:rgba(10,12,10,.06)}
 .ph{position:relative;height:min(100%,50vh);max-width:100%;aspect-ratio:4/5;justify-self:center;align-self:center;opacity:0;transform:translateY(14px) rotate(var(--r));animation:up .8s var(--out) var(--dl) forwards;transition:transform .45s var(--spring)}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;box-shadow:0 14px 30px -12px rgba(40,30,10,.4)}
 .ph::after{content:"";position:absolute;top:-12px;left:50%;width:84px;height:26px;margin-left:-42px;background:rgba(236,226,190,.85);transform:rotate(-3deg);mix-blend-mode:multiply}
-.cell:hover .ph{transform:translateY(-4px) rotate(0deg)}
 .cell.ux .ph{--r:-2deg;--dl:1.6s}.cell.gm .ph{--r:2deg;--dl:1.85s}
 .cap{opacity:0;transform:translateY(10px);animation:up .7s var(--out) var(--dl) forwards}
 .cell.ux .cap{--dl:2.1s}.cell.gm .cap{--dl:2.3s}
@@ -91,7 +88,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .doodles .dt text{opacity:0;animation:up .5s var(--out) forwards;animation-delay:var(--dd,2.9s)}
 .doodles .dt text:nth-child(2){animation-delay:calc(var(--dd,2.9s) + .2s)}.doodles .dt text:nth-child(3){animation-delay:calc(var(--dd,2.9s) + .4s)}
 @keyframes pop{to{transform:scale(1)}}
-.cell.gm:hover .doodles .sg{animation:bob .6s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 .gph{position:relative;display:block;width:100%;max-width:440px;aspect-ratio:4/5}
 .gph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -363,8 +359,6 @@ document.addEventListener('click', e => { const a = e.target.closest('[data-go]'
 /* landing → UX: a live preview of the Figma file opens out of the UX column and fills the screen */
 const wrap = $('#landwrap'), layer = $('#uxlayer'), cvs = $('#uxgl'), uxPh = document.querySelector('.cell.ux .ph');
 let hovering = false;
-document.querySelector('.cell.ux').addEventListener('mouseenter', () => { hovering = true; if (!world) bootWorld(); landStep(); });
-document.querySelector('.cell.ux').addEventListener('mouseleave', () => { hovering = false; landStep(); });
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function landStep(){
   const r = wrap.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight), 0, 1);
