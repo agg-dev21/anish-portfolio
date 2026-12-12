@@ -180,7 +180,7 @@ html[data-world=figma]{--acc:#0d99ff;background:#1e1e1e}
    ========================================================================= */
 html[data-world=arcade]{--acc:#ff3df2;--bg:#0b0c1a;background:var(--bg)}
 [data-world=arcade] body{background:var(--bg);color:#e7e6f5}
-[data-world=arcade] body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.5}
+[data-world=arcade] body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px)}
 .ar-top{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;height:56px;padding:0 var(--gut);background:rgba(11,12,26,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);font:400 13px var(--px);letter-spacing:.04em}
 .ar-top a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#c9c7e6;text-decoration:none}
 .ar-top a:hover{color:#fff}

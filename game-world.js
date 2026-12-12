@@ -18,7 +18,7 @@ export async function startArcade({ canvas, games, onPlay, onNear, onExit }) {
   const [UI, HAND] = await Promise.all([loadFont('fonts/hand/inter-glyphs.json'), loadFont('fonts/hand/hand-glyphs.json')]);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, LOW ? 1.25 : 1.6));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, LOW ? 1 : 1.25));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const scene = new THREE.Scene();
@@ -42,7 +42,7 @@ export async function startArcade({ canvas, games, onPlay, onNear, onExit }) {
 
   // ---------- one mirror under everything: the floors on top are partly see-through, so the neon reflects ----------
   if (!LOW) {
-    const mirror = new Reflector(new THREE.PlaneGeometry(80, 70), { textureWidth: 1024, textureHeight: 1024, color: 0x8a8aa0 });
+    const mirror = new Reflector(new THREE.PlaneGeometry(80, 70), { textureWidth: 512, textureHeight: 512, color: 0x8a8aa0 });
     mirror.rotation.x = -Math.PI / 2; mirror.position.set(0, -.002, 6); scene.add(mirror);
   }
 

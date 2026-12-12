@@ -44,7 +44,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* write-on handwriting */
 .wo path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:wr calc(var(--t)*var(--sp,1)) linear calc(var(--d)*var(--sp,1) + var(--at,0s)) forwards,sh 0s linear calc(var(--d)*var(--sp,1) + var(--at,0s)) forwards}
 .ink{fill:currentColor}
-body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;background:url(images/hc/grain.jpg) 0 0/320px;mix-blend-mode:multiply;opacity:.16}
 @keyframes wr{to{stroke-dashoffset:0}}@keyframes sh{to{opacity:1}}
 @keyframes up{to{opacity:1;transform:none}}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -117,6 +116,12 @@ body.mode-pick .landwrap,body.mode-game .landwrap,body.mode-extras .landwrap{hei
 .skipux{position:absolute;right:var(--gut);bottom:22px;color:#9a9a9a;font:500 13px var(--ui);text-decoration:none;min-height:44px;line-height:44px;opacity:0;transition:opacity .3s}
 .uxlayer.full .skipux{opacity:1}
 .skipux:hover{color:#fff}
+.selbox{position:fixed;left:0;top:0;z-index:4;pointer-events:none;opacity:0;box-shadow:0 0 0 1.5px #0d99ff;will-change:transform,width,height}
+.selbox i{position:absolute;width:10px;height:10px;margin:-5px;background:#fff;border:1.5px solid #0d99ff;border-radius:2px;transform:scale(var(--hs,0));transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.selbox i:nth-child(1){left:0;top:0}.selbox i:nth-child(2){left:50%;top:0}.selbox i:nth-child(3){left:100%;top:0}.selbox i:nth-child(4){left:100%;top:50%}
+.selbox i:nth-child(5){left:100%;top:100%}.selbox i:nth-child(6){left:50%;top:100%}.selbox i:nth-child(7){left:0;top:100%}.selbox i:nth-child(8){left:0;top:50%}
+.selbox .sl{position:absolute;left:0;top:-26px;font:600 12px var(--ui);color:#0d99ff;white-space:nowrap}
+.selbox .sz{position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);background:#0d99ff;color:#fff;font:600 12px var(--ui);padding:3px 9px;border-radius:5px;white-space:nowrap}
 .uxlayer{position:fixed;inset:0;z-index:4;background:#1e1e1e;visibility:hidden;clip-path:inset(50% 50% 50% 50%)}
 .uxlayer.on{visibility:visible}
 #uxgl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;transform-origin:0 0}
@@ -434,6 +439,7 @@ html.gaming{overflow:hidden}
   </section>
 </div>
 
+<div class="selbox" id="selbox" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="sl">&#9634; UX</span><span class="sz">1440 &times; 900</span></div>
 <section class="uxw" id="ux" aria-label="UX work, as a 3D Figma file"></section>
 <div class="uxlayer" id="uxlayer" aria-hidden="false">
   <canvas id="uxgl" aria-hidden="true"></canvas>
@@ -547,7 +553,8 @@ document.addEventListener('click', e => { const a = e.target.closest('[data-go],
 $('#allbtn').addEventListener('click', () => go('all'));
 
 /* landing → UX: a live preview of the Figma file opens out of the UX column and fills the screen */
-const wrap = $('#landwrap'), layer = $('#uxlayer'), cvs = $('#uxgl'), uxPh = document.querySelector('.cell.ux .ph');
+const wrap = $('#landwrap'), layer = $('#uxlayer'), cvs = $('#uxgl'), uxPh = document.querySelector('.cell.ux .ph'), uxCell = document.querySelector('.cell.ux');
+let selBase = null; addEventListener('resize', () => { selBase = null; });
 let hovering = false;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function landStep(){
@@ -558,22 +565,32 @@ function landStep(){
   const show = !past && (p > 0 || hovering);
   layer.classList.toggle('on', show);
   if (world) world.setPaused(!show);
-  if (!show) { const ld = document.querySelector('.land'); if (!past) { ld.style.transform = ''; ld.style.opacity = ''; ld.style.filter = ''; } return; }
-  // entering the file: the table steps back and dims, and the dark Figma file comes up out of the distance (no crop, no mask)
-  const k = ease(clamp((p - .04) / .76, 0, 1)), W = innerWidth, H = innerHeight;
+  if (!show) { const ld = document.querySelector('.land'); if (!past) { ld.style.transform = ''; ld.style.opacity = ''; ld.style.filter = ''; $('#selbox').style.opacity = 0; document.querySelector('.cell.gm').style.opacity = document.querySelector('.th.gm').style.opacity = ''; } return; }
+  // entering the file, the Figma way: the UX column gets selected (blue box, handles, size tag),
+  // then the view zooms to the selection until the frame fills the screen and opens as the 3D file
+  const W = innerWidth, H = innerHeight, land = document.querySelector('.land'), sb = $('#selbox');
+  if (!selBase || p < .002) { const t1 = document.querySelector('.th.ux').getBoundingClientRect(), c1 = uxCell.getBoundingClientRect(); land.style.transform = ''; const t2 = document.querySelector('.th.ux').getBoundingClientRect(), c2 = uxCell.getBoundingClientRect();
+    selBase = { x: Math.min(t2.left, c2.left), y: t2.top, w: Math.max(t2.right, c2.right) - Math.min(t2.left, c2.left), h: c2.bottom - t2.top }; }
+  const A = selBase, s1 = clamp(p / .2, 0, 1), z = ease(clamp((p - .2) / .62, 0, 1)), k = z;
+  const S = 1 + (Math.max(W / A.w, H / A.h) - 1) * z, cx = A.x + A.w / 2, cy = A.y + A.h / 2;
+  const tx = (cx + (W / 2 - cx) * z) - cx * S, ty = (cy + (H / 2 - cy) * z) - cy * S;
+  land.style.transformOrigin = '0 0'; land.style.transform = p > .002 ? `translate(${tx}px,${ty}px) scale(${S})` : '';
+  land.style.opacity = ''; land.style.filter = '';
+  document.querySelector('.cell.gm').style.opacity = document.querySelector('.th.gm').style.opacity = String(1 - .7 * s1);
+  // the selection box rides along with the zoom but keeps a hairline border, like Figma's
+  sb.style.opacity = String(Math.min(s1 * 1.5, 1) * (1 - clamp((z - .7) / .3, 0, 1)));
+  sb.style.transform = `translate(${A.x * S + tx}px,${A.y * S + ty}px)`; sb.style.width = A.w * S + 'px'; sb.style.height = A.h * S + 'px';
+  sb.style.setProperty('--hs', s1 > .35 ? 1 : 0);
   layer.style.clipPath = 'none';
-  const land = document.querySelector('.land');
-  land.style.transform = k > 0 && k < 1 ? `scale(${1 - .08 * k})` : ''; land.style.opacity = k > 0 ? String(1 - k) : ''; land.style.filter = k > 0 && k < 1 ? `blur(${(6 * k).toFixed(1)}px)` : '';
+  const lo = clamp((z - .55) / .4, 0, 1);
   cvs.style.transformOrigin = '50% 50%';
-  cvs.style.transform = k >= 1 ? '' : `scale(${.72 + .28 * k})`;
+  cvs.style.transform = k >= 1 ? '' : `scale(${1.08 - .08 * lo})`;
   layer.classList.toggle('full', k >= 1);
   if (k >= 1) { const e = clamp(1 - u.bottom / H, 0, 1), s = 1 - .1 * ease(e);
     cvs.style.transform = e > 0 ? `scale(${s})` : '';
     layer.style.opacity = e > 0 ? String(1 - .9 * ease(e)) : '';
-    layer.style.filter = e > 0 ? `blur(${(4 * e).toFixed(1)}px)` : '';
-  } else { layer.style.opacity = String(Math.min(1, k * 1.4)); layer.style.filter = `blur(${(8 * (1 - k)).toFixed(1)}px)`; }
+  } else { layer.style.opacity = String(lo); layer.style.filter = ''; }
   if (p > .05 && !world) bootWorld();
-  if (world && k > 0 && k < 1) world.relayout && world.relayout();
 }
 
 /* UX world */
@@ -705,7 +722,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
   sw.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('.uxm-inst').style.setProperty('--btn', b.style.getPropertyValue('--c')); });
   if (matchMedia('(hover:none)').matches) { const es = $('#enter .es'); if (es) es.textContent = 'First person · joystick to walk · drag to look · Play at a cabinet'; }
 }
-function onScroll(){ navState(); landStep(); uxStep(); }
+let ticking = false;
+function onScroll(){ if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; navState(); landStep(); uxStep(); }); }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 onScroll();

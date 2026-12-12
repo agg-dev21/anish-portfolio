@@ -12,9 +12,9 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   const [UI, HAND] = await Promise.all([loadFont('fonts/hand/inter-glyphs.json'), loadFont('fonts/hand/hand-glyphs.json')]);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.35));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = false;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(BG);
   scene.fog = new THREE.Fog(BG, 22, 60);
@@ -330,6 +330,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   addEventListener('keydown', e => { if (e.key === 'Escape' && focused) focus(null); });
 
   // ---------- loop ----------
+  let wake = 90; ['pointerdown', 'pointermove', 'wheel'].forEach(ev => canvas.addEventListener(ev, () => { wake = 45; }, { passive: true }));
   let paused = false; const clock = new THREE.Clock(), tmp = new THREE.Vector3(), q = new THREE.Quaternion(), m4 = new THREE.Matrix4();
   function frame() {
     requestAnimationFrame(frame);
@@ -361,10 +362,11 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     });
     if (focused) { goalTarget.copy(focused.cur || focused.home); }
     ticks.forEach(fn => fn(dt, t));
-    renderer.render(scene, camera);
+    const moving = Math.abs(goalRadius - radius) > .002 || target.distanceToSquared(goalTarget) > 1e-6 || Math.abs(vTheta) > 1e-5 || Math.abs(vPhi) > 1e-5 || aimTheta !== null || aimPhi !== null;
+    if (moving || !tidy || down || focused || wake > 0) { renderer.render(scene, camera); wake = Math.max(0, wake - 1); }
   }
   setTidy(true); radius = goalRadius; theta = 0; phi = Math.PI / 2; aimTheta = aimPhi = null; target.copy(goalTarget);
   pieces.forEach(p => { p.cur = p.home.clone(); p.group.position.copy(p.home); p.group.scale.setScalar(p.tscale || 1); });
   requestAnimationFrame(frame);
-  return { setPaused: v => { paused = v; }, relayout: size, back: () => focus(null), setProgress: () => {}, tidy: on => setTidy(on), get isTidy() { return tidy; } };
+  return { setPaused: v => { paused = v; wake = 45; }, relayout: () => { size(); wake = 45; }, back: () => focus(null), setProgress: () => {}, tidy: on => { setTidy(on); wake = 120; }, get isTidy() { return tidy; } };
 }
