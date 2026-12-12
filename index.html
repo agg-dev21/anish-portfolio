@@ -83,8 +83,26 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cap .soon{display:inline-block;font-size:12px;color:var(--pencil);border:1.5px solid currentColor;border-radius:14px 10px 12px 9px;padding:0 10px;margin-left:6px;line-height:28px}
 .hint{position:relative;margin-top:10px;text-align:center;color:var(--pencil);font-size:13px;opacity:0;animation:up .6s var(--out) 2.8s forwards;pointer-events:none}
 
+
+/* doodles on the game photo: drawn in after the photo lands */
+.doodles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.doodles .dw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s var(--out) forwards;animation-delay:var(--dd,2.4s)}
+.doodles .dp{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .45s var(--spring) forwards;animation-delay:var(--dd,2.6s)}
+.doodles .dt text{opacity:0;animation:up .5s var(--out) forwards;animation-delay:var(--dd,2.9s)}
+.doodles .dt text:nth-child(2){animation-delay:calc(var(--dd,2.9s) + .2s)}.doodles .dt text:nth-child(3){animation-delay:calc(var(--dd,2.9s) + .4s)}
+@keyframes pop{to{transform:scale(1)}}
+.cell.gm:hover .doodles .sg{animation:bob .6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.gph{position:relative;display:block;width:100%;max-width:440px;aspect-ratio:4/5}
+.gph img{width:100%;height:100%;object-fit:cover;display:block}
+.games .doodles{--dd:.3s}
 /* ---------- UX world: Figma, dark theme, in 3D ---------- */
-.uxw{position:relative;z-index:1;height:1100svh;margin-top:-100svh;pointer-events:none}
+.uxw{position:relative;z-index:1;height:200svh;margin-top:-100svh;pointer-events:none}
+.uxhint{position:absolute;left:var(--gut);bottom:22px;color:#9a9a9a;font:500 13px var(--ui);opacity:0;transition:opacity .3s;pointer-events:none}
+.uxlayer.full .uxhint{opacity:1}
+.uxback{position:absolute;left:50%;top:76px;transform:translate(-50%,-8px);background:#2c2c2c;border:1px solid #3a3a3a;color:#e6e6e6;font:600 13px var(--ui);border-radius:10px;min-height:40px;padding:0 16px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.uxback.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.uxback:hover{background:#383838}
 .skipux{position:absolute;right:var(--gut);bottom:22px;color:#9a9a9a;font:500 13px var(--ui);text-decoration:none;min-height:44px;line-height:44px;opacity:0;transition:opacity .3s}
 .uxlayer.full .skipux{opacity:1}
 .skipux:hover{color:#fff}
@@ -98,11 +116,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .games,.extras,.about,.contact,.foot{position:relative;z-index:5}
 .extras,.about,.contact,.foot{background:var(--paper) url(images/hc/grain.jpg) 0 0/320px}
 /* ---------- games (coming) ---------- */
-.games{position:relative;background:#0c0e0b;color:#d9d6cc;min-height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,100px);align-items:center;padding-top:100px;padding-bottom:80px}
-.games img{display:block;width:100%;max-width:440px;aspect-ratio:4/5;object-fit:cover;filter:contrast(1.05)}
-.games h2{font:400 clamp(70px,9vw,140px)/.95 var(--hand);animation:flick 6s steps(1) infinite}
+.games{position:relative;background:#141833;color:#ecebf5;min-height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,100px);align-items:center;padding-top:100px;padding-bottom:80px}
+
+.games h2{font:400 clamp(70px,9vw,140px)/.95 var(--hand)}
 @keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.35}94%{opacity:1}96%{opacity:.6}97%{opacity:1}}
-.games .lede2{font-size:18px;max-width:28ch;margin:18px 0 26px;color:#bdb9ae}
+.games .lede2{font-size:18px;max-width:28ch;margin:44px 0 26px;color:#b9bbd6}
 .glist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
 .glist li{border-bottom:1px solid rgba(255,255,255,.12)}
 .glist a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;text-decoration:none;padding:12px 0;min-height:44px;transition:color .2s,padding .3s var(--out)}
@@ -144,6 +162,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .cap .big{font-size:20px}.cap .list{display:none}.cap .go{font-size:13px}.cap .soon{font-size:11px;margin:6px 0 0}
   .hint{font-size:12px}
   .skipux{bottom:auto;top:66px;right:14px}
+  .uxhint{left:14px;right:14px;text-align:center}
+  .uxback{top:112px}
   .mhead{display:flex;position:absolute;top:calc(58px + env(safe-area-inset-top));left:12px;right:12px;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 14px;background:#2c2c2c;border:1px solid #3a3a3a;border-radius:12px;color:#e6e6e6;font:500 13px var(--ui)}
   .mhead i{font-style:normal;color:#9a9a9a}.mback{font-size:20px;color:#9a9a9a}.mcount{color:#9a9a9a}
   .sheet{display:block;position:absolute;left:0;right:0;bottom:0;height:46%;background:#2c2c2c;border-top:1px solid #3a3a3a;border-radius:18px 18px 0 0;color:#e6e6e6;padding:8px 16px calc(14px + env(safe-area-inset-bottom));font:14px/1.45 var(--ui);box-shadow:0 -12px 40px rgba(0,0,0,.4);display:flex;flex-direction:column}
@@ -167,7 +187,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .lrows button span:last-child{color:#9a9a9a;font-size:12px}
   .lrows button.on{background:rgba(13,153,255,.22);color:#fff}
   .games{grid-template-columns:1fr;padding-top:80px}
-  .games img{max-width:300px}
+  .gph{max-width:300px}
   .xgrid{gap:28px 16px}.x h3{font-size:24px}
   .about{grid-template-columns:1fr;min-height:0}.polaroid{max-width:270px;margin:0 auto}
 }
@@ -208,8 +228,33 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <span class="cap"><p class="big">Apps and interfaces, from research to a shipped front end.</p><p class="list">MYON · Cogniva · DishCover · Heard · Lyric Wave</p><span class="go">scroll into UX</span></span>
         </a>
         <a class="cell gm" href="#games" data-go="games">
-          <span class="ph"><img src="images/hc/me-game.jpg" alt="Anish at night in a dark, flashlit grade"></span>
-          <span class="cap"><p class="big">Games I designed and built, on screen and on the table.</p><p class="list">Hooker · De Mortuis · Strife · Marlowe Manor</p><span class="go">enter the game</span><span class="soon">3D world coming</span></span>
+          <span class="ph"><img src="images/hc/me-game-color.jpg" alt="Anish by a fountain, doodled with headphones and pixel sunglasses"><svg class="doodles" viewBox="0 0 880 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g class="hp" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="dw" pathLength="1" d="M322 372 C300 300 318 226 372 206 C420 190 458 222 462 262" stroke="#fff" stroke-width="22"/>
+    <path class="dw" pathLength="1" d="M322 372 C300 300 318 226 372 206 C420 190 458 222 462 262" stroke="#f24e1e" stroke-width="13"/>
+    <rect class="dp" x="292" y="334" width="58" height="84" rx="24" fill="#f24e1e" stroke="#fff" stroke-width="7"/>
+    <path class="dw" pathLength="1" d="M307 354 v44" stroke="#fff" stroke-width="5"/>
+  </g>
+  <g class="sg dp" shape-rendering="crispEdges">
+    <path d="M336 336 h30 v6 h-30z" fill="#111"/>
+    <path d="M362 322 h72 v8 h4 v24 h-8 v8 h-56 v-8 h-8 v-24 h-4z" fill="#111"/>
+    <path d="M434 330 h12 v10 h-12z" fill="#111"/>
+    <path d="M444 316 h52 v8 h4 v22 h-8 v8 h-42 v-8 h-6 v-22 z" fill="#111"/>
+    <path d="M372 330 h10 v8 h-10z M384 340 h8 v6 h-8z M454 324 h10 v8 h-10z M466 334 h8 v6 h-8z" fill="#fff"/>
+  </g>
+  <g class="dt" font-family="Anish Hand, cursive">
+    <text x="560" y="250" font-size="96" fill="#fff" stroke="#1d2a6b" stroke-width="6" paint-order="stroke">GG</text>
+    <text x="520" y="500" font-size="54" fill="#ffd34d" stroke="#1d2a6b" stroke-width="5" paint-order="stroke">+100 XP</text>
+    <text x="70" y="640" font-size="52" fill="#fff" stroke="#1d2a6b" stroke-width="5" paint-order="stroke">player 1</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-width="6">
+    <path class="dw" pathLength="1" d="M180 660 C230 690 260 690 300 660" stroke="#fff"/>
+    <path class="dw" pathLength="1" d="M286 646 L302 660 L282 670" stroke="#fff"/>
+    <path class="dw" pathLength="1" d="M560 300 l14 -30 l14 30 l-14 30z M260 230 l10 -20 l10 20 l-10 20z M640 400 l8 -16 l8 16 l-8 16z" stroke="#ffd34d"/>
+  </g>
+</svg>
+</span>
+          <span class="cap"><p class="big">Games I designed and built, on screen and on the table.</p><p class="list">Hooker · De Mortuis · Strife · Marlowe Manor</p><span class="go">see the games</span><span class="soon">3D world coming</span></span>
         </a>
       </div>
     </div>
@@ -221,14 +266,41 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div class="uxlayer" id="uxlayer" aria-hidden="false">
   <canvas id="uxgl" aria-hidden="true"></canvas>
   <a class="skipux" href="#games">skip the file</a>
+  <div class="uxhint">Drag to orbit · scroll to zoom · click any piece</div>
+  <button class="uxback" id="uxback">&#8592; Back to the overview</button>
   <nav class="sr" aria-label="UX projects" id="srlist"></nav>
 </div>
 
 <section class="games wrap" id="games" aria-labelledby="gh">
-  <img src="images/hc/me-game.jpg" alt="" loading="lazy">
+  <span class="gph"><img src="images/hc/me-game-color.jpg" alt="" loading="lazy"><svg class="doodles" viewBox="0 0 880 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g class="hp" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="dw" pathLength="1" d="M322 372 C300 300 318 226 372 206 C420 190 458 222 462 262" stroke="#fff" stroke-width="22"/>
+    <path class="dw" pathLength="1" d="M322 372 C300 300 318 226 372 206 C420 190 458 222 462 262" stroke="#f24e1e" stroke-width="13"/>
+    <rect class="dp" x="292" y="334" width="58" height="84" rx="24" fill="#f24e1e" stroke="#fff" stroke-width="7"/>
+    <path class="dw" pathLength="1" d="M307 354 v44" stroke="#fff" stroke-width="5"/>
+  </g>
+  <g class="sg dp" shape-rendering="crispEdges">
+    <path d="M336 336 h30 v6 h-30z" fill="#111"/>
+    <path d="M362 322 h72 v8 h4 v24 h-8 v8 h-56 v-8 h-8 v-24 h-4z" fill="#111"/>
+    <path d="M434 330 h12 v10 h-12z" fill="#111"/>
+    <path d="M444 316 h52 v8 h4 v22 h-8 v8 h-42 v-8 h-6 v-22 z" fill="#111"/>
+    <path d="M372 330 h10 v8 h-10z M384 340 h8 v6 h-8z M454 324 h10 v8 h-10z M466 334 h8 v6 h-8z" fill="#fff"/>
+  </g>
+  <g class="dt" font-family="Anish Hand, cursive">
+    <text x="560" y="250" font-size="96" fill="#fff" stroke="#1d2a6b" stroke-width="6" paint-order="stroke">GG</text>
+    <text x="520" y="500" font-size="54" fill="#ffd34d" stroke="#1d2a6b" stroke-width="5" paint-order="stroke">+100 XP</text>
+    <text x="70" y="640" font-size="52" fill="#fff" stroke="#1d2a6b" stroke-width="5" paint-order="stroke">player 1</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-width="6">
+    <path class="dw" pathLength="1" d="M180 660 C230 690 260 690 300 660" stroke="#fff"/>
+    <path class="dw" pathLength="1" d="M286 646 L302 660 L282 670" stroke="#fff"/>
+    <path class="dw" pathLength="1" d="M560 300 l14 -30 l14 30 l-14 30z M260 230 l10 -20 l10 20 l-10 20z M640 400 l8 -16 l8 16 l-8 16z" stroke="#ffd34d"/>
+  </g>
+</svg>
+</span>
   <div>
     <h2 id="gh">Game design</h2>
-    <p class="lede2">A survival horror world is being built here. Bring a flashlight. Until it opens, the games:</p>
+    <p class="lede2">A 3D game world is being built here. Until it opens, the games:</p>
     <ul class="glist">
       <li><a href="work-hooker.html"><span>Hooker</span><span>2D action platformer, Unity</span></a></li>
       <li><a href="work-demortuis.html"><span>De Mortuis</span><span>Visual novel, Twine</span></a></li>
@@ -324,9 +396,11 @@ let world = null, booting = false;
 const phone = () => matchMedia('(max-width:900px)').matches;
 async function bootWorld(){ if (booting) return; booting = true;
   try { await document.fonts.load('40px "Anish Hand"');
-    const { startJourney } = await import('./ux-journey.js');
-    world = await startJourney({ canvas: $('#uxgl'), projects, onOpen: p => location.href = `work-${p.id}.html`,
-      onEnd: () => games.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }) });
+    const { startSpace } = await import('./ux-space.js');
+    world = await startSpace({ canvas: $('#uxgl'), projects, onOpen: p => location.href = `work-${p.id}.html`,
+      onEnd: () => games.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }),
+      onFocus: name => { $('#uxback').classList.toggle('on', !!name); } });
+    $('#uxback').addEventListener('click', () => world.back());
     landStep(); uxStep();
   } catch (err) { console.error(err); } }
 function uxStep(){ if (!world) return; const r = ux.getBoundingClientRect(); world.setProgress(clamp(-r.top / (r.height - innerHeight), 0, 1)); }
