@@ -1,8 +1,9 @@
 /* Shared look for the older pages (portfolios, pricing, contact, the Rhino page):
    their own dark layouts, with the site's fonts and nav. */
 @font-face{font-family:"Anish Hand";src:url(fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-fe3a28.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:"Jakarta";src:url(fonts/jakarta-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{--font:"Jakarta",system-ui,sans-serif;--hand:"Anish Hand",cursive;--bg:#111216}
+:root{--font:"Fraunces",Georgia,serif;--hand:"Anish Hand",cursive;--bg:#111216}
 html{background:#111216!important}
 #abyss{background:#111216!important}
 h1:not(.alike){font-family:var(--hand)!important;font-weight:400!important;letter-spacing:0!important;line-height:1.02!important;font-size:clamp(56px,7vw,112px)!important}

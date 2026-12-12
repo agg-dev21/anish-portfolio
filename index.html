@@ -10,11 +10,14 @@
 <meta name="theme-color" content="#111216">
 <link rel="icon" href="favicon-ag.svg">
 <link rel="preload" href="fonts/hand/anish-hand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-fe3a28.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Anish Hand";src:url(fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-fe3a28.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-4a7cdd.woff2) format("woff2");font-weight:300 900;font-style:italic;font-display:swap}
 @font-face{font-family:"Jakarta";src:url(fonts/jakarta-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{--paper:#111216;--card:#1b1c22;--ink:#ece6d8;--ink-soft:#b9b4c8;--red:#ff7a59;--pencil:#8e8a9c;--blue:#0d99ff;
-  --hand:"Anish Hand","Comic Sans MS",cursive;--sans:"Jakarta",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--ui:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --hand:"Anish Hand","Comic Sans MS",cursive;--sans:"Fraunces",Georgia,serif;--ui:"Fraunces",Georgia,serif;--fig:"Jakarta",-apple-system,"Segoe UI",Roboto,sans-serif;
   --out:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.45,.5,1);--gut:clamp(18px,5vw,80px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -112,6 +115,8 @@ body.mode-pick .landwrap,body.mode-game .landwrap,body.mode-extras .landwrap{hei
 .allbtn:hover{background:var(--ink);color:var(--paper,#f4f1ea);transform:translateY(-1px)}.allbtn:active{transform:translateY(1px)}
 .ln.m2,.ln.m3{display:none}
 .uxm{display:none}
+.uxm,.uxbar,.uxback,.uxhint,.skipux,.uxm-bar,.tabbar a{font-family:var(--fig)!important}
+.uxm-head p,.uxm-line,.uxm-play p{font-family:var(--fig)}
 .backtbl{display:inline-flex;align-items:center;min-height:44px;color:#b9bbd6;font:500 14px var(--ui);text-decoration:none}.backtbl:hover{color:#fff}
 .skipux{position:absolute;right:var(--gut);bottom:22px;color:#9a9a9a;font:500 13px var(--ui);text-decoration:none;min-height:44px;line-height:44px;opacity:0;transition:opacity .3s}
 .uxlayer.full .skipux{opacity:1}

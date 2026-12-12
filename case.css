@@ -3,8 +3,10 @@
    html[data-world=arcade] game projects open like that game's cabinet          */
 @font-face{font-family:"Anish Hand";src:url(fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Jakarta";src:url(fonts/jakarta-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-fe3a28.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-4a7cdd.woff2) format("woff2");font-weight:300 900;font-style:italic;font-display:swap}
 @font-face{font-family:"Silkscreen";src:url(fonts/silkscreen-latin-4c9408.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{--hand:"Anish Hand",cursive;--ui:"Jakarta",system-ui,sans-serif;--px:"Silkscreen",monospace;--ease:cubic-bezier(.22,1,.36,1);--gut:clamp(16px,3vw,40px);
+:root{--hand:"Anish Hand",cursive;--ui:"Fraunces",Georgia,serif;--fig:"Jakarta",system-ui,sans-serif;--px:"Silkscreen",monospace;--ease:cubic-bezier(.22,1,.36,1);--gut:clamp(16px,3vw,40px);
   /* names the widgets (strife.js, cogniva.js, lw-page.js) read */
   --font:var(--ui);--ink:#ececec;--soft:#a3a3a3;--line:rgba(255,255,255,.12);--raise:#2c2c2c;--lamp:#ffd34d;--r-s:10px;--r-m:16px;--r-l:22px}
 *{box-sizing:border-box;margin:0}
@@ -358,3 +360,6 @@ html[data-world=paper]{--acc:#ff7a59;--ink:#ece6d8;--soft:#b9b4c8;--line:rgba(25
   .pp-photo{transform:rotate(.8deg)}
   .pp-next .pv{order:-1}
 }
+
+/* Figma interface chrome keeps a sans so it still reads as Figma */
+.fg-top,.fg-panel,.fg-lbl,.fg-chips,.fg-chip,.fg-tag,.fg-tabs,.fg-share,.tabbar a,[data-world=figma] .btn,.fg-prop,.fg-did{font-family:var(--fig)!important}
